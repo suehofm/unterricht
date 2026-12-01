@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer zahlt den Zoll?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;650&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sachlich-freundlicher Lernpfad, interne Unterlage der Bürodesign GmbH
+   IDEA: ein Arbeitsordner des Stabs mit Registerkarten, Schritt für Schritt
+   PICTURE: der Preissimulator mit großer Live-Zahl und Gewinnkurve
+   COLOUR and TYPE: Anthrazit, Holzbraun, warmes Weiß; Inter Tight + Inter
+   LAYOUT: eine Spalte, Fortschrittsleiste oben, Simulator mit Reglern und Ergebnis nebeneinander */
+:root{color-scheme:light dark;--bg:light-dark(#eef6f8,#0f1b22);--card:light-dark(#ffffff,#16262f);--ink:light-dark(#14303a,#e6f1f3);--mut:light-dark(#57707a,#9bb4bc);--wood:light-dark(#0b7f8c,#3cc6d3);--hot:light-dark(#ff6b3d,#ff8a5c);--sun:#ffd166;--line:light-dark(#d3e5ea,#28414c);--ok:light-dark(#1f8a4c,#6fdc9a);--bad:light-dark(#c62828,#ff8a80);--soft:light-dark(#e2f3f5,#1c3440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:26px}h3{font-size:18px}
+header{background:linear-gradient(120deg,#0b5f6b,#0b7f8c 55%,#13a3a8);color:#fff;padding:18px max(5vw,16px)}
+header .co{font-family:"Inter Tight";font-weight:650;letter-spacing:.04em}header .co span{color:var(--sun);font-weight:500}
+header p{margin:.2em 0 0;color:#d6f1f3;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:600 14px Inter;cursor:pointer;min-height:40px}
+nav button.on{background:var(--wood);border-color:var(--wood);color:#fff}
+nav button.done{border-color:var(--ok)}
+nav button.done::after{content:" ✓"}
+main{max-width:900px;margin:0 auto;padding:24px max(4vw,16px) 80px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+.mail{border-left:6px solid var(--hot)}
+.mail .hd{font-size:14px;color:var(--mut);margin-bottom:10px}
+label{font-weight:600;display:block;margin:.6em 0 .25em}
+input[type=text],input[type=number],textarea{width:100%;font:16px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--wood) 55%,transparent);outline-offset:1px}
+.btn{border:0;background:var(--hot);color:#fff;font:600 16px Inter;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn.sec{background:transparent;color:var(--wood);border:2px solid var(--wood)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}.hero svg{width:100%;height:auto;display:block}
+.ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--wood)}.ic svg{width:28px;height:28px}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.sh h2{margin:0}
+.kunden button svg{width:100%;height:70px;display:block;margin-bottom:6px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.calc{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.calc td{padding:8px 4px;border-bottom:1px solid var(--line)}.calc td:last-child{text-align:right;white-space:nowrap}
+.calc tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.q{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
+.q .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px Inter;cursor:pointer;min-height:44px}
+.q .opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.q .opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{font-size:15px;margin-top:6px}
+.tip{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15px}
+.kunden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kunden button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:14px/1.35 Inter}
+.kunden button b{display:block;font-size:15px}
+.kunden button.on{border-color:var(--wood);background:var(--soft)}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+.big{font:650 clamp(34px,6vw,52px)/1 "Inter Tight";color:var(--hot);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-variant-numeric:tabular-nums;font-size:15px}.kv span:nth-child(even){text-align:right;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--wood);height:32px}
+.fig{position:relative;height:200px;margin-top:10px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.small{font-size:13px;color:var(--mut)}
+pre.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 Inter;max-height:360px;overflow:auto}
+@media(max-width:640px){.sim,.kunden{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){section.on{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="co">BÜRODESIGN <span>GmbH</span> · Stab der Geschäftsführung</div><p>Lernszenario „Freihandel unter Druck“ · Doppelstunde 4 · Selbstlerneinheit</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0">
+<div class="hero">
+<h1 style="margin:0">Wer zahlt den Zoll auf unsere Büromöbel in den USA – unsere Kunden oder wir?</h1>
+<svg viewBox="0 0 360 220" role="img" aria-label="Containerschiff mit Bürostuhl auf dem Weg in die USA, an der Grenze ein Zollschild 15 Prozent">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9f0"/><stop offset="1" stop-color="#eaf8fa"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3b3"/><stop offset="1" stop-color="#0b6e7a"/></linearGradient></defs>
+<rect width="360" height="220" rx="18" fill="url(#sky)"/>
+<circle cx="300" cy="46" r="22" fill="#ffd166"/>
+<path d="M0 150 Q45 140 90 150 T180 150 T270 150 T360 150 V220 H0Z" fill="url(#sea)"/>
+<path d="M0 168 Q45 160 90 168 T180 168 T270 168 T360 168" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<g transform="translate(34 92)">
+<path d="M0 46 H150 L136 72 H14Z" fill="#14303a"/>
+<rect x="18" y="20" width="36" height="26" rx="3" fill="#ff6b3d"/><rect x="58" y="20" width="36" height="26" rx="3" fill="#0b7f8c"/><rect x="98" y="20" width="36" height="26" rx="3" fill="#ffd166"/>
+<rect x="38" y="-6" width="36" height="26" rx="3" fill="#13a3a8"/><rect x="78" y="-6" width="36" height="26" rx="3" fill="#ff8a5c"/>
+<g transform="translate(86 -48)" fill="#14303a"><rect x="4" y="0" width="20" height="22" rx="6"/><rect x="0" y="22" width="28" height="7" rx="3"/><rect x="12" y="29" width="4" height="10"/><path d="M2 42 H26" stroke="#14303a" stroke-width="4" stroke-linecap="round"/></g>
+</g>
+<g transform="translate(250 70)"><rect x="18" y="40" width="6" height="58" fill="#57707a"/><rect x="-6" y="0" width="64" height="44" rx="8" fill="#fff" stroke="#c62828" stroke-width="5"/><text x="26" y="20" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="13" fill="#14303a">ZOLL</text><text x="26" y="37" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="15" fill="#c62828">15 %</text></g>
+<text x="20" y="34" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="15" fill="#0b5f6b">Dillenburg → USA</text>
+</svg>
+</div>
+<div class="card mail">
+<div class="hd">Von: Geschäftsführung · An: Stab · Betreff: US-Zoll auf unsere Bürostühle</div>
+<p>Liebes Stabsteam,</p>
+<p>auf unsere Bürostühle wird in den USA künftig ein Zoll von 15 % fällig. Der Vertrieb fragt, ob wir unsere Preise erhöhen sollen. Ich möchte das nicht pauschal entscheiden, denn unsere drei wichtigsten US-Kunden sind sehr verschieden.</p>
+<p>Bitte prüfen Sie für jeden Kunden, ob wir den Zoll <b>weitergeben</b>, <b>teilen</b> oder <b>selbst tragen</b> sollten, und leiten Sie daraus Regeln ab, an die sich unser Vertrieb künftig halten kann.</p>
+<p>Die Geschäftsführung</p>
+</div>
+<div class="card">
+<h3>So arbeiten Sie heute</h3>
+<p>Sie arbeiten allein oder zu zweit und gehen die Registerkarten oben der Reihe nach durch. Ihre Eingaben werden in diesem Browser gespeichert. Am Ende erzeugt die Seite eine Ergebnisübersicht, die Sie <b>kopieren und an Frau Hofmann schicken</b> (IServ-Mail oder IServ-Aufgabe).</p>
+<p class="small">Sie brauchen: diese Seite, Ihr Schulbuch S. 454–455, etwa 90 Minuten.</p>
+<label for="name">Ihr Name (bei Partnerarbeit beide Namen)</label>
+<input id="name" type="text" autocomplete="off">
+<div class="row"><button class="btn" data-go="1">Los geht's</button></div>
+</div>
+</section>
+
+<section id="s1">
+<div class="sh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="4"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></div><h2>1 · Wie entsteht unser Preis?</h2></div>
+<div class="card">
+<p>Bevor wir über den Zoll sprechen: Wie kalkuliert die Bürodesign GmbH ihren Verkaufspreis? Vereinfacht so:</p>
+<table class="calc" id="kalk"></table>
+<label for="gz">Gewinnzuschlag: <span id="gzv"></span> %</label>
+<input id="gz" type="range" min="0" max="50" step="1" value="25">
+<label for="rb">Kundenrabatt: <span id="rbv"></span> %</label>
+<input id="rb" type="range" min="0" max="30" step="1" value="10">
+<div class="tip"><b>Merke:</b> Der Rabatt wird vom Listenpreis abgezogen. Deshalb rechnet man ihn bei der Kalkulation <i>im Hundert</i> auf den Barverkaufspreis drauf: Listenpreis = Barverkaufspreis ÷ (1 − Rabatt). Genauso wird später der Zoll auf den Preis draufgerechnet – nur zahlt ihn zuerst der Kunde in den USA an der Grenze.</div>
+</div>
+<div class="card">
+<h3>Kurz geprüft</h3>
+<p>Stellen Sie die Regler auf 25 % Gewinnzuschlag und 0 % Rabatt. Unser Stuhl kostet uns 600 € (Selbstkosten). Wie hoch ist der Verkaufspreis?</p>
+<input id="k1" type="number" inputmode="decimal" placeholder="Betrag in €">
+<div class="fb" id="k1fb"></div>
+<div class="row"><button class="btn sec" id="k1b">Prüfen</button><button class="btn" data-go="2">Weiter</button></div>
+</div>
+</section>
+
+<section id="s2">
+<div class="sh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></div><h2>2 · Wer zahlt den Zoll – rechtlich und wirtschaftlich?</h2></div>
+<div class="card">
+<p><b>Rechtlich</b> zahlt den Zoll, wer die Ware einführt: unser US-Kunde überweist ihn an der Grenze an den amerikanischen Staat.</p>
+<p><b>Wirtschaftlich</b> ist die Frage offen. Wenn wir unseren Preis senken, damit der Kunde trotz Zoll nicht mehr zahlt als vorher, tragen <i>wir</i> den Zoll – über einen kleineren Gewinn. Wenn wir unseren Preis lassen, trägt ihn der <i>Kunde</i> – aber vielleicht kauft er dann weniger.</p>
+<p>Lesen Sie jetzt im Buch <b>S. 454–455</b> (Wertzoll, Preis- und Mengeneffekt, Preiselastizität, Protektionseffekt) und beantworten Sie die Fragen.</p>
+<div id="quiz"></div>
+<div class="row"><button class="btn" data-go="3">Weiter zum Simulator</button></div>
+</div>
+</section>
+
+<section id="s3">
+<div class="sh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg></div><h2>3 · Preissimulator: drei Kunden, drei Entscheidungen</h2></div>
+<div class="kunden" id="kunden"></div>
+<div class="card" id="kinfo"></div>
+<div class="card sim">
+<div>
+<label for="zs">Zollsatz in den USA: <span id="zsv"></span> %</label>
+<input id="zs" type="range" min="0" max="30" step="1" value="15">
+<label for="ws">Anteil des Zolls, den wir an den Kunden weitergeben: <span id="wsv"></span> %</label>
+<input id="ws" type="range" min="0" max="100" step="5" value="100">
+<p class="small">0 % = wir senken unseren Preis so, dass der Kunde trotz Zoll nichts mehr zahlt (wir tragen den Zoll). 100 % = wir bleiben bei unserem Preis, der Kunde zahlt den Zoll obendrauf.</p>
+<div class="kv" id="kv"></div>
+</div>
+<div>
+<div class="small">Unser Gewinn mit diesem Kunden (pro Jahr)</div>
+<div class="big" id="gew"></div>
+<div class="small" id="gewv"></div>
+<div class="fig"><svg id="chart" role="img" aria-label="Gewinn in Abhängigkeit vom weitergegebenen Anteil"></svg></div>
+<div class="small">Kurve: Gewinn je nach weitergegebenem Anteil (0–100 %). Punkt: Ihre aktuelle Einstellung.</div>
+</div>
+</div>
+<div class="card">
+<h3>Ihre Entscheidung für <span id="kname"></span></h3>
+<label for="dec">Welchen Anteil geben Sie weiter, und warum? Gehen Sie auf Gewinn, Absatzmenge und die Lage des Kunden ein.</label>
+<textarea id="dec"></textarea>
+<div class="row"><button class="btn sec" id="save">Einstellung übernehmen</button><span class="small" id="saved"></span></div>
+</div>
+<div class="tip">Bearbeiten Sie alle drei Kunden. Spielen Sie auch mit dem Zollsatz: Was ändert sich, wenn der Zoll auf 25 % steigt?</div>
+<div class="row"><button class="btn" data-go="4">Weiter zu den Regeln</button></div>
+</section>
+
+<section id="s4">
+<div class="sh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></div><h2>4 · Regeln für unseren Vertrieb</h2></div>
+<div class="card">
+<p>Vergleichen Sie Ihre drei Entscheidungen. Formulieren Sie Regeln, nach denen der Vertrieb künftig selbst entscheiden kann. Nutzen Sie dabei die Begriffe aus dem Buch (Preiselastizität, Mengeneffekt, Konkurrenz).</p>
+<label for="r1">Regel 1: Wenn …, dann geben wir den Zoll …</label><textarea id="r1"></textarea>
+<label for="r2">Regel 2: Wenn …, dann …</label><textarea id="r2"></textarea>
+<label for="r3">Regel 3: Wenn …, dann …</label><textarea id="r3"></textarea>
+<details class="tip"><summary>Hilfe, wenn Sie nicht weiterkommen</summary><p>Fragen Sie sich bei jedem Kunden: Hat er Alternativen? Will er gerade unser Produkt? Gibt es eine feste Preisgrenze? Wie stark ändert sich die Menge, wenn der Preis steigt?</p></details>
+</div>
+<div class="card">
+<h3>Für den Lagebericht</h3>
+<label for="lb">Beantworten Sie die Teilfrage „Wer zahlt den Zoll auf unsere Büromöbel in den USA?“ in zwei Sätzen.</label>
+<textarea id="lb"></textarea>
+</div>
+<div class="row"><button class="btn" data-go="5">Zur Ergebnisübersicht</button></div>
+</section>
+
+<section id="s5">
+<div class="sh"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></div><h2>5 · Ergebnis an Frau Hofmann schicken</h2></div>
+<div class="card">
+<p>Kopieren Sie die Übersicht und schicken Sie sie per <b>IServ-Mail an Frau Hofmann</b> (oder fügen Sie sie in die IServ-Aufgabe ein, falls eine angelegt ist). Betreff: <b>DS 4 Zoll – Ihr Name</b>.</p>
+<div class="row"><button class="btn" id="copy">Übersicht kopieren</button><span class="small" id="copied"></span></div>
+<pre class="out" id="out"></pre>
+<p class="small">Klappt das Kopieren nicht: Text in der Box markieren (lange drücken) und kopieren.</p>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const tabs=["Auftrag","1 Kalkulation","2 Wer zahlt?","3 Simulator","4 Regeln","5 Abgabe"];
+let st={tab:0,name:"",k1:"",quiz:{},dec:{},r1:"",r2:"",r3:"",lb:"",cur:0};
+try{const s=JSON.parse(localStorage.getItem("bd_zoll")||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("bd_zoll",JSON.stringify(st))}catch(e){}};
+const eur=v=>v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const eur0=v=>Math.round(v).toLocaleString("de-DE")+" €";
+
+function show(i){st.tab=i;save();document.querySelectorAll("main section").forEach((s,j)=>s.classList.toggle("on",j===i));renderNav();if(i===5)renderOut();window.scrollTo(0,0)}
+function renderNav(){const done=[!!st.name,!!st.k1,Object.keys(st.quiz).length>=4,Object.keys(st.dec).length>=3,!!(st.r1&&st.lb),false];
+$("nav").innerHTML=tabs.map((t,i)=>`<button class="${i===st.tab?"on":""} ${done[i]?"done":""}" data-go="${i}">${t}</button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)show(+b.dataset.go)});
+
+// Texte
+["name","r1","r2","r3","lb"].forEach(id=>{const el=$(id);el.value=st[id]||"";el.addEventListener("input",()=>{st[id]=el.value;save()})});
+
+// 1 Kalkulation
+const SK=600;
+function kalk(){const g=+$("gz").value,r=+$("rb").value;$("gzv").textContent=g;$("rbv").textContent=r;
+const gew=SK*g/100,bvp=SK+gew,lvp=bvp/(1-r/100),rab=lvp-bvp;
+$("kalk").innerHTML=`<tr><td>Selbstkosten je Stuhl</td><td>${eur(SK)}</td></tr><tr><td>+ Gewinnzuschlag (${g} %)</td><td>${eur(gew)}</td></tr><tr class="sum"><td>= Barverkaufspreis</td><td>${eur(bvp)}</td></tr><tr><td>+ Kundenrabatt (${r} % vom Listenpreis)</td><td>${eur(rab)}</td></tr><tr class="sum"><td>= Listenverkaufspreis</td><td>${eur(lvp)}</td></tr>`}
+$("gz").addEventListener("input",kalk);$("rb").addEventListener("input",kalk);kalk();
+$("k1").value=st.k1||"";
+$("k1b").addEventListener("click",()=>{const v=parseFloat(String($("k1").value).replace(",","."));st.k1=$("k1").value;save();
+$("k1fb").innerHTML=Math.abs(v-750)<0.5?'<span style="color:var(--ok)">Richtig: 600 € + 25 % = 750 €.</span>':'<span style="color:var(--bad)">Noch nicht. Rechnen Sie 600 € + 25 % von 600 €.</span>';renderNav()});
+
+// 2 Quiz
+const Q=[
+{q:"Wer überweist den Zoll rechtlich an den US-Staat?",o:["Die Bürodesign GmbH","Der US-Kunde, der die Stühle einführt","Die deutsche Zollbehörde"],a:1,e:"Den Zoll zahlt, wer die Ware einführt – also unser Kunde in den USA."},
+{q:"Was ist ein Wertzoll?",o:["Ein fester Betrag je Stück","Ein Prozentsatz vom Warenwert","Ein Zoll, der sich nach dem Weltmarktpreis richtet"],a:1,e:"Beim Wertzoll wird ein Prozentsatz des Warenwerts erhoben (Buch S. 454)."},
+{q:"Die Nachfrage ist vollkommen elastisch (Beispiel Lachs, S. 455). Was passiert durch den Zoll?",o:["Der Preis steigt um den ganzen Zoll, die Menge bleibt gleich","Die Menge sinkt, der Preis bleibt gleich","Nichts"],a:1,e:"Bei vollkommen elastischer Nachfrage weichen die Käufer aus: nur die Menge sinkt."},
+{q:"Die Nachfrage ist unelastisch (Beispiel Diesel, S. 455). Wer trägt den Zoll wirtschaftlich?",o:["Vor allem die Käufer, weil sie trotz höherem Preis kaufen","Vor allem der Verkäufer","Der Staat"],a:0,e:"Wer dringend auf ein Gut angewiesen ist, zahlt den höheren Preis – der Zoll wird überwälzt."},
+{q:"Wovon hängt die Preiselastizität der Nachfrage laut Buch wesentlich ab?",o:["Von der Dringlichkeit des Bedarfs","Von der Farbe des Produkts","Vom Zollsatz"],a:0,e:"Je dringender der Bedarf und je weniger Alternativen, desto unelastischer die Nachfrage."}];
+function renderQuiz(){$("quiz").innerHTML=Q.map((x,i)=>{const g=st.quiz[i];return `<div class="q"><b>${i+1}. ${x.q}</b>${x.o.map((o,j)=>`<button class="opt ${g!==undefined&&j===x.a?"r":""} ${g===j&&j!==x.a?"w":""}" data-q="${i}" data-o="${j}">${o}</button>`).join("")}${g!==undefined?`<div class="fb">${g===x.a?"✓ ":"✗ "}${x.e}</div>`:""}</div>`}).join("")}
+$("quiz").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.q;if(st.quiz[i]!==undefined)return;st.quiz[i]=+b.dataset.o;save();renderQuiz();renderNav()});
+renderQuiz();
+
+// 3 Simulator
+const PIC=[
+`<svg viewBox="0 0 120 70"><rect x="0" y="60" width="120" height="10" rx="3" fill="#cfe8ec"/><rect x="18" y="10" width="34" height="52" rx="3" fill="#0b7f8c"/><rect x="56" y="24" width="28" height="38" rx="3" fill="#13a3a8"/><rect x="88" y="30" width="20" height="32" rx="3" fill="#57707a"/>${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${22+c*10}" y="${15+r*9}" width="6" height="5" fill="#ffd166"/>`).join("")).join("")}</svg>`,
+`<svg viewBox="0 0 120 70"><rect x="0" y="60" width="120" height="10" rx="3" fill="#ffe2d6"/><path d="M30 60 L44 18 L58 60" fill="none" stroke="#14303a" stroke-width="3"/><rect x="34" y="16" width="20" height="16" rx="2" fill="#fff" stroke="#ff6b3d" stroke-width="3"/><g transform="translate(72 24)" fill="#ff6b3d"><rect x="4" y="0" width="18" height="18" rx="6"/><rect x="0" y="18" width="26" height="6" rx="3"/><rect x="11" y="24" width="4" height="9"/><path d="M2 36 H24" stroke="#ff6b3d" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="14" r="6" fill="#ffd166"/></svg>`,
+`<svg viewBox="0 0 120 70"><rect x="0" y="60" width="120" height="10" rx="3" fill="#e2eef0"/><path d="M38 26 Q60 2 82 26Z" fill="#57707a"/><rect x="58" y="2" width="4" height="10" fill="#57707a"/><rect x="30" y="26" width="60" height="6" fill="#14303a"/>${[0,1,2,3,4].map(i=>`<rect x="${34+i*11}" y="32" width="6" height="26" fill="#fff" stroke="#57707a"/>`).join("")}<rect x="28" y="58" width="64" height="4" fill="#14303a"/></svg>`];
+const P0=800,C=600;
+const K=[
+{n:"OfficeWorld",t:"Großkunde, Büro-Kette",d:"OfficeWorld kauft jedes Jahr rund 1.000 Standard-Bürostühle. Der Einkäufer vergleicht ständig: Ähnliche Stühle gibt es auch von US-Herstellern und aus Asien. Schon kleine Preiserhöhungen führen dazu, dass er Aufträge woanders vergibt.",q0:1000,el:-6},
+{n:"Studio Brooklyn",t:"Architektur- und Designbüro",d:"Das Studio richtet hochwertige Büros ein und will ausdrücklich unser Designmodell, weil die Kunden es aus Katalogen kennen. Es bestellt rund 200 Stühle im Jahr. Über den Preis wird kaum verhandelt.",q0:200,el:-0.3},
+{n:"City of Springfield",t:"Stadtverwaltung, Ausschreibung",d:"Die Stadt schreibt 500 Stühle aus. Es gewinnt das günstigste Angebot. Ein Wettbewerber bietet vergleichbare Stühle für 850 € je Stück an (inklusive Zoll). Liegt unser Preis für die Stadt darüber, bekommen wir den Auftrag nicht.",q0:500,cap:850}];
+const calc=(k,t,s)=>{const pk=P0*(1+t*s),p=pk/(1+t);let q;if(k.cap)q=pk<=k.cap+1e-9?k.q0:0;else q=k.q0*Math.pow(pk/P0,k.el);return{pk,p,q,g:(p-C)*q}};
+function renderK(){$("kunden").innerHTML=K.map((k,i)=>`<button class="${i===st.cur?"on":""}" data-k="${i}">${PIC[i]}<b>${k.n}</b>${k.t}${st.dec[i]?"<br>✓ entschieden":""}</button>`).join("");
+const k=K[st.cur];$("kinfo").innerHTML=`<h3>${k.n} · ${k.t}</h3><p style="margin:0">${k.d}</p>`;$("kname").textContent=k.n;
+const d=st.dec[st.cur];$("dec").value=d?d.txt:"";if(d){$("ws").value=d.s}$("saved").textContent=d?`gespeichert: ${d.s} % weitergeben`:"";sim()}
+$("kunden").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;st.cur=+b.dataset.k;save();renderK()});
+function sim(){const t=$("zs").value/100,s=$("ws").value/100,k=K[st.cur];$("zsv").textContent=Math.round(t*100);$("wsv").textContent=Math.round(s*100);
+const r=calc(k,t,s),base=calc(k,0,0);
+$("kv").innerHTML=`<span>Unser Preis je Stuhl</span><span>${eur(r.p)}</span><span>+ Zoll (${Math.round(t*100)} %), zahlt der Kunde an der Grenze</span><span>${eur(r.pk-r.p)}</span><span>= Preis für den Kunden</span><span>${eur(r.pk)}</span><span>Unser Gewinn je Stuhl</span><span>${eur(r.p-C)}</span><span>Verkaufte Stühle pro Jahr</span><span>${Math.round(r.q).toLocaleString("de-DE")}</span>`;
+$("gew").textContent=eur0(r.g);$("gewv").textContent=`ohne Zoll: ${eur0(base.g)} · Veränderung: ${(r.g-base.g>=0?"+":"")}${eur0(r.g-base.g)}`;draw()}
+function draw(){const sv=$("chart"),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const t=$("zs").value/100,k=K[st.cur];
+const pts=[];for(let i=0;i<=100;i+=2)pts.push([i,calc(k,t,i/100).g]);const gs=pts.map(p=>p[1]),mx=Math.max(...gs,1),mn=Math.min(...gs),lo=Math.max(0,mn-(mx-mn)*.15),m=24;
+const X=i=>m+(W-2*m)*i/100,Y=g=>H-m-(H-2*m)*(g-lo)/Math.max(mx-lo,1);const s=+$("ws").value,cur=calc(k,t,s/100).g;
+sv.innerHTML=`<line x1="${m}" y1="${H-m}" x2="${W-m}" y2="${H-m}" stroke="currentColor" opacity=".3"/><polyline fill="none" stroke="var(--wood)" stroke-width="3" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/><circle cx="${X(s)}" cy="${Y(cur)}" r="7" fill="var(--hot)" stroke="var(--card)" stroke-width="3"/><text x="${m}" y="14" font-size="12" fill="currentColor" opacity=".7">${eur0(mx)}</text><text x="${m}" y="${H-6}" font-size="12" fill="currentColor" opacity=".7">0 % (wir tragen)</text><text x="${W-m}" y="${H-6}" font-size="12" text-anchor="end" fill="currentColor" opacity=".7">100 % (Kunde trägt)</text>`}
+const ro=new ResizeObserver(draw);ro.observe($("chart"));
+$("zs").addEventListener("input",sim);$("ws").addEventListener("input",sim);
+$("save").addEventListener("click",()=>{const t=$("zs").value/100,s=+$("ws").value,r=calc(K[st.cur],t,s/100);st.dec[st.cur]={s,t:Math.round(t*100),g:Math.round(r.g),txt:$("dec").value};save();renderK();renderNav()});
+$("dec").addEventListener("input",()=>{if(st.dec[st.cur]){st.dec[st.cur].txt=$("dec").value;save()}});
+renderK();
+
+// 5 Ausgabe
+function renderOut(){const ok=Q.filter((x,i)=>st.quiz[i]===x.a).length;
+const lines=[`DS 4 – Wer zahlt den Zoll? · ${st.name||"(Name fehlt)"}`,`Datum: ${new Date().toLocaleDateString("de-DE")}`,"",`Kalkulation Kontrollaufgabe: ${st.k1||"–"} € (richtig: 750 €)`,`Quiz Buch S. 454–455: ${ok} von ${Q.length} richtig`,"","ENTSCHEIDUNGEN"];
+K.forEach((k,i)=>{const d=st.dec[i];lines.push(`${k.n}: ${d?`${d.s} % weitergeben (Zoll ${d.t} %, Gewinn ${d.g.toLocaleString("de-DE")} €)`:"nicht entschieden"}`);if(d&&d.txt)lines.push(`  Begründung: ${d.txt}`)});
+lines.push("","REGELN FÜR DEN VERTRIEB",`1. ${st.r1||"–"}`,`2. ${st.r2||"–"}`,`3. ${st.r3||"–"}`,"","LAGEBERICHT",st.lb||"–");
+$("out").textContent=lines.join("\n")}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("copied").textContent="Kopiert – jetzt in die IServ-Mail einfügen."}catch(e){$("copied").textContent="Kopieren nicht möglich – bitte Text markieren und kopieren."}});
+
+show(st.tab||0);
+}
+</script>
+</body>
+</html>
