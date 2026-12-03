@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hofmanns Adventsdorf</title>
+<style>
+  :root{
+    --sky1:#0b1a3a; --sky2:#1d3466; --snow:#f4f8ff; --gold:#ffd36b; --red:#c8473d;
+    --green:#2f6b4f; --ink:#1f2433; --paper:#fffaf2;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color:var(--snow);
+    background: linear-gradient(180deg,var(--sky1) 0%, var(--sky2) 60%, #2c4a80 100%) fixed;
+    min-height:100vh; overflow-x:hidden;
+  }
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:1}
+  header{position:sticky; top:0; z-index:5; padding:12px 14px 10px;
+    background:linear-gradient(180deg,rgba(11,26,58,.95),rgba(11,26,58,.75));
+    backdrop-filter: blur(4px);
+    display:flex; align-items:center; justify-content:space-between; gap:8px}
+  h1{font-size:1.25rem; margin:0; letter-spacing:.5px; cursor:default; user-select:none}
+  h1 small{display:block; font-size:.72rem; font-weight:normal; opacity:.75; letter-spacing:0}
+  .chips{display:flex; gap:6px; flex-shrink:0}
+  .chip{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); color:var(--snow);
+    border-radius:999px; padding:6px 10px; font-size:.8rem; font-family:inherit; white-space:nowrap}
+  .chip b{color:var(--gold)}
+  #testbanner{display:none; background:#b33; color:#fff; text-align:center; font-size:.8rem; padding:4px; position:relative; z-index:6}
+  .moon{position:absolute; top:70px; right:22px; width:54px; height:54px; border-radius:50%;
+    background:#fff6d8; box-shadow:0 0 40px 10px rgba(255,246,216,.35); z-index:0}
+  main{position:relative; z-index:2; padding:30px 10px 0; max-width:560px; margin:0 auto}
+  .hint{text-align:center; font-size:.85rem; opacity:.85; margin:0 0 14px}
+  .village{display:grid; grid-template-columns:repeat(3,1fr); gap:26px 12px; padding-bottom:20px}
+  .house{position:relative; border:none; background:none; padding:0; cursor:pointer; font-family:inherit;
+    aspect-ratio: 1 / 1.15; display:block; width:100%}
+  .house:nth-child(3n+2){transform:translateY(18px)}
+  .house:nth-child(3n){transform:translateY(6px)}
+  .roof{position:absolute; left:-6%; right:-6%; top:0; height:42%;
+    clip-path:polygon(50% 0, 100% 100%, 0 100%); background:var(--roof,#7a2e2a)}
+  .roof::after{content:""; position:absolute; left:0; right:0; top:0; height:38%;
+    clip-path:polygon(50% 0, 81% 100%, 19% 100%); background:var(--snow)}
+  .chimney{position:absolute; right:18%; top:8%; width:12%; height:20%; background:#5b3a33; z-index:-1}
+  .body{position:absolute; left:4%; right:4%; top:40%; bottom:0; background:var(--wall,#e8c9a0);
+    border-radius:0 0 4px 4px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.08)}
+  .win{position:absolute; top:14%; width:26%; height:26%; background:#26314d; border:3px solid #fff3; border-radius:3px}
+  .win.l{left:10%} .win.r{right:10%}
+  .door{position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:44%; height:58%;
+    background:var(--door,#5a3b2a); border-radius:40% 40% 0 0 / 22% 22% 0 0;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:bold; font-size:1.15rem; text-shadow:0 1px 2px #0008}
+  .house.locked .door{filter:brightness(.7)}
+  .house.locked .door::after{content:"🔒"; position:absolute; bottom:-6px; right:-10px; font-size:.75rem}
+  .house.open .win, .house.today .win{background:#ffd36b; box-shadow:0 0 12px #ffd36baa}
+  .house.open .door{background:#ffe7a6; color:#6b4a12; text-shadow:none}
+  .house.open .door::after{content:"✔"; position:absolute; top:-8px; right:-8px; background:var(--green);
+    color:#fff; border-radius:50%; width:18px; height:18px; font-size:.7rem; display:flex; align-items:center; justify-content:center}
+  .house.today{animation:glow 1.6s ease-in-out infinite}
+  .house.today .door{background:var(--red)}
+  @keyframes glow{0%,100%{filter:drop-shadow(0 0 4px #ffd36b88)}50%{filter:drop-shadow(0 0 16px #ffd36b)}}
+  .ground{position:relative; z-index:2; height:70px; background:var(--snow);
+    border-radius:60% 60% 0 0 / 40px 40px 0 0; margin-top:-10px;
+    display:flex; align-items:center; justify-content:center; color:#6a7899; font-size:.75rem}
+  .trees{font-size:1.6rem; text-align:center; margin:-6px 0 0; position:relative; z-index:2; letter-spacing:10px}
+
+  /* Modal */
+  .overlay{position:fixed; inset:0; background:rgba(5,10,25,.7); z-index:20; display:none;
+    align-items:flex-end; justify-content:center}
+  .overlay.show{display:flex}
+  .sheet{background:var(--paper); color:var(--ink); width:100%; max-width:560px; max-height:92vh; overflow:auto;
+    border-radius:20px 20px 0 0; padding:18px 18px 28px; position:relative; animation:up .25s ease-out}
+  @keyframes up{from{transform:translateY(40px); opacity:0} to{transform:none; opacity:1}}
+  .close{position:absolute; top:10px; right:12px; background:none; border:none; font-size:1.6rem; color:#888; cursor:pointer}
+  .daytag{display:inline-block; background:var(--red); color:#fff; border-radius:8px; padding:3px 9px; font-size:.8rem; font-weight:bold}
+  .sheet h2{margin:10px 0 8px; font-size:1.3rem}
+  .sheet p{line-height:1.45}
+  .card{background:#fff; border:1px solid #eadfcf; border-radius:14px; padding:14px; margin:12px 0}
+  .opt{display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border-radius:10px;
+    border:2px solid #e1d6c4; background:#fff; font-family:inherit; font-size:1rem; color:var(--ink); cursor:pointer}
+  .opt.right{border-color:#2f8a55; background:#e5f6ec}
+  .opt.wrong{border-color:#c8473d; background:#fbe7e5}
+  .opt:disabled{cursor:default}
+  .ex{margin-top:8px; padding:10px; border-radius:10px; background:#fff6dc; font-size:.95rem; display:none}
+  .ex.show{display:block}
+  .btn{display:inline-block; background:var(--green); color:#fff; border:none; border-radius:10px; padding:10px 16px;
+    font-family:inherit; font-size:1rem; cursor:pointer; margin:4px 4px 4px 0}
+  .btn.sec{background:#8a7a66}
+  .btn.red{background:var(--red)}
+  .joker{background:linear-gradient(135deg,#c8473d,#8e2a24); color:#fff; border-radius:16px; padding:22px 16px;
+    text-align:center; box-shadow:0 8px 20px #0003; border:3px dashed #ffd36b; margin:14px 0}
+  .joker .big{font-size:2.6rem}
+  .joker h3{margin:8px 0 6px; font-size:1.4rem; color:#ffd36b}
+  .tip{background:#eef4ff; border-left:5px solid #3b5fa8; border-radius:10px; padding:12px 14px; margin:12px 0}
+  .pts{color:#2f8a55; font-weight:bold}
+  /* games */
+  .ttt{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; max-width:270px; margin:10px auto}
+  .ttt button{aspect-ratio:1; font-size:2.1rem; border-radius:10px; border:2px solid #e1d6c4; background:#fff; cursor:pointer}
+  .mem{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; max-width:330px; margin:10px auto}
+  .mem button{aspect-ratio:1; font-size:1.8rem; border-radius:10px; border:none; cursor:pointer;
+    background:linear-gradient(135deg,#2f6b4f,#1e4a36); color:transparent}
+  .mem button.up, .mem button.done{background:#fff; color:inherit; border:2px solid #e1d6c4}
+  .mem button.done{opacity:.55}
+  canvas.game{display:block; width:100%; border-radius:12px; background:linear-gradient(#1d3466,#3c5c96); touch-action:none}
+  canvas.paint{display:block; width:100%; border-radius:12px; background:#fff; border:2px solid #e1d6c4; touch-action:none}
+  .colors{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
+  .colors button{width:32px; height:32px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #ccc; cursor:pointer}
+  .colors button.sel{box-shadow:0 0 0 3px var(--ink)}
+  input.word{font-family:inherit; font-size:1rem; padding:9px; border-radius:8px; border:2px solid #e1d6c4; width:60%; text-transform:uppercase}
+  .scr{font-family:monospace; font-size:1.25rem; letter-spacing:4px; font-weight:bold; color:var(--red)}
+  .center{text-align:center}
+  .classpick .btn{display:block; width:100%; margin:10px 0; padding:16px; font-size:1.1rem}
+  .spruch{margin:18px 0 4px; padding:14px 16px; border-radius:14px; text-align:center; font-size:1.08rem; font-style:italic;
+    background:linear-gradient(135deg,#1d3466,#2c4a80); color:#fff}
+  .spruch small{display:block; font-style:normal; font-size:.75rem; color:#ffd36b; margin-bottom:4px; letter-spacing:.3px}
+  .title-badge{font-size:1.6rem; color:var(--red); font-weight:bold; text-align:center; margin:8px 0}
+</style>
+</head>
+<body>
+<div id="testbanner">🧪 Vorschau für Frau Hofmann – alle Türchen offen</div>
+<canvas id="snow"></canvas>
+<header>
+  <h1 id="title">Hofmanns Adventsdorf<small>Jeden Tag ein neues Haus</small></h1>
+  <div class="chips">
+    <button class="chip" id="classChip">–</button>
+    <span class="chip">⭐ <b id="pointsChip">0</b></span>
+  </div>
+</header>
+<div class="moon"></div>
+<main>
+  <p class="hint" id="hint"></p>
+  <div class="village" id="village"></div>
+</main>
+<div class="trees">🌲⛄🌲🎄🌲</div>
+<div class="ground">Frohe Adventszeit · Frau Hofmann</div>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ---------- Speicher (robust) ---------- */
+const KEY = 'hofmann-adventsdorf-2026';
+let mem = {};
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return mem.state || null; }
+function save(){ mem.state = state; try{ const s={...state}; delete s.test; localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+let state = load() || { cls:null, points:{}, answers:{} };
+state.test = new URLSearchParams(location.search).get('vorschau') === 'hofmann-test';
+state.points = state.points || {}; state.answers = state.answers || {};
+
+/* ---------- Datum ---------- */
+function berlinDate(){
+  const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+  return {y:parts[0], m:parts[1], d:parts[2]};
+}
+function isUnlocked(day){
+  if(state.test) return true;
+  const t = berlinDate();
+  if(t.y > 2026) return true;
+  return t.y === 2026 && t.m === 12 && t.d >= day;
+}
+function isToday(day){ const t = berlinDate(); return t.y===2026 && t.m===12 && t.d===day; }
+
+/* ---------- Inhalte ---------- */
+const CLS = { lk:'LK Wirtschaft', eh:'Einzelhandel' };
+const WD = {3:'Do',4:'Fr',5:'Sa',6:'So',7:'Mo',8:'Di',9:'Mi',10:'Do',11:'Fr',12:'Sa',13:'So',14:'Mo',15:'Di',16:'Mi',17:'Do',18:'Fr',19:'Sa',20:'So',21:'Mo',22:'Di',23:'Mi',24:'Do'};
+
+const DOORS = {
+  3: { title:'Willkommen im Adventsdorf!', parts:[
+      {t:'text', html:'Jeden Tag öffnet sich ein neues Haus – aber erst an seinem Tag. Vorspulen geht nicht. Frau Hofmann sieht alles. 😉<br>Für richtige Antworten und Spiele gibt es ⭐ Punkte. Am 23. bekommst du deinen Titel.'},
+      {t:'text', html:'<b>Zum Aufwärmen: Geschenke-Jagd!</b> Tippe so schnell wie möglich auf die 🎁 – aber nicht auf die 🧦 Socken (−1). 20 Sekunden, bis zu 10 ⭐.'},
+      {t:'tap'} ]},
+  4: { title:'Plätzchen & Paragrafen', parts:[
+      {t:'quiz', id:'a', byClass:{
+        lk:{q:'Welche Plätzchen zählen <b>nicht</b> ins Bruttoinlandsprodukt (BIP)?',
+            o:['Die, die Frau Hofmann selbst backt und verschenkt','Die vom Bäcker','Die aus dem Supermarkt'], a:0,
+            ex:'Ins BIP fließt nur, was über den Markt verkauft wird. Unbezahlte Hausarbeit – auch Backen – zählt nicht. Frau Hofmanns Plätzchen sind also offiziell wertlos. Geschmacklich natürlich nicht.'},
+        eh:{q:'Eine Kundin will einen mangelfreien Pullover, den sie im Laden gekauft hat, nach Weihnachten umtauschen. Hat sie ein gesetzliches Umtauschrecht?',
+            o:['Ja, 14 Tage lang','Ja, 30 Tage lang','Nein – Umtausch ist freiwillige Kulanz'], a:2,
+            ex:'Bei mangelfreier Ware aus dem Laden gibt es <b>kein</b> gesetzliches Umtauschrecht. Viele Händler tauschen trotzdem um – aus Kulanz. Das 14-tägige Widerrufsrecht gilt z. B. bei Online-Käufen.'}
+      }} ]},
+  5: { title:'Tipp zum Wochenende', parts:[
+      {t:'tip', html:'<b>Hausaufgaben mit KI?</b> Geht – aber richtig: Erst den Kontext aus dem Unterricht rein, dann deinen eigenen Stil. Frau Hofmann erkennt ChatGPT-Deutsch auf drei Meter Entfernung. 🕵️‍♀️'},
+      {t:'read', pts:2} ]},
+  6: { title:'Nikolaus!', parts:[
+      {t:'quiz', id:'a', q:'Wer war der heilige Nikolaus?',
+       o:['Bischof von Myra','Ein Kaufmann aus Lübeck','Der Erfinder der Zipfelmütze'], a:0,
+       ex:'Nikolaus war im 4. Jahrhundert Bischof von Myra (heute Demre in der Türkei). Er soll heimlich Geld an Arme verschenkt haben – daher die Geschenke am 6. Dezember.'} ]},
+  7: { title:'Montags-Überraschung', parts:[
+      {t:'joker', icon:'📚', name:'Hausaufgaben-Joker', text:'Einmal keine Hausaufgaben! Gilt für die ganze Klasse. Einlösen nach Absprache mit Frau Hofmann.'} ]},
+  8: { title:'Tic-Tac-Toe gegen Frau Hofmann', parts:[
+      {t:'text', html:'Du spielst ❄️, Frau Hofmann spielt 🍪. Sieg = 10 ⭐, Unentschieden = 5 ⭐. Du darfst so oft spielen, wie du willst – das beste Ergebnis zählt.'},
+      {t:'ttt'} ]},
+  9: { title:'Frau Hofmann, die Gründerin?', parts:[
+      {t:'quiz', id:'a', q:'Welche Geschäftsidee hatte Frau Hofmann mal?',
+       o:['Picknick-Lieferung für Wanderer auf dem Rothaarsteig','Glühwein-Abo per Post','Pokémon-Taxi'], a:0,
+       ex:'Stimmt: Picknick-Lieferung für Wanderer auf dem Rothaarsteig! 🥪🥾'},
+      {t:'quiz', id:'b', onlyClass:'lk', q:'Bonusfrage: Was hätte Frau Hofmann vor der Gründung als Erstes gebraucht?',
+       o:['Einen Businessplan mit Marktanalyse','Ein Firmenauto','Einen Werbespot im Fernsehen'], a:0,
+       ex:'Erst prüfen, ob es genug Kundschaft gibt und sich das rechnet – dafür ist der Businessplan da.'} ]},
+  10:{ title:'Klausur-Tipp', parts:[
+      {t:'tip', html:'<b>Lies die Aufgabe zweimal.</b> „Nennen“ ist nicht „Erläutern“ – und „Beurteilen“ heißt: eigene Meinung <i>mit</i> Begründung. Operatoren sind bares Geld. Also: Punkte.'},
+      {t:'read', pts:2} ]},
+  11:{ title:'Kosten, die man nicht sieht', parts:[
+      {t:'quiz', id:'a', byClass:{
+        lk:{q:'Du verbringst 3 Stunden auf dem Weihnachtsmarkt statt in deinem Nebenjob. Wie nennt man den Lohn, der dir dadurch entgeht?',
+            o:['Opportunitätskosten','Fixkosten','Transaktionskosten'], a:0,
+            ex:'<b>Opportunitätskosten</b> sind der Nutzen der besten Alternative, auf die du verzichtest – hier dein Lohn.'},
+        eh:{q:'Wie nennt man die Süßigkeiten direkt an der Kasse, die man „noch schnell“ mitnimmt?',
+            o:['Quengelware','Sockelware','Ladenhüter'], a:0,
+            ex:'<b>Quengelware</b> liegt in der Kassenzone, wo Kunden warten müssen – perfekt für Impulskäufe.'}
+      }} ]},
+  12:{ title:'Plätzchen fangen', parts:[
+      {t:'text', html:'Fang mit der Dose so viele 🍪 wie möglich! ⭐ gibt 3 extra, 🥦 Brokkoli zieht 2 ab. 30 Sekunden. Bis zu 15 ⭐ Punkte.'},
+      {t:'catch'} ]},
+  13:{ title:'Lern-Tipp', parts:[
+      {t:'tip', html:'<b>Nicht erst am Abend vor der Klausur lernen.</b> Lieber jeden Tag 20 Minuten. Frau Hofmann hat das selbst auch nicht immer so gemacht – mehr dazu hinter Türchen 20. 🤫'},
+      {t:'read', pts:2} ]},
+  14:{ title:'Montags-Überraschung', parts:[
+      {t:'joker', icon:'⏰', name:'5 Minuten früher Schluss', text:'Die ganze Klasse darf einmal 5 Minuten früher gehen. Einlösen nach Absprache mit Frau Hofmann.'} ]},
+  15:{ title:'Recht – Frau Hofmanns Lieblingsfach', parts:[
+      {t:'quiz', id:'r', q:'Welches ist die einzige Abschlussprüfung, die Frau Hofmann mit einer 5 abgeschlossen hat?',
+       o:['Mathematik','Recht','Rechnungswesen'], a:1,
+       ex:'Ausgerechnet <b>Recht</b>! Beweis, dass auch aus Leuten mit einer 5 noch etwas werden kann.'},
+      {t:'quiz', id:'a', q:'Du bekommst Weihnachten 2026 einen Gutschein geschenkt. Wie lange ist er in der Regel gültig, wenn nichts anderes vereinbart ist?',
+       o:['1 Jahr','3 Jahre – gerechnet ab Ende des Jahres','Für immer'], a:1,
+       ex:'Es gilt die regelmäßige Verjährungsfrist von <b>3 Jahren</b>. Sie beginnt am Ende des Jahres, in dem der Gutschein gekauft wurde – ein Gutschein von Weihnachten 2026 gilt also bis Ende 2029.<br><br>Frau Hofmann ist in Recht durchgefallen – du nicht! ⚖️'} ]},
+  16:{ title:'Gotta catch ’em all', parts:[
+      {t:'quiz', id:'a', q:'Was fängt Frau Hofmann in ihrer Freizeit?',
+       o:['Fische','Pokémon','Erkältungen'], a:1, ex:'Pokémon! Frau Hofmann ist Pokémon-GO-Spielerin. 📱'},
+      {t:'tip', html:'<b>Handy weg beim Lernen.</b> Ja, auch die Pokémon. Frau Hofmann weiß, wovon sie spricht.'},
+      {t:'text', html:'<b>Emoji-Rätsel:</b> Welcher Begriff ist gemeint? (je 5 ⭐)'},
+      {t:'quiz', id:'e1', pts:5, q:'🎄 + 💰', o:['Weihnachtsgeld','Sparschwein','Tannenbaumsteuer'], a:0, ex:'Weihnachtsgeld – das 13. Monatsgehalt (wenn man Glück hat).'},
+      {t:'quiz', id:'e2', pts:5, q:'🎁 + 🔄', o:['Geschenkpapier','Umtausch','Wichteln'], a:1, ex:'Umtausch – und du weißt seit Türchen 4 (oder spätestens jetzt): Im Laden ist das oft nur Kulanz.'},
+      {t:'quiz', id:'e3', pts:5, q:'🖤 + 🛍️', o:['Schwarzarbeit','Black Friday','Trauerkleidung'], a:1, ex:'Black Friday – der Rabatt-Tag Ende November.'} ]},
+  17:{ title:'Donnerstags-Überraschung', parts:[
+      {t:'joker', icon:'🎵', name:'Musikwunsch-Joker', text:'Die Klasse darf sich ein Lied zum Stundenbeginn wünschen. (Frau Hofmann behält sich ein Veto vor. 😉)'} ]},
+  18:{ title:'Weihnachts-Memory', parts:[
+      {t:'text', html:'Finde alle 8 Paare! Geschafft = 10 ⭐.'},
+      {t:'memory'} ]},
+  19:{ title:'Rentier-Malwettbewerb 🦌', parts:[
+      {t:'text', html:'Mal das schönste Rentier! Speichere dein Bild (oder mach einen Screenshot) und zeig es am Montag Frau Hofmann. Sie kürt das Siegerbild. Speichern = 5 ⭐.'},
+      {t:'paint'} ]},
+  20:{ title:'Das Geheimnis aus Türchen 13', parts:[
+      {t:'quiz', id:'a', q:'Wo hat Frau Hofmann im Studium fast ein komplettes Wintersemester verbracht?',
+       o:['In der Unibibliothek','Auf dem Siegener Weihnachtsmarkt','Im Hörsaal, erste Reihe'], a:1,
+       ex:'Auf dem <b>Siegener Weihnachtsmarkt</b>! Ob dabei auch gelernt wurde, ist nicht überliefert. 🎪'} ]},
+  21:{ title:'Frau Hofmanns Backstube', parts:[
+      {t:'text', html:'Frau Hofmann backt jedes Jahr Plätzchen – und zwar in großen Mengen. 🍪🍪🍪'},
+      {t:'joker', icon:'🍪', name:'Plätzchen-Tag', text:'Frau Hofmann bringt Plätzchen für die Klasse mit! Termin nach Absprache.'} ]},
+  22:{ title:'Endspurt', parts:[
+      {t:'quiz', id:'a', byClass:{
+        lk:{q:'Du willst mit festen 50 € möglichst viele Geschenke kaufen. Nach welchem Prinzip handelst du?',
+            o:['Maximalprinzip','Minimalprinzip','Pareto-Prinzip'], a:0,
+            ex:'Gegebene Mittel, möglichst großer Erfolg = <b>Maximalprinzip</b>. Minimalprinzip wäre: ein festes Ziel mit möglichst wenig Geld erreichen.'},
+        eh:{q:'Ein Kunde lässt sich sein Geschenk an der Kasse verpacken. Was ist das für den Laden?',
+            o:['Eine Serviceleistung (Kundendienst)','Ein Sonderangebot','Eine Reklamation'], a:0,
+            ex:'Geschenkverpackung ist eine <b>Serviceleistung</b> – sie bindet Kunden und hebt den Laden von der Konkurrenz ab.'}
+      }} ]},
+  23:{ title:'Wortsalat & dein Titel', parts:[
+      {t:'text', html:'Bring die Buchstaben in die richtige Reihenfolge! Je 5 ⭐.'},
+      {t:'words'},
+      {t:'final'} ]},
+  24:{ title:'Frohe Weihnachten! 🎄', parts:[
+      {t:'text', html:'Liebe Klasse,<br><br>danke, dass ihr jeden Tag ins Adventsdorf gekommen seid. Ich wünsche euch frohe Weihnachten, erholsame Ferien und einen guten Start ins neue Jahr – mit möglichst wenig Recht-Prüfungen. 😉<br><br>Eure Frau Hofmann'},
+      {t:'joker', icon:'🌟', name:'Großer Januar-Joker', text:'Die Klasse darf sich im Januar einen Joker aus dem Kalender noch einmal wünschen!'} ]},
+};
+
+const SPRUCH = {
+  3:'Jeder Anfang zählt – auch der in die Adventszeit.',
+  4:'Fehler sind Freunde.',
+  5:'Du musst nicht perfekt sein. Nur dranbleiben.',
+  6:'Kleine Schritte sind auch Schritte – sogar in Nikolausstiefeln.',
+  7:'Ein Joker ist schön. Wissen ist besser – das nimmt dir keiner weg.',
+  8:'Verlieren gehört dazu. Aufgeben nicht.',
+  9:'Jede große Idee war erst mal eine verrückte.',
+  10:'Besser im Unterricht Fehler als in der Klausur.',
+  11:'Deine Zeit ist wertvoll. Investier sie in dich.',
+  12:'Übung macht nicht perfekt – aber sicher.',
+  13:'20 Minuten heute schlagen 3 Stunden Panik morgen.',
+  14:'Pausen sind kein Luxus, sondern Teil des Plans.',
+  15:'Eine schlechte Note macht keinen schlechten Menschen.',
+  16:'Konzentration ist eine Superkraft. Trainier sie.',
+  17:'Gute Laune ist ansteckend – verteil sie großzügig.',
+  18:'Dein Gehirn kann mehr, als du ihm zutraust.',
+  19:'Kreativität bekommt keine Note – und ist trotzdem eine Eins.',
+  20:'Auch Umwege führen ans Ziel.',
+  21:'Teilen macht Freude – Plätzchen genauso wie Wissen.',
+  22:'Fast geschafft! Durchhalten lohnt sich.',
+  23:'Sei stolz auf das, was du dieses Jahr geschafft hast.',
+  24:'Das Leben ist mehr als Schule.'
+};
+
+/* Reihenfolge der Häuser im Dorf (gemischt wie ein echter Adventskalender) */
+const ORDER = [12,3,19, 7,22,10, 15,5,24, 9,17,4, 20,13,8, 23,6,16, 11,21,14, 18];
+const ROOFS = ['#7a2e2a','#2f5a7a','#4d6b2f','#6b3f7a','#8a5a2a','#2f6b6b'];
+const WALLS = ['#e8c9a0','#f2e2c4','#d9b48a','#e6d3b3','#f0d0a8','#dcc7a6'];
+const DOORS_C = ['#5a3b2a','#3a4f2a','#2a3f5a','#6a2a2a'];
+
+/* ---------- Dorf zeichnen ---------- */
+function render(){
+  const v = document.getElementById('village'); v.innerHTML='';
+  ORDER.forEach((day,i)=>{
+    const b = document.createElement('button');
+    const unlocked = isUnlocked(day);
+    const opened = state.answers['opened-'+day];
+    b.className = 'house ' + (unlocked ? (opened ? 'open' : '') : 'locked') + (isToday(day) && !opened ? ' today' : '');
+    b.style.setProperty('--roof', ROOFS[i%ROOFS.length]);
+    b.style.setProperty('--wall', WALLS[(i*2)%WALLS.length]);
+    b.style.setProperty('--door', DOORS_C[i%DOORS_C.length]);
+    b.innerHTML = `<div class="chimney"></div><div class="roof"></div><div class="body"><div class="win l"></div><div class="win r"></div><div class="door">${day}</div></div>`;
+    b.setAttribute('aria-label','Türchen '+day);
+    b.onclick = ()=> openDoor(day);
+    v.appendChild(b);
+  });
+  document.getElementById('pointsChip').textContent = total();
+  document.getElementById('classChip').textContent = state.cls ? CLS[state.cls] : 'Klasse wählen';
+  document.getElementById('testbanner').style.display = state.test ? 'block' : 'none';
+  const t = berlinDate();
+  document.getElementById('hint').textContent = (t.y===2026 && t.m===12 && t.d>=3 && t.d<=24)
+    ? `Heute ist der ${t.d}. Dezember – das leuchtende Haus wartet auf dich!`
+    : 'Tippe auf ein Haus, um es zu öffnen.';
+}
+function total(){ return Object.values(state.points).reduce((a,b)=>a+b,0); }
+function setPoints(key, p, keepMax=true){
+  const old = state.points[key] || 0;
+  state.points[key] = keepMax ? Math.max(old,p) : p; save();
+  document.getElementById('pointsChip').textContent = total();
+}
+
+/* ---------- Modal ---------- */
+const overlay = document.getElementById('overlay'), sheet = document.getElementById('sheet');
+let cleanup = [];
+function closeModal(){ overlay.classList.remove('show'); cleanup.forEach(f=>f()); cleanup=[]; render(); }
+overlay.addEventListener('click', e=>{ if(e.target===overlay && state.cls) closeModal(); });
+function showSheet(html){ sheet.innerHTML = html; overlay.classList.add('show'); sheet.scrollTop=0; }
+
+function chooseClass(){
+  showSheet(`<div class="classpick"><h2>In welcher Klasse bist du?</h2>
+    <p>Davon hängen ein paar Fragen ab. Du kannst das oben jederzeit ändern.</p>
+    <button class="btn" data-c="lk">📈 LK Wirtschaft</button>
+    <button class="btn red" data-c="eh">🛒 Einzelhandel</button></div>`);
+  sheet.querySelectorAll('[data-c]').forEach(b=> b.onclick=()=>{ state.cls=b.dataset.c; save(); closeModal(); });
+}
+document.getElementById('classChip').onclick = chooseClass;
+
+function openDoor(day){
+  if(!state.cls){ chooseClass(); return; }
+  if(!isUnlocked(day)){
+    showSheet(`<button class="close" onclick="closeModal()">×</button><span class="daytag">${day}. Dezember</span>
+      <h2>Noch zu! 🔒</h2><p>Dieses Haus öffnet sich erst am <b>${WD[day]}, ${day}. Dezember</b>. Vorspulen gilt nicht – Frau Hofmann sieht alles. 😉</p>`);
+    return;
+  }
+  state.answers['opened-'+day]=true; save();
+  const d = DOORS[day];
+  showSheet(`<button class="close" onclick="closeModal()">×</button><span class="daytag">${WD[day]}, ${day}. Dezember</span><h2>${d.title}</h2><div id="parts"></div>`);
+  const box = document.getElementById('parts');
+  d.parts.forEach(p=>{
+    if(p.onlyClass && p.onlyClass!==state.cls) return;
+    const el = document.createElement('div'); box.appendChild(el);
+    PART[p.t](el, p, day);
+  });
+  if(SPRUCH[day]){ const s=document.createElement('div'); s.className='spruch'; s.innerHTML='<small>✨ Gedanke des Tages</small>'+SPRUCH[day]; box.appendChild(s); }
+}
+
+/* ---------- Bausteine ---------- */
+const PART = {
+  text(el,p){ el.innerHTML = `<p>${p.html}</p>`; },
+  tip(el,p){ el.innerHTML = `<div class="tip">💡 ${p.html}</div>`; },
+  read(el,p,day){ setPoints(day+'-read', p.pts); el.innerHTML = `<p class="pts">+${p.pts} ⭐ fürs Lesen</p>`; },
+  joker(el,p){ el.innerHTML = `<div class="joker"><div class="big">${p.icon}</div><h3>${p.name}</h3><div>${p.text}</div></div>`; },
+  quiz(el,p,day){
+    let q = p, key = day+'-'+p.id;
+    if(p.byClass){ q = p.byClass[state.cls]; key += '-'+state.cls; }
+    const pts = p.pts || 10;
+    el.className='card';
+    el.innerHTML = `<div><b>${q.q}</b></div>` + q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('') + `<div class="ex">${q.ex}</div>`;
+    const btns = el.querySelectorAll('.opt'), ex = el.querySelector('.ex');
+    function show(choice){
+      btns.forEach((b,i)=>{ b.disabled=true; if(i===q.a) b.classList.add('right'); else if(i===choice) b.classList.add('wrong'); });
+      const ok = choice===q.a;
+      ex.innerHTML = (ok?`<span class="pts">Richtig! +${pts} ⭐</span><br>`:'<b>Leider daneben.</b><br>') + q.ex;
+      ex.classList.add('show');
+    }
+    if(key in state.answers){ show(state.answers[key]); return; }
+    btns.forEach(b=> b.onclick=()=>{
+      const c = +b.dataset.i; state.answers[key]=c; save();
+      if(c===q.a) setPoints(key, pts);
+      show(c);
+    });
+  },
+  ttt(el,p,day){
+    el.innerHTML = `<div class="ttt"></div><p class="center" id="tttmsg">Du fängst an!</p><div class="center"><button class="btn sec" id="tttnew">Neues Spiel</button></div>`;
+    const grid = el.querySelector('.ttt'), msg = el.querySelector('#tttmsg');
+    let b, over;
+    const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const win = (s)=> L.find(l=>l.every(i=>b[i]===s));
+    function draw(){ grid.innerHTML=''; b.forEach((c,i)=>{ const x=document.createElement('button'); x.textContent=c||''; x.onclick=()=>move(i); grid.appendChild(x); }); }
+    function ai(){
+      const free = b.map((c,i)=>c?null:i).filter(i=>i!==null);
+      if(Math.random()<0.3) return free[Math.floor(Math.random()*free.length)]; // Frau Hofmann ist auch mal abgelenkt
+      for(const s of ['🍪','❄️']) for(const i of free){ b[i]=s; const w=win(s); b[i]=null; if(w) return i; }
+      if(!b[4]) return 4;
+      return free[Math.floor(Math.random()*free.length)];
+    }
+    function end(t,pts){ over=true; msg.innerHTML=t+(pts?` <span class="pts">+${pts} ⭐</span>`:''); if(pts) setPoints(day+'-ttt',pts); }
+    function move(i){
+      if(over||b[i]) return; b[i]='❄️'; draw();
+      if(win('❄️')) return end('Gewonnen! 🎉',10);
+      if(b.every(Boolean)) return end('Unentschieden!',5);
+      msg.textContent='Frau Hofmann überlegt …';
+      setTimeout(()=>{ b[ai()]='🍪'; draw();
+        if(win('🍪')) return end('Frau Hofmann gewinnt! 🍪 Nochmal?',0);
+        if(b.every(Boolean)) return end('Unentschieden!',5);
+        msg.textContent='Du bist dran!'; },450);
+    }
+    function reset(){ b=Array(9).fill(null); over=false; msg.textContent='Du fängst an!'; draw(); }
+    el.querySelector('#tttnew').onclick=reset; reset();
+  },
+  tap(el,p,day){
+    el.innerHTML = `<div id="tapfield" style="position:relative;height:340px;border-radius:12px;background:linear-gradient(#1d3466,#3c5c96);overflow:hidden;touch-action:manipulation"></div>
+      <p class="center" id="tapmsg">Bereit?</p><div class="center"><button class="btn" id="tapstart">Start</button></div>`;
+    const f=el.querySelector('#tapfield'), msg=el.querySelector('#tapmsg'), st=el.querySelector('#tapstart');
+    let score=0, running=false, timers=[];
+    function stop(){ timers.forEach(clearTimeout); timers=[]; }
+    cleanup.push(stop);
+    function head(left){ msg.innerHTML=`🎁 ${score} · noch ${left} s`; }
+    function spawn(){
+      if(!running) return;
+      const sock=Math.random()<0.22, b=document.createElement('button');
+      b.textContent=sock?'🧦':'🎁';
+      b.style.cssText=`position:absolute;left:${5+Math.random()*75}%;top:${5+Math.random()*75}%;font-size:2.4rem;background:none;border:none;cursor:pointer;padding:6px;transition:transform .1s`;
+      b.onpointerdown=()=>{ if(!running) return; score+=sock?-1:1; if(score<0)score=0; b.remove(); };
+      f.appendChild(b);
+      timers.push(setTimeout(()=>b.remove(), 1100));
+      timers.push(setTimeout(spawn, 380+Math.random()*320));
+    }
+    st.onclick=()=>{
+      if(running) return; running=true; score=0; f.innerHTML=''; st.style.display='none';
+      let left=20; head(left);
+      const tick=()=>{ left--; if(left<=0){ running=false; stop(); f.innerHTML='';
+          const pts=Math.min(10,Math.floor(score/3)); setPoints(day+'-tap',pts);
+          msg.innerHTML=`${score} Geschenke erwischt! <span class="pts">+${pts} ⭐</span> (bestes Ergebnis zählt)`;
+          st.textContent='Nochmal'; st.style.display=''; return; }
+        head(left); timers.push(setTimeout(tick,1000)); };
+      timers.push(setTimeout(tick,1000)); spawn();
+    };
+  },
+  memory(el,p,day){
+    const E=['🎄','🎁','⛄','🦌','🍪','🔔','⭐','🕯️'];
+    let cards = [...E,...E].sort(()=>Math.random()-.5);
+    el.innerHTML = `<div class="mem"></div><p class="center" id="memmsg">Züge: 0</p><div class="center"><button class="btn sec" id="memnew">Neu mischen</button></div>`;
+    const g = el.querySelector('.mem'), msg = el.querySelector('#memmsg');
+    let up=[], moves=0, found=0, lock=false;
+    function build(){
+      g.innerHTML=''; up=[]; moves=0; found=0; msg.textContent='Züge: 0';
+      cards.forEach((e,i)=>{ const c=document.createElement('button'); c.textContent=e; c.onclick=()=>flip(c); g.appendChild(c); });
+    }
+    function flip(c){
+      if(lock||c.classList.contains('up')||c.classList.contains('done')) return;
+      c.classList.add('up'); up.push(c);
+      if(up.length===2){
+        moves++; msg.textContent='Züge: '+moves;
+        if(up[0].textContent===up[1].textContent){ up.forEach(x=>{x.classList.remove('up');x.classList.add('done')}); up=[]; found++;
+          if(found===8){ msg.innerHTML=`Geschafft in ${moves} Zügen! <span class="pts">+10 ⭐</span>`; setPoints(day+'-mem',10); } }
+        else { lock=true; setTimeout(()=>{ up.forEach(x=>x.classList.remove('up')); up=[]; lock=false; },800); }
+      }
+    }
+    el.querySelector('#memnew').onclick=()=>{ cards.sort(()=>Math.random()-.5); build(); };
+    build();
+  },
+  catch(el,p,day){
+    el.innerHTML = `<div class="center" style="margin-bottom:8px"><button class="btn" id="cstart">▶ Start</button></div>
+      <canvas class="game" width="360" height="400" style="max-height:52vh;width:auto;max-width:100%;margin:0 auto"></canvas>
+      <div class="center" style="margin-top:8px"><button class="btn sec" id="cleft" style="font-size:1.4rem;padding:10px 26px">◀</button><button class="btn sec" id="cright" style="font-size:1.4rem;padding:10px 26px">▶</button></div>
+      <p class="center" id="cmsg">Finger aufs Spielfeld legen und die Dose schieben – oder die Pfeile benutzen.</p>`;
+    const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), msg = el.querySelector('#cmsg'), st = el.querySelector('#cstart');
+    let x=180, dir=0, items=[], score=0, t0, raf, running=false, last=0;
+    function setX(cx){ const r=cv.getBoundingClientRect(); x=Math.max(34,Math.min(326,(cx-r.left)/r.width*360)); }
+    ['touchstart','touchmove'].forEach(ev=>cv.addEventListener(ev,e=>{ if(e.touches[0]) setX(e.touches[0].clientX); e.preventDefault(); },{passive:false}));
+    cv.addEventListener('mousemove',e=>setX(e.clientX));
+    const hold=(btn,d)=>{ ['touchstart','mousedown'].forEach(ev=>btn.addEventListener(ev,e=>{dir=d; e.preventDefault();},{passive:false}));
+      ['touchend','touchcancel','mouseup','mouseleave'].forEach(ev=>btn.addEventListener(ev,()=>{ if(dir===d) dir=0; })); };
+    hold(el.querySelector('#cleft'),-1); hold(el.querySelector('#cright'),1);
+    function spawn(){ const r=Math.random(); items.push({x:24+Math.random()*312,y:-20,v:1.8+Math.random()*2,e:r<0.12?'⭐':r<0.27?'🥦':'🍪'}); }
+    function idle(t1,t2){ ctx.clearRect(0,0,360,400); ctx.font='bold 20px sans-serif'; ctx.fillStyle='#fff'; ctx.textAlign='center';
+      ctx.fillText(t1,180,180); if(t2) ctx.fillText(t2,180,212);
+      ctx.fillStyle='#c8473d'; ctx.fillRect(x-34,362,68,26); ctx.fillStyle='#ffd36b'; ctx.fillRect(x-36,358,72,7); }
+    function frame(ts){
+      const sec=(ts-t0)/1000, left=Math.max(0,30-sec);
+      x=Math.max(34,Math.min(326,x+dir*7));
+      if(ts-last>Math.max(280,650-sec*12)){ spawn(); last=ts; }
+      ctx.clearRect(0,0,360,400);
+      ctx.font='30px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      items.forEach(it=>{ it.y+=it.v*(1+sec/45); ctx.fillText(it.e,it.x,it.y); });
+      items=items.filter(it=>{
+        if(it.y>348 && it.y<392 && Math.abs(it.x-x)<40){ score+= it.e==='⭐'?3:it.e==='🥦'?-2:1; if(score<0)score=0; return false; }
+        return it.y<420; });
+      ctx.textBaseline='alphabetic';
+      ctx.fillStyle='#c8473d'; ctx.fillRect(x-34,362,68,26); ctx.fillStyle='#ffd36b'; ctx.fillRect(x-36,358,72,7);
+      ctx.fillStyle='#fff'; ctx.font='bold 18px sans-serif'; ctx.textAlign='left'; ctx.fillText('🍪 '+score,10,26);
+      ctx.textAlign='right'; ctx.fillText(Math.ceil(left)+' s',350,26);
+      if(left<=0){ running=false; const pts=Math.min(15,score); setPoints(day+'-catch',pts);
+        msg.innerHTML=`${score} Plätzchen gefangen! <span class="pts">+${pts} ⭐</span> (bestes Ergebnis zählt)`;
+        idle('Zeit um! 🍪 '+score); st.textContent='▶ Nochmal'; st.style.visibility='visible'; return; }
+      raf=requestAnimationFrame(frame);
+    }
+    st.onclick=()=>{ if(running) return; running=true; items=[]; score=0; last=0; dir=0;
+      st.style.visibility='hidden'; msg.textContent='Los!';
+      try{ cv.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+      raf=requestAnimationFrame(ts=>{ t0=ts; last=ts; frame(ts); }); };
+    cleanup.push(()=>{ running=false; cancelAnimationFrame(raf); });
+    idle('Fang die Plätzchen!','Drück oben auf Start.');
+  },
+  paint(el,p,day){
+    const COL=['#5b3a29','#8a5a3b','#000000','#c8473d','#ffd36b','#2f6b4f','#3b5fa8','#ffffff'];
+    el.innerHTML = `<div class="colors"></div>
+      <div><label>Pinsel: <input type="range" min="2" max="30" value="8" id="psize"></label></div>
+      <canvas class="paint" width="600" height="600"></canvas>
+      <div class="center" style="margin-top:8px"><button class="btn sec" id="pclear">Alles löschen</button><button class="btn" id="psave">Bild speichern</button></div><p class="center" id="pmsg"></p>`;
+    const cv=el.querySelector('canvas'), ctx=cv.getContext('2d');
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,600,600);
+    let color=COL[0], drawing=false, lx, ly;
+    const cbox=el.querySelector('.colors');
+    COL.forEach((c,i)=>{ const b=document.createElement('button'); b.style.background=c; if(!i)b.classList.add('sel');
+      b.onclick=()=>{ color=c; cbox.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; cbox.appendChild(b); });
+    function pt(e){ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*600]; }
+    cv.addEventListener('pointerdown',e=>{ drawing=true; [lx,ly]=pt(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',e=>{ if(!drawing) return; const [x,y]=pt(e);
+      ctx.strokeStyle=color; ctx.lineWidth=+el.querySelector('#psize').value; ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(x,y); ctx.stroke(); lx=x; ly=y; });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>drawing=false));
+    el.querySelector('#pclear').onclick=()=>{ ctx.fillStyle='#fff'; ctx.fillRect(0,0,600,600); };
+    el.querySelector('#psave').onclick=()=>{
+      try{ const a=document.createElement('a'); a.download='mein-rentier.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+      setPoints(day+'-paint',5);
+      el.querySelector('#pmsg').innerHTML='<span class="pts">+5 ⭐</span> Falls kein Download startet: einfach einen Screenshot machen!';
+    };
+  },
+  words(el,p,day){
+    const W=[['GUTSCHEIN','SCHUTEING'],['LEBKUCHEN','KUBENCHEL'],['RENTIER','TIRENER'],['WEIHNACHTSMARKT','MARKHAWTCHNIEST']];
+    el.innerHTML = W.map((w,i)=>`<div class="card"><div class="scr">${w[1]}</div>
+      <input class="word" id="w${i}" autocomplete="off"> <button class="btn" data-i="${i}">Prüfen</button>
+      <div id="wm${i}"></div></div>`).join('');
+    W.forEach((w,i)=>{
+      const key=day+'-w'+i, inp=el.querySelector('#w'+i), m=el.querySelector('#wm'+i), btn=el.querySelector(`[data-i="${i}"]`);
+      const done=()=>{ inp.value=w[0]; inp.disabled=true; btn.style.display='none'; m.innerHTML='<span class="pts">Richtig! +5 ⭐</span>'; };
+      if(state.answers[key]) done();
+      btn.onclick=()=>{
+        if(inp.value.trim().toUpperCase()===w[0]){ state.answers[key]=true; save(); setPoints(key,5); done(); renderFinal(); }
+        else m.innerHTML='Noch nicht – Tipp: fängt mit <b>'+w[0][0]+'</b> an.';
+      };
+    });
+  },
+  final(el){ el.id='finalbox'; renderFinal(); }
+};
+function renderFinal(){
+  const el=document.getElementById('finalbox'); if(!el) return;
+  const t=total();
+  const title = t>=150 ? 'Rentier des Jahres 🦌👑' : t>=110 ? 'Recht-Retter*in ⚖️' : t>=70 ? 'Plätzchen-Profi 🍪' : t>=35 ? 'Wirtschafts-Wichtel 🎅' : 'Glühwein-Lehrling ☕';
+  el.innerHTML=`<div class="card center"><div>Dein Punktestand:</div><div style="font-size:2rem;font-weight:bold">⭐ ${t}</div>
+    <div>Dein Titel:</div><div class="title-badge">${title}</div><div style="font-size:.85rem;opacity:.7">Zeig ihn Frau Hofmann! Wer die meisten Punkte hat, gewinnt Ruhm und Ehre.</div></div>`;
+}
+
+/* ---------- Schneefall ---------- */
+(function(){
+  const c=document.getElementById('snow'), x=c.getContext('2d'); let W,H,f=[];
+  function size(){ W=c.width=innerWidth; H=c.height=innerHeight; }
+  size(); addEventListener('resize',size);
+  for(let i=0;i<70;i++) f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,v:.3+Math.random()*.9,s:Math.random()*6});
+  (function loop(){ x.clearRect(0,0,W,H); x.fillStyle='rgba(255,255,255,.85)';
+    f.forEach(p=>{ p.y+=p.v; p.s+=.01; p.x+=Math.sin(p.s)*.4; if(p.y>H){p.y=-5;p.x=Math.random()*W;}
+      x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); });
+    requestAnimationFrame(loop); })();
+})();
+
+render();
+if(!state.cls) chooseClass();
+</script>
+</body>
+</html>
