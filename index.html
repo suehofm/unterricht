@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keynes-Training Gütermarkt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: locker, motivierend, wie eine Lern-App für 18-Jährige
+   IDEA: Trainings-App mit Levels, die erst weiterschaltet, wenn ein Level sitzt
+   PICTURE: kräftiges Kopfband mit Level-Pfad und Fortschrittsbalken; darunter die Aufgabe
+   COLOUR/TYPE: Elektroblau #2b4cff, Limette #d7ff3a, Koralle #ff5a36 auf hellem Grund; Unbounded + Inter
+   LAYOUT: eine Spalte bis 860px, Kopfband volle Breite, Hilfen aufklappbar */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0f1222);--card:light-dark(#ffffff,#1a1e36);--ink:light-dark(#121530,#eef0ff);--mut:light-dark(#555a7a,#a9aed0);--line:light-dark(#dde0f0,#30365a);--blue:#2b4cff;--lime:#d7ff3a;--acc:#ff5a36;--ok:light-dark(#0b8a4a,#7dffb0);--okbg:light-dark(#eaffd0,#1f3a1c);--bad:light-dark(#d1222d,#ff8a7a);--badbg:light-dark(#ffe6e1,#47201b);--soft:light-dark(#eef0ff,#232848)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button{font:700 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button:not(:disabled):active{transform:translateY(1px)}button.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(24px,4vw,48px) max(5vw,16px) 22px;background:var(--blue);color:#fff;margin-bottom:24px;border-radius:0 0 28px 28px}
+.top .in,.main{max-width:860px;margin:0 auto}
+.top h1{font-size:clamp(26px,4.6vw,42px)}.top h1 em{font-style:normal;color:var(--lime)}
+.top p{margin:0;color:#dfe5ff;max-width:62ch}.xp{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}.bar{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .5s}
+.path{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scroll-snap-type:x mandatory}
+.st{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:68px;padding:10px 14px;border-radius:16px;border:2px solid transparent;background:rgba(255,255,255,.14);color:#fff;text-align:left;width:124px}
+.st b{font:600 12px Unbounded,sans-serif;color:#c9d3ff}.st span{font-size:13px;line-height:1.25}
+.st.cur{background:#fff;color:#121530;border-color:var(--lime)}.st.cur b{color:var(--blue)}.st.ok{background:var(--lime);color:#121530}.st.ok b{color:#121530}.st.lock{opacity:.45}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.tools button{border-color:#fff;color:#fff}#resetBox{color:var(--ink)}#resetBox button{color:var(--ink);border-color:var(--ink)}#resetBox button.acc{color:#fff;border-color:var(--acc)}
+</style>
+<header class="top"><div class="in">
+  <h1>Keynes-Training: <em>Gütermarkt</em> wiederholen</h1>
+  <p>Acht Levels zu Kreislauf, Konsum-, Spar- und Investitionsfunktion, Gleichgewichtseinkommen und Staat. Das nächste Level öffnet sich erst, wenn die App merkt, dass du das aktuelle sicher kannst. Du kannst jederzeit weitere Aufgaben anfordern.</p>
+  <div class="xp"><span id="xpT">0 von 8 Levels</span><span class="bar"><i id="xpB" style="width:0"></i></span></div>
+  <nav class="path" id="path" aria-label="Stationen"></nav>
+  <div class="tools"><button id="mathBtn">Mathe-Hilfe</button><button id="resetBtn">Fortschritt zurücksetzen</button></div>
+  <div id="resetBox" hidden style="margin-top:10px;padding:12px;border-radius:10px;background:var(--badbg)">Wirklich alles zurücksetzen? Alle Levels außer dem ersten werden wieder gesperrt. <button id="resetYes" class="acc">Ja, zurücksetzen</button> <button id="resetNo">Abbrechen</button></div>
+</div></header>
+
+<style>
+.main{padding:0 max(5vw,16px) 60px}
+.card{background:var(--card);border-radius:24px;box-shadow:0 10px 30px -18px rgba(18,21,48,.35);padding:clamp(18px,3vw,30px);margin-bottom:18px;border:1px solid var(--line)}
+.card h2{font-size:clamp(21px,3vw,28px)}.card h2 small{display:inline-block;font:700 13px Inter,sans-serif;background:var(--lime);color:#121530;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px;color:var(--mut);font-size:15px}
+.dots{display:flex;gap:6px}.dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--line)}.dot.on{background:var(--lime);border-color:#121530}
+details.ex{background:var(--soft);border-radius:12px;padding:4px 16px;margin:0 0 18px}
+details.ex summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ex table{border-collapse:collapse;margin:6px 0}.ex td{padding:3px 10px 3px 0}
+.task{font-size:17px}
+.task .given{background:var(--soft);border-left:6px solid var(--blue);padding:12px 16px;border-radius:0 16px 16px 0;margin:8px 0 16px}
+.row{margin:14px 0}.row>.lab{font-weight:600;font-size:15px;color:var(--mut);display:block;margin-bottom:4px}
+.seq{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:18px}
+.seq input{width:7.5em;font:600 16px Inter,sans-serif;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:right}
+.seq select{font:16px Inter,sans-serif;min-height:44px;padding:0 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.mc label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.mc input{width:20px;height:20px;margin-top:3px;flex:none}
+.good{border-color:var(--ok)!important;background:var(--okbg)!important}.wrong{border-color:var(--bad)!important;background:var(--badbg)!important}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.msg{margin-top:16px;padding:12px 16px;border-radius:12px;display:none}.msg.show{display:block}
+.msg.ok{background:var(--okbg);border:2px solid var(--ok)}.msg.ok.big{animation:pop .45s ease}@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}.msg.no{background:var(--badbg)}.msg.info{background:var(--soft)}
+.hints .h{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--soft);border-left:6px solid var(--acc)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.fig{background:#fff;border-radius:12px;padding:8px;margin:14px 0;border:1px solid var(--line)}.fig svg{display:block;width:100%;height:auto}
+.part{border-top:2px solid var(--line);padding-top:14px;margin-top:20px}
+.note{font-size:14px;color:var(--mut)}
+dialog{max-width:min(720px,94vw);border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(6,34,46,.55)}
+.dlg{padding:22px}.dlg details{border-bottom:1px solid var(--line);padding:6px 0}.dlg summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.seq input{width:5.4em}.seq{font-size:17px}}
+.mono{font-family:Unbounded,sans-serif;font-size:15px}
+</style>
+<main class="main"><div id="app"></div>
+<p class="note">Alle Zahlen in den Aufgaben sind zufällig erzeugt. Dein Fortschritt wird nur in diesem Browser gespeichert. Rechenergebnisse bitte auf zwei Nachkommastellen runden; Komma oder Punkt sind beide erlaubt.</p>
+</main>
+
+<dialog id="math"><div class="dlg">
+<h2>Mathe-Hilfe</h2>
+<details open><summary>Prozent in Dezimalzahl umwandeln</summary>
+<p>Durch 100 teilen: 75 % = 0,75 · 80 % = 0,8 · 6 % = 0,06.<br>Marginale Konsumquote und marginale Sparquote ergeben zusammen immer 1: Ist c = 0,75, dann ist s = 1 − 0,75 = 0,25.</p></details>
+<details><summary>Eine Gleichung nach Y umstellen</summary>
+<p>Beispiel: Y = 160 + 0,75·Y</p>
+<p>1. Alles mit Y auf die linke Seite: auf beiden Seiten 0,75·Y abziehen → Y − 0,75·Y = 160<br>2. Zusammenfassen: 1·Y − 0,75·Y = 0,25·Y → 0,25·Y = 160<br>3. Durch die Zahl vor dem Y teilen: Y = 160 : 0,25 = 640</p>
+<p>Merke: „Y − 0,75·Y“ ist dasselbe wie „(1 − 0,75)·Y“.</p></details>
+<details><summary>Klammern ausmultiplizieren (mit Minus)</summary>
+<p>0,75·(Y − 50) = 0,75·Y − 0,75·50 = 0,75·Y − 37,5<br>Jedes Glied in der Klammer wird mit der Zahl davor malgenommen – auch das Minus bleibt erhalten.</p></details>
+<details><summary>Achsenabschnitt und Steigung einer Geraden</summary>
+<p>Eine Gerade hat die Form: Wert = <b>Achsenabschnitt</b> + <b>Steigung</b> · Y.<br>C = 100 + 0,75·Y: Die Gerade beginnt auf der senkrechten Achse bei 100. Geht man 100 nach rechts, steigt sie um 75.<br>S = −100 + 0,25·Y: beginnt bei −100 (unter der waagerechten Achse) und steigt pro 100 nach rechts um 25.<br>I = 60: keine Steigung → eine waagerechte Linie in Höhe 60.</p></details>
+<details><summary>Maßstab umrechnen</summary>
+<p>Maßstab 1 cm ≙ 50 Mrd. GE: Wert durch 50 teilen → cm.<br>100 Mrd. GE = 100 : 50 = 2 cm · 640 Mrd. GE = 12,8 cm · −100 Mrd. GE = −2 cm (also 2 cm nach unten).</p></details>
+<details><summary>Eine Gerade zeichnen</summary>
+<p>Du brauchst zwei Punkte. Punkt 1: der Achsenabschnitt (Y = 0). Punkt 2: einen beliebigen anderen Y-Wert einsetzen, am besten einen großen, z. B. das Gleichgewichtseinkommen. Beide Punkte mit dem Lineal verbinden.</p></details>
+<div class="acts"><button class="pri" id="mathClose">Schließen</button></div>
+</div></dialog>
+
+<script>
+{
+const KEY='keynesTraining_v1';
+let S={unl:0,streak:{},done:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const R=(a,b,st=1)=>a+st*Math.floor(Math.random()*((b-a)/st+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r2=n=>Math.round(n*100)/100;
+const f=n=>{n=r2(n);return (n<0?'−':'')+Math.abs(n).toLocaleString('de-DE',{maximumFractionDigits:2})};
+const pct=c=>f(c*100)+' %';
+const lin=(a,b)=>`${f(a)} + ${f(b)}·Y`.replace('+ −','− ');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function parse(s){s=String(s).trim().replace(/−|–/g,'-').replace(/\s/g,'');if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.').replace(/[^0-9.\-]/g,'');return s===''||s==='-'?NaN:parseFloat(s)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function base(){let b,Y;do{const c=pick([0.6,0.75,0.8]);b={Ca:R(50,150,10),c,s:r2(1-c),Ia:R(30,100,10)};Y=(b.Ca+b.Ia)/b.s}while(Y<300||Y>700);return b}
+function scaleFor(Ys){for(const k of [10,20,25,50,100,200])if(Ys*1.15/k<=16.5)return k;return 200}
+
+// Lösungsgrafik im cm-Raster
+function graph(p){
+  const {Ca,c,Ia,k}=p,s=1-c,YB=Ca/s,Ys=(Ca+Ia)/s;
+  const X=Math.ceil(Ys*1.15/k),Ymin=-Math.ceil(Ca/k)-1,Ymax=X,u=40,pad=56;
+  const W=X*u+pad*2,H=(Ymax-Ymin)*u+pad*2;
+  const px=y=>pad+y/k*u, py=v=>pad+(Ymax-v/k)*u, x2=X*k;
+  let g='';
+  for(let i=0;i<=X;i++)g+=`<line x1="${pad+i*u}" y1="${pad}" x2="${pad+i*u}" y2="${H-pad}" stroke="#d6e6ec"/>`;
+  for(let j=Ymin;j<=Ymax;j++)g+=`<line x1="${pad}" y1="${pad+(Ymax-j)*u}" x2="${W-pad}" y2="${pad+(Ymax-j)*u}" stroke="#d6e6ec"/>`;
+  g+=`<line x1="${pad}" y1="${py(0)}" x2="${W-pad+14}" y2="${py(0)}" stroke="#06222e" stroke-width="2"/><line x1="${pad}" y1="${H-pad}" x2="${pad}" y2="${pad-14}" stroke="#06222e" stroke-width="2"/>`;
+  g+=`<text x="${W-pad+4}" y="${py(0)+24}" font-size="18" fill="#06222e">Y</text><text x="${pad+8}" y="${pad-10}" font-size="16" fill="#06222e">C, S, I, N</text>`;
+  for(let i=2;i<=X;i+=2)g+=`<text x="${pad+i*u}" y="${py(0)+18}" font-size="12" text-anchor="middle" fill="#4b6470">${f(i*k)}</text>`;
+  for(let j=Ymin+1;j<=Ymax;j+=2)if(j!==0)g+=`<text x="${pad-6}" y="${pad+(Ymax-j)*u+4}" font-size="12" text-anchor="end" fill="#4b6470">${f(j*k)}</text>`;
+  const L=(a,b,col,lab,dash,below,at)=>{const yEnd=Math.min(x2,(Ymax*k-a)/b),yl=at?yEnd*at:yEnd;g+=`<line x1="${px(0)}" y1="${py(a)}" x2="${px(yEnd)}" y2="${py(a+b*yEnd)}" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="8 6"':''}/><text x="${px(yl)+(at?10:-4)}" y="${py(a+b*yl)+(below?22:-8)}" text-anchor="${at?'start':'end'}" font-size="16" font-weight="700" fill="${col}">${lab}</text>`};
+  L(0,1,'#8a9aa3','45°-Linie',true,true,0.2);
+  L(Ca+Ia,c,'#ff5a36','C + I');L(Ca,c,'#2b4cff','C');L(-Ca,s,'#0a7d4f','S',false,true);
+  g+=`<line x1="${px(0)}" y1="${py(Ia)}" x2="${px(x2)}" y2="${py(Ia)}" stroke="#b5651d" stroke-width="3"/><text x="${px(x2)-4}" y="${py(Ia)-8}" font-size="16" font-weight="700" text-anchor="end" fill="#b5651d">I</text>`;
+  const pt=(y,v,lab)=>{g+=`<line x1="${px(y)}" y1="${py(v)}" x2="${px(y)}" y2="${py(0)}" stroke="#06222e" stroke-dasharray="3 4"/><circle cx="${px(y)}" cy="${py(v)}" r="6" fill="#06222e"/><text x="${px(y)}" y="${py(0)+36}" font-size="15" font-weight="700" text-anchor="middle" fill="#06222e">${lab}</text>`};
+  pt(YB,YB,'Y_B = '+f(YB));pt(Ys,Ys,'Y* = '+f(Ys));
+  g+=`<circle cx="${px(YB)}" cy="${py(0)}" r="5" fill="#0a7d4f"/><circle cx="${px(Ys)}" cy="${py(Ia)}" r="5" fill="#b5651d"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Lösungsgrafik mit Konsum-, Spar- und Investitionsfunktion">${g}</svg>`;
+}
+
+const WEST=`<table><tr><td>Autonomer Konsum Ca</td><td>100</td></tr><tr><td>Marginale Konsumquote c</td><td>75 % = 0,75</td></tr><tr><td>Autonome Investitionen Ia</td><td>60</td></tr></table>`;
+
+const ST=[
+{t:'Kreislauf mit Staat und Ausland',sh:'Kreislauf',need:2,
+ intro:`<p>Im erweiterten Kreislauf gibt es vier Sektoren: private Haushalte, Unternehmen, Staat, Ausland. Du musst Geldströme zuordnen und einige Werte berechnen.</p>
+ <p><b>Beispiel Nordanien (aus der Klausur):</b> Faktoreinkommen 950, Gehälter vom Staat 80, Transfers 60, Steuern der Haushalte 200, Konsum 790, Subventionen 30, Staatskonsum 170, Steuern der Unternehmen 120, Exporte 55, Importe 65.</p>
+ <p>Verfügbares Einkommen Yv = 950 + 80 + 60 − 200 = <b>890</b> · Sparen S = 890 − 790 = <b>100</b><br>Staatseinnahmen = 200 + 120 = <b>320</b> · Staatsausgaben = 80 + 60 + 30 + 170 = <b>340</b><br>Budgetsaldo = 320 − 340 = <b>−20</b> (Defizit) · Außenbeitrag = 55 − 65 = <b>−10</b></p>`,
+ gen(){const F=R(700,1200,10),Ge=R(50,120,10),Z=R(40,120,10),TH=R(150,260,10),Sub=R(20,60,10),G=R(120,220,10),TU=R(80,160,10),Ex=R(40,120,5);let Im;do{Im=R(40,120,5)}while(Im===Ex);
+  const Yv=F+Ge+Z-TH,C=Yv-R(50,150,10),Sp=Yv-C,E=TH+TU,A=Ge+Z+Sub+G;
+  const sec=['private Haushalte','Unternehmen','Staat','Ausland'];
+  const fl=pick([['Subventionen',2,1],['Transferzahlungen',2,0],['Exporterlöse',3,1],['Importausgaben',1,3],['Staatskonsum/staatliche Aufträge',2,1],['Steuern der Unternehmen',1,2],['Faktoreinkommen',1,0],['Konsumausgaben',0,1]]);
+  return{given:`<b>Daten (Mio. GE):</b> Faktoreinkommen der Haushalte von Unternehmen ${f(F)} · Gehaltszahlungen des Staates ${f(Ge)} · Transferzahlungen an Haushalte ${f(Z)} · Konsumausgaben der Haushalte ${f(C)} · Steuern der Haushalte ${f(TH)} · Subventionen ${f(Sub)} · Staatskonsum ${f(G)} · Steuern der Unternehmen ${f(TU)} · Exporte ${f(Ex)} · Importe ${f(Im)}`,
+  fields:[{a:fl[1],o:sec},{a:fl[2],o:sec},{a:Yv},{a:Sp},{a:E},{a:A},{a:E-A},{a:Ex-Im}],
+  rows:[{l:`Zuordnung: ${fl[0]} fließen …`,q:['von',0,'an',1]},{l:'Verfügbares Einkommen der Haushalte',q:['Yv =',2]},{l:'Sparen der Haushalte',q:['S =',3]},{l:'Staatseinnahmen und -ausgaben',q:['Einnahmen =',4,'Ausgaben =',5]},{l:'Budgetsaldo (Defizit mit Minus)',q:['Saldo =',6]},{l:'Außenbeitrag (Importüberschuss mit Minus)',q:['Ex − Im =',7]}],
+  hints:[`Yv = Faktoreinkommen + Gehälter vom Staat + Transfers − Steuern der Haushalte. Sparen = Yv − Konsum.`,
+   `Staatseinnahmen = alle Steuern (Haushalte + Unternehmen). Staatsausgaben = Gehälter + Transfers + Subventionen + Staatskonsum. Saldo = Einnahmen − Ausgaben.`,
+   `<b>Lösung:</b> ${fl[0]} fließen von ${sec[fl[1]]} an ${sec[fl[2]]}.<br>Yv = ${f(F)} + ${f(Ge)} + ${f(Z)} − ${f(TH)} = ${f(Yv)} · S = ${f(Yv)} − ${f(C)} = ${f(Sp)}<br>Einnahmen = ${f(TH)} + ${f(TU)} = ${f(E)} · Ausgaben = ${f(Ge)} + ${f(Z)} + ${f(Sub)} + ${f(G)} = ${f(A)}<br>Saldo = ${f(E)} − ${f(A)} = ${f(E-A)} (${E-A<0?'Defizit':'Überschuss'}) · Außenbeitrag = ${f(Ex)} − ${f(Im)} = ${f(Ex-Im)}`]}}},
+
+{t:'Konsum-, Spar- und Investitionsfunktion aufstellen',sh:'Funktionen',need:2,
+ intro:`<p>Aus dem Aufgabentext liest du drei Zahlen ab und setzt sie in feste Formeln ein:</p>
+ <p class="mono">C = Ca + c·Y &nbsp;&nbsp; S = −Ca + s·Y &nbsp;&nbsp; I = Ia</p>
+ <p>Ca = autonomer Konsum (wird auch ohne Einkommen konsumiert) · c = marginale Konsumquote (als Dezimalzahl!) · s = 1 − c · Ia = autonome Investitionen. Im Abitur hängen die Investitionen <b>nicht</b> vom Zins ab – I ist einfach eine feste Zahl.</p>
+ <p><b>Beispiel Westanien:</b></p>${WEST}<p class="mono">C = 100 + 0,75·Y · S = −100 + 0,25·Y · I = 60</p>`,
+ gen(){const b=base();const v=pick([0,1,2]);
+  const txt=v===0?`Der autonome Konsum beträgt ${f(b.Ca)} Mrd. GE, die marginale Konsumquote ${pct(b.c)}. Die autonomen Investitionen betragen ${f(b.Ia)} Mrd. GE.`
+   :v===1?`Auch ohne Einkommen würden die Haushalte für ${f(b.Ca)} Mrd. GE konsumieren. Von jedem zusätzlich verdienten Euro sparen sie ${f(b.s*100)} Cent. Die Unternehmen investieren unabhängig vom Einkommen ${f(b.Ia)} Mrd. GE.`
+   :`Die marginale Sparquote beträgt ${pct(b.s)}, der autonome Konsum ${f(b.Ca)} Mrd. GE. Die Investitionen sind autonom und betragen ${f(b.Ia)} Mrd. GE.`;
+  return{given:txt,fields:[{a:b.Ca},{a:b.c},{a:-b.Ca},{a:b.s},{a:b.Ia}],
+  rows:[{l:'Konsumfunktion',q:['C =',0,'+',1,'· Y']},{l:'Sparfunktion',q:['S =',2,'+',3,'· Y']},{l:'Investitionsfunktion',q:['I =',4]}],
+  hints:[`Suche zuerst den autonomen Konsum (Ca) – das ist der Konsum, der auch bei Y = 0 stattfindet. Er steht in C mit Plus und in S mit Minus.`,
+   `Quoten immer als Dezimalzahl eintragen (75 % → 0,75). Konsumquote + Sparquote = 1. ${v===1?'„Cent von jedem Euro“ ist eine Quote: 25 Cent = 0,25.':''}`,
+   `<b>Lösung:</b> C = ${lin(b.Ca,b.c)} · S = ${lin(-b.Ca,b.s)} · I = ${f(b.Ia)}`]}}},
+
+{t:'Basiseinkommen und Gleichgewichtseinkommen',sh:'Y_B und Y*',need:3,
+ intro:`<p><b>Basiseinkommen Y_B:</b> Das Einkommen, bei dem genau alles konsumiert wird: C = Y bzw. S = 0. Darunter wird entspart, darüber gespart.<br>Rechnung: Y_B = Ca : (1 − c)</p>
+ <p><b>Gleichgewichtseinkommen Y*:</b> Die gesamtwirtschaftliche Nachfrage entspricht dem Angebot: Y = C + I bzw. S = I.<br>Rechnung: Y* = (Ca + Ia) : (1 − c)</p>
+ <p><b>Beispiel Westanien:</b> Y_B = 100 : 0,25 = <b>400</b> · Y = 100 + 0,75·Y + 60 → 0,25·Y = 160 → Y* = <b>640</b><br>Probe: S = −100 + 0,25·640 = 60 = I ✓</p>`,
+ gen(){const b=base(),YB=b.Ca/b.s,Ys=(b.Ca+b.Ia)/b.s;
+  const P=[['Was gilt beim Basiseinkommen?','Das gesamte Einkommen wird konsumiert, die Ersparnis ist null.',['Die Haushalte sparen ihr gesamtes Einkommen.','Die Investitionen sind gleich null.','Es herrscht Vollbeschäftigung.']],
+   ['Was passiert bei einem Einkommen unterhalb des Basiseinkommens?','Die Haushalte entsparen: Sie konsumieren mehr, als sie verdienen (S < 0).',['Die Haushalte sparen besonders viel.','Der Konsum ist null.','Die Investitionen steigen automatisch.']],
+   ['Woran erkennt man das Gleichgewichtseinkommen?','Geplantes Sparen = geplante Investitionen (S = I), also Y = C + I.',['Konsum = Einkommen (C = Y).','Sparen = 0.','Investitionen = 0.']],
+   ['Warum heißt Ca „autonomer“ Konsum?','Er hängt nicht vom Einkommen ab – auch bei Y = 0 wird so viel konsumiert.',['Er wird vom Staat festgelegt.','Er steigt mit jedem Euro Einkommen.','Er ist immer genau so groß wie die Investitionen.']]];
+  const p=pick(P),opts=shuffle([p[1],...p[2]]);
+  return{given:`C = ${lin(b.Ca,b.c)} &nbsp;&nbsp; I = ${f(b.Ia)} &nbsp;&nbsp;(Mrd. GE)`,
+  fields:[{a:YB},{a:Ys},{a:p[1],mc:opts}],
+  rows:[{l:'Basiseinkommen',q:['Y_B =',0,'Mrd. GE']},{l:'Gleichgewichtseinkommen',q:['Y* =',1,'Mrd. GE']},{l:p[0],q:[2]}],
+  hints:[`Basiseinkommen: Setze C = Y. Also Y = ${lin(b.Ca,b.c)}. Bringe ${f(b.c)}·Y nach links.`,
+   `Gleichgewicht: Y = C + I = ${f(b.Ca)} + ${f(b.c)}·Y + ${f(b.Ia)}. Fasse die Zahlen zusammen und stelle nach Y um (Mathe-Hilfe: „Gleichung umstellen“).`,
+   `<b>Lösung:</b> Y_B = ${f(b.Ca)} : ${f(b.s)} = ${f(YB)} · Y* = (${f(b.Ca)} + ${f(b.Ia)}) : ${f(b.s)} = ${f(Ys)}<br>Probe: S = −${f(b.Ca)} + ${f(b.s)}·${f(Ys)} = ${f(-b.Ca+b.s*Ys)} = I ✓<br>Richtige Antwort: ${p[1]}`]}}},
+
+{t:'Grafik vorbereiten: Maßstab und Schnittpunkte',sh:'Grafik planen',need:3,
+ intro:`<p>Bevor du zeichnest, rechnest du alle wichtigen Punkte in Zentimeter um. Dann kann beim Zeichnen nichts mehr schiefgehen.</p>
+ <p><b>Beispiel Westanien</b>, Maßstab 1 cm ≙ 50 Mrd. GE:<br>C beginnt bei 100 → 100 : 50 = <b>2 cm</b> · I liegt bei 60 → <b>1,2 cm</b> · C + I beginnt bei 160 → <b>3,2 cm</b><br>Y_B = 400 → <b>8 cm</b> · Y* = 640 → <b>12,8 cm</b> · S beginnt bei −100 → 2 cm <b>unter</b> der Achse</p>`,
+ gen(){const b=base(),YB=b.Ca/b.s,Ys=(b.Ca+b.Ia)/b.s,k=scaleFor(Ys);
+  return{given:`C = ${lin(b.Ca,b.c)} &nbsp;&nbsp; S = ${lin(-b.Ca,b.s)} &nbsp;&nbsp; I = ${f(b.Ia)}<br><b>Maßstab: 1 cm ≙ ${f(k)} Mrd. GE</b> (auf beiden Achsen)`,
+  fields:[{a:b.Ca/k},{a:b.Ia/k},{a:(b.Ca+b.Ia)/k},{a:-b.Ca/k},{a:YB/k},{a:Ys/k}],
+  rows:[{l:'Wo beginnt die Konsumfunktion auf der senkrechten Achse?',q:[0,'cm']},{l:'In welcher Höhe liegt die Investitionsfunktion?',q:[1,'cm']},{l:'Wo beginnt C + I auf der senkrechten Achse?',q:[2,'cm']},{l:'Wo beginnt die Sparfunktion? (unter der Achse = Minus)',q:[3,'cm']},{l:'Basiseinkommen auf der waagerechten Achse',q:[4,'cm']},{l:'Gleichgewichtseinkommen auf der waagerechten Achse',q:[5,'cm']}],
+  hints:[`Jeden Wert in Mrd. GE durch ${f(k)} teilen – dann hast du cm. Y_B und Y* musst du erst ausrechnen (Level 3).`,
+   `C + I beginnt bei Ca + Ia = ${f(b.Ca+b.Ia)}. Y_B = Ca : (1 − c), Y* = (Ca + Ia) : (1 − c).`,
+   `<b>Lösung:</b> C: ${f(b.Ca)} : ${f(k)} = ${f(b.Ca/k)} cm · I: ${f(b.Ia/k)} cm · C + I: ${f((b.Ca+b.Ia)/k)} cm · S: ${f(-b.Ca/k)} cm<br>Y_B = ${f(YB)} → ${f(YB/k)} cm · Y* = ${f(Ys)} → ${f(Ys/k)} cm`]}}},
+
+{t:'Zeichnen und selbst kontrollieren',sh:'Zeichnen',need:1,draw:true,
+ intro:`<p>Jetzt zeichnest du <b>von Hand</b> auf Karopapier oder auf das Druckblatt – genau wie in der Klausur. Danach blendest du die Lösungsgrafik ein und hakst die Checkliste ab. Ehrlich sein lohnt sich: In der Klausur gibt es für die Grafik viele Punkte.</p>
+ <p>Reihenfolge: Achsen mit Beschriftung → 45°-Linie → C → I → C + I (parallel zu C) → S → Y_B und Y* markieren.</p>`,
+ gen(){const b=base(),YB=b.Ca/b.s,Ys=(b.Ca+b.Ia)/b.s,k=scaleFor(Ys);
+  return{b,k,YB,Ys,given:`C = ${lin(b.Ca,b.c)} &nbsp;&nbsp; S = ${lin(-b.Ca,b.s)} &nbsp;&nbsp; I = ${f(b.Ia)}<br><b>Maßstab: 1 cm ≙ ${f(k)} Mrd. GE</b> (auf beiden Achsen)`,
+  help:`Zweite Punkte zum Zeichnen: C bei Y = ${f(Ys)}: ${f(b.Ca+b.c*Ys)} · C + I bei Y = ${f(Ys)}: ${f(Ys)} · S bei Y = ${f(Ys)}: ${f(-b.Ca+b.s*Ys)}. (Werte in cm: durch ${f(k)} teilen.)`,
+  checks:[`Beide Achsen sind beschriftet (waagerecht: Y; senkrecht: C, S, I, N) und der Maßstab steht dabei.`,
+   `Die 45°-Linie geht durch den Ursprung und z. B. durch den Punkt (4 cm | 4 cm).`,
+   `C beginnt bei ${f(b.Ca/k)} cm auf der senkrechten Achse und schneidet die 45°-Linie bei ${f(YB/k)} cm.`,
+   `I ist eine waagerechte Linie in ${f(b.Ia/k)} cm Höhe.`,
+   `C + I beginnt bei ${f((b.Ca+b.Ia)/k)} cm und läuft parallel zu C.`,
+   `S beginnt ${f(b.Ca/k)} cm unter der waagerechten Achse und schneidet sie bei ${f(YB/k)} cm (Basiseinkommen).`,
+   `C + I schneidet die 45°-Linie bei ${f(Ys/k)} cm – und S schneidet I genau senkrecht darunter (Gleichgewichtseinkommen).`,
+   `Y_B und Y* sind auf der waagerechten Achse markiert und beschriftet, alle Geraden sind benannt.`]}}},
+
+{t:'Gleichgewicht mit staatlicher Aktivität',sh:'Mit Staat',need:3,
+ intro:`<p>Jetzt kommt der Staat dazu: Er kauft Güter (Transformationsausgaben G), zahlt Transfers (Z) und erhebt Steuern (T). Die Haushalte konsumieren dann aus dem <b>verfügbaren</b> Einkommen:</p>
+ <p class="mono">Yv = Y + Z − T &nbsp;&nbsp; C = Ca + c·Yv &nbsp;&nbsp; Y = C + I + G</p>
+ <p><b>Beispiel Westanien</b> (Ca 100, c 0,75, Ia 60, G 50, Z 40, T 90):<br>Yv = Y + 40 − 90 = Y − 50<br>C = 100 + 0,75·(Y − 50) = 100 − 37,5 + 0,75·Y = 62,5 + 0,75·Y<br>Y = 62,5 + 0,75·Y + 60 + 50 → 0,25·Y = 172,5 → Y* = <b>690</b> (vorher 640, also +50)</p>`,
+ gen(){let b,G,Z,T,a;do{b=base();G=R(30,100,10);Z=R(20,80,10);T=Z+R(10,80,10);a=b.Ca+b.c*(Z-T)}while(a<=0);
+  const Y0=(b.Ca+b.Ia)/b.s,Y1=(a+b.Ia+G)/b.s;
+  return{given:`Autonomer Konsum ${f(b.Ca)} · marginale Konsumquote ${pct(b.c)} · autonome Investitionen ${f(b.Ia)}<br>Staatsausgaben (Transformationsausgaben) G = ${f(G)} · Transferzahlungen Z = ${f(Z)} · Steuern T = ${f(T)} &nbsp;(Mrd. GE)`,
+  fields:[{a:Z-T},{a},{a:b.c},{a:Y1},{a:Y1-Y0}],
+  rows:[{l:'Verfügbares Einkommen',q:['Yv = Y +',0]},{l:'Konsumfunktion mit Staat (ausmultipliziert)',q:['C =',1,'+',2,'· Y']},{l:'Gleichgewichtseinkommen mit Staat',q:['Y* =',3,'Mrd. GE']},{l:'Veränderung gegenüber dem Gleichgewicht ohne Staat',q:['ΔY =',4,'Mrd. GE']}],
+  hints:[`Yv = Y + Z − T = Y + ${f(Z)} − ${f(T)}. Fasse ${f(Z)} − ${f(T)} zu einer Zahl zusammen.`,
+   `Setze Yv in C = ${f(b.Ca)} + ${f(b.c)}·Yv ein und multipliziere aus: ${f(b.c)}·${f(Z-T)} = ${f(b.c*(Z-T))}. Dann Y = C + I + G aufstellen und nach Y umstellen. Ohne Staat wäre Y* = (${f(b.Ca)} + ${f(b.Ia)}) : ${f(b.s)}.`,
+   `<b>Lösung:</b> Yv = Y ${Z-T<0?'−':'+'} ${f(Math.abs(Z-T))} · C = ${f(b.Ca)} + ${f(b.c)}·(Y ${Z-T<0?'−':'+'} ${f(Math.abs(Z-T))}) = ${lin(a,b.c)}<br>Y = ${f(a)} + ${f(b.c)}·Y + ${f(b.Ia)} + ${f(G)} → ${f(b.s)}·Y = ${f(a+b.Ia+G)} → Y* = ${f(Y1)}<br>Ohne Staat: Y* = ${f(Y0)} → Veränderung ${f(Y1-Y0)}`]}}},
+
+{t:'Expansion und Kontraktion',sh:'Änderungen',need:2,
+ intro:`<p>Ändert sich eine autonome Größe, verschiebt sich das Gleichgewicht. Ein Plus bei I, G oder Z oder eine Steuersenkung führt zu einem <b>Expansionsprozess</b> (Y* steigt). Weniger I, G, Z oder höhere Steuern führen zu einem <b>Kontraktionsprozess</b> (Y* sinkt).</p>
+ <p>So rechnest du: Y* vorher ausrechnen → neue Werte einsetzen → Y* nachher ausrechnen → Differenz bilden.</p>
+ <p><b>Beispiel:</b> Westanien (Y* = 640) erhöht die Investitionen um 20 auf 80: Y* = (100 + 80) : 0,25 = 720 → ΔY = +80. Das Einkommen steigt um ein Vielfaches der Investitionserhöhung – das ist der Multiplikatoreffekt.</p>`,
+ gen(){const b=base();const G=R(30,80,10),Z=R(20,60,10),T=Z+R(10,60,10);
+  const ev=pick([['Ia',1,'Die Unternehmen erhöhen ihre Investitionen um'],['Ia',-1,'Wegen schlechter Erwartungen senken die Unternehmen ihre Investitionen um'],['G',1,'Die Regierung erhöht ihre Staatsausgaben (Transformationsausgaben) um'],['G',-1,'Die Regierung kürzt ihre Staatsausgaben (Transformationsausgaben) um'],['Z',1,'Die Regierung erhöht die Transferzahlungen um'],['T',1,'Die Regierung erhöht die Steuern um'],['T',-1,'Die Regierung senkt die Steuern um']]);
+  const d=R(10,40,10),v={Ia:b.Ia,G,Z,T};const Y=x=>(b.Ca+b.c*(x.Z-x.T)+x.Ia+x.G)/b.s;
+  const Y0=Y(v),v2=Object.assign({},v);v2[ev[0]]+=ev[1]*d;const Y1=Y(v2),up=Y1>Y0;
+  return{given:`C = ${f(b.Ca)} + ${f(b.c)}·Yv · I = ${f(b.Ia)} · G = ${f(G)} · Z = ${f(Z)} · T = ${f(T)} &nbsp;(Mrd. GE; Yv = Y + Z − T)<br><b>${ev[2]} ${f(d)} Mrd. GE.</b>`,
+  fields:[{a:Y0},{a:up?'Expansionsprozess':'Kontraktionsprozess',o:['Expansionsprozess','Kontraktionsprozess']},{a:Y1},{a:Y1-Y0}],
+  rows:[{l:'Gleichgewichtseinkommen vorher',q:['Y* alt =',0]},{l:'Welcher Prozess wird ausgelöst?',q:[1]},{l:'Gleichgewichtseinkommen nachher',q:['Y* neu =',2]},{l:'Veränderung',q:['ΔY =',3]}],
+  hints:[`Rechne zuerst Y* alt: C mit Yv ausmultiplizieren, dann Y = C + I + G nach Y umstellen. Danach dasselbe mit dem geänderten Wert.`,
+   `Achtung bei Steuern und Transfers: Sie wirken nur über den Konsum, also mit c malgenommen. Deshalb ist ihre Wirkung kleiner als bei G oder I.`,
+   `<b>Lösung:</b> Y* alt = ${f(Y0)} · Y* neu = ${f(Y1)} · ΔY = ${f(Y1-Y0)} → ${up?'Expansionsprozess':'Kontraktionsprozess'}.<br><span class="note">Für Profis: Multiplikator = 1 : (1 − c) = ${f(1/b.s)}. Bei I oder G: ΔY = ${f(1/b.s)} · ΔI bzw. ΔG. Bei T oder Z: ΔY = ${f(b.c/b.s)} · ΔZ bzw. −${f(b.c/b.s)} · ΔT.</span>`]}}},
+
+{t:'Abschlussaufgabe im Klausurformat',sh:'Abschluss',need:0,exam:true,
+ intro:`<p>Jetzt alles zusammen – so wie in der Klausur. Jeder Teil hat eine eigene Prüfung und eine eigene Lösung. Mit „Neue Abschlussaufgabe“ bekommst du beliebig viele weitere.</p>`}
+];
+
+function examGen(){let b,G,Z,T,a;do{b=base();G=R(30,100,10);Z=R(20,80,10);T=Z+R(10,80,10);a=b.Ca+b.c*(Z-T)}while(a<=0);
+ const YB=b.Ca/b.s,Y0=(b.Ca+b.Ia)/b.s,k=scaleFor(Y0),Y1=(a+b.Ia+G)/b.s,d=R(10,40,10),Y2=(a+b.Ia+G+d)/b.s;
+ const land=pick(['Südanien','Ostanien','Mittelanien','Insulanien']);
+ return{intro:`Die Republik ${land} steckt in einer Konjunkturschwäche. Der autonome Konsum beträgt ${f(b.Ca)} Mrd. GE, die marginale Konsumquote ${pct(b.c)}. Die autonomen Investitionen betragen ${f(b.Ia)} Mrd. GE.`,
+ parts:[
+  {h:'a) Bestimmen Sie die Konsum-, Spar- und Investitionsfunktion.',fields:[{a:b.Ca},{a:b.c},{a:-b.Ca},{a:b.s},{a:b.Ia}],rows:[{l:'',q:['C =',0,'+',1,'· Y']},{l:'',q:['S =',2,'+',3,'· Y']},{l:'',q:['I =',4]}],sol:`C = ${lin(b.Ca,b.c)} · S = ${lin(-b.Ca,b.s)} · I = ${f(b.Ia)}`},
+  {h:'b) Berechnen Sie das Basiseinkommen und das Gleichgewichtseinkommen.',fields:[{a:YB},{a:Y0}],rows:[{l:'',q:['Y_B =',0,'Y* =',1]}],sol:`Y_B = ${f(b.Ca)} : ${f(b.s)} = ${f(YB)} · Y* = ${f(b.Ca+b.Ia)} : ${f(b.s)} = ${f(Y0)}`},
+  {h:`c) Stellen Sie C, S, I und C + I im Koordinatensystem dar (1 cm ≙ ${f(k)} Mrd. GE). Kennzeichnen Sie Y_B und Y*.`,draw:{Ca:b.Ca,c:b.c,Ia:b.Ia,k},sol:'Vergleiche deine Zeichnung mit der Grafik.'},
+  {h:`d) Der Staat tritt hinzu: G = ${f(G)}, Z = ${f(Z)}, T = ${f(T)}. Berechnen Sie das Gleichgewichtseinkommen mit staatlicher Aktivität.`,fields:[{a:Y1}],rows:[{l:'',q:['Y* =',0]}],sol:`Yv = Y ${Z-T<0?'−':'+'} ${f(Math.abs(Z-T))} · C = ${lin(a,b.c)} · Y = ${f(a)} + ${f(b.c)}·Y + ${f(b.Ia)} + ${f(G)} → Y* = ${f(a+b.Ia+G)} : ${f(b.s)} = ${f(Y1)}`},
+  {h:`e) Die Regierung erhöht die Staatsausgaben um ${f(d)} Mrd. GE. Berechnen Sie das neue Gleichgewichtseinkommen und benennen Sie den Prozess.`,fields:[{a:Y2},{a:'Expansionsprozess',o:['Expansionsprozess','Kontraktionsprozess']}],rows:[{l:'',q:['Y* neu =',0]},{l:'',q:[1]}],sol:`Y* neu = (${f(a)} + ${f(b.Ia)} + ${f(G+d)}) : ${f(b.s)} = ${f(Y2)} (+${f(Y2-Y1)}) → Expansionsprozess`}]}}
+
+// ---------- Rendering ----------
+const app=document.getElementById('app'),path=document.getElementById('path');
+let cur=Math.min(S.unl,ST.length-1),T=null,firstTry=true,helped=false,hintN=0,solved=false;
+
+function drawPath(){const nd=Object.keys(S.done).filter(k=>S.done[k]).length;document.getElementById('xpT').textContent=`${nd} von ${ST.length-1} Levels geschafft · Level 8 ist die Abschlussaufgabe`;document.getElementById('xpB').style.width=(nd/(ST.length-1)*100)+'%';path.innerHTML=ST.map((s,i)=>{const lock=i>S.unl,ok=S.done[i];
+ return `<button class="st ${i===cur?'cur':''} ${ok?'ok':''} ${lock?'lock':''}" data-i="${i}" ${lock?'disabled aria-disabled="true"':''}><b>${ok?'✓ ':''}Level ${i+1}</b><span>${s.sh}</span></button>`}).join('');
+ path.querySelectorAll('.st').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;newTask(true)});
+ const c=path.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'});}
+
+function field(F,i,pre){if(F.mc)return `<div class="mc" data-f="${pre}${i}">${F.mc.map((o,j)=>`<label><input type="radio" name="${pre}mc${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>`;
+ if(F.o)return `<select data-f="${pre}${i}" aria-label="Auswahl"><option value="">– bitte wählen –</option>${F.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ return `<input data-f="${pre}${i}" inputmode="decimal" autocomplete="off" aria-label="Eingabe">`;}
+function rowsHTML(rows,fields,pre=''){return rows.map(r=>`<div class="row">${r.l?`<span class="lab">${r.l}</span>`:''}<div class="seq">${r.q.map(x=>typeof x==='number'?field(fields[x],x,pre):`<span>${x}</span>`).join('')}</div></div>`).join('')}
+function checkFields(root,fields,pre=''){let all=true;fields.forEach((F,i)=>{const el=root.querySelector(`[data-f="${pre}${i}"]`);let ok;
+ if(F.mc){const r=el.querySelector('input:checked');ok=r&&F.mc[+r.value]===F.a}
+ else if(F.o)ok=el.value===(typeof F.a==='number'?F.o[F.a]:F.a);
+ else{const v=parse(el.value);ok=!isNaN(v)&&Math.abs(v-F.a)<=0.011}
+ el.classList.toggle('good',!!ok);el.classList.toggle('wrong',!ok);if(!ok)all=false});return all}
+
+function meter(s){const n=s.need,k=S.streak[cur]||0;return `<div class="meter"><span>Sicherheit:</span><span class="dots">${Array.from({length:n},(_,i)=>`<span class="dot ${i<k?'on':''}"></span>`).join('')}</span><span>${S.done[cur]?'Level geschafft ✓':(s.draw?'Grafik zeichnen und die Checkliste vollständig abhaken':`${n} Aufgaben in Folge richtig beim ersten Versuch und ohne Tipp`)}</span></div>`}
+
+function newTask(fresh){const s=ST[cur];firstTry=true;helped=false;hintN=0;solved=false;drawPath();
+ if(s.exam)return renderExam(fresh);
+ T=s.gen();
+ app.innerHTML=`<section class="card"><h2><small>Level ${cur+1} von ${ST.length}</small><br>${s.t}</h2>${s.need?meter(s):''}
+ <details class="ex" ${fresh&&!S.done[cur]?'open':''}><summary>Erklärung und Beispiel</summary>${s.intro}</details>
+ <div class="task"><div class="given">${T.given}</div>${s.draw?drawBody():rowsHTML(T.rows,T.fields)}</div>
+ ${s.draw?'':`<div class="acts"><button class="pri" id="chk">Prüfen</button><button id="hint">Tipp</button><button id="more">Noch eine Aufgabe</button></div>`}
+ <div class="msg" id="msg" role="status"></div><div class="hints" id="hints"></div></section>`;
+ if(s.draw)return bindDraw();
+ document.getElementById('chk').onclick=check;document.getElementById('hint').onclick=hint;document.getElementById('more').onclick=()=>newTask(false);
+ app.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));}
+
+function msg(cls,html){const m=document.getElementById('msg');m.className='msg show '+cls;m.innerHTML=html}
+function hint(){const h=T.hints;if(hintN>=h.length)return;helped=true;document.getElementById('hints').insertAdjacentHTML('beforeend',`<div class="h">${h[hintN]}</div>`);hintN++;
+ if(hintN>=h.length)document.getElementById('hint').disabled=true;else document.getElementById('hint').textContent=hintN===h.length-1?'Lösungsweg zeigen':'Noch ein Tipp';}
+
+function check(){if(solved)return;const s=ST[cur],ok=checkFields(app,T.fields);
+ if(!ok){if(firstTry&&!helped&&(S.streak[cur]||0)>0)msg('no','Noch nicht ganz. Die rot markierten Felder stimmen nicht. Deine Serie beginnt wieder bei 0 – korrigiere und versuche es noch einmal, oder hol dir einen Tipp.');
+  else msg('no','Noch nicht ganz. Die rot markierten Felder stimmen nicht. Korrigiere sie oder hol dir einen Tipp.');
+  if(firstTry){S.streak[cur]=0;save()}firstTry=false;refreshMeter();return}
+ solved=true;
+ if(firstTry&&!helped){S.streak[cur]=(S.streak[cur]||0)+1}
+ const k=S.streak[cur]||0,mast=!S.done[cur]&&k>=s.need;
+ if(mast){S.done[cur]=true;S.unl=Math.max(S.unl,cur+1)}save();
+ const note=!firstTry||helped?' Weil du einen Tipp genutzt oder korrigiert hast, zählt diese Aufgabe nicht für die Sicherheit – mach einfach noch eine.':'';
+ if(mast)msg('ok big',`<b>Level geschafft – du kannst das sicher! 🎉</b> Level ${cur+2} ist jetzt freigeschaltet.<div class="acts"><button class="acc" id="next">Weiter zu Level ${cur+2}</button><button id="more2">Trotzdem noch eine Aufgabe</button></div>`);
+ else msg('ok',`<b>Richtig!</b>${note}${S.done[cur]?'':` Noch ${Math.max(0,s.need-k)} richtig in Folge bis zum nächsten Level.`}<div class="acts"><button class="pri" id="more2">Nächste Aufgabe</button>${S.done[cur]&&cur<ST.length-1?`<button id="next">Zu Level ${cur+2}</button>`:''}</div>`);
+ const n=document.getElementById('next');if(n)n.onclick=()=>{cur++;newTask(true);scrollTo(0,0)};
+ document.getElementById('more2').onclick=()=>newTask(false);drawPath();refreshMeter();}
+function refreshMeter(){const m=app.querySelector('.meter');if(m)m.outerHTML=meter(ST[cur])}
+
+function drawBody(){return `<p><b>Zeichne die Grafik jetzt von Hand.</b> Wenn du fertig bist, blende die Lösung ein.</p>
+ <div class="acts"><button id="dhelp">Zeichenhilfe</button><button class="pri" id="show">Ich bin fertig – Lösung zeigen</button><button id="more">Andere Zahlen</button></div>
+ <div id="dh"></div><div id="sol"></div>`}
+function bindDraw(){document.getElementById('more').onclick=()=>newTask(false);
+ document.getElementById('dhelp').onclick=e=>{document.getElementById('dh').innerHTML=`<div class="hints"><div class="h">${T.help}</div></div>`;e.target.disabled=true};
+ document.getElementById('show').onclick=e=>{e.target.disabled=true;
+  document.getElementById('sol').innerHTML=`<div class="fig">${graph({Ca:T.b.Ca,c:T.b.c,Ia:T.b.Ia,k:T.k})}</div>
+  <p class="note">Das Raster entspricht 1 cm in deiner Zeichnung.</p><h3>Checkliste – stimmt das bei dir?</h3>
+  <div class="chk">${T.checks.map((c,i)=>`<label><input type="checkbox" data-c="${i}"><span>${c}</span></label>`).join('')}</div>
+  <div class="acts"><button class="acc" id="sure" disabled>Alles stimmt – ich kann das sicher</button><button id="again">Fehler gefunden – neue Zahlen</button></div>`;
+  const boxes=[...app.querySelectorAll('[data-c]')],sure=document.getElementById('sure');
+  boxes.forEach(b=>b.onchange=()=>{sure.disabled=!boxes.every(x=>x.checked)});
+  document.getElementById('again').onclick=()=>newTask(false);
+  sure.onclick=()=>{const first=!S.done[cur];S.done[cur]=true;S.streak[cur]=1;S.unl=Math.max(S.unl,cur+1);save();drawPath();refreshMeter();
+   msg('ok',`<b>Sehr gut!</b> ${first?`Level ${cur+2} ist freigeschaltet.`:''}<div class="acts"><button class="acc" id="next">Weiter zu Level ${cur+2}</button><button id="more2">Noch eine Grafik üben</button></div>`);
+   document.getElementById('next').onclick=()=>{cur++;newTask(true);scrollTo(0,0)};document.getElementById('more2').onclick=()=>newTask(false)}}}
+
+function renderExam(fresh){const E=examGen(),s=ST[cur];
+ app.innerHTML=`<section class="card"><h2><small>Level ${cur+1} von ${ST.length}</small><br>${s.t}</h2>
+ <details class="ex" ${fresh?'open':''}><summary>So geht's</summary>${s.intro}</details>
+ <div class="task"><div class="given">${E.intro}</div>${E.parts.map((p,i)=>`<div class="part" data-p="${i}"><p><b>${p.h}</b></p>
+ ${p.draw?'':rowsHTML(p.rows,p.fields,'p'+i+'_')}<div class="acts">${p.draw?'':`<button class="pri" data-chk="${i}">Prüfen</button>`}<button data-sol="${i}">${p.draw?'Lösungsgrafik zeigen':'Lösung zeigen'}</button></div><div class="msg" data-m="${i}"></div></div>`).join('')}</div>
+ <div class="acts"><button class="acc" id="newEx">Neue Abschlussaufgabe</button></div></section>`;
+ app.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.chk,p=E.parts[i],m=app.querySelector(`[data-m="${i}"]`);const ok=checkFields(app.querySelector(`[data-p="${i}"]`),p.fields,'p'+i+'_');
+  m.className='msg show '+(ok?'ok':'no');m.innerHTML=ok?'<b>Richtig!</b>':'Noch nicht ganz – prüfe die rot markierten Felder.'});
+ app.querySelectorAll('[data-sol]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sol,p=E.parts[i],m=app.querySelector(`[data-m="${i}"]`);
+  m.className='msg show info';m.innerHTML=(p.draw?`<div class="fig">${graph(p.draw)}</div>`:'')+'<b>Lösung:</b> '+p.sol});
+ document.getElementById('newEx').onclick=()=>{newTask(false);scrollTo(0,0)};}
+
+// Kopfbereich
+const dlg=document.getElementById('math');
+document.getElementById('mathBtn').onclick=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+document.getElementById('mathClose').onclick=()=>dlg.close();
+const rb=document.getElementById('resetBox');
+document.getElementById('resetBtn').onclick=()=>{rb.hidden=false};
+document.getElementById('resetNo').onclick=()=>{rb.hidden=true};
+document.getElementById('resetYes').onclick=()=>{S={unl:0,streak:{},done:{}};save();rb.hidden=true;cur=0;newTask(true)};
+newTask(true);
+}
+</script>
+</body>
+</html>
