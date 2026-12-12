@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>KI-Kompakt Lernfeld V</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: schmale Lernspalte mit Schrittleiste oben; Farben aus den Kursunterlagen (Marineblau, Orange) */
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --ink:#16203D; --muted:#5A6482; --line:#D8DCE8;
+  --navy:#13246B; --orange:#C8711A; --orange-soft:#FBEBD9; --navy-soft:#E6EAF6;
+  --ok:#1E7A46; --ok-soft:#E3F3EA; --bad:#B23A3A; --bad-soft:#F8E4E4;
+  --display:"Bitter", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1426; --surface:#171E36; --ink:#E7EAF4; --muted:#A3ABC6; --line:#2C3557;
+  --navy:#9FB0F0; --orange:#F0A35A; --orange-soft:#3A2A18; --navy-soft:#1F2950;
+  --ok:#6FD39A; --ok-soft:#163626; --bad:#F08A8A; --bad-soft:#3B1C1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1426; --surface:#171E36; --ink:#E7EAF4; --muted:#A3ABC6; --line:#2C3557;
+  --navy:#9FB0F0; --orange:#F0A35A; --orange-soft:#3A2A18; --navy-soft:#1F2950;
+  --ok:#6FD39A; --ok-soft:#163626; --bad:#F08A8A; --bad-soft:#3B1C1C; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);color:var(--navy);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:clamp(1.7rem,4vw,2.3rem)}
+h2{font-size:1.45rem;margin-bottom:6px}
+h3{font-size:1.1rem;margin-top:22px;margin-bottom:4px}
+p{margin:0 0 12px} .muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--orange);font-weight:700}
+header.top{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 22px}
+nav.steps button{font:600 .9rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer}
+nav.steps button[aria-current="step"]{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+nav.steps button.done::after{content:" ✓";color:var(--ok)}
+nav.steps button[aria-current="step"].done::after{color:inherit}
+nav.steps button:disabled{opacity:.45;cursor:not-allowed}
+section.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,4vw,32px)}
+.time{display:inline-block;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.note{background:var(--navy-soft);border-left:4px solid var(--navy);border-radius:6px;padding:12px 14px;margin:14px 0}
+.warnbox{background:var(--orange-soft);border-left:4px solid var(--orange);border-radius:6px;padding:12px 14px;margin:14px 0}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:500 1.05rem var(--mono);padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{font:400 1rem var(--body);min-height:90px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:700 1rem var(--body);background:var(--navy);color:var(--surface);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-weight:600;margin-top:8px}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+ul.keys{padding-left:20px;margin:6px 0 12px} ul.keys li{margin:4px 0}
+/* Wortvorhersage-Demo */
+.demo{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:var(--bg)}
+.sentence{font:500 1.15rem var(--mono);margin-bottom:12px;word-wrap:break-word}
+.sentence .new{color:var(--orange)}
+.cands{display:grid;gap:6px}
+.cand{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr 3rem;gap:10px;align-items:center;font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.cand:hover{border-color:var(--navy)}
+.cand .w{font-family:var(--mono);font-size:.95rem;overflow-wrap:anywhere}
+.bar{height:10px;background:var(--navy-soft);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy)}
+.cand .p{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);font-size:.9rem}
+/* Fragen */
+.q{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.q:first-of-type{border-top:0}
+.q p.stem{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:10px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.chosen{border-color:var(--navy);background:var(--navy-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.case{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.code{font:500 1.6rem var(--mono);letter-spacing:.08em;color:var(--navy);background:var(--navy-soft);border-radius:8px;padding:8px 14px;display:inline-block}
+pre.mail{white-space:pre-wrap;font:400 .95rem var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.score{font-size:1.15rem;font-weight:700}
+footer{margin-top:22px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Lernfeld V · Fachschule für Wirtschaft · freiwilliges Zusatzmodul</span>
+  <h1>KI-Kompakt: Wie KI arbeitet und was Datenschutz verlangt</h1>
+  <p class="muted">Etwa 30 Minuten. Drei Bausteine, am Ende ein kurzes Quiz. Wer besteht, erhält einen Abschlusscode für das KI-Zertifikat.</p>
+</header>
+
+<nav class="steps" aria-label="Bausteine">
+  <button data-go="start" aria-current="step">Start</button>
+  <button data-go="b1" disabled>1 · Wie KI arbeitet</button>
+  <button data-go="b2" disabled>2 · Datenschutz</button>
+  <button data-go="b3" disabled>3 · Abschluss</button>
+</nav>
+
+<!-- START -->
+<section class="panel" id="start">
+  <h2>Willkommen</h2>
+  <p>Sie haben im Kurs KI als Werkzeug genutzt. Dieses Modul klärt zwei Fragen, die dabei offen geblieben sind: <strong>Was passiert eigentlich, wenn eine KI antwortet?</strong> Und: <strong>Welche Daten dürfen Sie ihr im Betrieb geben?</strong></p>
+  <div class="note"><strong>Datenschutz in diesem Modul:</strong> Diese Seite speichert nichts – keine Namen, keine Antworten, keine Ergebnisse. Sie melden sich nur mit Ihrem persönlichen Zugangscode an, den Sie von Frau Hofmann erhalten haben. Bitte geben Sie in den Textfeldern keine persönlichen Angaben ein.</div>
+  <label for="codeIn">Ihr Zugangscode</label>
+  <div class="row">
+    <input type="text" id="codeIn" placeholder="z. B. ABCD-EFG" autocomplete="off" spellcheck="false" maxlength="9" style="max-width:14rem">
+    <button class="btn" id="codeBtn">Modul starten</button>
+  </div>
+  <p class="msg" id="codeMsg" aria-live="polite"></p>
+</section>
+
+<!-- BAUSTEIN 1 -->
+<section class="panel" id="b1" hidden>
+  <span class="eyebrow">Baustein 1</span>
+  <h2>Wie ein Sprachmodell antwortet</h2>
+  <span class="time">ca. 10 Minuten</span>
+
+  <h3>Es rechnet, es sucht nicht</h3>
+  <p>ChatGPT, Gemini oder Claude sind <strong>Sprachmodelle</strong>. Sie wurden mit riesigen Textmengen trainiert und haben dabei gelernt, welche Wörter in welchem Zusammenhang aufeinander folgen. Beim Antworten berechnen sie Schritt für Schritt, welches Wort (genauer: welcher Wortteil) als Nächstes am wahrscheinlichsten passt – und wählen eines davon aus.</p>
+
+  <div class="demo" aria-label="Wortvorhersage zum Ausprobieren">
+    <span class="tag">Ausprobieren</span>
+    <div class="sentence" id="sent"></div>
+    <div class="cands" id="cands"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" id="rollBtn">Zufällig nach Wahrscheinlichkeit wählen</button>
+      <button class="btn ghost" id="resetBtn">Neu beginnen</button>
+    </div>
+    <p class="muted" style="margin-top:10px;font-size:.92rem" id="demoNote">Klicken Sie auf ein Wort oder lassen Sie den Zufall entscheiden – so wie das Modell. Die Zahlen sind vereinfacht dargestellt.</p>
+  </div>
+
+  <h3>Was daraus folgt</h3>
+  <ul class="keys">
+    <li><strong>Flüssig heißt nicht richtig.</strong> Auch „Bundesstaat“ hat oben eine Chance – sachlich falsch, sprachlich aber passend. Erfindet eine KI so Fakten, Quellen oder Zahlen, spricht man von <strong>Halluzination</strong>.</li>
+    <li><strong>Wissen mit Ablaufdatum.</strong> Das Modell kennt nur, was bis zu seinem <strong>Trainingsstichtag</strong> in den Daten stand. Mit Websuche liest es zusätzlich Suchergebnisse – oft nur Ausschnitte, manchmal veraltete oder falsch datierte Seiten.</li>
+    <li><strong>Jede Antwort ist eine Momentaufnahme.</strong> Durch den Zufallsanteil, Ihre Formulierung und den bisherigen Gesprächsverlauf (bei manchen Diensten auch gespeicherte Erinnerungen) fällt dieselbe Frage unterschiedlich aus.</li>
+    <li><strong>Schlagseite ist möglich.</strong> Was in den Trainingsdaten und Quellen häufig vorkommt, prägt die Antwort. Fragen Sie gezielt nach Gegenpositionen.</li>
+  </ul>
+  <div class="warnbox">Aus Ihren Kursabgaben: Eine KI übernahm eine falsch datierte Nachrichtenseite als aktuelle Quelle. Eine andere räumte erst auf Nachfrage ein, die Handlungsoptionen pro-europäisch gerahmt zu haben. Beides ist kein Fehler im Programm, sondern folgt aus der Arbeitsweise oben.</div>
+  <p class="muted" style="font-size:.95rem">Zum Vertiefen (freiwillig): das Lernwerkzeug <strong>SoekiaGPT</strong> – ein Mini-Sprachmodell, bei dem Sie die Textentstehung im Detail verfolgen können (Suchbegriff „SoekiaGPT“).</p>
+
+  <h3>Kontrollfragen</h3>
+  <div id="quiz1"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="to2" disabled>Weiter zu Baustein 2</button><span class="muted" id="to2hint">Beantworten Sie zuerst alle drei Fragen.</span></div>
+</section>
+
+<!-- BAUSTEIN 2 -->
+<section class="panel" id="b2" hidden>
+  <span class="eyebrow">Baustein 2</span>
+  <h2>Datenschutz beim KI-Einsatz im Betrieb</h2>
+  <span class="time">ca. 10 Minuten</span>
+
+  <h3>Die Regeln auf einen Blick</h3>
+  <ul class="keys">
+    <li><strong>Personenbezogene Daten</strong> sind alle Angaben, die sich einer erkennbaren Person zuordnen lassen: Name, E-Mail-Adresse, Kundennummer, Foto – auch eine Kombination von Merkmalen („die einzige Azubine in der Buchhaltung“). Sie fallen unter die DSGVO.</li>
+    <li><strong>Besonders geschützt</strong> (Art. 9 DSGVO) sind u. a. Gesundheitsdaten, religiöse und politische Überzeugungen, Gewerkschaftszugehörigkeit, ethnische Herkunft und sexuelle Orientierung. Sie gehören nie in ein öffentliches KI-Tool.</li>
+    <li><strong>Anonymisieren vor dem Prompten:</strong> Ersetzen Sie Namen und Nummern durch Platzhalter („Kundin A“, „Bestellung X“). Oft reicht der Sachverhalt ohne Person völlig aus.</li>
+    <li><strong>Geschäftsgeheimnisse</strong> wie Kalkulationen, Konditionen oder interne Strategien sind zwar keine personenbezogenen Daten, gehören aber genauso wenig in ein privates KI-Konto.</li>
+    <li><strong>Nur freigegebene Tools für dienstliche Daten.</strong> Unternehmensversionen regeln die Datenverarbeitung vertraglich (Auftragsverarbeitungsvertrag) und nutzen Eingaben in der Regel nicht zum Training. Im privaten Konto lässt sich die Trainingsnutzung oft in den Einstellungen abschalten – das ersetzt aber keine betriebliche Freigabe.</li>
+    <li><strong>Die Verantwortung bleibt beim Menschen.</strong> Seit Februar 2025 verpflichtet die EU-KI-Verordnung (Art. 4) Unternehmen, für ausreichende KI-Kompetenz ihrer Beschäftigten zu sorgen.</li>
+  </ul>
+  <div class="note"><strong>Faustregel:</strong> Geben Sie einem öffentlichen KI-Tool nichts, was Sie nicht auch auf eine Postkarte schreiben würden.</div>
+
+  <h3>Fünf Fälle: Darf ich das so prompten?</h3>
+  <div id="cases"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="to3" disabled>Weiter zum Abschluss</button><span class="muted" id="to3hint">Entscheiden Sie zuerst alle fünf Fälle.</span></div>
+</section>
+
+<!-- BAUSTEIN 3 -->
+<section class="panel" id="b3" hidden>
+  <span class="eyebrow">Baustein 3</span>
+  <h2>Abschlussquiz</h2>
+  <span class="time">ca. 10 Minuten</span>
+  <p>Acht Fragen. Bestanden haben Sie ab <strong>7 richtigen Antworten</strong>. Sie können das Quiz beliebig oft wiederholen.</p>
+  <div id="quiz3"></div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="evalBtn" disabled>Auswerten</button><span class="muted" id="evalHint">Beantworten Sie alle acht Fragen.</span></div>
+  <div id="result" aria-live="polite" style="margin-top:16px"></div>
+
+  <div id="finish" hidden>
+    <h3>Eine Regel für Ihren Betrieb</h3>
+    <label for="rule" style="font-weight:400">Welche Regel zum KI-Einsatz werden Sie künftig im Betrieb beachten – und warum? (zwei bis drei Sätze, bitte ohne Namen)</label>
+    <textarea id="rule"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" id="codeShow" disabled>Abschlusscode anzeigen</button><span class="muted" id="ruleHint">Bitte schreiben Sie mindestens einen Satz.</span></div>
+    <div id="final" hidden style="margin-top:16px">
+      <p>Ihr Abschlusscode:</p>
+      <span class="code" id="finCode"></span>
+      <p style="margin-top:14px">Schicken Sie den folgenden Text <strong>über Teams oder per Mail an Frau Hofmann</strong>. Die Seite selbst verschickt und speichert nichts.</p>
+      <pre class="mail" id="mailText"></pre>
+      <div class="row"><button class="btn ghost" id="copyBtn">Text kopieren</button><span class="msg" id="copyMsg" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Erstellt für den Kurs Lernfeld V – Politik, Wirtschaft, Recht und Umwelt · Kaufmännische Schulen Dillenburg. Rechtliche Hinweise vereinfacht; im Betrieb gelten die Vorgaben Ihres Arbeitgebers.</footer>
+</div>
+
+<script>
+(function(){
+const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code=null;
+const $=id=>document.getElementById(id);
+
+/* ---------- Navigation ---------- */
+const panels=["start","b1","b2","b3"];
+const navBtns=[...document.querySelectorAll("nav.steps button")];
+function show(id){
+  panels.forEach(p=>{$(p).hidden=(p!==id)});
+  navBtns.forEach(b=>{if(b.dataset.go===id)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+function unlock(id){const b=navBtns.find(x=>x.dataset.go===id);b.disabled=false}
+function markDone(id){navBtns.find(x=>x.dataset.go===id).classList.add("done")}
+navBtns.forEach(b=>b.addEventListener("click",()=>{if(!b.disabled)show(b.dataset.go)}));
+
+/* ---------- Zugangscode ---------- */
+function norm(s){return s.toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function valid(raw){
+  const s=norm(raw); if(s.length!==7) return false;
+  for(const c of s) if(A.indexOf(c)<0) return false;
+  let sum=0; for(let i=0;i<6;i++) sum+=(i+1)*A.indexOf(s[i]);
+  return A[sum%32]===s[6];
+}
+function fmt(s){s=norm(s);return s.slice(0,4)+"-"+s.slice(4)}
+function tryStart(){
+  const v=$("codeIn").value;
+  if(valid(v)){
+    code=fmt(v); $("codeMsg").className="msg ok"; $("codeMsg").textContent="Code erkannt. Viel Erfolg!";
+    markDone("start"); unlock("b1"); setTimeout(()=>show("b1"),400);
+  } else {
+    $("codeMsg").className="msg bad";
+    $("codeMsg").textContent="Dieser Code ist ungültig. Prüfen Sie die Schreibweise (sieben Zeichen, z. B. ABCD-EFG; die Ziffern 0 und 1 kommen nicht vor).";
+  }
+}
+$("codeBtn").addEventListener("click",tryStart);
+$("codeIn").addEventListener("keydown",e=>{if(e.key==="Enter")tryStart()});
+
+/* ---------- Wortvorhersage-Demo ---------- */
+const tree={
+  "":[["Staatenverbund",38],["Wirtschaftsraum",22],["Zusammenschluss",18],["Friedensprojekt",14],["Bundesstaat",8]],
+  "Staatenverbund":[["aus",46],["mit",31],["von",15],["ohne",8]],
+  "Wirtschaftsraum":[["mit",44],["aus",30],["von",18],["ohne",8]],
+  "Zusammenschluss":[["von",52],["aus",28],["mit",14],["ohne",6]],
+  "Friedensprojekt":[["mit",41],["von",29],["aus",22],["ohne",8]],
+  "Bundesstaat":[["mit",40],["aus",35],["von",17],["ohne",8]],
+  "_3":[["27",57],["28",21],["vielen",17],["12",5]],
+  "_4":[["Mitgliedstaaten.",71],["Ländern.",22],["Staaten.",7]]
+};
+let words=[];
+function candsFor(){
+  if(words.length===0) return tree[""];
+  if(words.length===1) return tree[words[0]];
+  if(words.length===2) return tree["_3"];
+  if(words.length===3) return tree["_4"];
+  return null;
+}
+function renderDemo(){
+  const base="Die Europäische Union ist ein";
+  $("sent").innerHTML=base+" "+words.map((w,i)=>i===words.length-1?'<span class="new">'+w+'</span>':w).join(" ")+(words.length<4?" …":"");
+  const c=candsFor(); const box=$("cands"); box.innerHTML="";
+  if(!c){
+    $("rollBtn").disabled=true;
+    const note=words[0]==="Bundesstaat"
+      ? "Der Satz klingt flüssig – ist aber falsch: Die EU ist kein Bundesstaat. Genau so entstehen Halluzinationen."
+      : (words[2]==="12" ? "„12 Mitgliedstaaten“ war einmal richtig (1993) – heute sind es 27. Häufige ältere Texte können veraltete Fakten liefern."
+        : "Fertig. Das Modell hat den Satz Wort für Wort aus Wahrscheinlichkeiten gebaut – ohne nachzuschlagen.");
+    $("demoNote").textContent=note; return;
+  }
+  $("rollBtn").disabled=false;
+  $("demoNote").textContent="Klicken Sie auf ein Wort oder lassen Sie den Zufall entscheiden – so wie das Modell. Die Zahlen sind vereinfacht dargestellt.";
+  c.forEach(([w,p])=>{
+    const b=document.createElement("button"); b.className="cand"; b.type="button";
+    b.innerHTML='<span class="w">'+w+'</span><span class="bar"><i style="width:'+p+'%"></i></span><span class="p">'+p+' %</span>';
+    b.addEventListener("click",()=>{words.push(w);renderDemo()});
+    box.appendChild(b);
+  });
+}
+$("rollBtn").addEventListener("click",()=>{
+  const c=candsFor(); if(!c) return;
+  let r=Math.random()*100, acc=0;
+  for(const [w,p] of c){acc+=p; if(r<=acc){words.push(w);break}}
+  if(words.length===0||acc<r) words.push(c[0][0]);
+  renderDemo();
+});
+$("resetBtn").addEventListener("click",()=>{words=[];renderDemo()});
+renderDemo();
+
+/* ---------- Fragen-Baukasten ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildQuiz(container,qs,opts){
+  container.innerHTML=""; const state=qs.map(()=>null);
+  qs.forEach((q,qi)=>{
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML='<p class="stem">'+(qi+1)+'. '+q.q+'</p>';
+    const o=document.createElement("div"); o.className="opts";
+    shuffle(q.a.map((t,i)=>({t,i}))).forEach(({t,i})=>{
+      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=t;
+      b.addEventListener("click",()=>{
+        if(opts.instant){
+          if(state[qi]!==null) return;
+          state[qi]=i;
+          [...o.children].forEach(x=>x.disabled=true);
+          b.classList.add(i===q.c?"right":"wrong");
+          if(i!==q.c) [...o.children].find(x=>x.textContent===q.a[q.c]).classList.add("right");
+          const fb=document.createElement("div"); fb.className="fb";
+          fb.innerHTML=(i===q.c?"<strong>Richtig.</strong> ":"<strong>Nicht ganz.</strong> ")+q.e; d.appendChild(fb);
+        } else {
+          state[qi]=i; [...o.children].forEach(x=>x.classList.remove("chosen")); b.classList.add("chosen");
+        }
+        opts.onChange(state);
+      });
+      o.appendChild(b);
+    });
+    d.appendChild(o); container.appendChild(d);
+  });
+  return state;
+}
+
+/* ---------- Baustein 1: Kontrollfragen ---------- */
+const q1=[
+ {q:"Was macht ein Sprachmodell im Kern, wenn es antwortet?",
+  a:["Es berechnet Wort für Wort eine wahrscheinliche Fortsetzung.","Es schlägt die Antwort in einer geprüften Datenbank nach.","Es versteht die Frage wie ein Mensch und prüft dann die Fakten."],c:0,
+  e:"Ein Sprachmodell erzeugt Text aus Wahrscheinlichkeiten. Eine Faktenprüfung ist darin nicht eingebaut."},
+ {q:"Eine KI nennt eine Studie mit Autorin, Jahr und Titel – die Studie existiert aber nicht. Wie nennt man das?",
+  a:["Halluzination","Datenleck","Trainingsstichtag"],c:0,
+  e:"Erfundene, aber plausibel klingende Angaben heißen Halluzinationen. Quellen deshalb immer selbst öffnen."},
+ {q:"Warum liefert dieselbe Frage manchmal unterschiedliche Antworten?",
+  a:["Wegen des Zufallsanteils bei der Wortwahl, der Formulierung und des Gesprächsverlaufs.","Weil die KI nach jeder Antwort sofort aus Ihrem Gespräch dazulernt und ihr Modell ändert.","Weil die Server überlastet sind."],c:0,
+  e:"Das Modell selbst ändert sich während des Gesprächs nicht; die Antwort hängt aber von Zufall, Prompt und Verlauf ab."}
+];
+buildQuiz($("quiz1"),q1,{instant:true,onChange:s=>{
+  if(s.every(x=>x!==null)){$("to2").disabled=false;$("to2hint").textContent="";}
+}});
+$("to2").addEventListener("click",()=>{markDone("b1");unlock("b2");show("b2")});
+
+/* ---------- Baustein 2: Fälle ---------- */
+const choices=["Unbedenklich","Nur nach Anonymisierung","Nicht ins öffentliche KI-Tool"];
+const cases=[
+ {t:"Sie lassen sich im privaten ChatGPT-Konto eine Antwort auf die Beschwerde einer Kundin formulieren und kopieren dafür ihre komplette Mail mit Name, Anschrift und Bestellnummer hinein.",c:1,
+  e:"Für eine gute Antwort braucht die KI nur den Sachverhalt. Ersetzen Sie Name, Anschrift und Bestellnummer durch Platzhalter. Noch besser: ein betrieblich freigegebenes Tool."},
+ {t:"Sie bitten die KI, einen öffentlich zugänglichen Fachartikel zur EU-Lieferkettenrichtlinie zusammenzufassen.",c:0,
+  e:"Öffentliche Fachinformationen ohne Personenbezug sind unproblematisch. Prüfen Sie die Zusammenfassung trotzdem am Original."},
+ {t:"Ein Mitarbeiter hat Ihnen seine Diagnose mitgeteilt. Sie möchten sich von der KI einen Gesprächsleitfaden für die Wiedereingliederung schreiben lassen und nennen dabei Name und Erkrankung.",c:2,
+  e:"Gesundheitsdaten sind nach Art. 9 DSGVO besonders geschützt. Sie gehören nicht in ein öffentliches Tool – auch nicht ohne Namen, wenn die Person im Betrieb erkennbar bleibt."},
+ {t:"Sie laden eine Excel-Tabelle mit den Umsätzen Ihrer zehn größten Kunden und Ihren internen Kalkulationen in ein kostenloses KI-Tool, um Trends auswerten zu lassen.",c:2,
+  e:"Kalkulationen und Kundenumsätze sind Geschäftsgeheimnisse – bei Einzelunternehmern zugleich personenbezogene Daten. So etwas nur mit einem betrieblich freigegebenen Tool."},
+ {t:"Sie lassen die KI eine Stellenanzeige für eine Ausbildung zur Industriekauffrau bzw. zum Industriekaufmann entwerfen.",c:0,
+  e:"Keine personenbezogenen Daten, keine Geheimnisse. Achten Sie beim Ergebnis auf eine diskriminierungsfreie Formulierung (AGG)."}
+];
+(function(){
+  const box=$("cases"); const st=cases.map(()=>null);
+  cases.forEach((k,ki)=>{
+    const d=document.createElement("div"); d.className="case";
+    d.innerHTML='<span class="tag">Fall '+(ki+1)+'</span><p>'+k.t+'</p>';
+    const o=document.createElement("div"); o.className="opts";
+    choices.forEach((t,i)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=t;
+      b.addEventListener("click",()=>{
+        if(st[ki]!==null) return; st[ki]=i;
+        [...o.children].forEach(x=>x.disabled=true);
+        b.classList.add(i===k.c?"right":"wrong"); if(i!==k.c) o.children[k.c].classList.add("right");
+        const fb=document.createElement("div"); fb.className="fb";
+        fb.innerHTML=(i===k.c?"<strong>Richtig.</strong> ":"<strong>Besser: „"+choices[k.c]+"“.</strong> ")+k.e; d.appendChild(fb);
+        if(st.every(x=>x!==null)){$("to3").disabled=false;$("to3hint").textContent=""}
+      });
+      o.appendChild(b);
+    });
+    d.appendChild(o); box.appendChild(d);
+  });
+})();
+$("to3").addEventListener("click",()=>{markDone("b2");unlock("b3");show("b3")});
+
+/* ---------- Baustein 3: Abschlussquiz ---------- */
+const q3=[
+ {q:"Was bedeutet „Trainingsstichtag“ bei einem Sprachmodell?",a:["Bis zu diesem Zeitpunkt reichen die Daten, aus denen das Modell gelernt hat.","An diesem Tag wurde das Modell zuletzt auf Fehler geprüft.","Ab diesem Tag darf das Modell im Betrieb eingesetzt werden."],c:0},
+ {q:"Die KI nennt Ihnen eine Quelle mit Link. Was ist der richtige nächste Schritt?",a:["Den Link öffnen und prüfen, ob die Aussage dort tatsächlich steht.","Die Quelle übernehmen – ein Link belegt die Aussage.","Die KI fragen, ob die Quelle stimmt, und ihrer Antwort folgen."],c:0},
+ {q:"Welche Angabe ist ein personenbezogenes Datum?",a:["Die Kundennummer einer Privatkundin","Der Branchenumsatz des Einzelhandels in Deutschland","Der Wortlaut einer EU-Verordnung"],c:0},
+ {q:"Welche Daten sind nach Art. 9 DSGVO besonders geschützt?",a:["Gesundheitsdaten","Bestellmengen eines Lieferanten","Die Geschäftsadresse einer GmbH"],c:0},
+ {q:"Sie möchten eine Kundenmail mit KI beantworten. Wie gehen Sie mit dem Namen der Kundin um?",a:["Ich ersetze ihn vor dem Prompten durch einen Platzhalter.","Ich lasse ihn drin, damit die Antwort persönlicher wird.","Ich kürze ihn auf die Initialen und nenne dafür die Anschrift."],c:0},
+ {q:"Warum setzen Unternehmen eher auf Firmenversionen von KI-Tools?",a:["Weil die Datenverarbeitung vertraglich geregelt ist und Eingaben in der Regel nicht zum Training genutzt werden.","Weil Firmenversionen grundsätzlich keine Fehler machen.","Weil Firmenversionen kostenlos sind."],c:0},
+ {q:"Wozu verpflichtet die EU-KI-Verordnung Unternehmen, die KI einsetzen, seit Februar 2025?",a:["Für ausreichende KI-Kompetenz ihrer Beschäftigten zu sorgen.","Jeden mit KI erstellten Text einzeln von einer Behörde prüfen zu lassen.","Den Einsatz von Sprachmodellen im Kundenkontakt zu unterlassen."],c:0},
+ {q:"Wer trägt die Verantwortung für ein Angebot, das Sie mit KI erstellt und an einen Kunden verschickt haben?",a:["Sie bzw. Ihr Unternehmen","Der Anbieter des KI-Tools","Niemand, weil die KI den Text geschrieben hat"],c:0}
+];
+let s3=[];
+function newQuiz3(){
+  $("result").innerHTML=""; $("evalBtn").disabled=true; $("evalHint").textContent="Beantworten Sie alle acht Fragen.";
+  s3=buildQuiz($("quiz3"),q3,{instant:false,onChange:s=>{
+    if(s.every(x=>x!==null)){$("evalBtn").disabled=false;$("evalHint").textContent=""}
+  }});
+}
+newQuiz3();
+$("evalBtn").addEventListener("click",()=>{
+  const qDivs=[...$("quiz3").querySelectorAll(".q")]; let n=0;
+  q3.forEach((q,i)=>{
+    const ok=s3[i]===q.c; if(ok)n++;
+    const btns=[...qDivs[i].querySelectorAll(".opt")];
+    btns.forEach(b=>{b.disabled=true;b.classList.remove("chosen");
+      if(b.textContent===q.a[q.c])b.classList.add("right");
+      else if(b.textContent===q.a[s3[i]])b.classList.add("wrong");});
+  });
+  $("evalBtn").disabled=true;
+  if(n>=7){
+    $("result").innerHTML='<p class="score" style="color:var(--ok)">'+n+' von 8 richtig – bestanden.</p>';
+    $("finish").hidden=false; markDone("b3");
+  } else {
+    $("result").innerHTML='<p class="score" style="color:var(--bad)">'+n+' von 8 richtig – noch nicht bestanden.</p><p>Sehen Sie sich die markierten Fragen an und versuchen Sie es noch einmal. Die Antworten werden neu gemischt.</p>';
+    const b=document.createElement("button"); b.className="btn"; b.textContent="Quiz wiederholen"; b.addEventListener("click",newQuiz3);
+    $("result").appendChild(b);
+  }
+});
+$("rule").addEventListener("input",()=>{
+  const ok=$("rule").value.trim().length>=20; $("codeShow").disabled=!ok; $("ruleHint").textContent=ok?"":"Bitte schreiben Sie mindestens einen Satz.";
+});
+async function finalCode(c){
+  const data=new TextEncoder().encode("LF5-KI-2026|"+c);
+  const h=new Uint8Array(await crypto.subtle.digest("SHA-256",data));
+  let s=""; for(let i=0;i<6;i++) s+=A[h[i]%32];
+  return s.slice(0,3)+"-"+s.slice(3);
+}
+$("codeShow").addEventListener("click",async()=>{
+  const f=await finalCode(code);
+  $("finCode").textContent=f;
+  $("mailText").textContent="Betreff: KI-Kompakt abgeschlossen\n\nZugangscode: "+code+"\nAbschlusscode: "+f+"\n\nMeine Regel für den Betrieb:\n"+$("rule").value.trim();
+  $("final").hidden=false;
+});
+$("copyBtn").addEventListener("click",()=>{
+  const t=$("mailText").textContent;
+  navigator.clipboard.writeText(t).then(()=>{$("copyMsg").className="msg ok";$("copyMsg").textContent="Kopiert."})
+  .catch(()=>{const r=document.createRange();r.selectNodeContents($("mailText"));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    $("copyMsg").className="msg";$("copyMsg").textContent="Text ist markiert – bitte mit Strg+C bzw. Cmd+C kopieren.";});
+});
+})();
+</script>
+</body>
+</html>
