@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 3 – Bei welchem Tempo produzieren wir am günstigsten?</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EEF1F4;--ink:#1E2633;--muted:#4A5568;--blue:#2D4FA0;--blue-l:#DCE5F6;--yellow:#F5C400;--green:#2E9E5B;--orange:#F28C28;--red:#D7263D;--grey:#A7B0BC;
+  --cS:#2D4FA0;--cM:#8A96A8;--cL:#F5C400;--cW:#F28C28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,40px)} h2{font-size:22px;margin-bottom:6px} h3{font-size:17px}
+p{margin:6px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:800}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.story{box-shadow:5px 5px 0 var(--yellow)}
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.say b{font-family:'Baloo 2',system-ui,sans-serif}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:10px;padding:3px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.steps button.cur{background:var(--yellow)} .steps button.done{background:#E3F4EA}
+.steps button:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer}
+input.num{font:inherit;font-size:18px;font-weight:800;width:120px;min-height:44px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px}
+.fb{font-size:15px;font-weight:700;border-radius:10px;padding:8px 12px;margin-top:8px;border:2px solid var(--ink)}
+.fb.ok{background:#E3F4EA} .fb.no{background:#FBE3E6} .fb.hint{background:#FFF6CC}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.right{background:#E3F4EA;border-color:var(--green)} .opt.wrong{background:#FBE3E6;border-color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.legend{font-size:13px;color:var(--muted)}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .btn{min-width:44px;padding:4px 10px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:4px}
+/* A */
+.aGrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.aGrid{grid-template-columns:2fr 1fr}}
+.fac{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.fac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc{border:3px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff;border-top-width:10px}
+.fc h3{margin-bottom:4px}
+.fc .calc{font-size:14px}
+.fc .res{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:22px}
+.fc input{width:100%;margin-top:4px}
+.fc.ok{background:#F4FBF6}
+.achips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.achips .lbl{font-weight:800;font-size:13px;color:var(--muted);margin-right:4px}.achip{font-size:13px;font-weight:800;border:2.5px solid;border-radius:999px;padding:2px 10px;background:#fff;opacity:.6}.achip.ok{opacity:1;background:#F4FBF6}
+.fac{grid-template-columns:1fr!important}
+.fdone{border:2.5px solid var(--green);border-radius:12px;background:#F4FBF6;padding:4px 10px;margin:6px 0}.fdone summary{cursor:pointer;font-weight:800}
+.tower svg{width:100%;max-width:240px;display:block;margin:0 auto}
+/* B, C */
+.chart svg{width:100%;height:auto;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.off{opacity:.4;text-decoration:line-through}
+.chartbox{background:var(--bg);border-radius:12px;padding:8px 10px;margin-top:12px}
+.chartbox summary{cursor:pointer;font-size:14px}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+.tbl td,.tbl th{border-bottom:2px solid var(--bg);padding:3px 6px;text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.best td{background:#E3F4EA;font-weight:800}
+.big{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:24px}
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.ff{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:19px;line-height:2}
+.ff input{vertical-align:middle;margin:3px 2px;font:inherit;font-size:17px;width:78px;min-height:40px;padding:2px 6px;border:3px solid var(--ink);border-radius:10px;text-align:center}
+.ff input.ok{background:#E3F4EA;border-color:var(--green)} .ff input.no{background:#FBE3E6;border-color:var(--red)}
+.fx{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px}
+.fstep{border:3px solid var(--ink);border-radius:14px;padding:10px 14px;margin:12px 0;background:#fff}
+.fstep h3{margin:0 0 4px}
+.merke ol{margin:4px 0 0;padding-left:20px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+</style>
+<link rel="stylesheet" href="gemeinsam.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STATION 3 · BEWERTUNG &amp; OPTIMUM</span><span>Bürodesign GmbH · Kaufmännische Steuerung</span></div>
+  <h1>Bei welchem Tempo produzieren wir am günstigsten?</h1>
+  <section class="card story keep">
+    <h2>Mission 3 · Nachricht von Frau Becker</h2>
+    <p style="font-size:17px">„Strom, Profil, Lohn, Wartung – das sind lauter verschiedene Einheiten. Rechnen Sie alles in Euro um, zählen Sie zusammen und finden Sie heraus: Bei welchem Tempo kostet uns ein Gestell am wenigsten?“</p>
+    <p class="legend">Farben in dieser Mission: <span class="dot" style="background:var(--cS)"></span>Strom · <span class="dot" style="background:var(--cM)"></span>Material · <span class="dot" style="background:var(--cL)"></span>Lohn · <span class="dot" style="background:var(--cW)"></span>Wartung</p>
+  </section>
+  <nav class="steps" id="steps" aria-label="Teile der Mission"></nav>
+
+  <!-- A -->
+  <section class="card part" id="pA">
+    <h2>A · Vom Verbrauch zum Preis: k = v · q</h2>
+    <p>Die Anlage läuft mit <b>λ = 8 Gestellen pro Stunde</b>. Rechnen Sie für jeden Faktor aus, was er <b>je Gestell</b> kostet. Jeder richtige Betrag kommt als Block in den Kostenturm.</p>
+    <div class="aGrid">
+      <div class="fac" id="fac"></div>
+      <div class="tower"><svg id="tower" viewBox="0 0 200 260" role="img" aria-label="Kostenturm bei λ = 8"></svg><p class="legend" id="towerSum" style="text-align:center"></p></div>
+    </div>
+    <div id="aEnd"></div>
+    <div class="row"><button class="btn" id="toB" disabled>Weiter zu Teil B</button></div>
+  </section>
+
+  <!-- B -->
+  <section class="card part" id="pB" hidden>
+    <h2>B · Zusammenzählen: die Summe der Kosten</h2>
+    <p>Hier steht für jedes Tempo ein Kostenturm aus den vier Blöcken. Die Höhe ist die Summe: die <b>variablen Stückkosten k<sub>v</sub></b>.</p>
+    <div class="say" id="bSay"><b>Frau Becker:</b> Tippen Sie auf den Turm, der Ihrer Meinung nach am niedrigsten ist.</div>
+    <div class="chart"><svg id="sky" viewBox="0 0 340 230" role="img" aria-label="Kostentürme für jedes Tempo"></svg></div>
+    <div class="chips" id="chipsB" hidden></div>
+    <p id="bInfo" style="font-weight:800"></p>
+    <div id="bq"></div>
+    <details class="chartbox"><summary><b>Tabelle anzeigen</b> – wie im Skript, mit Summenspalte</summary><div id="tblB"></div></details>
+    <div class="row"><button class="btn" id="toC" disabled>Weiter zu Teil C</button></div>
+  </section>
+
+  <!-- C -->
+  <section class="card part" id="pC" hidden>
+    <h2>C · Der Preis ändert sich</h2>
+    <p>Verändern Sie den Strompreis oder den Stundenlohn und beobachten Sie, wohin das Optimum wandert.</p>
+    <label for="qS">Strompreis: <span id="qST"></span> €/kWh</label>
+    <div class="stepper"><button class="btn ghost" data-st="qS" data-d="-0.1" aria-label="Strompreis senken">−</button><input id="qS" type="range" min="0.1" max="2" step="0.1" value="0.3"><button class="btn ghost" data-st="qS" data-d="0.1" aria-label="Strompreis erhöhen">+</button></div>
+    <label for="qL">Stundenlohn je Bediener: <span id="qLT"></span> €/h</label>
+    <div class="stepper"><button class="btn ghost" data-st="qL" data-d="-2" aria-label="Lohn senken">−</button><input id="qL" type="range" min="6" max="30" step="2" value="12"><button class="btn ghost" data-st="qL" data-d="2" aria-label="Lohn erhöhen">+</button></div>
+    <div class="chart"><svg id="sky2" viewBox="0 0 340 230" role="img" aria-label="Kostentürme mit veränderten Preisen"></svg></div>
+    <p id="cInfo" style="font-weight:800"></p>
+    <div id="cq"></div>
+    <div class="row"><button class="btn" id="toD" disabled>Weiter zu Teil D</button></div>
+  </section>
+
+  <!-- F: Formeln -->
+  <section class="card part" id="pF" hidden>
+    <h2>D · Formeln zusammenfassen</h2>
+    <p>Die Kostentürme kann man auch als <b>Formel</b> schreiben. Dann geht es im Kopf ganz ohne Tabelle: erst jeden Faktor bewerten (<b>k = v · q</b>), dann alles addieren (<b>aggregieren</b>).</p>
+    <div id="fsteps"></div>
+    <div class="row"><button class="btn" id="toE" disabled>Weiter zu Teil E</button></div>
+  </section>
+
+  <!-- D -->
+  <section class="card part" id="pD" hidden>
+    <h2>E · Rechnen wie im Abitur</h2>
+    <p>Im Abitur sind die monetären Verbrauchsfunktionen als Formeln gegeben. Die Stanzanlage kennen Sie schon aus Teil D, Schritt 8 (€ je Stück):</p>
+    <div class="say"><b>k₁(λ) = 0,02λ² − 0,4λ + 6</b> (Strom) &nbsp;·&nbsp; <b>k₂(λ) = 0,03λ² − 0,8λ + 9</b> (Schmierstoff)</div>
+    <p><b>Warum setzt man die Ableitung gleich null?</b> Bewegen Sie die Tangente an der Kurve k<sub>v</sub> entlang.</p>
+    <div class="chart"><svg id="tan" viewBox="0 0 340 200" role="img" aria-label="Kurve der variablen Stückkosten mit Tangente"></svg></div>
+    <div class="stepper"><button class="btn ghost" data-tan="-1" aria-label="nach links">−</button><input id="tl" type="range" min="4" max="20" step="1" value="6" aria-label="Stelle λ"><button class="btn ghost" data-tan="1" aria-label="nach rechts">+</button></div>
+    <p id="tInfo" style="font-weight:800"></p>
+    <div id="dq"></div>
+    <p class="legend">Video zur Wiederholung: <a href="https://www.youtube.com/watch?v=bqYpr7zH6Kw" target="_blank" rel="noopener">EconomicsTeacher – Optimale Intensität</a>. Achtung: Ab 6:21 steckt im Video ein Rechenfehler – richtig sind 46,13 €.</p>
+    <div id="end" hidden>
+      <h2 style="margin-top:14px">Geschafft: So findet man das Optimum</h2>
+      <div class="merke"><ol>
+        <li><b>Verbrauchsfunktionen</b> je Faktor (Station 2)</li>
+        <li><b>Bewerten:</b> k = v · q (Verbrauch mal Preis)</li>
+        <li><b>Aggregieren:</b> k<sub>v</sub>(λ) = k₁ + k₂ + …</li>
+        <li><b>Optimum:</b> Tabelle, Grafik oder k<sub>v</sub>′(λ) = 0 → λopt, dann k<sub>v,min</sub> = k<sub>v</sub>(λopt)</li>
+        <li><b>Kosten pro Tag:</b> k<sub>v,min</sub> · λopt · T</li>
+      </ol><p>Teilminima einzelner Faktoren sind kein Entscheidungskriterium – die Anlage kann nur mit <b>einem</b> Tempo laufen.</p></div>
+      <p class="legend">Weiter geht es in der App mit „Mission erledigt – weiter“.</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const de = (n, d = 2) => Number(n).toFixed(d).replace('.', ',');
+  const zahl = (s) => { const t = String(s).trim().replace(/\s/g, '').replace(/€/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (el) => el.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+
+  // Daten laut Datenblatt
+  const vS = (l) => 0.06 * l * l - 0.6 * l + 3.2;                               // kWh je Gestell
+  const vW = (l) => (l <= 8.5 ? 1.0 : l <= 10.5 ? 1.2 : l <= 12.5 ? 1.6 : 2.4);  // min je Gestell
+  const FAK = [
+    { key: 'M', name: 'Material', col: 'var(--cM)', hex: '#8A96A8', k: () => 3.2 * 1.5 },
+    { key: 'S', name: 'Strom', col: 'var(--cS)', hex: '#2D4FA0', k: (l, p) => vS(l) * p.qS },
+    { key: 'L', name: 'Lohn', col: 'var(--cL)', hex: '#F5C400', k: (l, p) => 2 * p.qL / l },
+    { key: 'W', name: 'Wartung', col: 'var(--cW)', hex: '#F28C28', k: (l) => vW(l) * 1.0 }
+  ];
+  const BASE = { qS: 0.3, qL: 12 };
+  const kv = (l, p = BASE, on = null) => FAK.reduce((s, f) => s + (!on || on[f.key] ? f.k(l, p) : 0), 0);
+  const opt = (p = BASE, on = null) => { let b = 2; for (let l = 3; l <= 15; l++) if (kv(l, p, on) < kv(b, p, on) - 1e-9) b = l; return b; };
+
+  // ---------- Fortschritt ----------
+  const MKEY = 'typb-mission3';
+  let M = {}; try { M = JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { M = {}; }
+  let lehrkraft = false; try { lehrkraft = localStorage.getItem('typb-lehrkraft') === '1'; } catch (e) { /* */ }
+  const merke = () => { try { localStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) { /* */ } };
+  const PARTS = ['A', 'B', 'C', 'F', 'D'], NAMES = { A: 'A Bewerten', B: 'B Zusammenzählen', C: 'C Preise ändern', F: 'D Formeln', D: 'E Abitur' };
+  let reached = lehrkraft ? 4 : Math.max(0, Math.min(4, M.reached || 0));
+  function showPart(i) {
+    reached = Math.max(reached, i); M.reached = Math.max(M.reached || 0, reached); merke();
+    PARTS.forEach((p, j) => { $('p' + p).hidden = j !== i; });
+    $('steps').innerHTML = PARTS.map((p, j) => `<button class="${j === i ? 'cur' : j < reached ? 'done' : ''}" data-p="${j}" ${j > reached ? 'disabled' : ''}>${NAMES[p]}</button>`).join('');
+    ['toB', 'toC', 'toD', 'toE'].forEach((id, j) => { if (reached >= j + 1) $(id).disabled = false; });
+    go($('p' + PARTS[i]));
+  }
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) showPart(Number(b.dataset.p)); });
+
+  // ---------- A ----------
+  const A = [
+    { key: 'M', titel: 'Material', menge: '3,2 m Aluprofil je Gestell', preis: '1,50 € je m', rech: '3,2 · 1,50', w: 4.8, f: [[2.13, 'Sie haben geteilt. Bewerten heißt: Menge mal Preis.']] },
+    { key: 'S', titel: 'Strom', menge: '2,24 kWh je Gestell (17,92 kWh pro Stunde ÷ 8)', preis: '0,30 € je kWh', rech: '2,24 · 0,30', w: 0.672, f: [[7.47, 'Sie haben geteilt. Bewerten heißt: Menge mal Preis.'], [5.38, 'Das wären die Stromkosten pro Stunde (17,92 · 0,30). Gefragt ist je Gestell.']] },
+    { key: 'L', titel: 'Lohn', menge: '2 Bediener · 1 Stunde ergibt 8 Gestelle → 0,25 Lohnstunden je Gestell', preis: '12 € je Stunde', rech: '0,25 · 12', w: 3, f: [[24, 'Das ist der Lohn pro Stunde für beide Bediener. Er verteilt sich auf 8 Gestelle.'], [1.5, 'Es sind zwei Bediener: 2 · 12 € = 24 € pro Stunde für 8 Gestelle.']] },
+    { key: 'W', titel: 'Wartung', menge: '1,0 min Wartungszeit je Gestell (Datenblatt, bis λ = 8)', preis: '60 € je Stunde = 1,00 € je min', rech: '1,0 · 1,00', w: 1, f: [[60, 'Der Preis gilt pro Stunde. Rechnen Sie in Minuten: 60 € ÷ 60 = 1 € pro Minute.']] }
+  ];
+  const aOk = Object.assign({}, M.aOk || {});
+  $('fac').innerHTML = A.map((a, i) => { const f = FAK.find((x) => x.key === a.key); return `<div class="fc" id="fc${i}" style="border-top-color:${f.hex}">
+    <h3>${a.titel}</h3><div class="calc">Menge: ${esc(a.menge)}<br>Preis: ${esc(a.preis)}</div>
+    <label class="legend" for="ai${i}">Kosten je Gestell in €</label><input class="num" id="ai${i}" inputmode="decimal" autocomplete="off">
+    <div class="row" style="margin-top:6px"><button class="btn" data-a="${i}">Prüfen</button><button class="btn ghost" data-ah="${i}" style="font-size:14px">Tipp</button></div><div id="af${i}"></div></div>`; }).join('');
+  function drawTower() {
+    const order = ['M', 'S', 'L', 'W']; let y = 250, g = '<line x1="20" y1="250" x2="180" y2="250" stroke="#1E2633" stroke-width="3"/>'; let sum = 0;
+    order.forEach((k) => { const i = A.findIndex((a) => a.key === k); if (!aOk[k]) return; const f = FAK.find((x) => x.key === k); const h = A[i].w * 22; y -= h; sum += A[i].w;
+      g += `<g class="pop"><rect x="50" y="${y}" width="100" height="${h}" fill="${f.hex}" stroke="#1E2633" stroke-width="2.5"/><text x="100" y="${y + h / 2 + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="${k === 'S' ? '#fff' : '#1E2633'}">${de(A[i].w)} €</text></g>`; });
+    $('tower').innerHTML = g;
+    $('towerSum').innerHTML = sum ? `Kostenturm bei λ = 8: <b>${de(sum)} € je Gestell</b>` : 'Kostenturm bei λ = 8 (noch leer)';
+  }
+  function checkA(i) {
+    const a = A[i], v = zahl($('ai' + i).value);
+    if (Number.isNaN(v)) { $('af' + i).innerHTML = '<div class="fb no">Bitte zuerst einen Betrag eingeben.</div>'; return; }
+    if (Math.abs(v - a.w) <= 0.006) { aOk[a.key] = true; M.aOk = aOk; merke(); $('fc' + i).classList.add('ok'); $('af' + i).innerHTML = `<div class="fb ok">Richtig: ${a.rech} = ${de(a.w)} €</div>`; drawTower(); setTimeout(doneA, 1100); return; }
+    const f = a.f.find((x) => Math.abs(v - x[0]) <= 0.02);
+    $('af' + i).innerHTML = `<div class="fb no">${esc(f ? f[1] : 'Noch nicht. Bewerten heißt: Menge je Gestell mal Preis.')}</div>`;
+  }
+  $('fac').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-a]'); if (b) checkA(Number(b.dataset.a));
+    const h = e.target.closest('[data-ah]'); if (h) { const a = A[Number(h.dataset.ah)]; $('af' + h.dataset.ah).innerHTML = `<div class="fb hint">Rechnung: ${a.rech}</div>`; }
+  });
+  $('fac').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('ai')) checkA(Number(e.target.id.slice(2))); });
+  function doneA() {
+    A.forEach((a, i) => { if (aOk[a.key]) { $('fc' + i).classList.add('ok'); $('ai' + i).value = de(a.w); } });
+    // immer nur einen Faktor zeigen: den ersten noch offenen; erledigte als kleine Marken
+    const offen = A.findIndex((a) => !aOk[a.key]);
+    A.forEach((a, i) => { $('fc' + i).hidden = offen === -1 ? true : i !== offen; });
+    let chips = $('aChips'); if (!chips) { chips = document.createElement('div'); chips.id = 'aChips'; chips.className = 'achips'; $('fac').before(chips); }
+    chips.innerHTML = `<span class="lbl">${offen === -1 ? "Alle Faktoren bewertet" : "Faktor " + (offen + 1) + " von " + A.length}</span>` + A.map((a) => { const f = FAK.find((x) => x.key === a.key); return `<span class="achip${aOk[a.key] ? ' ok' : ''}" style="border-color:${f.hex}">${aOk[a.key] ? '✓ ' : ''}${a.titel}${aOk[a.key] ? ': ' + de(a.w) + ' €' : ''}</span>`; }).join('');
+    if (A.every((a) => aOk[a.key])) {
+      $('aEnd').innerHTML = `<div class="fb ok">Alle vier Faktoren sind bewertet. Zusammen kostet ein Gestell bei λ = 8 an variablen Kosten <b>${de(kv(8))} €</b>. Diese Summe heißt <b>variable Stückkosten k<sub>v</sub></b>. Aber ist λ = 8 das günstigste Tempo?</div>`;
+      $('toB').disabled = false;
+    }
+  }
+  $('toB').addEventListener('click', () => showPart(1));
+  drawTower(); doneA();
+
+  // ---------- Kostentürme (B und C) ----------
+  function skyline(svgId, p, on, mark, sel) {
+    const W = 340, H = 230, L = 40, R = 8, T = 10, B = 30;
+    let top = 0; for (let l = 2; l <= 15; l++) top = Math.max(top, FAK.reduce((t, f) => t + (!on || on[f.key] ? f.k(l, p) : 0), 0));
+    const yMax = Math.max(3, Math.min(30, Math.ceil(top * 1.1)));
+    const bw = (W - L - R) / 14, Y = (v) => H - B - v / yMax * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/>`;
+    const stepY = yMax > 12 ? 5 : yMax > 5 ? 2 : 1; for (let v = stepY; v <= yMax; v += stepY) g += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="#D5DBE3"/><text x="${L - 4}" y="${Y(v) + 3}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${v} €</text>`;
+    for (let l = 2; l <= 15; l++) {
+      const x = L + (l - 2) * bw + 2; let base = 0;
+      g += `<g data-l="${l}" style="cursor:pointer">`;
+      FAK.forEach((f) => { if (on && !on[f.key]) return; const v = f.k(l, p); const y1 = Y(Math.min(yMax, base + v)), y0 = Y(Math.min(yMax, base)); g += `<rect x="${x}" y="${y1}" width="${bw - 4}" height="${Math.max(0, y0 - y1)}" fill="${f.hex}" stroke="#1E2633" stroke-width="1"/>`; base += v; });
+      g += `<rect x="${x - 2}" y="${T}" width="${bw}" height="${H - B - T}" fill="transparent"/>`;
+      if (l === sel) g += `<rect x="${x - 1}" y="${Y(Math.min(yMax, base)) - 1}" width="${bw - 2}" height="${H - B - Y(Math.min(yMax, base)) + 2}" fill="none" stroke="#D7263D" stroke-width="3"/>`;
+      if (l === mark) g += `<text x="${x + bw / 2 - 2}" y="${Y(Math.min(yMax, base)) - 6}" font-size="12" font-weight="800" text-anchor="middle" fill="#2E9E5B">▼</text>`;
+      g += `<text x="${x + bw / 2 - 2}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${l}</text></g>`;
+    }
+    g += `<text x="${W - R}" y="${T + 12}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ →</text>`;
+    $(svgId).innerHTML = g;
+  }
+
+  // ---------- B ----------
+  let guessed = !!M.guessed, bSel = null;
+  const onB = { M: true, S: true, L: true, W: true };
+  function renderB() {
+    skyline('sky', BASE, onB, guessed ? opt(BASE, onB) : null, bSel);
+    $('chipsB').hidden = !guessed;
+    $('chipsB').innerHTML = FAK.map((f) => `<button class="chip ${onB[f.key] ? '' : 'off'}" data-k="${f.key}"><span class="dot" style="background:${f.hex}"></span>${f.name}</button>`).join('');
+    if (bSel) {
+      const parts = FAK.filter((f) => onB[f.key]).map((f) => `${f.name} ${de(f.k(bSel, BASE))}`).join(' + ');
+      $('bInfo').innerHTML = `λ = ${bSel}: ${esc(parts)} = <span style="color:var(--blue)">${de(kv(bSel, BASE, onB))} € je Gestell</span>` + (guessed ? ` · Minimum der eingeschalteten Blöcke bei λ = ${opt(BASE, onB)}` : '');
+    }
+    $('tblB').innerHTML = `<table class="tbl"><tr><th>λ</th>${FAK.map((f) => `<th><span class="dot" style="background:${f.hex}"></span>${f.name}</th>`).join('')}<th>Summe k<sub>v</sub></th></tr>` +
+      Array.from({ length: 14 }, (_, j) => j + 2).map((l) => `<tr class="${guessed && l === opt() ? 'best' : ''}"><td>${l}</td>${FAK.map((f) => `<td>${de(f.k(l, BASE))}</td>`).join('')}<td>${de(kv(l))}</td></tr>`).join('') + '</table>';
+  }
+  $('sky').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-l]'); if (!g) return; bSel = Number(g.dataset.l);
+    if (!guessed) {
+      guessed = true; M.guessed = true; merke();
+      const o = opt();
+      $('bSay').innerHTML = bSel === o ? `<b>Frau Becker:</b> Richtig getippt! Bei λ = ${o} ist der Turm am niedrigsten: <b>${de(kv(o))} €</b> je Gestell. Das ist die <b>Optimalintensität λopt</b>.`
+        : `<b>Frau Becker:</b> Knapp daneben. Ihr Turm bei λ = ${bSel} kostet ${de(kv(bSel))} €. Der niedrigste steht bei <b>λ = ${o}</b> mit ${de(kv(o))} € (grüner Pfeil). Die Unterschiede sind klein – deshalb rechnet man nach.`;
+      $('bSay').insertAdjacentHTML('beforeend', '<br>Tippen Sie jetzt die Farben unten an, um einzelne Blöcke aus- und einzuschalten.');
+      renderBQ();
+    }
+    renderB();
+  });
+  $('chipsB').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; onB[c.dataset.k] = !onB[c.dataset.k]; if (!Object.values(onB).some(Boolean)) onB[c.dataset.k] = true; if (!bSel) bSel = opt(BASE, onB); renderB(); });
+  function renderBQ() {
+    $('bq').innerHTML = `<div class="say"><b>Frau Becker:</b> „Der Strom ist bei λ = 5 am billigsten. Also fahren wir ab sofort mit λ = 5!“ Schalten Sie zum Prüfen nur den Strom ein. Hat Frau Becker recht?</div>` +
+      ['Ja – wenn der Strom am billigsten ist, ist das Gestell am billigsten.', 'Nein – bei λ = 5 ist nur der Strom am billigsten (Teilminimum). Die Summe aller Kosten ist bei λ = 10 am kleinsten (9,36 € statt 11,11 €).', 'Nein – bei λ = 5 ist der Strom am teuersten.']
+        .map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('') + '<div id="bqf"></div>';
+    $('bq').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+      const j = Number(b.dataset.j);
+      if (j === 1) { b.classList.add('right'); $('bqf').innerHTML = '<div class="fb ok">Genau. Die Anlage kann nur mit einem Tempo laufen. Entscheidend ist das Minimum der Summe – nicht das Minimum eines einzelnen Faktors.</div>'; $('toC').disabled = false; M.bDone = true; merke(); }
+      else { b.classList.add('wrong'); $('bqf').innerHTML = `<div class="fb no">${j === 0 ? 'Schalten Sie alle Farben ein und vergleichen Sie die Türme bei λ = 5 und λ = 10. Der Lohn ist bei λ = 5 viel höher!' : 'Schalten Sie nur Strom ein: Wo ist der blaue Block am kleinsten?'}</div>`; }
+    }));
+  }
+  if (guessed) { bSel = opt(); $('bSay').innerHTML = '<b>Frau Becker:</b> Tippen Sie auf einen Turm, um seine Kosten zu sehen, und schalten Sie Farben aus und ein.'; renderBQ(); }
+  if (M.bDone) $('toC').disabled = false;
+  $('toC').addEventListener('click', () => showPart(2));
+  renderB();
+
+  // ---------- C ----------
+  let trail = [];
+  function renderC() {
+    const p = { qS: Number($('qS').value), qL: Number($('qL').value) }, o = opt(p);
+    $('qST').textContent = de(p.qS); $('qLT').textContent = p.qL;
+    if (trail[trail.length - 1] !== o) trail.push(o);
+    skyline('sky2', p, null, o, null);
+    const zone = o > 11 ? ' – Achtung: Das liegt im Überlastungsbereich der Anlage!' : '';
+    $('cInfo').innerHTML = `Optimum jetzt: <span style="color:var(--green)">λopt = ${o}</span> mit ${de(kv(o, p))} € je Gestell${zone}<br><span class="legend">Bisherige Optima: ${trail.join(' → ')}</span>`;
+    return { p, o };
+  }
+  ['qS', 'qL'].forEach((id) => $(id).addEventListener('input', renderC));
+  document.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => { const el = $(b.dataset.st); el.value = Math.round(Math.max(Number(el.min), Math.min(Number(el.max), Number(el.value) + Number(b.dataset.d))) * 10) / 10; renderC(); }));
+  const CQ = [
+    { typ: 'einstellen', text: 'Der Strom wird teurer. Erhöhen Sie den Strompreis (Lohn bleibt 12 €/h), bis das Optimum von λ = 10 auf λ = 8 rutscht. Drücken Sie dann „Prüfen“.',
+      check: () => { const { p, o } = renderC(); return o === 8 && p.qL === 12; }, fb: () => { const { p, o } = renderC(); return p.qL !== 12 ? 'Stellen Sie den Lohn bitte wieder auf 12 €/h.' : o > 8 ? 'Das Optimum liegt noch höher. Der Strom muss noch teurer werden.' : 'Zu weit – jetzt liegt das Optimum schon unter 8. Etwas günstiger.'; },
+      ok: 'Richtig! Ab etwa 0,50 €/kWh rutscht das Optimum auf λ = 8. Wird ein Faktor teurer, wandert λopt in Richtung seines Teilminimums (Strom: λ = 5).' },
+    { typ: 'wahl', text: 'Stellen Sie den Strompreis zurück auf 0,30 € und erhöhen Sie den Lohn auf 26 €/h. Was passiert mit dem Optimum?',
+      opts: ['Es sinkt – teurer Lohn macht langsames Arbeiten günstiger.', 'Es steigt auf λ = 12 – denn bei höherem Tempo verteilt sich der teure Stundenlohn auf mehr Gestelle.', 'Es bleibt gleich – der Lohn hängt nicht vom Tempo ab.'], r: 1,
+      fbs: ['Probieren Sie es mit dem Regler aus: Wohin wandert der grüne Pfeil?', '', 'Der Lohn je Gestell hängt sehr wohl vom Tempo ab: 2 · Stundenlohn ÷ λ.'],
+      ok: 'Genau. Aber Vorsicht: λ = 12 liegt laut Datenblatt im Überlastungsbereich – ökonomisch günstig heißt nicht automatisch technisch sinnvoll. Darum geht es in Station 5.' }
+  ];
+  let ci = Number(M.ci || 0);
+  function renderCQ() {
+    if (ci >= CQ.length) { $('cq').innerHTML = '<div class="fb ok">Teil C geschafft! Merke: Ändert sich ein Faktorpreis, verschiebt sich die Optimalintensität – in Richtung des Teilminimums des teurer gewordenen Faktors.</div>'; $('toD').disabled = false; return; }
+    const q = CQ[ci];
+    $('cq').innerHTML = `<div class="say"><b>Frau Becker (${ci + 1}/${CQ.length}):</b> ${esc(q.text)}</div>` + (q.typ === 'einstellen' ? '<div class="row" style="margin-top:0"><button class="btn" id="cchk">Prüfen</button></div>' : q.opts.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')) + '<div id="cfb"></div>';
+    const done = () => { $('cfb').innerHTML = `<div class="fb ok">${esc(q.ok)}</div><div class="row"><button class="btn" id="cnext">Weiter</button></div>`; $('cnext').addEventListener('click', () => { ci++; M.ci = ci; merke(); renderCQ(); }); };
+    if (q.typ === 'einstellen') $('cchk').addEventListener('click', () => { if (q.check()) done(); else $('cfb').innerHTML = `<div class="fb no">${esc(q.fb())}</div>`; });
+    else $('cq').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { const j = Number(b.dataset.j); if (j === q.r) { b.classList.add('right'); done(); } else { b.classList.add('wrong'); $('cfb').innerHTML = `<div class="fb no">${esc(q.fbs[j])}</div>`; } }));
+  }
+  $('toD').addEventListener('click', () => showPart(3));
+  renderC(); renderCQ();
+
+
+  // ---------- D: Formeln zusammenfassen ----------
+  const hyp = (l) => {
+    const W = 320, H = 150, L = 40, R = 10, T = 10, B = 30, X = (v) => L + (v - 2) / 13 * (W - L - R), Y = (v) => H - B - v / 12 * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    for (let v = 2; v <= 15; v++) if (v % 2 === 0 || v === 15) g += `<text x="${X(v)}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${v}</text>`;
+    for (let v = 3; v <= 12; v += 3) g += `<text x="${L - 4}" y="${Y(v) + 4}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${v}</text>`;
+    let d = ''; for (let v = 2; v <= 15.001; v += 0.1) d += (d ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(24 / v).toFixed(1);
+    g += `<path d="${d}" fill="none" stroke="#C9A000" stroke-width="3"/><circle cx="${X(l)}" cy="${Y(24 / l)}" r="7" fill="#F5C400" stroke="#1E2633" stroke-width="2"/>`;
+    g += `<text x="${W - R}" y="${T + 12}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ →</text><text x="${L + 6}" y="${T + 12}" font-size="13" font-weight="700" fill="#2B3445">€ je Gestell</text>`;
+    return g;
+  };
+  const treppe = () => {
+    const W = 320, H = 130, L = 40, R = 10, T = 10, B = 30, X = (v) => L + (v - 2) / 13 * (W - L - R), Y = (v) => H - B - v / 2.6 * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    for (let v = 2; v <= 15; v++) if (v % 2 === 0 || v === 15) g += `<text x="${X(v)}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${v}</text>`;
+    [1, 2].forEach((v) => { g += `<text x="${L - 4}" y="${Y(v) + 4}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${v}</text>`; });
+    [[2, 8.5, 1], [8.5, 10.5, 1.2], [10.5, 12.5, 1.6], [12.5, 15, 2.4]].forEach(([a, b, v]) => { g += `<line x1="${X(a)}" y1="${Y(v)}" x2="${X(b)}" y2="${Y(v)}" stroke="#F28C28" stroke-width="5" stroke-linecap="round"/>`; });
+    g += `<text x="${W - R}" y="${H - B - 6}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ →</text><text x="${L + 6}" y="${T + 12}" font-size="13" font-weight="700" fill="#2B3445">€ je Gestell</text>`;
+    return g;
+  };
+  const feld = (id) => `<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Lücke">`;
+  const FS = [
+    { titel: '1 · Strom: Verbrauchsfunktion mal Preis', col: '#2D4FA0',
+      html: `<p>Verbrauchsfunktion (Datenblatt): <span class="fx">v<sub>S</sub>(λ) = 0,06λ² − 0,6λ + 3,2</span> kWh je Gestell. Preis: 0,30 € je kWh.</p><p>Multiplizieren Sie <b>jedes Glied</b> mit 0,30:</p><div class="ff">k<sub>S</sub>(λ) = ${feld('s1')} λ² − ${feld('s2')} λ + ${feld('s3')}</div>`,
+      felder: [{ id: 's1', w: 0.018, f: [[0.36, '0,06 · 0,30 = 0,018 – achten Sie auf die Kommastellen.'], [0.2, 'Sie haben geteilt. Bewerten heißt multiplizieren.'], [0.06, 'Das ist noch der Verbrauch. Mal 0,30 nehmen!']] }, { id: 's2', w: 0.18, f: [[0.6, 'Auch dieses Glied wird mit 0,30 multipliziert.'], [2, 'Sie haben geteilt. Bewerten heißt multiplizieren.']] }, { id: 's3', w: 0.96, f: [[3.2, 'Auch die Zahl ohne λ wird mit 0,30 multipliziert.'], [3.5, 'Nicht addieren – multiplizieren: 3,2 · 0,30.']] }],
+      ok: 'k<sub>S</sub>(λ) = 0,018λ² − 0,18λ + 0,96 € je Gestell – die <b>monetäre Verbrauchsfunktion</b> für Strom (Verbrauch in Euro statt in kWh). Eine Parabel – wie die blauen Blöcke in den Türmen.' },
+    { titel: '2 · Material: eine Konstante', col: '#8A96A8',
+      html: `<p>Jedes Gestell braucht <b>3,2 m</b> Aluprofil – egal, wie schnell die Anlage läuft. Preis 1,50 € je m.</p><div class="ff">k<sub>M</sub>(λ) = ${feld('m1')} €</div>`,
+      felder: [{ id: 'm1', w: 4.8, f: [[2.13, 'Sie haben geteilt. Menge mal Preis.'], [3.2, 'Das ist die Menge. Mal 1,50 €!']] }],
+      ok: 'k<sub>M</sub> = 4,80 €. Kein λ in der Formel → im Diagramm eine waagerechte Linie, jeder Turm hat den gleichen grauen Sockel.' },
+    { titel: '3 · Lohn: eine gebrochen-rationale Funktion', col: '#F5C400',
+      html: `<p>Die zwei Bediener kosten zusammen <b>24 € pro Stunde</b> – egal wie schnell. In dieser Stunde entstehen <b>λ Gestelle</b>. Der Stundenlohn wird also auf λ Gestelle <b>verteilt</b>:</p>
+        <div class="chart"><svg id="hypSvg" viewBox="0 0 320 150" role="img" aria-label="Lohn je Gestell als Hyperbel"></svg></div>
+        <div class="stepper"><button class="btn ghost" data-hy="-1" aria-label="langsamer">−</button><input id="hyL" type="range" min="2" max="15" step="1" value="4" aria-label="Tempo λ"><button class="btn ghost" data-hy="1" aria-label="schneller">+</button></div>
+        <p id="hyInfo" style="font-weight:800"></p>
+        <p>Schreiben Sie das als Formel. Was steht im Zähler?</p><div class="ff">k<sub>L</sub>(λ) = ${feld('l1')} / λ</div>`,
+      felder: [{ id: 'l1', w: 24, f: [[12, 'Es sind zwei Bediener: 2 · 12 € = 24 € pro Stunde.'], [2, 'Das ist die Zahl der Bediener (v<sub>L</sub> = 2/λ Lohnstunden je Gestell). Mal 12 € ergibt den Zähler.']] }],
+      ok: 'k<sub>L</sub>(λ) = 24/λ. Das λ steht im <b>Nenner</b> – deshalb heißt so eine Funktion <b>gebrochen-rational</b>. Doppeltes Tempo → halber Lohn je Gestell. Die Kurve fällt, wird aber nie null.<br><b>Fürs Ableiten im Abitur:</b> Schreiben Sie 24/λ als 24 · λ<sup>−1</sup>. Dann ist die Ableitung <b>−24 · λ<sup>−2</sup> = −24/λ²</b>.' },
+    { titel: '4 · Wartung: abschnittsweise definiert', col: '#F28C28',
+      html: `<p>Laut Datenblatt springt die Wartungszeit in Stufen (1 min = 1 €). Dafür gibt es keine einzelne Formel. Man schreibt eine <b>abschnittsweise definierte Funktion</b> (hier eine Treppenfunktion): Für jeden λ-Bereich gilt ein eigener Wert.</p>
+        <div class="chart"><svg viewBox="0 0 320 130" role="img" aria-label="Wartungskosten als Treppe">${treppe()}</svg></div>
+        <p class="fx" style="font-size:16px">k<sub>W</sub>(λ) = 1,00 € für λ ≤ 8 · 1,20 € für λ = 9–10 · 1,60 € für λ = 11–12 · 2,40 € für λ = 13–15</p>
+        <p>Welchen Wert hat k<sub>W</sub> bei λ = 10?</p><div class="ff">k<sub>W</sub>(10) = ${feld('w1')} €</div>`,
+      felder: [{ id: 'w1', w: 1.2, f: [[1, 'Bis λ = 8 gilt 1,00 €. λ = 10 liegt schon auf der zweiten Stufe.'], [1.6, 'Das ist die Stufe ab λ = 11.']] }],
+      ok: 'Richtig: 1,20 €. Treppen kann man nicht ableiten – deshalb arbeitet man hier mit Tabelle und Grafik. Im Abitur bekommen Sie dafür eine Tabelle.' },
+    { titel: '5 · Aggregieren: alles addieren', col: '#2E9E5B',
+      html: `<p>Jetzt alle vier Teile addieren und <b>gleichartige Glieder</b> zusammenfassen (λ² zu λ², λ zu λ, Zahl zu Zahl):</p>
+        <p class="fx" style="font-size:16px">k<sub>v</sub>(λ) = <span style="color:#2D4FA0">0,018λ² − 0,18λ + 0,96</span> + <span style="color:#6B7686">4,80</span> + <span style="color:#A88400">24/λ</span> + <span style="color:#C46A10">k<sub>W</sub>(λ)</span></p>
+        <div class="ff">k<sub>v</sub>(λ) = 0,018λ² − 0,18λ + ${feld('g1')} + 24/λ + k<sub>W</sub>(λ)</div>`,
+      felder: [{ id: 'g1', w: 5.76, f: [[0.96, 'Die 4,80 € Material sind auch eine Zahl ohne λ – sie gehören dazu.'], [4.8, 'Die 0,96 aus dem Strom sind auch eine Zahl ohne λ – sie gehören dazu.'], [29.76, '24/λ ist keine Zahl ohne λ – es bleibt als eigenes Glied stehen.']] }],
+      ok: 'k<sub>v</sub>(λ) = 0,018λ² − 0,18λ + 5,76 + 24/λ + k<sub>W</sub>(λ). Das ist die <b>aggregierte monetäre Verbrauchsfunktion</b> – auch <b>variable Stückkostenfunktion</b> genannt. Sie ist die Formel hinter allen Kostentürmen.' },
+    { titel: '6 · Probe: Formel = Kostenturm?', col: '#D7263D',
+      html: `<p>Setzen Sie <b>λ = 10</b> in die Formel ein. Vergessen Sie die Wartung nicht (Schritt 4).</p>
+        <div class="ff">k<sub>v</sub>(10) = ${feld('p1')} €</div>
+        <div class="chart"><svg id="probeSky" viewBox="0 0 340 230" role="img" aria-label="Kostentürme mit markiertem Turm bei λ = 10"></svg></div>`,
+      felder: [{ id: 'p1', w: 9.36, f: [[8.16, 'Fast: Die Wartung (1,20 €) fehlt noch.'], [9.16, 'Bei λ = 10 gilt die zweite Wartungsstufe: 1,20 €, nicht 1,00 €.'], [6.96, 'Der Lohn fehlt: 24/10 = 2,40 €.'], [11.16, '0,18 · 10 wird abgezogen, nicht addiert.']] }],
+      ok: 'k<sub>v</sub>(10) = 1,80 − 1,80 + 5,76 + 2,40 + 1,20 = <b>9,36 €</b> – genau die Höhe des rot markierten Turms, und es ist der niedrigste. Formel und Kostenturm sind dasselbe.' },
+    { titel: '7 · Von der Verbrauchsfunktion zur Kostenfunktion', col: '#0E2D5A',
+      html: `<p>Die aggregierte monetäre Verbrauchsfunktion k<sub>v</sub>(λ) sagt, was <b>ein</b> Gestell kostet. Eine <b>Kostenfunktion</b> K(x) sagt, was <b>x Gestelle</b> zusammen kosten – inklusive der Fixkosten.</p>
+        <p>Die Anlage läuft im Optimum (λ = 10, k<sub>v,min</sub> = 9,36 €). Die Fixkosten der Biegeanlage betragen <b>400 € pro Tag</b>.</p>
+        <div class="ff">K(x) = ${feld('k1')} + ${feld('k2')} · x</div>
+        <p style="margin-top:8px">An einem Tag (8 h, λ = 10) entstehen x = 80 Gestelle. Was kostet dieser Tag?</p>
+        <div class="ff">K(80) = ${feld('k3')} €</div>`,
+      felder: [{ id: 'k1', w: 400, f: [[9.36, 'Vorne stehen die Fixkosten – sie hängen nicht von x ab.'], [0, 'Auch ohne Produktion fallen Fixkosten an: 400 € pro Tag.']] }, { id: 'k2', w: 9.36, f: [[400, 'Vor x stehen die variablen Kosten je Gestell: k<sub>v,min</sub>.'], [10, 'Das ist λ. Vor x gehören die Kosten je Gestell: 9,36 €.']] }, { id: 'k3', w: 1148.8, f: [[748.8, 'Das sind nur die variablen Kosten. Die Fixkosten (400 €) gehören dazu.'], [409.36, 'x = 80 Gestelle – nicht 1.']] }],
+      ok: 'K(x) = 400 + 9,36 · x, also K(80) = 400 + 748,80 = <b>1.148,80 €</b>. <br><b>Die Begriffskette:</b> Verbrauchsfunktion v(λ) → mal Preis → <b>monetäre Verbrauchsfunktion</b> → alle addieren → <b>aggregierte monetäre Verbrauchsfunktion</b> k<sub>v</sub>(λ) → mal Menge, plus Fixkosten → <b>Kostenfunktion</b> K(x) = K<sub>f</sub> + k<sub>v</sub> · x.' },
+    { titel: '8 · Abitur-Typ: zwei Parabeln bewerten', col: '#2D4FA0',
+      html: `<p>So sieht es im Abitur meist aus – Beispiel <b>Stanzanlage</b> (Verbrauch je Stück):</p>
+        <p><span class="fx">v₁(λ) = 0,05λ² − λ + 15</span> kWh Strom, Preis 0,40 € je kWh<br><span class="fx">v₂(λ) = 0,06λ² − 1,6λ + 18</span> Einheiten Schmierstoff, Preis 0,50 € je Einheit</p>
+        <p>k₁(λ) = 0,02λ² − 0,4λ + 6 ist schon fertig. Bewerten Sie den Schmierstoff:</p>
+        <div class="ff">k₂(λ) = ${feld('t1')} λ² − ${feld('t2')} λ + ${feld('t3')}</div>`,
+      felder: [{ id: 't1', w: 0.03, f: [[0.12, 'Sie haben geteilt. Bewerten heißt multiplizieren: 0,06 · 0,50.'], [0.06, 'Das ist noch der Verbrauch. Mal 0,50!']] }, { id: 't2', w: 0.8, f: [[3.2, 'Sie haben geteilt. 1,6 · 0,50 = 0,8.'], [1.6, 'Auch dieses Glied mal 0,50.']] }, { id: 't3', w: 9, f: [[36, 'Sie haben geteilt. 18 · 0,50 = 9.'], [18, 'Auch die Zahl ohne λ mal 0,50.']] }],
+      ok: 'k₂(λ) = 0,03λ² − 0,8λ + 9. Mit k₁ und k₂ rechnen Sie in Teil E weiter bis zum Optimum.' },
+    { titel: '9 · Abitur-Typ: gebrochen-rational ableiten', col: '#2D4FA0',
+      html: `<p>Eine Fräsanlage hat nur zwei variable Kostenarten (€ je Stück): Verschleiß <span class="fx">k₁(λ) = 0,5λ</span> und Lohn <span class="fx">k₂(λ) = 32/λ</span>.</p>
+        <p>k<sub>v</sub>(λ) = 0,5λ + 32/λ &nbsp;→&nbsp; k<sub>v</sub>′(λ) = 0,5 − 32/λ² = 0 &nbsp;→&nbsp; λ² = 64</p>
+        <div class="ff">λ<sub>opt</sub> = ${feld('r1')} Stück/h</div>`,
+      felder: [{ id: 'r1', w: 8, f: [[64, 'Das ist λ². Ziehen Sie noch die Wurzel.'], [-8, 'Eine negative Intensität gibt es nicht – nur die positive Lösung zählt.'], [16, 'Prüfen Sie: 32/λ² = 0,5 → λ² = 32 / 0,5 = 64.']] }],
+      ok: 'λ<sub>opt</sub> = 8 Stück/h, k<sub>v,min</sub> = 0,5 · 8 + 32/8 = 8,00 €. Typisch: Die Gerade steigt, die Hyperbel fällt – das Minimum liegt dort, wo sich beide Steigungen ausgleichen.' }
+  ];
+  let fi = Math.max(0, Math.min(FS.length, Number(M.fi || 0)));
+  function renderF() {
+    let h = '';
+    FS.forEach((st, i) => {
+      if (i > fi) return;
+      const fertig = i < fi;
+      h += fertig ? `<details class="fdone" id="fs${i}"><summary>✓ ${st.titel}</summary><div class="fb ok">${st.ok}</div><div hidden>${st.html}</div></details>` : `<div class="fstep" id="fs${i}" style="border-left:8px solid ${st.col}"><div class="legend" style="font-weight:800">Schritt ${i + 1} von ${FS.length}</div><h3>${st.titel}</h3>${st.html}<div class="row"><button class="btn" id="fchk">Prüfen</button><button class="btn ghost" id="ftip">Tipp</button></div><div id="ffb"></div></div>`;
+    });
+    $('fsteps').innerHTML = h;
+    FS.forEach((st, i) => { if (i < fi) st.felder.forEach((f) => { const el = $(f.id); if (el) { el.value = de(f.w, f.w % 1 === 0 ? 0 : String(f.w).split('.')[1].length); el.classList.add('ok'); el.readOnly = true; } }); });
+    if ($('hypSvg')) { const draw = () => { const l = Number($('hyL').value); $('hypSvg').innerHTML = hyp(l); $('hyInfo').innerHTML = `λ = ${l}: 24 € ÷ ${l} Gestelle = ${de(24 / l)} € Lohn je Gestell`; }; $('hyL').addEventListener('input', draw); document.querySelectorAll('[data-hy]').forEach((b) => b.addEventListener('click', () => { const el = $('hyL'); el.value = Math.max(2, Math.min(15, Number(el.value) + Number(b.dataset.hy))); draw(); })); draw(); }
+    if ($('probeSky')) skyline('probeSky', BASE, null, fi > 5 ? 10 : null, fi > 5 ? 10 : null);
+    if (fi >= FS.length) { $('toE').disabled = false; $('fsteps').insertAdjacentHTML('beforeend', '<div class="fb ok"><b>Teil D geschafft!</b> Bewerten = jedes Glied mal Preis (monetäre Verbrauchsfunktion). Aggregieren = alle addieren (aggregierte monetäre Verbrauchsfunktion k<sub>v</sub>). Mal Menge plus Fixkosten = Kostenfunktion K(x). Steht λ im Nenner, ist die Funktion gebrochen-rational.</div>'); return; }
+    const st = FS[fi];
+    const chk = () => {
+      let alle = true, msg = '';
+      st.felder.forEach((f) => {
+        const el = $(f.id), v = zahl(el.value);
+        el.classList.remove('ok', 'no');
+        if (Number.isNaN(v)) { alle = false; if (!msg) msg = 'Bitte alle Lücken ausfüllen.'; return; }
+        if (Math.abs(v - f.w) <= Math.max(0.0005, Math.abs(f.w) * 0.002)) { el.classList.add('ok'); return; }
+        alle = false; el.classList.add('no');
+        const t = f.f.find((x) => Math.abs(v - x[0]) <= Math.max(0.0005, Math.abs(x[0]) * 0.003));
+        if (!msg) msg = t ? t[1] : 'Noch nicht. Holen Sie sich bei Bedarf einen Tipp.';
+      });
+      if (alle) { fi++; M.fi = fi; merke(); renderF(); const nx = $('fs' + Math.min(fi, FS.length - 1)); if (nx) go(nx); return; }
+      $('ffb').innerHTML = `<div class="fb no">${msg}</div>`;
+    };
+    $('fchk').addEventListener('click', chk);
+    st.felder.forEach((f) => $(f.id).addEventListener('keydown', (e) => { if (e.key === 'Enter') chk(); }));
+    $('ftip').addEventListener('click', () => { $('ffb').innerHTML = `<div class="fb hint">${TIPS[fi]}</div>`; });
+  }
+  const TIPS = [
+    'Jedes Glied einzeln: 0,06 · 0,30 · λ², 0,6 · 0,30 · λ und 3,2 · 0,30.',
+    '3,2 m · 1,50 € je m.',
+    'Lohn pro Stunde für beide Bediener: 2 · 12 €. Er wird auf λ Gestelle verteilt.',
+    'Schauen Sie in der Treppe bei λ = 10 nach: zweite Stufe.',
+    'Zahlen ohne λ: 0,96 (Strom) + 4,80 (Material).',
+    '0,018 · 100 − 0,18 · 10 + 5,76 + 24/10 + 1,20',
+    'K(x) = Fixkosten + k_v,min · x. Für x = 80: 400 + 9,36 · 80.',
+    'Jedes Glied mal 0,50: 0,06 · 0,50, 1,6 · 0,50 und 18 · 0,50.',
+    'Wurzel aus 64.'
+  ];
+  $('toE').addEventListener('click', () => showPart(4));
+  renderF();
+
+  // ---------- E (Abitur) ----------
+  const k1 = (l) => 0.02 * l * l - 0.4 * l + 6, k2 = (l) => 0.03 * l * l - 0.8 * l + 9, kd = (l) => k1(l) + k2(l), kd1 = (l) => 0.1 * l - 1.2;
+  function renderT() {
+    const l = Number($('tl').value), W = 340, H = 200, L = 40, R = 10, T = 10, B = 30, L0 = 4, L1 = 20, yMin = 6, yMax = 16;
+    const X = (v) => L + (v - L0) / (L1 - L0) * (W - L - R), Y = (v) => H - B - (v - yMin) / (yMax - yMin) * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    for (let v = L0; v <= L1; v += 2) g += `<text x="${X(v)}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${v}</text>`;
+    for (let v = 8; v <= 16; v += 2) g += `<text x="${L - 4}" y="${Y(v) + 3}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${v}</text>`;
+    let d = ''; for (let v = L0; v <= L1 + 0.001; v += 0.1) d += (d ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(kd(v)).toFixed(1);
+    g += `<path d="${d}" fill="none" stroke="#2D4FA0" stroke-width="3"/><text x="${X(19)}" y="${Y(kd(19)) - 6}" font-size="11" font-weight="800" fill="#2D4FA0">k_v</text>`;
+    const m = kd1(l), x1 = l - 3, x2 = l + 3, ok = Math.abs(m) < 1e-9;
+    g += `<line x1="${X(x1)}" y1="${Y(kd(l) + m * (x1 - l))}" x2="${X(x2)}" y2="${Y(kd(l) + m * (x2 - l))}" stroke="${ok ? '#2E9E5B' : '#D7263D'}" stroke-width="3"/><circle cx="${X(l)}" cy="${Y(kd(l))}" r="6" fill="#F5C400" stroke="#1E2633" stroke-width="2"/>`;
+    $('tan').innerHTML = g;
+    $('tInfo').innerHTML = `λ = ${l}: Steigung der Tangente k<sub>v</sub>′(${l}) = 0,1 · ${l} − 1,2 = <span style="color:${ok ? 'var(--green)' : 'var(--red)'}">${de(m)}</span>` + (ok ? ' → waagerecht: Hier ist das Minimum!' : m < 0 ? ' → fällt noch' : ' → steigt schon');
+  }
+  $('tl').addEventListener('input', renderT);
+  document.querySelectorAll('[data-tan]').forEach((b) => b.addEventListener('click', () => { const el = $('tl'); el.value = Math.max(4, Math.min(20, Number(el.value) + Number(b.dataset.tan))); renderT(); }));
+  renderT();
+  const DQ = [
+    { q: 'Bilden Sie k_v = k₁ + k₂. Welche Zahl steht vor λ²?', w: 0.05, e: '', tol: 0.0001, f: [[0.0006, 'Sie haben multipliziert. Beim Aggregieren wird addiert: 0,02 + 0,03.'], [0.01, 'Sie haben subtrahiert. Beim Aggregieren wird addiert.']], h: 'k_v(λ) = 0,05λ² − 1,2λ + 15' },
+    { q: 'Bestimmen Sie die Optimalintensität λopt der Stanzanlage.', w: 12, e: 'Stück/h', tol: 0.001, f: [[10, 'Das ist nur das Teilminimum von k₁. Gesucht ist das Minimum der Summe k_v.'], [13.33, 'Das ist nur das Teilminimum von k₂. Gesucht ist das Minimum der Summe k_v.'], [24, 'Beim Ableiten fehlt der Faktor 2: Die Ableitung von 0,05λ² ist 0,1λ.'], [-12, 'Vorzeichenfehler: Aus 0,1λ − 1,2 = 0 folgt 0,1λ = +1,2.']], h: 'k_v′(λ) = 0,1λ − 1,2 = 0 → λopt = 12' },
+    { q: 'Wie hoch sind die minimalen variablen Stückkosten k_v,min?', w: 7.8, e: '€', tol: 0.005, f: [[12, 'Das ist λopt. Setzen Sie λ = 12 in k_v ein.']], h: 'k_v(12) = 0,05 · 144 − 1,2 · 12 + 15 = 7,20 − 14,40 + 15 = 7,80 €' },
+    { q: 'Die Stanzanlage läuft einen Tag lang 8 Stunden mit λopt. Wie hoch sind die variablen Kosten des Tages?', w: 748.8, e: '€', tol: 0.05, f: [[62.4, 'Das sind 7,80 € · 8 – also nur 8 Stück. In 8 Stunden entstehen aber 12 · 8 = 96 Stück.'], [7.8, 'Das sind die Kosten je Stück. Gefragt sind die Kosten des ganzen Tages.'], [93.6, 'Das sind die Kosten einer Stunde (12 Stück). Der Tag hat 8 Stunden.']], h: 'x = 12 · 8 = 96 Stück; K_v = 7,80 € · 96 = 748,80 €' }
+  ];
+  let di = Number(M.di || 0);
+  function renderDQ() {
+    if (di >= DQ.length) { $('dq').innerHTML = '<div class="fb ok">Alle Abitur-Schritte geschafft!</div>'; $('end').hidden = false; try { parent.postMessage({ typb: 'mission-done', station: 3 }, '*'); } catch (e) { /* */ } return; }
+    const q = DQ[di];
+    $('dq').innerHTML = `<div class="say"><b>Aufgabe ${di + 1}/${DQ.length}:</b> ${esc(q.q)}</div><div class="row" style="margin-top:0"><input class="num" id="din" inputmode="decimal" autocomplete="off" aria-label="Antwort"> <b>${q.e}</b><button class="btn" id="dchk">Prüfen</button><button class="btn ghost" id="dtip">Lösungsweg</button></div><div id="dfb"></div>`;
+    const chk = () => {
+      const v = zahl($('din').value);
+      if (Number.isNaN(v)) { $('dfb').innerHTML = '<div class="fb no">Bitte zuerst eine Zahl eingeben.</div>'; return; }
+      if (Math.abs(v - q.w) <= q.tol) { $('dfb').innerHTML = `<div class="fb ok">Richtig! ${esc(q.h)}</div><div class="row"><button class="btn" id="dnext">Weiter</button></div>`; $('dnext').addEventListener('click', () => { di++; M.di = di; merke(); renderDQ(); }); return; }
+      const f = q.f.find((x) => Math.abs(v - x[0]) <= Math.max(0.01, Math.abs(x[0]) * 0.003));
+      $('dfb').innerHTML = `<div class="fb no">${esc(f ? f[1] : 'Noch nicht. Holen Sie sich bei Bedarf den Lösungsweg.')}</div>`;
+    };
+    $('dchk').addEventListener('click', chk); $('din').addEventListener('keydown', (e) => { if (e.key === 'Enter') chk(); });
+    $('dtip').addEventListener('click', () => { $('dfb').innerHTML = `<div class="fb hint">Lösungsweg: ${esc(q.h)}</div>`; });
+  }
+  renderDQ();
+
+  showPart(0);
+  window.scrollTo(0, 0);
+  if (reached > 0) $('steps').insertAdjacentHTML('afterend', `<p class="legend">${lehrkraft ? 'Lehrkraft-Modus: alle Teile freigeschaltet.' : 'Sie waren schon weiter – über die Leiste oben können Sie direkt zu einem bereits erreichten Teil springen.'}</p>`);
+}
+</script>
+<script src="../js/icons.js"></script>
+<script src="gemeinsam.js"></script>
+</body>
+</html>

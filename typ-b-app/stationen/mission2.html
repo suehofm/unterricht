@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 2 – Wie hängen Verbrauch und Intensität zusammen?</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EEF1F4;--ink:#1E2633;--muted:#4A5568;--blue:#2D4FA0;--blue-l:#DCE5F6;--yellow:#F5C400;--green:#2E9E5B;--orange:#F28C28;--red:#D7263D;--grey:#A7B0BC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,40px)} h2{font-size:22px;margin-bottom:6px} h3{font-size:18px}
+p{margin:6px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:800}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.story{box-shadow:5px 5px 0 var(--yellow)}
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.say b{font-family:'Baloo 2',system-ui,sans-serif}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:10px;padding:3px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.steps button.cur{background:var(--yellow)} .steps button.done{background:#E3F4EA}
+.steps button:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer}
+input[type=text]{font:inherit;font-size:18px;font-weight:800;width:140px;min-height:44px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px}
+.fb{font-size:15px;font-weight:700;border-radius:10px;padding:8px 12px;margin-top:8px;border:2px solid var(--ink)}
+.fb.ok{background:#E3F4EA} .fb.no{background:#FBE3E6} .fb.hint{background:#FFF6CC}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.right{background:#E3F4EA;border-color:var(--green)} .opt.wrong{background:#FBE3E6;border-color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+/* Teil A */
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.plan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{font:inherit;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:0;cursor:pointer;overflow:hidden;color:var(--ink)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:3px solid var(--ink)}
+.tile span{display:block;padding:6px 10px;font-weight:800}
+.tile.sel{outline:4px solid var(--yellow);outline-offset:2px}
+.tile.done{border-color:var(--green);box-shadow:4px 4px 0 var(--green)}
+.tile.done span:after{content:" ✓";color:var(--green)}
+.detail{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:760px){.detail{grid-template-columns:1fr 1fr}}
+.detail img.big{width:100%;border:3px solid var(--ink);border-radius:12px;display:block}
+.viz{background:var(--bg);border-radius:12px;padding:10px;margin-top:8px}
+.big-num{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:28px}
+.big-num::after,.ro b::after,.cv .val::after{content:attr(data-tr)}
+/* Teil B */
+.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:760px){.readouts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ro{border:2.5px solid var(--ink);border-radius:12px;padding:5px 9px;background:#fff}
+.ro small{display:block;color:var(--muted);font-weight:800}
+.ro b{font-size:19px;font-family:'Baloo 2',system-ui,sans-serif;white-space:nowrap}
+.ro i{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.ro.hl{background:#FFF6CC}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .btn{min-width:44px;padding:4px 10px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.chartbox{background:var(--bg);border-radius:12px;padding:8px 10px;margin-top:12px}
+.chartbox summary{cursor:pointer;font-size:14px}
+.auftrag input{font:inherit;font-size:18px;font-weight:800;width:90px;min-height:44px;padding:4px 8px;border:3px solid var(--ink);border-radius:12px;text-align:center}
+#bchart{width:100%;height:auto;display:block}
+.boxes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:10px;max-width:420px}
+.boxes i{display:block;aspect-ratio:1;border:2px solid var(--ink);border-radius:5px;background:linear-gradient(to top,var(--c) var(--f),#fff var(--f))}
+.legend{font-size:13px;color:var(--muted)}
+/* Teil D */
+.dwrap{display:flex;gap:16px;flex-wrap:wrap}
+.machine{flex:1 1 280px}
+.curves{flex:2 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+@media(max-width:600px){.curves{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.curves .cv{padding:6px}.curves .cv .typ{font-size:12px}.curves select{font-size:13px;width:100%}.dwrap .machine{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:6px}.dwrap .machine svg{max-height:120px}}
+.wdots{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.wdots span{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}.wdots span.cur{background:var(--yellow)}.wdots span.ok{background:var(--green)}.wdots small{margin-left:6px;font-weight:800;color:var(--muted)}
+.wkarte{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;background:#FFFBEA}
+.cv{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
+.cv.ok{border-color:var(--green);box-shadow:4px 4px 0 var(--green)} .cv.bad{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.cv .hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.cv .no{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:19px}
+.cv .val{font-weight:800;font-size:14px}
+.cv svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.cv select{font:inherit;font-weight:700;min-height:44px;border:3px solid var(--ink);border-radius:12px;padding:4px 8px;background:#fff;width:100%}
+.typ{display:none;font-weight:800;color:var(--blue)} .solved .typ{display:block}
+.status{font-weight:800;padding:6px 10px;border:3px solid var(--ink);border-radius:12px;margin-top:6px}
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke table{border-collapse:collapse;width:100%;font-size:15px}
+.merke td,.merke th{padding:5px 6px;border-bottom:2px solid #fff;text-align:left;vertical-align:top}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="gemeinsam.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STATION 2 · VERBRAUCHSFUNKTIONEN</span><span>Bürodesign GmbH · Biegeanlage für Fußgestelle</span></div>
+  <h1>Wie hängen Verbrauch und Intensität zusammen?</h1>
+  <section class="card story">
+    <h2>Mission 2 · Nachricht von Frau Becker</h2>
+    <p style="font-size:17px">„Die Stromrechnung ist gestiegen. Wir haben an der Biegeanlage Sensoren eingebaut. Finden Sie heraus: Wie hängen der Verbrauch und die Intensität zusammen?“</p>
+  </section>
+  <nav class="steps" id="steps" aria-label="Teile der Mission"></nav>
+
+  <!-- Teil A -->
+  <section class="card part" id="pA">
+    <h2>A · Werkstattplan: vier Sensoren</h2>
+    <p>Tippen Sie jeden Bereich an. Bewegen Sie dort den Regler und beobachten Sie, was der Sensor <b>je Gestell</b> misst.</p>
+    <div class="plan" id="plan"></div>
+    <div id="detail"></div>
+    <div class="row"><button class="btn" id="toB" disabled>Weiter zu Teil B</button><span class="legend" id="aLeft"></span></div>
+  </section>
+
+  <!-- Teil B -->
+  <section class="card part" id="pB" hidden>
+    <h2>B · Pro Stunde – je Gestell – für den ganzen Auftrag</h2>
+    <p>Jetzt schauen wir nur auf den <b>Strom</b>. Ein Auftrag umfasst mehrere Gestelle.</p>
+    <label for="bl">Tempo (Intensität λ): <span id="blT"></span> Gestelle pro Stunde</label>
+    <div class="stepper"><button class="btn ghost" data-step="bl" data-d="-1" aria-label="Tempo verringern">−</button><input id="bl" type="range" min="2" max="15" step="1" value="8"><button class="btn ghost" data-step="bl" data-d="1" aria-label="Tempo erhöhen">+</button></div>
+    <label for="bx">Auftrag (Gestelle, in 10er-Schritten)</label>
+    <div class="stepper auftrag"><button class="btn ghost" data-step="bx" data-d="-10" aria-label="Auftrag um 10 verkleinern">−</button><input id="bx" type="number" min="10" max="200" step="10" value="100" inputmode="numeric"><button class="btn ghost" data-step="bx" data-d="10" aria-label="Auftrag um 10 vergrößern">+</button><span class="legend">Gestelle</span></div>
+    <div class="readouts">
+      <div class="ro"><small>pro Stunde</small><b id="rH"></b><i>Zähler „aktuell“</i></div>
+      <div class="ro hl"><small>je Gestell</small><b id="rS"></b><i>Verbrauch je Stück</i></div>
+      <div class="ro"><small>für den Auftrag</small><b id="rA"></b><i id="rAf"></i></div>
+      <div class="ro"><small>Dauer des Auftrags</small><b id="rT"></b><i>Gestelle ÷ λ</i></div>
+    </div>
+    <p class="legend" style="margin-top:6px"><b style="color:var(--green)">grün ▼ gesunken</b> · <b style="color:var(--red)">rot ▲ gestiegen</b></p>
+    <div class="boxes" id="boxes" aria-hidden="true"></div>
+    <p class="legend">Jedes Paket steht für 10 Gestelle. Je voller, desto mehr Strom braucht jedes Gestell.</p>
+    <div id="bq"></div>
+    <details class="chartbox"><summary><b>Messpunkte anzeigen</b> – Strom für den Auftrag bei jedem eingestellten Tempo</summary><svg id="bchart" viewBox="0 0 320 150" role="img" aria-label="Messpunkte Strom für den Auftrag je Tempo"></svg></details>
+    <div class="row"><button class="btn" id="toC" disabled>Weiter zu Teil C</button></div>
+  </section>
+
+  <!-- Teil C -->
+  <section class="card part" id="pC" hidden>
+    <h2>C · Hin und her: 1 Gestell ↔ ganzer Auftrag</h2>
+    <p>Frau Becker hat ein paar schnelle Fragen. Sie dürfen so oft probieren, wie Sie möchten.</p>
+    <details class="chartbox" open><summary><b>Verbrauchsdiagramm Strom</b> – zum Nachschauen</summary>
+      <svg id="cchart" viewBox="0 0 320 160" role="img" aria-label="Strom je Gestell in Abhängigkeit von λ"></svg>
+      <div class="stepper"><button class="btn ghost" data-cstep="-1" aria-label="Tempo verringern">−</button><input id="cl" type="range" min="2" max="15" step="1" value="8" aria-label="Tempo λ"><button class="btn ghost" data-cstep="1" aria-label="Tempo erhöhen">+</button></div>
+      <p id="cread" style="font-weight:800"></p>
+    </details>
+    <div id="cq"></div>
+    <div class="row"><button class="btn" id="toD" disabled>Weiter zu Teil D</button></div>
+  </section>
+
+  <!-- Teil D -->
+  <section class="card part" id="pD" hidden>
+    <h2>D · Welche Kurve gehört zu welchem Sensor?</h2>
+    <p>Hier sehen Sie die vier Messwerte <b>je Gestell</b> als Kurven – aber ohne Beschriftung. Bewegen Sie den Regler und ordnen Sie zu.</p>
+    <div class="dwrap">
+      <div class="machine">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Biegeanlage">
+          <rect x="0" y="0" width="300" height="190" rx="12" fill="#DCE3EC"/>
+          <rect x="0" y="158" width="300" height="32" fill="#C9D2DE"/><rect x="0" y="156" width="300" height="3" fill="#1E2633"/>
+          <rect x="14" y="120" width="140" height="14" rx="7" fill="#C9CFD8" stroke="#1E2633" stroke-width="3"/>
+          <line id="belt" x1="22" y1="127" x2="146" y2="127" stroke="#8A96A8" stroke-width="3" stroke-dasharray="6 10"/>
+          <g id="prof"></g>
+          <rect x="150" y="40" width="96" height="118" rx="14" fill="#2D4FA0" stroke="#1E2633" stroke-width="3"/>
+          <rect x="164" y="54" width="68" height="30" rx="5" fill="#1E2633"/>
+          <text id="scr" x="198" y="75" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="#EEF1F4">λ 8</text>
+          <circle id="lamp" cx="232" cy="30" r="8" fill="#2E9E5B" stroke="#1E2633" stroke-width="3"/>
+          <circle cx="238" cy="123" r="11" fill="#1E2633"/>
+          <g id="arm"><rect x="236" y="118" width="52" height="10" rx="5" fill="#F5C400" stroke="#1E2633" stroke-width="2.5"/></g>
+        </svg>
+        <label for="dl" style="display:block;margin-top:8px">Tempo (Intensität λ): <span id="dlT">8</span> Gestelle pro Stunde</label>
+        <input id="dl" type="range" min="2" max="15" step="1" value="8">
+        <div class="status" id="status"></div>
+      </div>
+      <div class="curves" id="curves"></div>
+    </div>
+    <div class="row"><button class="btn" id="toE" disabled>Weiter zu Teil E</button></div>
+  </section>
+
+  <!-- Teil E -->
+  <section class="card part" id="pE" hidden>
+    <h2>E · Begründen</h2>
+    <p>Warum verlaufen die Kurven so? Wählen Sie jeweils die passende Begründung.</p>
+    <div id="why"></div>
+    <div id="end" hidden>
+      <h2 style="margin-top:16px">Auflösung: vier Verlaufstypen</h2>
+      <div class="merke"><table>
+        <tr><th>Faktor</th><th>Verbrauch je Gestell</th><th>Warum?</th></tr>
+        <tr><td>Material (Aluprofil)</td><td><b>konstant</b></td><td>Jedes Gestell braucht gleich viel Profil.</td></tr>
+        <tr><td>Strom</td><td><b>u-förmig</b></td><td>Bei langsamem Tempo verteilt sich der Grundverbrauch auf wenige Gestelle, bei hohem Tempo steigen Reibung und Hitze.</td></tr>
+        <tr><td>Lohn je Gestell</td><td><b>fallend</b></td><td>Der Stundenlohn verteilt sich auf mehr Gestelle: Lohn je Stück = Lohnsatz · Personen / λ.</td></tr>
+        <tr><td>Wartung</td><td><b>stufenförmig progressiv steigend</b></td><td>Der Hersteller schreibt je Tempobereich mehr Wartungszeit vor, die Stufen werden immer größer.</td></tr>
+      </table></div>
+      <p><b>Typ B:</b> Der Verbrauch je Stück hängt von der Intensität λ ab. Diese Abhängigkeit heißt <b>Verbrauchsfunktion</b> v(λ).</p>
+      <p><b>Merke:</b> Verbrauch für den Auftrag = Verbrauch je Stück · Stückzahl (r = v · x).</p>
+      <p class="legend">Weiter geht es in der App mit „Mission erledigt – weiter“.</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const de = (n, d = 2) => Number(n).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const zahl = (s) => { const t = String(s).trim().replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Farbe zeigt die Richtung: grün = gesunken, rot = gestiegen, schwarz = gleich
+  function trend(el, alt, neu) {
+    if (!el) return;
+    const d = neu - alt;
+    el.style.color = Math.abs(d) < 1e-9 ? '' : d < 0 ? 'var(--green)' : 'var(--red)';
+    el.dataset.tr = Math.abs(d) < 1e-9 ? '' : d < 0 ? ' ▼' : ' ▲';
+  }
+
+  // Verbrauchsfunktionen je Gestell (λ = Gestelle pro Stunde)
+  const strom = (l) => 0.06 * l * l - 0.6 * l + 3.2;     // kWh je Gestell (wie Mission 1)
+  const lohn = (l) => 24 / l;                             // € je Gestell: 2 Personen à 12 €/h
+  const wart = (l) => (l <= 8.5 ? 1.0 : l <= 10.5 ? 1.2 : l <= 12.5 ? 1.6 : 2.4); // min Wartungszeit je Gestell (Stufen laut Datenblatt)
+  const mat = () => 3.2;                                  // m Aluprofil je Gestell
+
+  // ---------- Teile ----------
+  const PARTS = ['A', 'B', 'C', 'D', 'E'];
+  const NAMES = { A: 'A Sensoren', B: 'B Stunde/Stück/Auftrag', C: 'C Hin und her', D: 'D Zuordnen', E: 'E Begründen' };
+  // Fortschritt der Mission merken (nur auf diesem Gerät); Lehrkraft-Modus schaltet alle Teile frei
+  const MKEY = 'typb-mission2';
+  let M = {}; try { M = JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { M = {}; }
+  let lehrkraft = false; try { lehrkraft = localStorage.getItem('typb-lehrkraft') === '1'; } catch (e) { /* ohne Speicher */ }
+  const merke = () => { try { localStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) { /* ohne Speicher */ } };
+  let reached = lehrkraft ? 4 : Math.max(0, Math.min(4, M.reached || 0)), cur = 0;
+  function showPart(i) {
+    cur = i; reached = Math.max(reached, i); M.reached = Math.max(M.reached || 0, reached); merke();
+    ['toB', 'toC', 'toD', 'toE'].forEach((id, j) => { if (reached >= j + 1) $(id).disabled = false; });
+    PARTS.forEach((p, j) => { $('p' + p).hidden = j !== i; });
+    $('steps').innerHTML = PARTS.map((p, j) => `<button class="${j === i ? 'cur' : j < reached || (j <= reached && j !== i) ? 'done' : ''}" data-p="${j}" ${j > reached ? 'disabled' : ''}>${NAMES[p]}</button>`).join('');
+    $('p' + PARTS[i]).scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+    if (PARTS[i] === 'D') loopStart();
+  }
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) showPart(Number(b.dataset.p)); });
+
+  // ---------- Teil A ----------
+  const SENS = [
+    { key: 'mat', wert: mat,  titel: 'Material', bild: '../img/material.jpg', sensor: 'Profil-Meterzähler',
+      frage: 'Wie viel Aluprofil braucht ein Gestell, wenn wir schneller biegen?',
+      viz: (l) => `<svg viewBox="0 0 300 50" style="width:100%"><rect x="10" y="18" width="${3.2 / 4 * 280}" height="14" rx="4" fill="#DDE3EA" stroke="#1E2633" stroke-width="2.5"/><text x="10" y="12" font-size="11" fill="#4A5568">Profilstange für 1 Gestell</text></svg><div class="big-num">${de(mat(l))} m je Gestell</div>`,
+      richtig: 2 },
+    { key: 'lohn', wert: lohn,  titel: 'Arbeitskräfte', bild: '../img/lohn.jpg', sensor: 'Zeiterfassung',
+      frage: 'Zwei Mitarbeiter kosten zusammen 24 € pro Stunde (je 12 €). Wie viel Lohn steckt in einem Gestell?',
+      viz: (l) => { const w = 280 / l; let s = ''; for (let i = 0; i < l; i++) s += `<rect x="${10 + i * w}" y="14" width="${w - 2}" height="22" rx="3" fill="${i % 2 ? '#F5C400' : '#FBE38A'}" stroke="#1E2633" stroke-width="1.5"/>`; return `<svg viewBox="0 0 300 46" style="width:100%"><text x="10" y="10" font-size="11" fill="#4A5568">24 € Stundenlohn, verteilt auf ${l} Gestelle</text>${s}</svg><div class="big-num">${de(lohn(l))} € je Gestell</div>`; },
+      richtig: 1 },
+    { key: 'strom', wert: strom,  titel: 'Strom', bild: '../img/strom.jpg', sensor: 'Stromzähler',
+      frage: 'Wie viel Strom braucht ein Gestell bei unterschiedlichem Tempo?',
+      viz: (l) => `<svg viewBox="0 0 300 50" style="width:100%"><rect x="10" y="16" width="280" height="18" rx="9" fill="#fff" stroke="#1E2633" stroke-width="2"/><rect x="10" y="16" width="${Math.min(280, strom(l) / 8 * 280)}" height="18" rx="9" fill="#2D4FA0"/><text x="10" y="11" font-size="11" fill="#4A5568">Strom für 1 Gestell</text></svg><div class="big-num">${de(strom(l))} kWh je Gestell</div>`,
+      richtig: 3 },
+    { key: 'wart', wert: wart,  titel: 'Wartung', bild: '../img/wartung.jpg', sensor: 'Wartungsprotokoll',
+      frage: 'Wie viel Wartungszeit verursacht ein Gestell? Der Hersteller schreibt im Datenblatt vor, wie oft gewartet werden muss.',
+      extra: '<button class="btn ghost" data-datenblatt style="margin:4px 0">Datenblatt ansehen</button>',
+      viz: (l) => `<svg viewBox="0 0 300 50" style="width:100%"><rect x="10" y="16" width="280" height="18" rx="9" fill="#fff" stroke="#1E2633" stroke-width="2"/><rect x="10" y="16" width="${Math.min(280, wart(l) / 3 * 280)}" height="18" rx="9" fill="#F28C28"/><text x="10" y="11" font-size="11" fill="#4A5568">Wartungszeit für 1 Gestell</text></svg><div class="big-num">${de(wart(l), 1)} min je Gestell</div>`,
+      richtig: 0 }
+  ];
+  const OBS = ['bleibt erst gleich und steigt dann in immer größeren Stufen', 'sinkt', 'bleibt gleich', 'sinkt erst und steigt dann wieder'];
+  const OBSFB = {
+    mat: 'Schieben Sie den Regler ganz nach links und ganz nach rechts – ändert sich die Zahl überhaupt?',
+    lohn: 'Achten Sie darauf, auf wie viele Gestelle sich die 24 € verteilen, wenn das Tempo steigt.',
+    strom: 'Probieren Sie λ = 2, λ = 5 und λ = 15. Wo ist der Wert am kleinsten?',
+    wart: 'Schieben Sie den Regler langsam von 2 bis 15. Wo bleibt der Wert gleich, wo springt er – und wie groß sind die Sprünge?'
+  };
+  const aDone = Object.assign({}, M.aDone || {});
+  let aSel = null, aLam = 8;
+  $('plan').innerHTML = SENS.map((s, i) => `<button class="tile" data-i="${i}"><img src="${s.bild}" alt="${esc(s.titel)}"><span>${esc(s.titel)}</span></button>`).join('');
+  function renderA() {
+    document.querySelectorAll('.tile').forEach((t) => { const i = Number(t.dataset.i); t.classList.toggle('sel', i === aSel); t.classList.toggle('done', !!aDone[SENS[i].key]); });
+    const left = SENS.filter((s) => !aDone[s.key]).length;
+    $('aLeft').textContent = left ? `Noch ${left} von 4 Sensoren offen.` : 'Alle vier Sensoren erkundet!';
+    $('toB').disabled = left > 0 && reached < 1;
+    if (aSel === null) { $('detail').innerHTML = ''; return; }
+    const s = SENS[aSel];
+    $('detail').innerHTML = `<div class="detail">
+      <div><img class="big" src="${s.bild}" alt="${esc(s.titel)}"></div>
+      <div><h3>${esc(s.titel)} · ${esc(s.sensor)}</h3>
+        <div class="say"><b>Frau Becker:</b> „${esc(s.frage)}“</div>${s.extra || ''}
+        <label for="al">Tempo (Intensität λ): <span id="alT">${aLam}</span> Gestelle pro Stunde</label>
+        <input id="al" type="range" min="2" max="15" step="1" value="${aLam}">
+        <div class="viz" id="aviz">${s.viz(aLam)}</div>
+        <p><b>Ihre Beobachtung:</b> Wenn das Tempo steigt, dann …</p>
+        <div id="aobs">${OBS.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+        <div id="afb"></div>
+      </div></div>`;
+    $('al').addEventListener('input', (e) => {
+      const alt = s.wert ? s.wert(aLam) : null;
+      aLam = Number(e.target.value); $('alT').textContent = aLam; $('aviz').innerHTML = s.viz(aLam);
+      if (alt !== null) trend($('aviz').querySelector('.big-num'), alt, s.wert(aLam));
+    });
+    $('aobs').addEventListener('click', (e) => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      const j = Number(b.dataset.j), ok = j === s.richtig;
+      b.classList.add(ok ? 'right' : 'wrong');
+      $('afb').innerHTML = ok ? `<div class="fb ok">Richtig! ${SENS.some((x) => !aDone[x.key] && x !== s) ? 'Schauen Sie sich den nächsten Sensor an.' : ''}</div>` : `<div class="fb no">Noch nicht. ${esc(OBSFB[s.key])}</div>`;
+      if (ok) {
+        aDone[s.key] = true; M.aDone = aDone; merke(); renderA(); document.querySelectorAll('#aobs .opt')[j].classList.add('right');
+        const rest = SENS.filter((x) => !aDone[x.key]).length;
+        $('afb').innerHTML = rest ? `<div class="fb ok">Richtig! Noch ${rest} Sensor${rest > 1 ? 'en' : ''} – zurück zum Werkstattplan …</div>` : '<div class="fb ok">Richtig! Alle vier Sensoren erkundet.</div>';
+        const hier = aSel;
+        setTimeout(() => { if (aSel !== hier) return; if (rest) { aSel = null; renderA(); $('plan').scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' }); } else $('toB').scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'center' }); }, 1400);
+      }
+    });
+  }
+  $('plan').addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) return; aSel = Number(t.dataset.i); renderA(); $('detail').scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'nearest' }); });
+  $('toB').addEventListener('click', () => showPart(1));
+  renderA();
+
+  // ---------- Teil B ----------
+  let bAlt = null;
+  const besucht = {};
+  function drawChart(lNow, x) {
+    const W = 320, H = 150, L = 42, R = 10, T = 14, B = 32;
+    const vis = Object.keys(besucht).map(Number);
+    const yMin = 1.5 * x, yMax = Math.max(2.6, ...vis.map((l) => strom(l))) * 1.08 * x;
+    const X = (l) => L + (l - 2) / 13 * (W - L - R), Y = (v) => H - B - (v - yMin) / (yMax - yMin) * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    for (let l = 2; l <= 15; l++) g += `<text x="${X(l)}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${l}</text>`;
+    g += `<text x="${W - R}" y="${H - B - 4}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ</text><text x="${L - 4}" y="${T + 2}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">kWh</text><text x="${L - 4}" y="${H - B}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${Math.round(yMin)}</text><text x="${L - 4}" y="${T + 14}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${Math.round(yMax)}</text>`;
+    const pts = Object.keys(besucht).map(Number).sort((a, b) => a - b);
+    let minL = null; pts.forEach((l) => { if (minL === null || strom(l) < strom(minL)) minL = l; });
+    pts.forEach((l) => { const v = strom(l) * x; g += `<circle cx="${X(l)}" cy="${Y(v)}" r="${l === lNow ? 7 : 5}" fill="${l === lNow ? '#F5C400' : '#2D4FA0'}" stroke="#1E2633" stroke-width="2"/>`; });
+    if (pts.length >= 4 && minL !== null && minL !== 2 && minL !== 15 && besucht[minL - 1] && besucht[minL + 1]) g += `<text x="${X(minL)}" y="${Y(strom(minL) * x) - 12}" font-size="11" font-weight="800" text-anchor="middle" fill="#2E9E5B">Minimum?</text>`;
+    $('bchart').innerHTML = g;
+  }
+  function renderB() {
+    const l = Number($('bl').value), x = auftrag(), v = strom(l);
+    const neu = { rH: v * l, rS: v, rA: v * x, rT: x / l };
+    $('blT').textContent = l;
+    $('rH').textContent = de(v * l, 1) + ' kWh/h';
+    $('rS').textContent = de(v) + ' kWh';
+    $('rA').textContent = de(v * x, 0) + ' kWh';
+    $('rAf').textContent = `= ${de(v)} kWh · ${x} Gestelle`;
+    $('rT').textContent = de(x / l, 1) + ' h';
+    if (bAlt) ['rH', 'rS', 'rA', 'rT'].forEach((k) => trend($(k), bAlt[k], neu[k]));
+    besucht[l] = true; drawChart(l, x);
+    bAlt = neu;
+    const f = Math.round(Math.min(1, v / 6) * 100), c = l < 4 ? '#D7263D' : l > 11 ? '#F28C28' : '#2D4FA0';
+    $('boxes').innerHTML = Array.from({ length: Math.round(x / 10) }, () => `<i style="--f:${f}%;--c:${c}"></i>`).join('');
+  }
+  function auftrag() {
+    const el = $('bx'); let x = Math.round(Number(el.value) / 10) * 10;
+    if (!Number.isFinite(x) || x < 10) x = 10; if (x > 200) x = 200;
+    return x;
+  }
+  $('bl').addEventListener('input', renderB);
+  $('bx').addEventListener('input', () => { if ($('bx').value !== '') renderB(); });
+  $('bx').addEventListener('change', () => { $('bx').value = auftrag(); renderB(); });
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const el = $(b.dataset.step), v = Math.max(Number(el.min), Math.min(Number(el.max), Number(el.value) + Number(b.dataset.d)));
+    el.value = v; renderB();
+  }));
+  const BQ = [
+    { typ: 'einstellen', text: 'Wir haben einen Auftrag über 100 Gestelle. Stellen Sie das Tempo so ein, dass der ganze Auftrag möglichst wenig Strom braucht – und drücken Sie dann „Prüfen“.',
+      check: () => Number($('bl').value) === 5 && auftrag() === 100,
+      fb: () => auftrag() !== 100 ? 'Stellen Sie den Auftrag bitte auf 100 Gestelle.' : 'Noch nicht das Minimum. Gehen Sie mit + und − Schritt für Schritt durch die Tempi und beobachten Sie die Messpunkte: Wo liegt der tiefste Punkt?',
+      ok: 'Genau: Bei λ = 5 braucht ein Gestell am wenigsten Strom (1,70 kWh) – also auch der ganze Auftrag (170 kWh).' },
+    { typ: 'einstellen', text: 'Neuer Kunde: 100 Gestelle, die in höchstens 12,5 Stunden fertig sein müssen. Stellen Sie das Tempo so ein, dass der Termin klappt und dabei möglichst wenig Strom verbraucht wird.',
+      check: () => Number($('bl').value) === 8 && auftrag() === 100,
+      fb: () => { const l = Number($('bl').value); if (auftrag() !== 100) return 'Stellen Sie den Auftrag bitte auf 100 Gestelle.'; if (100 / l > 12.5) return `Bei λ = ${l} dauert der Auftrag ${de(100 / l, 1)} Stunden – zu lange! Schauen Sie auf „Dauer des Auftrags“.`; return `Der Termin klappt, aber bei λ = ${l} braucht der Auftrag mehr Strom als nötig. Geht es auch etwas langsamer?`; },
+      ok: 'Genau: λ = 8 ist das langsamste Tempo, das den Termin schafft (100 ÷ 8 = 12,5 h). Langsamer geht nicht, schneller kostet mehr Strom (224 kWh statt z. B. 320 kWh bei λ = 10). Das stromsparende Optimum λ = 5 würde 20 Stunden dauern.' },
+    { typ: 'wahl', text: 'Stellen Sie nacheinander λ = 2 und λ = 8 ein (Auftrag: 100 Gestelle). Pro Stunde zieht die Maschine bei λ = 8 viel mehr Strom. Und für den ganzen Auftrag?',
+      opts: ['Bei λ = 8 braucht der Auftrag mehr Strom.', 'Bei λ = 2 braucht der Auftrag mehr Strom.', 'Beide brauchen gleich viel Strom (224 kWh).'], richtig: 2,
+      fbs: ['Vergleichen Sie „für den Auftrag“, nicht „pro Stunde“. Bei λ = 2 läuft die Maschine viel länger!', 'Vergleichen Sie die Zahlen bei „für den Auftrag“ genau.', ''],
+      ok: 'Richtig! Bei λ = 2 zieht die Maschine pro Stunde wenig Strom, läuft aber 50 Stunden. Bei λ = 8 sind es nur 12,5 Stunden. Je Gestell ist es beide Male 2,24 kWh.' },
+    { typ: 'wahl', text: 'Der Auftrag wird von 100 auf 200 Gestelle verdoppelt (gleiches Tempo). Was passiert mit dem Strom je Gestell?',
+      opts: ['Er verdoppelt sich.', 'Er halbiert sich.', 'Er bleibt gleich – nur der Strom für den ganzen Auftrag verdoppelt sich.'], richtig: 2,
+      fbs: ['Probieren Sie es mit dem Auftrags-Regler aus: Ändert sich „je Gestell“?', 'Probieren Sie es mit dem Auftrags-Regler aus: Ändert sich „je Gestell“?', ''],
+      ok: 'Genau: Der Verbrauch je Gestell hängt nur vom Tempo ab – nicht von der Auftragsgröße.' }
+  ];
+  let bi = 0;
+  function renderBQ() {
+    if (bi >= BQ.length) { $('bq').innerHTML = '<div class="fb ok">Teil B geschafft! Merke: Für die Kosten eines Auftrags zählt der Verbrauch <b>je Gestell</b> – nicht der Verbrauch pro Stunde.</div>'; $('toC').disabled = false; return; }
+    const q = BQ[bi];
+    $('bq').innerHTML = `<div class="say"><b>Frau Becker (${bi + 1}/${BQ.length}):</b> ${esc(q.text)}</div>` +
+      (q.typ === 'einstellen' ? '<div class="row" style="margin-top:0"><button class="btn" id="bchk">Prüfen</button></div>' : q.opts.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')) + '<div id="bfb"></div>';
+    const done = (msg) => { $('bfb').innerHTML = `<div class="fb ok">${esc(msg)}</div><div class="row"><button class="btn" id="bnext">Weiter</button></div>`; $('bnext').addEventListener('click', () => { bi++; renderBQ(); }); };
+    if (q.typ === 'einstellen') $('bchk').addEventListener('click', () => { if (q.check()) done(q.ok); else $('bfb').innerHTML = `<div class="fb no">${esc(q.fb())}</div>`; });
+    else $('bq').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { const j = Number(b.dataset.j); if (j === q.richtig) { b.classList.add('right'); done(q.ok); } else { b.classList.add('wrong'); $('bfb').innerHTML = `<div class="fb no">${esc(q.fbs[j])}</div>`; } }));
+  }
+  $('toC').addEventListener('click', () => showPart(2));
+  renderB(); renderBQ();
+
+  // ---------- Teil C ----------
+  const CQ = [
+    { t: 'zahl', q: 'Bei λ = 6 braucht ein Gestell 1,76 kWh Strom. Wie viel Strom braucht der Auftrag über 100 Gestelle?', w: 176, e: 'kWh', tol: 0.01,
+      f: [[0.0176, 'Sie haben geteilt. Für 100 Gestelle braucht man 100-mal so viel wie für eines.'], [17.6, 'Fast – das wären 10 Gestelle. Es sind 100.']], h: '1,76 kWh · 100 = 176 kWh' },
+    { t: 'zahl', q: 'Laut Datenblatt zieht die Anlage bei λ = 10 genau 32 kWh pro Stunde. Wie viel Strom braucht ein Gestell?', w: 3.2, e: 'kWh', tol: 0.005,
+      f: [[320, 'Sie haben multipliziert. In einer Stunde entstehen 10 Gestelle – die 32 kWh verteilen sich auf diese 10.'], [0.3125, 'Umgekehrt geteilt: Das sind Gestelle pro kWh.']], h: '32 kWh pro Stunde ÷ 10 Gestelle pro Stunde = 3,20 kWh je Gestell' },
+    { t: 'zahl', q: 'Ein Auftrag über 100 Gestelle hat 224 kWh Strom gebraucht. Wie viel Strom war das je Gestell?', w: 2.24, e: 'kWh', tol: 0.001,
+      f: [[22400, 'Sie haben multipliziert. Je Gestell heißt: Gesamtverbrauch geteilt durch die Stückzahl.']], h: '224 kWh ÷ 100 = 2,24 kWh je Gestell' },
+    { t: 'zahl', q: 'Der Auftrag über 100 Gestelle lief bisher mit λ = 6 (1,76 kWh je Gestell). Jetzt soll er mit λ = 10 laufen (3,20 kWh je Gestell). Wie viel Strom braucht der Auftrag zusätzlich?', w: 144, e: 'kWh', tol: 0.01,
+      f: [[320, 'Das ist der Strom für den ganzen Auftrag bei λ = 10. Gefragt ist, wie viel mehr es ist als bei λ = 6.'], [1.44, 'Das ist der Mehrverbrauch je Gestell. Der Auftrag hat aber 100 Gestelle.'], [496, 'Sie haben addiert. Gefragt ist der Unterschied.']], h: '100 · 3,20 = 320 kWh; 100 · 1,76 = 176 kWh; 320 − 176 = 144 kWh zusätzlich' },
+    { t: 'zahl', q: 'Bei λ = 10 braucht ein Gestell 3,20 kWh. Wie viel Strom braucht ein Auftrag über 50 Gestelle?', w: 160, e: 'kWh', tol: 0.01,
+      f: [[0.064, 'Sie haben geteilt. Multiplizieren Sie den Verbrauch je Gestell mit der Stückzahl.'], [32, 'Das wäre der Strom für 10 Gestelle (oder pro Stunde bei λ = 10). Gefragt sind 50 Gestelle.']], h: '3,20 kWh · 50 = 160 kWh' },
+    { t: 'zahl', q: 'Für einen Auftrag über 80 Gestelle gibt es zwei Möglichkeiten: λ = 4 (1,76 kWh je Gestell) oder λ = 12 (4,64 kWh je Gestell). Wie viel Strom spart das langsamere Tempo?', w: 230.4, e: 'kWh', tol: 0.05,
+      f: [[2.88, 'Das ist die Ersparnis je Gestell. Der Auftrag hat aber 80 Gestelle.'], [371.2, 'Das ist der Strom bei λ = 12. Gefragt ist der Unterschied.'], [140.8, 'Das ist der Strom bei λ = 4. Gefragt ist der Unterschied.']], h: '80 · 4,64 = 371,2 kWh; 80 · 1,76 = 140,8 kWh; Ersparnis 230,4 kWh' },
+    { t: 'wahl', q: 'Der Stromzähler an der Biegeanlage zeigt „aktuell: 18,7 kW“. Wie viel Strom braucht ein Gestell?',
+      o: ['18,7 kWh', '18,7 ÷ 100 = 0,187 kWh', 'Das lässt sich so nicht sagen: Man braucht den Gesamtverbrauch in kWh und die Stückzahl (oder das Tempo λ).'], r: 2,
+      fo: ['18,7 kW ist die momentane Leistung – also der Verbrauch pro Stunde, nicht je Gestell.', 'Woher kommen die 100? Für den Verbrauch je Gestell brauchen Sie die Stückzahl, die in dieser Zeit gefertigt wurde.'],
+      ok: 'kW ist eine Leistung (pro Stunde). Für „je Gestell“ braucht man kWh und Stückzahl.' },
+    { t: 'wahl', q: 'Laut Datenblatt zieht die Anlage bei λ = 12 genau 55,68 kWh pro Stunde, bei λ = 6 nur 10,56 kWh. Ein Kollege sagt: „Bei λ = 12 braucht jedes Gestell also gut fünfmal so viel Strom.“ Stimmt das?',
+      o: ['Ja: 55,68 ÷ 10,56 ≈ 5,3 – also gut fünfmal so viel.', 'Nein: Je Gestell sind es 4,64 kWh gegen 1,76 kWh, also etwa 2,6-mal so viel.', 'Nein: Je Gestell ist der Verbrauch bei beiden Tempi gleich.'], r: 1,
+      fo: ['Das sind die Werte pro Stunde. Bei λ = 12 entstehen in einer Stunde aber doppelt so viele Gestelle. Rechnen Sie erst auf ein Gestell um.', '', 'Schauen Sie ins Verbrauchsdiagramm: Bei λ = 6 und λ = 12 liegen die Werte je Gestell unterschiedlich hoch.'],
+      ok: 'Pro Stunde ist es gut fünfmal so viel, je Gestell nur etwa 2,6-mal – weil bei λ = 12 doppelt so viele Gestelle entstehen.' },
+    { t: 'zahl', q: 'Auf dem Zähler steht 125,4 kWh. In dieser Zeit wurden 56 Gestelle gebogen. Wie viel Strom braucht ein Gestell?', w: 2.24, e: 'kWh', tol: 0.005,
+      f: [[0.45, 'Umgekehrt geteilt: Das sind Gestelle pro kWh.'], [7022.4, 'Sie haben multipliziert. Teilen Sie den Gesamtverbrauch durch die Stückzahl.']], h: '125,4 kWh ÷ 56 ≈ 2,24 kWh je Gestell' },
+    { t: 'zahl', q: 'Die Maschine läuft eine Stunde mit λ = 8. Ein Gestell braucht dabei 2,24 kWh. Wie viel Strom verbraucht die Maschine in dieser Stunde?', w: 17.92, e: 'kWh', tol: 0.05,
+      f: [[0.28, 'Sie haben geteilt. In einer Stunde entstehen 8 Gestelle.'], [2.24, 'Das ist der Verbrauch je Gestell. In einer Stunde entstehen aber 8 Gestelle.']], h: '2,24 kWh · 8 Gestelle = 17,92 kWh (deshalb zeigt der Zähler etwa 18 kW)' }
+  ];
+  function drawC() {
+    const l = Number($('cl').value), W = 320, H = 160, L = 42, R = 10, T = 12, B = 32, yMax = 8;
+    const X = (k) => L + (k - 2) / 13 * (W - L - R), Y = (v) => H - B - v / yMax * (H - T - B);
+    let g = `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    for (let k = 2; k <= 15; k++) g += `<text x="${X(k)}" y="${H - 8}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${k}</text>`;
+    for (let v = 2; v <= 8; v += 2) g += `<text x="${L - 4}" y="${Y(v) + 3}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">${v}</text><line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="#D5DBE3" stroke-width="1"/>`;
+    g += `<text x="${L + 4}" y="${T + 2}" font-size="13" font-weight="700" fill="#2B3445">kWh je Gestell</text><text x="${W - R}" y="${H - B - 4}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ</text>`;
+    let d = ''; for (let k = 2; k <= 15.001; k += 0.1) d += (d ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(strom(k)).toFixed(1);
+    g += `<path d="${d}" fill="none" stroke="#2D4FA0" stroke-width="3"/>`;
+    for (let k = 2; k <= 15; k++) g += `<circle cx="${X(k)}" cy="${Y(strom(k))}" r="${k === l ? 7 : 3}" fill="${k === l ? '#F5C400' : '#2D4FA0'}" stroke="#1E2633" stroke-width="${k === l ? 2 : 1}"/>`;
+    $('cchart').innerHTML = g;
+    $('cread').textContent = `λ = ${l}: ${de(strom(l))} kWh je Gestell · ${de(strom(l) * l)} kWh pro Stunde`;
+  }
+  $('cl').addEventListener('input', drawC);
+  document.querySelectorAll('[data-cstep]').forEach((b) => b.addEventListener('click', () => { const el = $('cl'); el.value = Math.max(2, Math.min(15, Number(el.value) + Number(b.dataset.cstep))); drawC(); }));
+  drawC();
+  let ci = 0;
+  function renderCQ() {
+    if (ci >= CQ.length) { $('cq').innerHTML = '<div class="fb ok">Teil C geschafft! Sie können zwischen „je Gestell“ und „ganzer Auftrag“ hin- und herrechnen: r = v · x und v = r ÷ x.</div>'; $('toD').disabled = false; return; }
+    const q = CQ[ci];
+    $('cq').innerHTML = `<div class="say"><b>Frau Becker (${ci + 1}/${CQ.length}):</b> ${esc(q.q)}</div>` +
+      (q.t === 'zahl' ? `<div class="row" style="margin-top:0"><label class="sr" for="cin">Antwort</label><input type="text" id="cin" inputmode="decimal" autocomplete="off"> <b>${q.e}</b><button class="btn" id="cchk">Prüfen</button><button class="btn ghost" id="ctip">Lösungsweg</button></div>`
+        : q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')) + '<div id="cfb"></div>';
+    const done = (msg) => { $('cfb').innerHTML = `<div class="fb ok">Richtig! ${esc(msg || '')}</div><div class="row"><button class="btn" id="cnext">Weiter</button></div>`; $('cnext').addEventListener('click', () => { ci++; renderCQ(); }); $('cnext').focus(); };
+    if (q.t === 'zahl') {
+      const inp = $('cin');
+      const chk = () => {
+        const v = zahl(inp.value);
+        if (Number.isNaN(v)) { $('cfb').innerHTML = '<div class="fb no">Bitte zuerst eine Zahl eingeben.</div>'; return; }
+        if (Math.abs(v - q.w) <= q.tol) { done(q.h); return; }
+        const f = q.f.find((x) => Math.abs(v - x[0]) <= Math.max(0.01, Math.abs(x[0]) * 0.005));
+        $('cfb').innerHTML = `<div class="fb no">${esc(f ? f[1] : 'Noch nicht. Überlegen Sie: Geht es um ein Gestell oder um viele?')}</div>`;
+      };
+      $('cchk').addEventListener('click', chk); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') chk(); }); inp.focus();
+      $('ctip').addEventListener('click', () => { $('cfb').innerHTML = `<div class="fb hint">Lösungsweg: ${esc(q.h)}</div>`; });
+    } else $('cq').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { const j = Number(b.dataset.j); if (j === q.r) { b.classList.add('right'); done(q.ok); } else { b.classList.add('wrong'); $('cfb').innerHTML = `<div class="fb no">${esc(q.fo[j])}</div>`; } }));
+  }
+  $('toD').addEventListener('click', () => showPart(3));
+  renderCQ();
+
+  // ---------- Teil D ----------
+  const F = [
+    { key: 'lohn', name: 'Lohn je Gestell', einheit: '€', typ: 'fallend', f: lohn, max: 13 },
+    { key: 'strom', name: 'Strom', einheit: 'kWh', typ: 'u-förmig', f: strom, max: 8 },
+    { key: 'wartung', name: 'Wartung', einheit: 'min', typ: 'stufenförmig progressiv steigend', f: wart, max: 3 },
+    { key: 'material', name: 'Material (Aluprofil)', einheit: 'm', typ: 'konstant', f: mat, max: 4 }
+  ];
+  const HINT = {
+    lohn: 'Diese Kurve sinkt immer weiter. Denken Sie an die 24 € Stundenlohn aus Teil A.',
+    strom: 'Diese Kurve fällt erst und steigt dann wieder. Welcher Sensor hatte in Teil A ein Minimum?',
+    wartung: 'Diese Kurve springt in Stufen, und die Stufen werden immer größer. Welcher Wert ist im Datenblatt nach Tempobereichen festgelegt?',
+    material: 'Diese Anzeige ändert sich überhaupt nicht. Was braucht jedes Gestell immer gleich viel?'
+  };
+  const OPTS = [['', 'Diese Kurve gehört zu …'], ['strom', 'Strom'], ['material', 'Material (Aluprofil)'], ['lohn', 'Lohn je Gestell'], ['wartung', 'Wartung']];
+  const W = 220, H = 120, L0 = 2, L1 = 15, P = 14;
+  const X = (l) => P + (l - L0) / (L1 - L0) * (W - 2 * P);
+  $('curves').innerHTML = F.map((c, i) => {
+    const Y = (v) => H - P - v / c.max * (H - 2 * P);
+    let d = ''; for (let l = L0; l <= L1 + 0.001; l += 0.02) d += (d ? 'L' : 'M') + X(l).toFixed(1) + ' ' + Y(c.f(l)).toFixed(1);
+    return `<div class="cv" id="cv${i}"><div class="hd"><span class="no">Kurve ${i + 1}</span><span class="val" id="v${i}"></span></div>
+      <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="${P}" y1="${H - P}" x2="${W - P + 4}" y2="${H - P}" stroke="#1E2633" stroke-width="2"/><line x1="${P}" y1="${H - P}" x2="${P}" y2="6" stroke="#1E2633" stroke-width="2"/>
+      <text x="${W - P}" y="${H - 2}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">λ</text><text x="${P + 4}" y="14" font-size="13" font-weight="700" fill="#2B3445">je Gestell</text>
+      <path d="${d}" fill="none" stroke="#2D4FA0" stroke-width="3.5" stroke-linecap="round"/>
+      <line id="g${i}" y1="6" y2="${H - P}" stroke="#A7B0BC" stroke-width="1.5" stroke-dasharray="3 3"/><circle id="p${i}" r="6.5" fill="#F5C400" stroke="#1E2633" stroke-width="2.5"/></svg>
+      <div class="typ">${esc(c.name)} · ${esc(c.typ)}</div>
+      <select id="s${i}" data-i="${i}" aria-label="Kurve ${i + 1} gehört zu">${OPTS.map((o) => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select><div class="fb" id="f${i}" hidden></div></div>`;
+  }).join('');
+  let dLam = 8, solved = false;
+  const dOk = [false, false, false, false];
+  let dAlt = null;
+  function drawD() {
+    const vals = F.map((c) => c.f(dLam));
+    $('dlT').textContent = dLam; $('scr').textContent = 'λ ' + dLam;
+    const z = dLam < 4 ? ['Zu langsam: Die Maschine hakt.', '#FBE3E6', '#D7263D'] : dLam > 11 ? ['Überlastet: Rauch und Funken!', '#FDEBD9', '#F28C28'] : ['Läuft rund.', '#E3F4EA', '#2E9E5B'];
+    $('status').textContent = z[0]; $('status').style.background = z[1]; $('lamp').setAttribute('fill', z[2]);
+    F.forEach((c, i) => {
+      const v = c.f(dLam), x = X(dLam), y = H - P - v / c.max * (H - 2 * P);
+      $('p' + i).setAttribute('cx', x.toFixed(1)); $('p' + i).setAttribute('cy', y.toFixed(1));
+      $('g' + i).setAttribute('x1', x.toFixed(1)); $('g' + i).setAttribute('x2', x.toFixed(1));
+      $('v' + i).textContent = de(v) + (solved ? ' ' + c.einheit : '');
+      if (dAlt) trend($('v' + i), dAlt[i], v);
+    });
+    dAlt = vals;
+  }
+  $('dl').addEventListener('input', (e) => { dLam = Number(e.target.value); drawD(); });
+  $('curves').addEventListener('change', (e) => {
+    const s = e.target.closest('select'); if (!s) return;
+    const i = Number(s.dataset.i), c = F[i], fb = $('f' + i), cv = $('cv' + i);
+    if (!s.value) { fb.hidden = true; cv.classList.remove('ok', 'bad'); dOk[i] = false; return; }
+    dOk[i] = s.value === c.key; cv.classList.toggle('ok', dOk[i]); cv.classList.toggle('bad', !dOk[i]);
+    fb.hidden = false; fb.className = 'fb ' + (dOk[i] ? 'ok' : 'no'); fb.textContent = dOk[i] ? 'Richtig!' : 'Passt noch nicht. ' + HINT[c.key];
+    if (dOk[i]) s.disabled = true;
+    $('toE').disabled = !dOk.every(Boolean);
+  });
+  $('toE').addEventListener('click', () => showPart(4));
+  // Biegearm: biegt ein Gestell nach dem anderen – schneller bei höherem λ (Zeitraffer wie Mission 1: 1 Stunde = 10 s)
+  let phase = 0, last = 0, running = false;
+  const profs = [0, 1, 2, 3].map(() => { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('y', '110'); r.setAttribute('width', '28'); r.setAttribute('height', '8'); r.setAttribute('rx', '2'); r.setAttribute('fill', '#DDE3EA'); r.setAttribute('stroke', '#1E2633'); r.setAttribute('stroke-width', '1.5'); $('prof').appendChild(r); return r; });
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    phase += dLam / 10 * dt;
+    const ph = phase % 1, ang = -40 * Math.sin(Math.PI * Math.min(1, ph * 1.4));
+    $('arm').setAttribute('transform', `rotate(${ang.toFixed(1)} 238 123)`);
+    $('belt').setAttribute('stroke-dashoffset', String((-phase * 40 % 16).toFixed(1)));
+    profs.forEach((r, i) => r.setAttribute('x', (18 + ((phase * 32 + i * 32) % 120)).toFixed(1)));
+    if (!$('pD').hidden && !red) requestAnimationFrame(loop); else running = false;
+  }
+  function loopStart() { drawD(); if (!running && !red) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+
+  // ---------- Teil E ----------
+  const WHY = [
+    { name: 'Lohn je Gestell', o: ['Der Stundenlohn der Mitarbeiter verteilt sich bei höherem Tempo auf mehr Gestelle.', 'Bei hohem Tempo arbeiten die Mitarbeiter weniger.', 'Der Stundenlohn sinkt, wenn die Maschine schneller läuft.'],
+      fb: ['', 'Die Mitarbeiter sind die ganze Stunde da – egal wie schnell die Maschine läuft.', 'Der Stundenlohn bleibt gleich (24 €). Er verteilt sich nur auf mehr Gestelle.'] },
+    { name: 'Strom', o: ['Bei langsamem Tempo verteilt sich der Grundverbrauch auf wenige Gestelle, bei hohem Tempo steigen Reibung und Hitze.', 'Strom wird nur beim Biegen verbraucht – also immer gleich viel je Gestell.', 'Je schneller die Maschine läuft, desto weniger Strom braucht sie je Gestell.'],
+      fb: ['', 'Dann wäre die Kurve eine waagerechte Linie. Die Maschine braucht aber auch im Leerlauf Strom.', 'Das stimmt nur bis zum Minimum bei λ = 5. Danach steigt der Verbrauch wieder.'] },
+    { name: 'Wartung', o: ['Bei höherem Tempo werden Werkzeug und Lager stärker belastet. Der Hersteller schreibt deshalb je Tempobereich mehr Wartungszeit vor – mit immer größeren Sprüngen.', 'Wartung fällt einmal im Jahr an und ist deshalb je Gestell immer gleich.', 'Bei hohem Tempo ist die Maschine schneller fertig und muss weniger gewartet werden.'],
+      fb: ['', 'Die Kurve bleibt aber nicht gleich. Schauen Sie ins Datenblatt: Die Wartungszeit hängt vom Tempobereich ab.', 'Gerade bei hohem Tempo werden Werkzeug und Lager heiß und nutzen sich schneller ab.'] },
+    { name: 'Material (Aluprofil)', o: ['Jedes Gestell braucht gleich viel Aluprofil – egal, wie schnell gebogen wird.', 'Bei hohem Tempo wird das Profil dünner gezogen.', 'Material wird pro Stunde eingekauft und verteilt sich auf die Gestelle.'],
+      fb: ['', 'Das Gestell hat immer dieselben Maße – also auch dieselbe Profillänge.', 'Entscheidend ist der Verbrauch je Gestell – und der ist immer 3,2 m.'] }
+  ];
+  const ORDER = [[0, 2, 1], [1, 0, 2], [2, 1, 0], [0, 1, 2]];
+  const wOk = {};
+  let wi = 0;
+  function renderWhy() {
+    const dots = WHY.map((_, k) => `<span class="${wOk[k] ? 'ok' : k === wi ? 'cur' : ''}"></span>`).join('');
+    const w = WHY[wi];
+    $('why').innerHTML = `<div class="wdots">${dots}<small>${wi + 1} von ${WHY.length}</small></div><div class="wkarte"><h3>${esc(w.name)}</h3>${ORDER[wi].map((j) => `<button class="opt${wOk[wi] && j === 0 ? ' right' : ''}" data-f="${wi}" data-j="${j}" ${wOk[wi] ? 'disabled' : ''}>${esc(w.o[j])}</button>`).join('')}<div id="wf${wi}">${wOk[wi] ? '<div class="fb ok">Genau!</div>' : ''}</div>
+      ${wOk[wi] && wi < WHY.length - 1 ? '<div class="row"><button class="btn" id="wnext">Nächste Begründung →</button></div>' : ''}</div>`;
+    const n = $('wnext'); if (n) n.addEventListener('click', () => { wi++; renderWhy(); });
+  }
+  renderWhy();
+  $('why').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const i = Number(b.dataset.f), j = Number(b.dataset.j); if (wOk[i]) return;
+    if (j === 0) { wOk[i] = true; renderWhy(); }
+    else { b.classList.add('wrong'); $('wf' + i).innerHTML = `<div class="fb no">${esc(WHY[i].fb[j])}</div>`; }
+    if (Object.keys(wOk).length === 4) { try { parent.postMessage({ typb: 'mission-done', station: 2 }, '*'); } catch (err) { /* allein geöffnet */ } solved = true; document.body.classList.add('solved'); $('end').hidden = false; $('end').scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' }); }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-datenblatt]')) return;
+    if (parent !== window) parent.postMessage({ typb: 'datenblatt' }, '*');
+    else location.href = '../index.html#/datenblatt';
+  });
+  showPart(0);
+  window.scrollTo(0, 0);
+  if (reached > 0) $('steps').insertAdjacentHTML('afterend', `<p class="legend" id="resume">${lehrkraft ? 'Lehrkraft-Modus: alle Teile freigeschaltet.' : 'Sie waren schon weiter – über die Leiste oben können Sie direkt zu einem bereits erreichten Teil springen.'}</p>`);
+}
+</script>
+<script src="../js/icons.js"></script>
+<script src="gemeinsam.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 5 – Was kostet der Großauftrag?</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EEF1F4;--ink:#1E2633;--muted:#4A5568;--blue:#2D4FA0;--blue-l:#DCE5F6;--yellow:#F5C400;--green:#2E9E5B;--orange:#F28C28;--red:#D7263D;--grey:#A7B0BC;
+  --cS:#2D4FA0;--cM:#8A96A8;--cL:#F5C400;--cW:#F28C28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,40px)} h2{font-size:22px;margin-bottom:6px} h3{font-size:17px}
+p{margin:6px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:800}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.story{box-shadow:5px 5px 0 var(--yellow)}
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.say b{font-family:'Baloo 2',system-ui,sans-serif}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:10px;padding:3px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.steps button.cur{background:var(--yellow)} .steps button.done{background:#E3F4EA}
+.steps button:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer}
+input.num{font:inherit;font-size:18px;font-weight:800;width:120px;min-height:44px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px}
+.fb{font-size:15px;font-weight:700;border-radius:10px;padding:8px 12px;margin-top:8px;border:2px solid var(--ink)}
+.fb.ok{background:#E3F4EA} .fb.no{background:#FBE3E6} .fb.hint{background:#FFF6CC}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.right{background:#E3F4EA;border-color:var(--green)} .opt.wrong{background:#FBE3E6;border-color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.legend{font-size:13px;color:var(--muted)}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .btn{min-width:44px;padding:4px 10px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:4px}
+
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke ol,.merke ul{margin:4px 0 0;padding-left:20px}
+
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.hero{border:3px solid var(--ink);border-radius:16px;overflow:hidden;position:relative}
+.hero img{width:100%;display:block}
+.hero .sb{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px}
+.toggles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tg{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tg i{width:14px;height:6px;border-radius:3px;display:inline-block}
+.tg.off{opacity:.45}
+.plot svg{width:100%;height:auto;display:block;background:#fff;border:3px solid var(--ink);border-radius:14px}
+.ablese{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:8px}
+.ablese div{border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;font-size:14px;background:#fff}
+.ablese small{color:var(--muted);font-weight:700}
+.ablese b{font-family:'Baloo 2',system-ui,sans-serif;font-size:17px}
+.task{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:10px 0;background:#FFFBEA}
+.task.ok{background:#F1FAF4;border-color:var(--green)}
+.ff{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px}
+.ff input{vertical-align:middle;margin:3px 2px;font:inherit;font-size:16px;width:84px;min-height:40px;padding:2px 6px;border:3px solid var(--ink);border-radius:10px;text-align:center}
+.ff input.ok{background:#E3F4EA;border-color:var(--green)} .ff input.no{background:#FBE3E6;border-color:var(--red)}
+.offers{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.offers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.offer{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;background:#fff;border-top-width:10px}
+.offer h3{margin-bottom:4px}
+.offer ul{margin:4px 0;padding-left:18px;font-size:14px}
+.offer .erg{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px;margin-top:6px}
+.offer.ok{background:#F4FBF6}
+.chipsA{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.arg{font:inherit;text-align:left;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer;color:var(--ink)}
+.arg.right{background:#E3F4EA;border-color:var(--green)} .arg.wrong{background:#FBE3E6;border-color:var(--red)}
+.formen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:640px){.formen{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.formen div{border:2.5px solid var(--ink);border-radius:12px;padding:6px 8px;background:#fff;font-size:13px;text-align:center}
+.formen svg{width:100%;height:46px;display:block}
+.formen b{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-size:15px}
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke ul{margin:4px 0 0;padding-left:20px}
+.zk{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+@media(min-width:620px){.zk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zk div{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:8px;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;background:#fff}
+.zk .zi{grid-row:1/3;font-size:30px;align-self:center;text-align:center}
+.zk b{font-family:'Baloo 2',system-ui,sans-serif;font-size:20px;line-height:1.1}
+.zk span:not(.zi){font-size:14px;color:var(--muted);font-weight:700;line-height:1.3}
+.zusatz{border:3px dashed var(--ink);border-radius:16px;padding:10px 14px;background:#fff}
+</style>
+<link rel="stylesheet" href="gemeinsam.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STATION 5 · KOSTENVERLÄUFE &amp; ENTSCHEIDUNG</span><span>Bürodesign GmbH · Controlling</span></div>
+  <h1>Was kostet der Großauftrag?</h1>
+  <section class="card story keep">
+    <div class="hero"><img src="../img/controlling.jpg" alt="Frau Becker zeigt einem Controller am Bildschirm eine Kostenkurve mit Knick und eine Treppenkurve"><div class="sb">Frau Becker: „Die Geschäftsführung will eine Empfehlung – mit Zahlen. Wir rechnen im Controlling nach, was welche Anpassung kostet.“</div></div>
+    <h3 style="margin-top:12px">Die Zahlen aus dem Controlling</h3>
+    <div class="zk">
+      <div><span class="zi">🏭</span><b>2.000 €</b><span>Fixkosten pro Woche – fallen immer an, auch wenn nichts produziert wird (Halle, Maschine, Gehälter)</span></div>
+      <div><span class="zi">💶</span><b>18 €</b><span>Verkaufspreis je Gestell</span></div>
+      <div><span class="zi">🔩</span><b>9,36 €</b><span>variable Kosten je Gestell beim günstigsten Tempo λ = 10 (aus Station 3)</span></div>
+      <div><span class="zi">⏰</span><b>+0,60 €</b><span>je Gestell in Überstunden: Die Bediener bekommen 25 % Zuschlag auf ihren Lohn (2,40 € je Gestell)</span></div>
+      <div><span class="zi">➕</span><b>+800 €</b><span>Fixkosten pro Woche für eine zweite Anlage. Warum weniger als 2.000 €? Halle, Verwaltung und Gehälter bezahlen wir schon – dazu kommen nur Abschreibung, Platz und Wartungsvertrag der neuen Anlage.</span></div>
+    </div>
+  </section>
+  <nav class="steps" id="steps" aria-label="Teile der Mission"></nav>
+
+  <section class="card part" id="pA">
+    <h2>A · Die Kostenkurven am Bildschirm</h2>
+    <div class="say"><b>So funktioniert der Bildschirm:</b> Sie stellen unten nur die <b>Wochenmenge x</b> ein. Für jede eingeschaltete Anpassungsform rechnet das Controlling aus, <b>welche Arbeitszeit T bzw. welches Tempo λ</b> dafür nötig ist – und was die Woche dann kostet. Bis <b>400 Gestelle</b> reicht die Normalarbeitszeit (8 h, λ = 10). Erst darüber muss angepasst werden – deshalb beginnen die meisten Kurven erst dort.</div>
+    <p>Schalten Sie die Anpassungsformen ein und aus und schieben Sie die Menge über 400 hinaus.</p>
+    <div class="toggles" id="tg"></div>
+    <div class="plot"><svg id="plot" viewBox="0 0 360 250" role="img" aria-label="Gesamtkostenkurven der Anpassungsformen"></svg></div>
+    <label for="xs" style="display:block;margin-top:8px">Wochenmenge x: <span id="xsT"></span> Gestelle (Sie stellen die Menge ein – Zeit und Tempo ergeben sich daraus)</label>
+    <div class="stepper"><button class="btn ghost" data-xs="-10" aria-label="weniger">−</button><input id="xs" type="range" min="0" max="800" step="10" value="400"><button class="btn ghost" data-xs="10" aria-label="mehr">+</button></div>
+    <div class="ablese" id="ablese"></div>
+    <div id="aTasks"></div>
+    <div class="row"><button class="btn" id="toB" disabled>Weiter zu Teil B</button></div>
+  </section>
+
+  <section class="card part" id="pB" hidden>
+    <h2>B · Drei Wege zu 600 Gestellen</h2>
+    <p>Der Kunde zahlt 18 € je Gestell, also <b>600 · 18 € = 10.800 € Umsatz</b>. Frau Becker hat drei mögliche Vorgehensweisen notiert – genau die aus Station 4. Berechnen Sie für jede Variante die Kosten der Woche.</p>
+    <div class="offers" id="offers"></div>
+    <div id="bEnt"></div>
+    <div class="row"><button class="btn" id="toC" disabled>Zum Zusatz C (freiwillig)</button></div>
+  </section>
+
+  <section class="card part" id="pC" hidden>
+    <h2>C · Zusatz: Und wenn die Nachfrage dauerhaft steigt?</h2>
+    <div class="zusatz">
+      <p>Frau Becker: „Der Kunde deutet an, dass er <b>jede Woche</b> mehr will. Lohnt sich dann die zweite Anlage?“ Verschieben Sie die dauerhafte Wochenmenge.</p>
+      <label for="ds">Dauerhafte Nachfrage: <span id="dsT"></span> Gestelle pro Woche</label>
+      <div class="stepper"><button class="btn ghost" data-ds="-10" aria-label="weniger">−</button><input id="ds" type="range" min="400" max="750" step="10" value="500"><button class="btn ghost" data-ds="10" aria-label="mehr">+</button></div>
+      <div class="ablese" id="dAb"></div>
+      <div id="cq"></div>
+    </div>
+    <div id="end" hidden>
+      <h2 style="margin-top:14px">Geschafft: Kostenverläufe und Entscheidung</h2>
+      <div class="merke"><ul>
+        <li><b>Zeitlich:</b> K = K<sub>f</sub> + k<sub>v,min</sub> · x – Gerade, gültig bis λ<sub>opt</sub> · T.</li>
+        <li><b>Mit Überstundenzuschlag:</b> Die Gerade knickt nach oben (nur der Lohnanteil wird teurer).</li>
+        <li><b>Intensitätsmäßig:</b> K = K<sub>f</sub> + k<sub>v</sub>(λ) · x – überproportional steigende Kurve.</li>
+        <li><b>Quantitativ:</b> Fixkostensprung – Treppe.</li>
+        <li><b>Entscheiden:</b> Kosten vergleichen <i>und</i> weitere Aspekte prüfen: Personal, Verschleiß, Qualität, Lieferfähigkeit, dauerhafte Nachfrage.</li>
+      </ul></div>
+      <p class="legend">Weiter geht es in der App mit „Mission erledigt – weiter“.</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const de = (n, d = 2) => Number(n).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const zahl = (s) => { const t = String(s).trim().replace(/\s/g, '').replace(/€/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (el) => el.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+
+  // Modell (wie Datenblatt / Mission 3)
+  const vS = (l) => 0.06 * l * l - 0.6 * l + 3.2;
+  const vW = (l) => (l <= 8.5 ? 1.0 : l <= 10.5 ? 1.2 : l <= 12.5 ? 1.6 : 2.4);
+  const kv = (l) => vS(l) * 0.3 + 4.8 + 24 / l + vW(l);
+  const KF = 2000, KF2 = 800, P = 18, KV = 9.36;
+  const K = {
+    Z: (x) => (x <= 400 ? KF + KV * x : null),
+    U: (x) => (x >= 400 && x <= 500 ? KF + KV * 400 + 9.96 * (x - 400) : null),
+    I: (x) => (x >= 500 && x <= 750 ? KF + kv(x / 50) * x + 60 : null),
+    T: (x) => (x >= 320 && x <= 600 ? KF + kv(x / 40) * x : null),
+    Q: (x) => (x >= 400 && x <= 800 ? KF + KF2 + KV * x : null),
+    E: (x) => P * x
+  };
+  const KURVEN = [
+    ['Z', 'zeitlich (8 h, λ 10)', '#2D4FA0'], ['U', '+ Überstunden', '#F28C28'], ['I', '+ Tempo (nach 10 h)', '#D7263D'],
+    ['T', 'nur Tempo (8 h)', '#7A4FB0'], ['Q', '2. Anlage', '#2E9E5B'], ['E', 'Umsatz', '#C9A000']
+  ];
+
+  const MKEY = 'typb-mission5';
+  let M = {}; try { M = JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { M = {}; }
+  let lehrkraft = false; try { lehrkraft = localStorage.getItem('typb-lehrkraft') === '1'; } catch (e) { /* */ }
+  const merke = () => { try { localStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) { /* */ } };
+  const PARTS = ['A', 'B', 'C'], NAMES = { A: 'A Kostenkurven', B: 'B Drei Varianten', C: 'C Zusatz' };
+  let reached = lehrkraft ? 2 : Math.max(0, Math.min(2, M.reached || 0));
+  function showPart(i) {
+    reached = Math.max(reached, i); M.reached = Math.max(M.reached || 0, reached); merke();
+    PARTS.forEach((p, j) => { $('p' + p).hidden = j !== i; });
+    $('steps').innerHTML = PARTS.map((p, j) => `<button class="${j === i ? 'cur' : j < reached ? 'done' : ''}" data-p="${j}" ${j > reached ? 'disabled' : ''}>${NAMES[p]}</button>`).join('');
+    ['toB', 'toC'].forEach((id, j) => { if (reached >= j + 1) $(id).disabled = false; });
+    go($('p' + PARTS[i]));
+  }
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) showPart(Number(b.dataset.p)); });
+
+  // ---------- A · Plotter ----------
+  const an = Object.assign({ Z: true, U: true, I: false, T: false, Q: false, E: false }, M.an || {});
+  function plot() {
+    const W = 360, H = 250, L = 52, R = 10, T = 12, B = 32, XM = 800, YM = 12000;
+    const X = (v) => L + v / XM * (W - L - R), Y = (v) => H - B - v / YM * (H - T - B);
+    let g = '';
+    for (let v = 0; v <= YM; v += 2000) g += `<line x1="${L}" y1="${Y(v)}" x2="${W - R}" y2="${Y(v)}" stroke="#E3E8EF"/><text x="${L - 4}" y="${Y(v) + 4}" font-size="12" font-weight="700" text-anchor="end" fill="#2B3445">${v === 0 ? '0' : de(v / 1000, 0) + '.000'}</text>`;
+    for (let v = 0; v <= XM; v += 200) g += `<text x="${X(v)}" y="${H - 10}" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${v}</text>`;
+    g += `<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#1E2633" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#1E2633" stroke-width="2"/>`;
+    g += `<text x="${W - R}" y="${H - B - 6}" font-size="13" font-weight="700" text-anchor="end" fill="#2B3445">x →</text><text x="${L + 6}" y="${T + 12}" font-size="13" font-weight="700" fill="#2B3445">K in €</text>`;
+    const xs = Number($('xs').value);
+    KURVEN.forEach(([k, , c]) => {
+      if (!an[k]) return;
+      let d = '', last = null;
+      for (let x = 0; x <= 800; x += 2) { const v = K[k](x); if (v === null) { last = null; continue; } d += (last === null ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(v).toFixed(1); last = v; }
+      g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${k === 'E' ? 2.5 : 3.5}" ${k === 'E' ? 'stroke-dasharray="6 4"' : ''}/>`;
+      if (k === 'Q') g += `<line x1="${X(400)}" y1="${Y(K.Z(400))}" x2="${X(400)}" y2="${Y(K.Q(400)) + 6}" stroke="${c}" stroke-width="3"/><path d="M${X(400) - 5} ${Y(K.Q(400)) + 8} L${X(400)} ${Y(K.Q(400))} L${X(400) + 5} ${Y(K.Q(400)) + 8}" fill="${c}"/><rect x="${X(400) - 118}" y="${Y(K.Q(400)) - 26}" width="112" height="20" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${X(400) - 62}" y="${Y(K.Q(400)) - 12}" font-size="12" font-weight="800" text-anchor="middle" fill="#1E2633">+800 € Fixkosten</text>`;
+      const v = K[k](xs); if (v !== null) g += `<circle cx="${X(xs)}" cy="${Y(v)}" r="5" fill="${c}" stroke="#1E2633" stroke-width="1.5"/>`;
+    });
+    g += `<line x1="${X(400)}" y1="${T + 16}" x2="${X(400)}" y2="${H - B}" stroke="#A7B0BC" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X(400) - 4}" y="${T + 28}" font-size="11" font-weight="800" text-anchor="end" fill="#4A5568">Normalkapazität 400</text>`;
+    g += `<line x1="${X(xs)}" y1="${T}" x2="${X(xs)}" y2="${H - B}" stroke="#1E2633" stroke-width="1" stroke-dasharray="2 3"/>`;
+    $('plot').innerHTML = g;
+    $('xsT').textContent = xs;
+    const EIN = {
+      Z: (x) => `T = ${de(x / 50, 1)} h/Tag · λ = 10`, U: (x) => `T = ${de(x / 50, 1)} h/Tag · λ = 10`, I: (x) => `T = 10 h/Tag · λ = ${de(x / 50, 1)}`,
+      T: (x) => `T = 8 h/Tag · λ = ${de(x / 40, 1)}`, Q: (x) => `2 Anlagen · je ${de(x / 100, 1)} h/Tag · λ = 10`, E: (x) => `${x} · 18 €`
+    };
+    const GR = { Z: 'nur bis 400 (Normalzeit)', U: 'nur 400 bis 500 (max. 10 h)', I: 'nur 500 bis 750 (10 h, λ bis 15)', T: 'nur 320 bis 600 (λ 8 bis 15)', Q: 'ab 400 (bis 800)', E: '' };
+    $('ablese').innerHTML = KURVEN.filter(([k]) => an[k]).map(([k, n, c]) => { const v = K[k](xs); return `<div style="border-left:8px solid ${c}">${n}<br>${v === null ? `<b>nicht möglich</b><br><small>${GR[k]}</small>` : `<b>${de(v)} €</b><br><small>${EIN[k](xs)}</small>`}</div>`; }).join('');
+  }
+  $('tg').innerHTML = KURVEN.map(([k, n, c]) => `<button class="tg${an[k] ? '' : ' off'}" data-k="${k}" aria-pressed="${an[k]}"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('tg').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; an[b.dataset.k] = !an[b.dataset.k]; M.an = an; merke(); b.classList.toggle('off', !an[b.dataset.k]); b.setAttribute('aria-pressed', an[b.dataset.k]); plot(); });
+  $('xs').addEventListener('input', plot);
+  document.querySelectorAll('[data-xs]').forEach((b) => b.addEventListener('click', () => { const el = $('xs'); el.value = Math.max(0, Math.min(800, Number(el.value) + Number(b.dataset.xs))); plot(); }));
+  plot();
+
+  const AT = [
+    { typ: 'felder', q: 'Lesen Sie am Graphen ab: Wie hoch sind die Fixkosten pro Woche (K bei x = 0)?', html: '<div class="ff">K<sub>f</sub> = <input id="a0" inputmode="decimal"> €</div>', f: [['a0', 2000, [[0, 'Bei x = 0 ist die Kurve nicht bei null – die Fixkosten fallen auch ohne Produktion an.']]]], ok: 'K<sub>f</sub> = 2.000 € – dort beginnt jede Kostenkurve.' },
+    { typ: 'felder', q: 'Stellen Sie die Kostenfunktion bei rein zeitlicher Anpassung auf – mit Gültigkeitsbereich.', html: '<div class="ff">K(x) = <input id="b0" inputmode="decimal"> + <input id="b1" inputmode="decimal"> · x &nbsp; für 0 ≤ x ≤ <input id="b2" inputmode="decimal"></div>', f: [['b0', 2000, []], ['b1', 9.36, [[18, 'Das ist der Verkaufspreis. Gesucht sind die variablen Stückkosten k<sub>v,min</sub>.']]], ['b2', 400, [[500, 'Mit Überstunden wären es 500 – rein zeitlich bei Normalarbeitszeit: 8 h · 10 · 5 Tage.'], [80, 'Das ist ein Tag. Gefragt ist die Woche.']]]], ok: 'K(x) = 2.000 + 9,36 · x für 0 ≤ x ≤ 400 (= λ<sub>opt</sub> · T · 5 Tage).' },
+    { typ: 'wahl', q: 'Schalten Sie „+ Überstunden“ ein: Ab x = 400 wird die Gerade steiler. Warum?', o: [['Für die Überstunden gibt es 25 % Zuschlag auf den Lohn – jedes weitere Gestell kostet 9,96 € statt 9,36 €.', true], ['Die Maschine läuft in den Überstunden schneller.', false, 'Nein – das Tempo bleibt bei λ = 10. Nur die Arbeitszeit wird länger.'], ['Das Material wird ab 400 Stück teurer.', false, 'Der Materialpreis bleibt gleich. Was ändert sich in den Überstunden beim Lohn?']], ok: 'Richtig: ein <b>Knick</b>. Der Zuschlag betrifft nur den Lohnanteil: 2,40 € · 25 % = 0,60 € je Gestell.' },
+    { typ: 'felder', q: 'Berechnen Sie die Kosten der Woche für 450 Gestelle (Normalzeit + Überstunden).', html: '<div class="ff">K(450) = <input id="c0" inputmode="decimal"> €</div>', f: [['c0', 6242, [[6212, 'Der Überstundenzuschlag fehlt: Die 50 Gestelle aus den Überstunden kosten je 9,96 €.'], [6482, 'Der Zuschlag gilt nur für die 50 Gestelle aus den Überstunden, nicht für alle 450.'], [4242, 'Die Fixkosten (2.000 €) fehlen.']]]], tol: 1, ok: 'K(450) = 2.000 + 400 · 9,36 + 50 · 9,96 = 6.242 €' },
+    { typ: 'wahl', q: 'Schalten Sie „nur Tempo (8 h)“ ein. Wie verläuft die Kostenkurve?', o: [['Überproportional steigend – eine Kurve, weil jedes Gestell bei höherem Tempo teurer wird.', true], ['Als Gerade, wie bei der zeitlichen Anpassung.', false, 'Bei der Geraden bleibt k<sub>v</sub> gleich. Hier steigt k<sub>v</sub>(λ), weil λ steigt.'], ['Als Treppe.', false, 'Treppen entstehen durch Fixkostensprünge – hier kommt keine Anlage dazu.']], ok: 'Richtig: K = K<sub>f</sub> + k<sub>v</sub>(λ) · x – je weiter weg vom Optimum, desto steiler.' },
+    { typ: 'wahl', q: 'Schalten Sie „2. Anlage“ ein. Was passiert bei x = 400?', o: [['Die Kosten springen um 800 € nach oben – die Fixkosten der zweiten Anlage.', true], ['Die Kurve knickt, weil Zuschläge anfallen.', false, 'Zuschläge machen einen Knick. Hier kommen auf einen Schlag Fixkosten dazu.'], ['Nichts – die zweite Anlage kostet nur, wenn sie läuft.', false, 'Abschreibung, Platz und Wartungsvertrag fallen an, sobald die Anlage da ist.']], ok: 'Richtig: ein <b>Sprung</b> um 800 € – mit mehreren Anlagen entsteht eine Treppe. Danach steigt die Gerade wieder mit 9,36 €. Der Sprung ist kleiner als die 2.000 € der ersten Anlage, weil Halle, Verwaltung und Gehälter schon bezahlt sind – neu sind nur Abschreibung, Platz und Wartungsvertrag.' }
+  ];
+  let ai = Math.max(0, Math.min(AT.length, Number(M.ai || 0)));
+  function renderA() {
+    let h = '';
+    AT.forEach((t, i) => { if (i > ai) return; const fertig = i < ai;
+      h += `<div class="task${fertig ? ' ok' : ''}"><p style="margin:0"><b>${i + 1}.</b> ${t.q}</p>${fertig ? `<div class="fb ok">${t.ok}</div>` : (t.typ === 'felder' ? t.html + '<div class="row"><button class="btn" id="achk">Prüfen</button></div>' : t.o.map((o, j) => `<button class="opt" data-ao="${j}">${o[0]}</button>`).join('')) + '<div id="afb"></div>'}</div>`; });
+    if (ai >= AT.length) h += `<div class="fb ok"><b>Die vier Kostenverläufe:</b></div><div class="formen">
+      <div><svg viewBox="0 0 60 40"><path d="M4 34 L56 10" stroke="#2D4FA0" stroke-width="3" fill="none"/></svg><b>Gerade</b>zeitlich</div>
+      <div><svg viewBox="0 0 60 40"><path d="M4 34 L34 20 L56 4" stroke="#F28C28" stroke-width="3" fill="none"/></svg><b>Knick</b>Zuschläge</div>
+      <div><svg viewBox="0 0 60 40"><path d="M4 34 Q40 30 56 4" stroke="#7A4FB0" stroke-width="3" fill="none"/></svg><b>Kurve</b>intensitätsmäßig</div>
+      <div><svg viewBox="0 0 60 40"><path d="M4 34 L28 24 M28 16 L56 4" stroke="#2E9E5B" stroke-width="3" fill="none"/><path d="M28 24 L28 16" stroke="#2E9E5B" stroke-width="1.5" stroke-dasharray="2 2"/></svg><b>Treppe</b>quantitativ</div></div>`;
+    $('aTasks').innerHTML = h;
+    if (ai >= AT.length) { $('toB').disabled = false; return; }
+    const t = AT[ai];
+    const weiter = () => { ai++; M.ai = ai; merke(); renderA(); };
+    if (t.typ === 'felder') {
+      const chk = () => {
+        let alle = true, msg = '';
+        t.f.forEach(([id, w, fs]) => { const el = $(id), v = zahl(el.value); el.classList.remove('ok', 'no');
+          if (Number.isNaN(v)) { alle = false; msg = msg || 'Bitte alle Felder ausfüllen.'; return; }
+          if (Math.abs(v - w) <= (t.tol || 0.005)) { el.classList.add('ok'); return; }
+          alle = false; el.classList.add('no'); const x = fs.find((q) => Math.abs(v - q[0]) <= Math.max(0.01, Math.abs(q[0]) * 0.001)); msg = msg || (x ? x[1] : 'Noch nicht. Schauen Sie in die Zahlen oben und auf den Graphen.'); });
+        if (alle) weiter(); else $('afb').innerHTML = `<div class="fb no">${msg}</div>`;
+      };
+      $('achk').addEventListener('click', chk);
+      t.f.forEach(([id]) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') chk(); }));
+    } else {
+      $('aTasks').querySelectorAll('[data-ao]').forEach((b) => b.addEventListener('click', () => { const o = t.o[Number(b.dataset.ao)]; if (o[1]) { weiter(); return; } b.classList.add('wrong'); $('afb').innerHTML = `<div class="fb no">${o[2]}</div>`; }));
+    }
+  }
+  renderA();
+  $('toB').addEventListener('click', () => showPart(1));
+
+  // ---------- B · Varianten ----------
+  const OF = [
+    { k: 'K1', titel: '1 · Überstunden + Tempo', farbe: '#D7263D', pkt: ['10 h pro Tag (2 Überstunden)', 'λ = 600 / (10 · 5) = 12', 'k<sub>v</sub>(12) = 9,792 €', 'Überstundenzuschlag gesamt: 2 h · 5 Tage · 24 € · 25 % = 60 €'], rech: '2.000 + 600 · 9,792 + 60', w: 7935.2, f: [[7875.2, 'Der Überstundenzuschlag (60 €) fehlt.'], [5935.2, 'Die Fixkosten fehlen.']] },
+    { k: 'K2', titel: '2 · Nur Tempo', farbe: '#7A4FB0', pkt: ['8 h pro Tag', 'λ = 600 / (8 · 5) = 15 = λ<sub>max</sub>', 'k<sub>v</sub>(15) = 11,11 €', 'keine Überstunden'], rech: '2.000 + 600 · 11,11', w: 8666, f: [[6666, 'Die Fixkosten fehlen.'], [7616, 'Das wäre mit k<sub>v,min</sub> = 9,36 € gerechnet. Bei λ = 15 gilt k<sub>v</sub>(15) = 11,11 €.']] },
+    { k: 'K3', titel: '3 · Zweite Anlage', farbe: '#2E9E5B', pkt: ['2 Anlagen, je 6 h pro Tag', 'beide mit λ<sub>opt</sub> = 10', 'k<sub>v,min</sub> = 9,36 €', 'Fixkosten 2.000 € + 800 €'], rech: '2.800 + 600 · 9,36', w: 8416, f: [[7616, 'Die Fixkosten der zweiten Anlage (800 €) fehlen.'], [9616, 'Die zweite Anlage kostet 800 € Fixkosten pro Woche, nicht noch einmal 2.000 €.']] }
+  ];
+  const bOk = Object.assign({}, M.bOk || {});
+  function renderB() {
+    $('offers').innerHTML = OF.map((o, i) => `<div class="offer${bOk[o.k] ? ' ok' : ''}" style="border-top-color:${o.farbe}"><h3>${o.titel}</h3><ul>${o.pkt.map((p) => `<li>${p}</li>`).join('')}</ul>
+      ${bOk[o.k] ? `<div class="erg">K = ${de(o.w)} €<br><span style="color:var(--green)">Gewinn = ${de(10800 - o.w)} €</span></div><p class="legend">${o.rech}</p>` : `<div class="ff">K = <input id="of${i}" inputmode="decimal" style="width:110px"> €</div><div class="row" style="margin-top:4px"><button class="btn" data-of="${i}">Prüfen</button><button class="btn ghost" data-oh="${i}" style="font-size:14px">Tipp</button></div><div id="off${i}"></div>`}</div>`).join('');
+    if (OF.every((o) => bOk[o.k])) entscheidung();
+  }
+  $('offers').addEventListener('click', (e) => {
+    const h = e.target.closest('[data-oh]'); if (h) { const o = OF[Number(h.dataset.oh)]; $('off' + h.dataset.oh).innerHTML = `<div class="fb hint">K = K<sub>f</sub> + k<sub>v</sub> · x (+ Zuschlag): ${o.rech}</div>`; return; }
+    const b = e.target.closest('[data-of]'); if (!b) return;
+    const i = Number(b.dataset.of), o = OF[i], v = zahl($('of' + i).value);
+    if (Number.isNaN(v)) { $('off' + i).innerHTML = '<div class="fb no">Bitte zuerst einen Betrag eingeben.</div>'; return; }
+    if (Math.abs(v - o.w) <= 1) { bOk[o.k] = true; M.bOk = bOk; merke(); renderB(); return; }
+    const f = o.f.find((x) => Math.abs(v - x[0]) <= 1);
+    $('off' + i).innerHTML = `<div class="fb no">${f ? f[1] : 'Noch nicht. Holen Sie sich bei Bedarf einen Tipp.'}</div>`;
+  });
+  const ARG = [
+    ['Bei λ = 15 läuft die Anlage am Limit: mehr Verschleiß, mehr Ausschuss, keine Reserve.', true, 'Stimmt – ein Grund gegen Variante 2, der nicht in den Kosten steht.'],
+    ['Überstunden brauchen die Zustimmung des Betriebsrats und belasten das Personal.', true, 'Stimmt – für eine Woche meist machbar, auf Dauer nicht.'],
+    ['Eine zweite Anlage lohnt sich nur bei dauerhaft höherer Nachfrage.', true, 'Stimmt – sonst steht sie herum und kostet trotzdem 800 € pro Woche.'],
+    ['Die zweite Anlage ist immer besser, weil sie neuer ist.', false, 'Neu heißt nicht günstiger – für einen einmaligen Auftrag ist sie teurer als Variante 1.'],
+    ['Nur die Kosten zählen, alles andere ist egal.', false, 'Im Abitur gehört zum Beurteilen immer: Kosten plus weitere Aspekte (Personal, Verschleiß, Qualität, Lieferfähigkeit, Nachfrage).']
+  ];
+  const argOk = Object.assign({}, M.argOk || {});
+  function entscheidung() {
+    if ($('bfrage')) return;
+    $('bEnt').innerHTML = `<div class="say" id="bfrage"><b>Frau Becker:</b> Welche Variante empfehlen wir der Geschäftsführung für diesen einmaligen Auftrag?</div>${OF.map((o, j) => `<button class="opt" data-e="${j}">${o.titel.slice(4)} – Gewinn ${de(10800 - o.w)} €</button>`).join('')}<div id="efb"></div><div id="argBox"></div>`;
+    const zeigeArg = () => {
+      $('argBox').innerHTML = `<div class="say"><b>Frau Becker:</b> Die Geschäftsführung fragt nicht nur nach Kosten. Welche Argumente gehören in die Empfehlung? Tippen Sie alle passenden an.</div><div class="chipsA">${ARG.map((a, j) => `<button class="arg${argOk[j] ? ' right' : ''}" data-a="${j}">${a[0]}</button>`).join('')}</div><div id="argfb"></div>`;
+      $('argBox').querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
+        const j = Number(b.dataset.a), a = ARG[j];
+        b.classList.add(a[1] ? 'right' : 'wrong');
+        if (a[1]) { argOk[j] = true; M.argOk = argOk; merke(); }
+        const fertig = ARG.every((x, k) => !x[1] || argOk[k]);
+        $('argfb').innerHTML = `<div class="fb ${a[1] ? 'ok' : 'no'}">${a[2]}</div>` + (fertig ? '<div class="fb ok"><b>Empfehlung steht:</b> Variante 1 – am günstigsten, ohne Dauerbelastung der Anlage und ohne neue Fixkosten. Mission erfüllt! Wer mag, schaut sich im Zusatz C an, wann sich die zweite Anlage doch lohnt.</div>' : '');
+        if (fertig) fertigMission();
+      }));
+    };
+    $('bEnt').querySelectorAll('[data-e]').forEach((b) => b.addEventListener('click', () => {
+      const j = Number(b.dataset.e);
+      if (j === 0) { b.classList.add('right'); $('efb').innerHTML = '<div class="fb ok">Richtig: Variante 1 bringt den höchsten Gewinn (2.864,80 €).</div>'; M.emp = true; merke(); zeigeArg(); }
+      else { b.classList.add('wrong'); $('efb').innerHTML = `<div class="fb no">${j === 1 ? 'Variante 2 ist die teuerste – bei λ = 15 ist jedes Gestell 1,75 € teurer als im Optimum.' : 'Variante 3 hat zwar k<sub>v,min</sub>, aber 800 € zusätzliche Fixkosten – für einen einmaligen Auftrag zu teuer.'}</div>`; }
+    }));
+    if (M.emp) { const r = $('bEnt').querySelector('[data-e="0"]'); r.classList.add('right'); zeigeArg(); }
+  }
+  function fertigMission() { $('toC').disabled = false; $('end').hidden = false; try { parent.postMessage({ typb: 'mission-done', station: 5 }, '*'); } catch (e) { /* */ } }
+  renderB();
+  $('toC').addEventListener('click', () => showPart(2));
+
+  // ---------- C · Zusatz ----------
+  const best1 = (x) => (x <= 400 ? KF + KV * x : x <= 500 ? K.U(x) : K.I(x));
+  function renderD() {
+    const x = Number($('ds').value);
+    const a = best1(x), b = x <= 400 ? null : K.Q(x);
+    $('dsT').textContent = x;
+    $('dAb').innerHTML = `<div style="border-left:8px solid #D7263D">Eine Anlage (Überstunden, dann Tempo)<br><b>${de(a)} € pro Woche</b></div><div style="border-left:8px solid #2E9E5B">Zwei Anlagen (λ<sub>opt</sub>, keine Überstunden)<br><b>${b === null ? '–' : de(b) + ' € pro Woche'}</b></div><div>${b === null ? 'Bis 400 reicht eine Anlage in Normalzeit.' : (b < a ? '<b style="color:var(--green)">Zwei Anlagen sind günstiger</b> – um ' + de(a - b) + ' € pro Woche.' : '<b style="color:var(--red)">Eine Anlage ist günstiger</b> – um ' + de(b - a) + ' € pro Woche.')}</div>`;
+  }
+  $('ds').addEventListener('input', renderD);
+  document.querySelectorAll('[data-ds]').forEach((b) => b.addEventListener('click', () => { const el = $('ds'); el.value = Math.max(400, Math.min(750, Number(el.value) + Number(b.dataset.ds))); renderD(); }));
+  renderD();
+  $('cq').innerHTML = `<p><b>Ab welcher dauerhaften Wochenmenge ist die zweite Anlage günstiger?</b> Suchen Sie mit dem Regler.</p><div class="ff">ab x = <input id="dq" inputmode="decimal"> Gestelle</div><div class="row"><button class="btn" id="dchk">Prüfen</button></div><div id="dfb"></div>`;
+  $('dchk').addEventListener('click', () => {
+    const v = zahl($('dq').value);
+    if (Number.isNaN(v)) { $('dfb').innerHTML = '<div class="fb no">Bitte eine Zahl eingeben.</div>'; return; }
+    if (v >= 625 && v <= 635) $('dfb').innerHTML = '<div class="fb ok">Richtig: ab etwa 630 Gestellen pro Woche. Dort müsste die eine Anlage schneller als λ = 12,5 laufen – die Wartung springt auf 2,40 € je Gestell. Bei dauerhaft hoher Nachfrage spart die zweite Anlage also Geld <i>und</i> schont Personal und Maschine.</div>';
+    else $('dfb').innerHTML = `<div class="fb no">${v < 625 ? 'Bei dieser Menge ist eine Anlage noch günstiger. Schieben Sie weiter nach rechts.' : 'Hier ist die zweite Anlage schon günstiger – aber geht es auch früher? Suchen Sie die erste Menge, ab der sie vorne liegt.'}</div>`;
+  });
+
+  showPart(0);
+  window.scrollTo(0, 0);
+  if (M.argOk && ARG.every((x, k) => !x[1] || M.argOk[k])) fertigMission();
+  if (reached > 0) $('steps').insertAdjacentHTML('afterend', `<p class="legend">${lehrkraft ? 'Lehrkraft-Modus: alle Teile freigeschaltet.' : 'Sie waren schon weiter – über die Leiste oben können Sie direkt zu einem bereits erreichten Teil springen.'}</p>`);
+}
+</script>
+<script src="../js/icons.js"></script>
+<script src="gemeinsam.js"></script>
+</body>
+</html>

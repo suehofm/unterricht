@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 0 – Rundgang durchs Materiallager</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EEF1F4;--ink:#1E2633;--muted:#4A5568;--blue:#2D4FA0;--blue-l:#DCE5F6;--yellow:#F5C400;--green:#2E9E5B;--orange:#F28C28;--red:#D7263D;--grey:#A7B0BC;
+  --cS:#2D4FA0;--cM:#8A96A8;--cL:#F5C400;--cW:#F28C28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,40px)} h2{font-size:22px;margin-bottom:6px} h3{font-size:17px}
+p{margin:6px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:800}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.story{box-shadow:5px 5px 0 var(--yellow)}
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.say b{font-family:'Baloo 2',system-ui,sans-serif}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:10px;padding:3px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.steps button.cur{background:var(--yellow)} .steps button.done{background:#E3F4EA}
+.steps button:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer}
+input.num{font:inherit;font-size:18px;font-weight:800;width:120px;min-height:44px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px}
+.fb{font-size:15px;font-weight:700;border-radius:10px;padding:8px 12px;margin-top:8px;border:2px solid var(--ink)}
+.fb.ok{background:#E3F4EA} .fb.no{background:#FBE3E6} .fb.hint{background:#FFF6CC}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.right{background:#E3F4EA;border-color:var(--green)} .opt.wrong{background:#FBE3E6;border-color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.legend{font-size:13px;color:var(--muted)}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .btn{min-width:44px;padding:4px 10px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:4px}
+
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke ol,.merke ul{margin:4px 0 0;padding-left:20px}
+
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.hero{border:3px solid var(--ink);border-radius:16px;overflow:hidden;position:relative}
+.hero img{width:100%;display:block}
+.hero .sb{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px}
+.toggles{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tg{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.tg i{width:14px;height:6px;border-radius:3px;display:inline-block}
+.tg.off{opacity:.45}
+.plot svg{width:100%;height:auto;display:block;background:#fff;border:3px solid var(--ink);border-radius:14px}
+.ablese{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:8px}
+.ablese div{border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;font-size:14px;background:#fff}
+.ablese small{color:var(--muted);font-weight:700}
+.ablese b{font-family:'Baloo 2',system-ui,sans-serif;font-size:17px}
+.task{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:10px 0;background:#FFFBEA}
+.task.ok{background:#F1FAF4;border-color:var(--green)}
+.ff{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px}
+.ff input{vertical-align:middle;margin:3px 2px;font:inherit;font-size:16px;width:84px;min-height:40px;padding:2px 6px;border:3px solid var(--ink);border-radius:10px;text-align:center}
+.ff input.ok{background:#E3F4EA;border-color:var(--green)} .ff input.no{background:#FBE3E6;border-color:var(--red)}
+.offers{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.offers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.offer{border:3px solid var(--ink);border-radius:16px;padding:10px 12px;background:#fff;border-top-width:10px}
+.offer h3{margin-bottom:4px}
+.offer ul{margin:4px 0;padding-left:18px;font-size:14px}
+.offer .erg{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px;margin-top:6px}
+.offer.ok{background:#F4FBF6}
+.chipsA{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.arg{font:inherit;text-align:left;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;background:#fff;cursor:pointer;color:var(--ink)}
+.arg.right{background:#E3F4EA;border-color:var(--green)} .arg.wrong{background:#FBE3E6;border-color:var(--red)}
+.formen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(min-width:640px){.formen{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.formen div{border:2.5px solid var(--ink);border-radius:12px;padding:6px 8px;background:#fff;font-size:13px;text-align:center}
+.formen svg{width:100%;height:46px;display:block}
+.formen b{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-size:15px}
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke ul{margin:4px 0 0;padding-left:20px}
+.zk{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+@media(min-width:620px){.zk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zk div{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:8px;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;background:#fff}
+.zk .zi{grid-row:1/3;font-size:30px;align-self:center;text-align:center}
+.zk b{font-family:'Baloo 2',system-ui,sans-serif;font-size:20px;line-height:1.1}
+.zk span:not(.zi){font-size:14px;color:var(--muted);font-weight:700;line-height:1.3}
+.zusatz{border:3px dashed var(--ink);border-radius:16px;padding:10px 14px;background:#fff}
+
+.wimmel{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.wimmel img{width:100%;display:block}
+.hs{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:var(--yellow);font:inherit;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink);box-shadow:0 0 0 4px rgba(255,196,0,.45);animation:puls 1.8s infinite;padding:0}
+.hs.P{background:#2D4FA0;color:#fff;animation:none;box-shadow:none}.hs.R{background:#F28C28;animation:none;box-shadow:none}.hs.X{background:#fff;animation:none;box-shadow:none}
+.hs.akt{outline:4px solid #fff}
+@keyframes puls{0%,100%{box-shadow:0 0 0 3px rgba(255,196,0,.5)}50%{box-shadow:0 0 0 9px rgba(255,196,0,.15)}}
+@media(max-width:520px){.hs{width:34px;height:34px;font-size:14px;border-width:2.5px}}
+.kraemer{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.kraemer img{width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;flex:none}
+.kbub{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700}
+.kbub .wer{display:block;font-size:12px;color:var(--muted);font-weight:800}
+.wahl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.wahl3 button{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.wahl3 [data-z="P"]{background:#DCE6F5}.wahl3 [data-z="R"]{background:#FDE7D2}.wahl3 [data-z="X"]{background:#fff}
+.wahl3 button.wrong{background:#FBE3E6;border-color:var(--red)}
+.koerbe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.korb{border:3px solid var(--ink);border-radius:14px;padding:6px 8px;background:#fff;min-height:70px}
+.korb h3{font-size:15px}
+.korb ul{margin:4px 0 0;padding-left:16px;font-size:13px}
+@media(max-width:520px){.koerbe{grid-template-columns:1fr}}
+.rezept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:520px){.rezept{grid-template-columns:1fr}}
+.rz{border:3px solid var(--ink);border-radius:14px;padding:6px 10px;background:#fff;text-align:center}
+.rz.knapp{background:#FBE3E6;border-color:var(--red)}
+.rz .etikett{display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:1px 10px}
+.engpass{color:var(--red)}
+.rz .w{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:22px}
+.rz .n{font-size:12px;font-weight:800;color:var(--muted)}
+.gestelle{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.gestelle span{font-size:22px}
+</style>
+<link rel="stylesheet" href="gemeinsam.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STATION 0 · PRODUKTIONSFAKTOREN</span><span>Bürodesign GmbH · Materiallager</span></div>
+  <h1>Rundgang durchs Materiallager</h1>
+  <section class="card story">
+    <h2>Mission 0 · Nachricht von Frau Becker</h2>
+    <p style="font-size:17px">„Bevor die Maschinen laufen, müssen wir wissen, was alles in unsere Fertigung hineinfließt. Herr Krämer, unser Leiter der Materialwirtschaft, führt Sie durchs Lager. Machen Sie mir eine Liste der Produktionsfaktoren!“</p>
+  </section>
+  <nav class="steps" id="steps" aria-label="Teile der Mission"></nav>
+
+  <section class="card part" id="pA">
+    <h2>A · Was ist was im Lager?</h2>
+    <p>Tippen Sie auf die gelben Punkte. Herr Krämer erklärt, was Sie sehen – ordnen Sie es dann ein.</p>
+    <div class="wimmel" id="wimmel"><img src="../img/lager.jpg" alt="Materiallager mit Regal, Aluprofilen, Gabelstapler, Kartons, Blick auf die Biegeanlage, Herr Krämer und Frau Becker, Stromkasten, Schraubenkisten und Rollwagen mit fertigen Gestellen"></div>
+    <div id="panel"><div class="kraemer"><img src="../img/kraemer.jpg" alt="Herr Krämer"><div class="kbub"><span class="wer">Herr Krämer, Leiter Materialwirtschaft</span>Willkommen im Lager! Fangen Sie irgendwo an – tippen Sie auf einen gelben Punkt.</div></div></div>
+    <div class="koerbe">
+      <div class="korb" style="border-top:8px solid #2D4FA0"><h3>Potentialfaktoren</h3><span class="legend">werden genutzt, aber nicht verbraucht</span><ul id="kP"></ul></div>
+      <div class="korb" style="border-top:8px solid #F28C28"><h3>Repetierfaktoren</h3><span class="legend">werden verbraucht und immer wieder beschafft</span><ul id="kR"></ul></div>
+      <div class="korb" style="border-top:8px solid #A7B0BC"><h3>kein Faktor</h3><span class="legend">kein Input</span><ul id="kX"></ul></div>
+    </div>
+    <div id="aEnd"></div>
+    <div class="row"><button class="btn" id="toB" disabled>Weiter zu Teil B</button></div>
+  </section>
+
+  <section class="card part" id="pB" hidden>
+    <h2>B · Was geht zuerst aus?</h2>
+    <div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer</span>Für <b>ein</b> Fußgestell brauchen wir immer genau: <b>3,2 m Aluprofil, 8 Schrauben und 2 Endkappen</b>. Unten sehen Sie, was im Lager liegt – und für wie viele Gestelle jedes Teil reicht.</div></div>
+    <div class="say"><b>So geht's:</b> Das Teil, das zuerst ausgeht, ist <b class="engpass">rot</b> – das ist der <b>Engpass</b>. Er bestimmt, wie viele Gestelle wir bauen können. Mit <b>+</b> und <b>−</b> ändern Sie den Lagerbestand.
+      <ol style="margin:6px 0 0;padding-left:20px"><li>Erhöhen Sie die <b>Schrauben</b>. Werden es mehr Gestelle?</li><li>Erhöhen Sie jetzt das <b>Aluprofil</b>. Was passiert – und welches Teil wird rot?</li></ol></div>
+    <div class="rezept" id="rezept"></div>
+    <div class="say" id="rOut" style="margin-top:10px"></div>
+    <div class="gestelle" id="gest" aria-hidden="true"></div>
+    <div id="bq"></div>
+    <div class="row"><button class="btn" id="toC" disabled>Weiter zu Teil C</button></div>
+  </section>
+
+  <section class="card part" id="pC" hidden>
+    <h2>C · Warum „Typ B“?</h2>
+    <div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer</span>Material wie Profil und Schrauben braucht jedes Gestell immer gleich viel. Bei der Biegeanlage ist das anders: Wie viel <b>Strom</b> oder <b>Wartung</b> sie je Gestell braucht, hängt davon ab, <b>wie schnell</b> sie läuft. Genau das ist der Kern der Produktionsfunktion <b>Typ B</b> (nach Erich Gutenberg).</div></div>
+    <p style="margin-top:10px">Im Skript heißt das: Ein <b>verbrauchender Potentialfaktor</b> (die Maschine) verbraucht <b>Repetierfaktoren</b> – je nach Intensität mehr oder weniger. Ordnen Sie zu:</p>
+    <div id="cq"></div>
+    <div id="end" hidden>
+      <h2 style="margin-top:14px">Geschafft: Ihre Liste für Frau Becker</h2>
+      <div class="merke"><ul>
+        <li><b>Potentialfaktoren</b> geben Leistung ab, ohne verbraucht zu werden: Maschinen, Gebäude, Fahrzeuge, Regale – und die menschliche Arbeit.</li>
+        <li><b>Repetierfaktoren</b> werden verbraucht und müssen immer wieder beschafft werden: Rohstoffe (Aluprofil), Hilfsstoffe (Schrauben, Kartons), Betriebsstoffe (Strom).</li>
+        <li><b>Limitational:</b> Die Faktoren stehen in einem festen Verhältnis – der knappste Faktor begrenzt die Menge. Mehr von einem Faktor allein bringt nichts.</li>
+        <li><b>Typ B:</b> limitational <i>und</i> der Verbrauch je Stück hängt von der Intensität der Maschine ab (Verbrauchsfunktion).</li>
+      </ul></div>
+      <p class="legend">Weiter geht es in der App mit „Mission erledigt – weiter“ – nächste Station: die Biegeanlage.</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (el) => el.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+  const MKEY = 'typb-mission0';
+  let M = {}; try { M = JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { M = {}; }
+  let lehrkraft = false; try { lehrkraft = localStorage.getItem('typb-lehrkraft') === '1'; } catch (e) { /* */ }
+  const merke = () => { try { localStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) { /* */ } };
+  const PARTS = ['A', 'B', 'C'], NAMES = { A: 'A Lagerrundgang', B: 'B Gestell-Rezept', C: 'C Typ B' };
+  let reached = lehrkraft ? 2 : Math.max(0, Math.min(2, M.reached || 0));
+  function showPart(i) {
+    reached = Math.max(reached, i); M.reached = Math.max(M.reached || 0, reached); merke();
+    PARTS.forEach((p, j) => { $('p' + p).hidden = j !== i; });
+    $('steps').innerHTML = PARTS.map((p, j) => `<button class="${j === i ? 'cur' : j < reached ? 'done' : ''}" data-p="${j}" ${j > reached ? 'disabled' : ''}>${NAMES[p]}</button>`).join('');
+    ['toB', 'toC'].forEach((id, j) => { if (reached >= j + 1) $(id).disabled = false; });
+    go($('p' + PARTS[i]));
+  }
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) showPart(Number(b.dataset.p)); });
+
+  // ---------- A · Wimmelbild ----------
+  const HS = [
+    { id: 'profil', x: 5, y: 24, name: 'Aluprofile', z: 'R', sagt: 'Unser Aluprofil – 3,2 m stecken in jedem Fußgestell. Was abgesägt und gebogen ist, ist weg.', ok: 'Repetierfaktor – genauer: <b>Rohstoff</b>. Er geht als Hauptbestandteil ins Produkt ein.', tipp: 'Ist das Profil nach der Produktion noch im Lager?' },
+    { id: 'regal', x: 16, y: 12, name: 'Hochregal', z: 'P', sagt: 'Das Hochregal steht hier seit zwölf Jahren. Es trägt jeden Tag unsere Profile.', ok: 'Potentialfaktor – ein <b>Betriebsmittel</b>. Es wird genutzt, aber nicht verbraucht.', tipp: 'Wird das Regal bei der Produktion weniger?' },
+    { id: 'stapler', x: 25, y: 57, name: 'Gabelstapler', z: 'P', sagt: 'Mit dem Gabelstapler holen wir die schweren Profilbündel aus dem Regal.', ok: 'Potentialfaktor – ein <b>Betriebsmittel</b>. Er nutzt sich zwar ab, wird aber nicht in einem Gestell verbraucht.', tipp: 'Steckt der Stapler hinterher im Gestell?' },
+    { id: 'kartons', x: 38, y: 66, name: 'Kartons', z: 'R', sagt: 'In diese Kartons verpacken wir die fertigen Gestelle für den Versand.', ok: 'Repetierfaktor – ein <b>Hilfsstoff</b>. Jeder Karton geht mit einem Gestell raus und muss neu bestellt werden.', tipp: 'Bekommen wir die Kartons zurück?' },
+    { id: 'anlage', x: 39, y: 32, name: 'Biegeanlage', z: 'P', sagt: 'Durch das Rolltor sehen Sie unsere Biegeanlage – das Herzstück der Fertigung.', ok: 'Potentialfaktor – ein <b>Betriebsmittel</b>. Und zwar ein <i>verbrauchender</i> Potentialfaktor: Sie verbraucht Strom und braucht Wartung.', tipp: 'Wird die Anlage bei jedem Gestell weniger?' },
+    { id: 'halle', x: 52, y: 6, name: 'Halle', z: 'P', sagt: 'Und die Halle selbst – Dach, Boden, Licht.', ok: 'Potentialfaktor – ein <b>Betriebsmittel</b> (Gebäude).', tipp: 'Wird die Halle verbraucht?' },
+    { id: 'kraemer', x: 53, y: 46, name: 'Herr Krämer', z: 'P', sagt: 'Und ich? Ich arbeite hier jeden Tag – zum Glück werde ich dabei nicht verbraucht!', ok: 'Potentialfaktor – menschliche <b>Arbeit</b>. Die Arbeitskraft gibt Leistung ab, ohne im Produkt zu verschwinden.', tipp: 'Wird Herr Krämer verbraucht?' },
+    { id: 'becker', x: 81, y: 52, name: 'Frau Becker', z: 'P', sagt: 'Frau Becker plant und leitet die Produktion – das ist auch Arbeit.', ok: 'Potentialfaktor – <b>Arbeit</b> (planende, leitende Arbeit).', tipp: 'Ist Frau Becker nach der Schicht verbraucht? (Hoffentlich nicht!)' },
+    { id: 'strom', x: 95, y: 33, name: 'Strom', z: 'R', sagt: 'Hier hängt der Stromzähler. Er läuft, sobald die Anlage läuft.', ok: 'Repetierfaktor – ein <b>Betriebsstoff</b>. Strom steckt nicht im Gestell, wird aber verbraucht.', tipp: 'Kann man verbrauchten Strom noch einmal nutzen?' },
+    { id: 'schrauben', x: 94, y: 54, name: 'Schrauben', z: 'R', sagt: 'Schrauben und Endkappen – je Gestell 8 Schrauben und 2 Kappen.', ok: 'Repetierfaktor – <b>Hilfsstoffe</b>. Sie stecken im Produkt, sind aber nicht der Hauptbestandteil.', tipp: 'Wo sind die Schrauben nach der Montage?' },
+    { id: 'gestelle', x: 93, y: 82, name: 'fertige Gestelle', z: 'X', sagt: 'Und das hier? Fertige Fußgestelle, gleich gehen sie in den Versand.', ok: 'Kein Produktionsfaktor – das ist das <b>Produkt</b>, also der Output der Produktion.', tipp: 'Fließt das in die Produktion hinein – oder kommt es heraus?' }
+  ];
+  const ZN = { P: 'Potentialfaktor', R: 'Repetierfaktor', X: 'kein Faktor' };
+  const hOk = Object.assign({}, M.hOk || {});
+  let akt = null;
+  function renderHS() {
+    $('wimmel').querySelectorAll('.hs').forEach((e) => e.remove());
+    HS.forEach((h, i) => { const b = document.createElement('button'); b.className = 'hs' + (hOk[h.id] ? ' ' + h.z : '') + (akt === i ? ' akt' : ''); b.style.left = h.x + '%'; b.style.top = h.y + '%'; b.textContent = hOk[h.id] ? (h.z === 'X' ? '–' : h.z) : '?'; b.setAttribute('aria-label', hOk[h.id] ? h.name + ': ' + ZN[h.z] : 'Punkt ' + (i + 1) + ' ansehen'); b.dataset.i = i; $('wimmel').appendChild(b); });
+    ['P', 'R', 'X'].forEach((z) => { $('k' + z).innerHTML = HS.filter((h) => hOk[h.id] && h.z === z).map((h) => `<li>${esc(h.name)}</li>`).join(''); });
+    const n = HS.filter((h) => hOk[h.id]).length;
+    if (n === HS.length) { $('aEnd').innerHTML = '<div class="fb ok"><b>Alles eingeordnet!</b> Potentialfaktoren bleiben da und geben Leistung ab. Repetierfaktoren werden verbraucht und müssen immer wieder (lat. <i>repetere</i> = wiederholen) beschafft werden.</div>'; $('toB').disabled = false; }
+    else $('aEnd').innerHTML = `<p class="legend">${n} von ${HS.length} eingeordnet</p>`;
+  }
+  function zeige(i) {
+    akt = i; const h = HS[i]; renderHS();
+    if (hOk[h.id]) { $('panel').innerHTML = `<div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer · ${esc(h.name)}</span>${esc(h.sagt)}</div></div><div class="fb ok">${h.ok}</div>`; return; }
+    $('panel').innerHTML = `<div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer · ${esc(h.name)}</span>${esc(h.sagt)}</div></div><div class="wahl3"><button data-z="P">Potentialfaktor</button><button data-z="R">Repetierfaktor</button><button data-z="X">kein Faktor</button></div><div id="hfb"></div>`;
+    $('panel').querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.z === h.z) { hOk[h.id] = true; M.hOk = hOk; merke(); zeige(i); return; }
+      b.classList.add('wrong'); $('hfb').innerHTML = `<div class="fb no">${esc(h.tipp)}</div>`;
+    }));
+  }
+  $('wimmel').addEventListener('click', (e) => { const b = e.target.closest('.hs'); if (b) zeige(Number(b.dataset.i)); });
+  renderHS();
+  $('toB').addEventListener('click', () => showPart(1));
+
+  // ---------- B · Rezept ----------
+  const R = [{ k: 'p', n: 'Aluprofil', e: 'm', je: 3.2, st: 3.2, v: 32 }, { k: 's', n: 'Schrauben', e: 'Stück', je: 8, st: 8, v: 120 }, { k: 'c', n: 'Endkappen', e: 'Stück', je: 2, st: 2, v: 30 }];
+  const de = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
+  function renderR() {
+    const mg = R.map((r) => Math.floor(r.v / r.je + 1e-9)), x = Math.min(...mg);
+    $('rezept').innerHTML = R.map((r, i) => `<div class="rz${mg[i] === x ? ' knapp' : ''}"><div class="n">${r.n} im Lager</div><div class="w">${de(r.v)} ${r.e}</div><div class="stepper" style="justify-content:center"><button class="btn ghost" data-r="${i}" data-d="-1" aria-label="${r.n} weniger">−</button><button class="btn ghost" data-r="${i}" data-d="1" aria-label="${r.n} mehr">+</button></div><div class="n">reicht für ${mg[i]} Gestelle</div>${mg[i] === x ? '<div class="etikett">Engpass</div>' : ''}</div>`).join('');
+    const knapp = R.filter((r, i) => mg[i] === x).map((r) => r.n).join(' und ');
+    $('rOut').innerHTML = `<b>Gestelle möglich: ${x}</b> – begrenzt durch <b>${knapp}</b> (rot). Übrig bleiben: ${R.map((r) => de(r.v - x * r.je) + ' ' + r.e + ' ' + r.n).join(', ')}.`;
+    $('gest').innerHTML = Array.from({ length: Math.min(x, 40) }, () => '<span>🪑</span>').join('') + (x > 40 ? ' …' : '');
+  }
+  $('rezept').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; const r = R[Number(b.dataset.r)]; r.v = Math.max(0, Math.round((r.v + Number(b.dataset.d) * r.st) * 10) / 10); renderR(); });
+  renderR();
+  const BQ = [
+    { q: 'Lagerbestand: 32 m Profil, 120 Schrauben, 30 Endkappen (Startwerte). Herr Krämer bestellt 80 Schrauben dazu. Wie viele Gestelle mehr können wir bauen?', o: [['0 – das Profil reicht trotzdem nur für 10 Gestelle.', true], ['10 – 80 Schrauben reichen für 10 Gestelle.', false, 'Probieren Sie es oben aus: Erhöhen Sie nur die Schrauben. Ändert sich die Zahl der Gestelle?'], ['5', false, 'Probieren Sie es oben aus: Was bleibt knapp?']] },
+    { q: 'Wie nennt man ein solches festes Einsatzverhältnis der Faktoren?', o: [['limitational – der knappste Faktor begrenzt die Menge, Faktoren lassen sich nicht ersetzen.', true], ['substitutional – ein Faktor kann einen anderen ersetzen.', false, 'Können Schrauben fehlendes Profil ersetzen? Eben nicht.'], ['proportional – mehr von einem Faktor bringt immer mehr Gestelle.', false, 'Mehr Schrauben allein bringen kein Gestell mehr.']] },
+    { q: 'Gegenbeispiel: Wo lassen sich Faktoren gegenseitig ersetzen (substitutional, Typ A)?', o: [['Ein Landwirt erntet gleich viel, wenn er mehr düngt und dafür weniger Arbeit ins Unkrautjäten steckt.', true], ['Ein Fahrrad braucht genau zwei Räder und einen Rahmen.', false, 'Zwei Räder und ein Rahmen – das ist ein festes Verhältnis, also limitational.'], ['Ein Fußgestell braucht 3,2 m Profil und 8 Schrauben.', false, 'Das ist unser Rezept – limitational.']] }
+  ];
+  let bi = Math.max(0, Math.min(BQ.length, Number(M.bi || 0)));
+  function renderBQ() {
+    if (bi >= BQ.length) { $('bq').innerHTML = '<div class="fb ok"><b>Teil B geschafft!</b> In der Fertigung ist fast alles limitational: Ohne Profil kein Gestell – egal wie viele Schrauben da sind.</div>'; $('toC').disabled = false; return; }
+    const q = BQ[bi];
+    $('bq').innerHTML = `<div class="say"><b>Frage ${bi + 1}/${BQ.length}:</b> ${esc(q.q)}</div>${q.o.map((o, j) => `<button class="opt" data-o="${j}">${esc(o[0])}</button>`).join('')}<div id="bfb"></div>`;
+    $('bq').querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => { const o = q.o[Number(b.dataset.o)]; if (o[1]) { bi++; M.bi = bi; merke(); renderBQ(); return; } b.classList.add('wrong'); $('bfb').innerHTML = `<div class="fb no">${esc(o[2])}</div>`; }));
+  }
+  renderBQ();
+  $('toC').addEventListener('click', () => showPart(2));
+
+  // ---------- C · Typ B ----------
+  const CK = [['Biegeanlage', 'V'], ['Strom', 'F'], ['Wartungszeit', 'F'], ['Aluprofil', 'F'], ['Gabelstapler', 'V']];
+  const cOk = Object.assign({}, M.cOk || {});
+  function renderC() {
+    $('cq').innerHTML = CK.map(([n, z], i) => `<div class="task${cOk[i] ? ' ok' : ''}" style="margin:6px 0"><b>${n}</b><div class="wahl3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-c="${i}" data-v="V" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'V' ? 'background:#E3F4EA' : ''}">verbrauchender Potentialfaktor</button><button data-c="${i}" data-v="F" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'F' ? 'background:#E3F4EA' : ''}">verbrauchter Faktor</button></div><div id="cf${i}"></div></div>`).join('');
+    if (CK.every((_, i) => cOk[i])) { $('end').hidden = false; try { parent.postMessage({ typb: 'mission-done', station: 0 }, '*'); } catch (e) { /* */ } }
+  }
+  $('cq').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; const i = Number(b.dataset.c);
+    if (b.dataset.v === CK[i][1]) { cOk[i] = true; M.cOk = cOk; merke(); renderC(); return; }
+    b.classList.add('wrong'); $('cf' + i).innerHTML = `<div class="fb no">${CK[i][1] === 'V' ? 'Wird die ' + CK[i][0] + ' bei der Produktion weniger? Sie ist eine Maschine, die etwas verbraucht.' : CK[i][0] + ' wird bei der Produktion weniger – es ist das, was verbraucht wird.'}</div>`; });
+  renderC();
+
+  showPart(0);
+  window.scrollTo(0, 0);
+  if (reached > 0) $('steps').insertAdjacentHTML('afterend', `<p class="legend">${lehrkraft ? 'Lehrkraft-Modus: alle Teile freigeschaltet.' : 'Sie waren schon weiter – über die Leiste oben können Sie direkt zu einem bereits erreichten Teil springen.'}</p>`);
+}
+</script>
+<script src="../js/icons.js"></script>
+<script src="gemeinsam.js"></script>
+</body>
+</html>

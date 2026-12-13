@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 4 – Der Großauftrag</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#EEF1F4;--ink:#1E2633;--muted:#4A5568;--blue:#2D4FA0;--blue-l:#DCE5F6;--yellow:#F5C400;--green:#2E9E5B;--orange:#F28C28;--red:#D7263D;--grey:#A7B0BC;
+  --cS:#2D4FA0;--cM:#8A96A8;--cL:#F5C400;--cW:#F28C28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 32px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,40px)} h2{font-size:22px;margin-bottom:6px} h3{font-size:17px}
+p{margin:6px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:800}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:14px 16px}
+.story{box-shadow:5px 5px 0 var(--yellow)}
+.say{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.say b{font-family:'Baloo 2',system-ui,sans-serif}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:10px;padding:3px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.steps button.cur{background:var(--yellow)} .steps button.done{background:#E3F4EA}
+.steps button:disabled{opacity:.45;cursor:default}
+.btn{font:inherit;font-weight:800;min-height:44px;padding:6px 14px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label{font-weight:800}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer}
+input.num{font:inherit;font-size:18px;font-weight:800;width:120px;min-height:44px;padding:6px 10px;border:3px solid var(--ink);border-radius:12px}
+.fb{font-size:15px;font-weight:700;border-radius:10px;padding:8px 12px;margin-top:8px;border:2px solid var(--ink)}
+.fb.ok{background:#E3F4EA} .fb.no{background:#FBE3E6} .fb.hint{background:#FFF6CC}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.opt.right{background:#E3F4EA;border-color:var(--green)} .opt.wrong{background:#FBE3E6;border-color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.legend{font-size:13px;color:var(--muted)}
+.stepper{display:flex;gap:8px;align-items:center}.stepper .btn{min-width:44px;padding:4px 10px;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--ink);vertical-align:-1px;margin-right:4px}
+
+.merke{border-left:6px solid var(--blue);background:var(--blue-l);border-radius:0 12px 12px 0;padding:10px 14px}
+.merke ol,.merke ul{margin:4px 0 0;padding-left:20px}
+/* A Lineal */
+.kapGrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.kapGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kc{border:3px solid var(--ink);border-radius:14px;padding:8px 10px;background:#fff;border-top-width:10px}
+.kc.ok{background:#F4FBF6}
+.kc input{width:100%;margin-top:4px}
+.lineal svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+/* B Comic */
+.comic{border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+.strip{background:#FFFBEA;border-bottom:3px solid var(--ink);padding:10px 10px 4px}
+.sprech{position:relative;margin:0 0 12px auto;max-width:330px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 12px;font-weight:800;font-size:15px}
+.sprech:after{content:"";position:absolute;right:46px;bottom:-15px;border:8px solid transparent;border-top:12px solid var(--ink)}
+.sprech .wer{display:block;font-size:12px;color:var(--muted)}
+.denk{display:flex;align-items:center;gap:6px}
+.blase{flex:1;font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:46% 54% 48% 52% / 58% 46% 54% 42%;padding:10px 6px;cursor:pointer;text-align:center;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
+.blase:hover{transform:scale(1.03)}
+.blase .ic{font-size:26px;line-height:1}
+.blase .t{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1.05}
+.blase .f{font-size:11px;font-weight:800;color:var(--muted)}
+.blase.an{background:#FFF1B8;box-shadow:0 0 0 4px var(--yellow)}
+.blase.done:after{content:"✓";font-weight:800;color:var(--green)}
+.plus{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:inherit;font-weight:800;font-size:22px;cursor:pointer;line-height:1;padding:0;color:var(--ink)}
+.plus.an{background:var(--yellow)}
+.kreise{display:flex;gap:4px;align-items:flex-end;margin:4px 0 0 18%;height:22px}
+.kreise i{display:block;border:2.5px solid var(--ink);border-radius:50%;background:#fff}
+.foto{position:relative}
+.foto img{width:100%;display:block}
+@media(max-width:520px){.blase{min-height:78px;padding:6px 2px}.blase .t{font-size:13px}.blase .ic{font-size:22px}.plus{width:30px;height:30px;font-size:18px}}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hebel{border:3px solid var(--ink);border-radius:14px;padding:6px 8px;text-align:center;background:#fff}
+.hebel.zu{background:#EEF1F4;border-style:dashed;opacity:.65}
+.hebel .w{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:22px}
+.hebel .n{font-size:12px;font-weight:800;color:var(--muted)}
+.hebel .stepper{justify-content:center}
+.hebel .stepper .btn{min-width:40px;min-height:40px;padding:2px 8px}
+.formel{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:18px;margin-top:10px}
+.bar{height:26px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;position:relative;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.bar i.zuwenig{background:var(--orange)}
+.bar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px}
+.bar .ziel{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.anz{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.anz span{border:2.5px solid var(--ink);border-radius:12px;padding:4px 10px;font-weight:800;font-size:14px;background:#fff}
+.up{color:var(--red)} .down{color:var(--green)} .eq{color:var(--muted)}
+.schicht{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.schicht .n{font-size:13px;font-weight:800;color:var(--muted)}
+.sch{font:inherit;font-size:13px;font-weight:800;border:2.5px solid var(--ink);border-radius:999px;padding:3px 10px;background:#fff;cursor:pointer;color:var(--ink)}
+.sch.an{background:var(--yellow)} .sch[data-sch]{background:#EEF1F4;color:var(--muted);border-style:dashed}
+.cdots{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.cdots span{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}.cdots span.cur{background:var(--yellow)}.cdots span.ok{background:var(--green)}.cdots small{margin-left:6px;font-weight:800;color:var(--muted)}
+.ckarte{border:3px solid var(--ink);border-radius:16px;padding:10px;margin:10px 0;background:#FFFBEA}
+.ckarte.ok{background:#F1FAF4;border-color:var(--green)}
+.cbecker{display:flex;gap:10px;align-items:flex-start}
+.cbecker img{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;flex:none}
+.cbubble{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;display:flex;gap:10px;align-items:center}
+.cbubble:before{content:"";position:absolute;left:-12px;top:14px;border:6px solid transparent;border-right:9px solid var(--ink)}
+.cemo{font-size:30px;line-height:1;flex:none}
+.ctiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:640px){.ctiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ctile{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ctile .ic{font-size:24px;line-height:1.1}.ctile .t{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:16px}.ctile .s{font-size:12px;font-weight:800;color:var(--muted)}
+.ctile.right{background:#E3F4EA;border-color:var(--green)}.ctile.wrong{background:#FBE3E6;border-color:var(--red)}
+.ctile:disabled{cursor:default}.ctile:disabled:not(.right){opacity:.45}
+.formC{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:22px;text-align:center;margin-top:8px}.formC .pfx{color:var(--red);background:#FFF1B8;border-radius:6px;padding:0 4px}
+.liste{list-style:none;padding:0;margin:8px 0 0;font-size:14px;font-weight:700}
+.liste li{position:relative;padding-left:28px;list-style:none} .liste li:before{content:"";position:absolute;left:0;top:.15em;width:16px;height:16px;border:2.5px solid var(--ink);border-radius:5px;background:#fff} .liste li.ok:before{content:"✓";background:var(--green);border-color:var(--green);color:#fff;font-size:12px;line-height:16px;text-align:center;font-weight:800}
+/* C */
+.karte{border:3px solid var(--ink);border-radius:14px;padding:8px 12px;margin:10px 0;background:#fff}
+.karte.ok{background:#F4FBF6;border-color:var(--green)}
+.wahl{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wahl button{font:inherit;font-weight:800;font-size:14px;border:3px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff;cursor:pointer;color:var(--ink)}
+.wahl button.right{background:#E3F4EA;border-color:var(--green)} .wahl button.wrong{background:#FBE3E6;border-color:var(--red)}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="gemeinsam.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>STATION 4 · KAPAZITÄT &amp; ANPASSUNG</span><span>Bürodesign GmbH · Produktionsplanung</span></div>
+  <h1>Der Großauftrag</h1>
+  <section class="card story keep">
+    <h2>Mission 4 · Nachricht von Frau Becker</h2>
+    <p style="font-size:17px">„Ein Kunde will deutlich mehr Gestelle als sonst. Bevor ich zusage, muss ich wissen: Was schafft unsere Biegeanlage überhaupt – und welche Stellschrauben haben wir?“</p>
+    <p class="legend">Die Grundformel dieser Station: <b>x = T · λ · n</b> (Menge = Zeit · Intensität · Anzahl Anlagen). <button class="btn ghost" data-datenblatt style="min-height:34px;padding:2px 10px;font-size:14px;box-shadow:2px 2px 0 var(--ink)">Datenblatt</button></p>
+  </section>
+  <nav class="steps" id="steps" aria-label="Teile der Mission"></nav>
+
+  <!-- A -->
+  <section class="card part" id="pA">
+    <h2>A · Was schafft die Anlage?</h2>
+    <p>Die <b>Kapazität</b> ist die Menge, die eine Anlage in einer bestimmten Zeit herstellen kann: <b>x = T · λ</b>. Unsere Biegeanlage läuft normal <b>8 Stunden am Tag</b>. Laut Datenblatt: λ<sub>min</sub> = 2, λ<sub>opt</sub> = 10, λ<sub>max</sub> = 15 Gestelle pro Stunde.</p>
+    <div class="kapGrid" id="kap"></div>
+    <div class="lineal"><svg id="lin" viewBox="0 0 340 80" role="img" aria-label="Kapazitäts-Lineal"></svg></div>
+    <div id="aEnd"></div>
+    <div class="row"><button class="btn" id="toB" disabled>Weiter zu Teil B</button></div>
+  </section>
+
+  <!-- B -->
+  <section class="card part" id="pB" hidden>
+    <h2>B · Der Kunde will mehr</h2>
+    <p>Normal liefern wir <b>400 Gestelle pro Woche</b> (8 h · 10 · 1 Anlage · 5 Tage). Tippen Sie auf Frau Beckers Gedanken und probieren Sie aus, wie wir 600 schaffen. Auch die <b>+</b> lassen sich antippen.</p>
+    <div class="comic">
+      <div class="strip">
+        <div class="sprech"><span class="wer">Kunde</span>„Wir brauchen nächste Woche 600 Gestelle statt 400!“</div>
+        <div class="denk" id="denk">
+          <button class="blase" data-f="T"><span class="ic">⏱</span><span class="t">länger arbeiten?</span><span class="f">Zeit T</span></button>
+          <button class="plus" data-f="TL" aria-label="Zeit und Tempo kombinieren">+</button>
+          <button class="blase" data-f="L"><span class="ic">⚙</span><span class="t">schneller laufen?</span><span class="f">Tempo λ</span></button>
+          <button class="plus" data-f="LN" aria-label="Tempo und Anlagen kombinieren">+</button>
+          <button class="blase" data-f="N"><span class="ic">🏭</span><span class="t">zweite Anlage?</span><span class="f">Anzahl n</span></button>
+        </div>
+        <div class="kreise" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:12px;height:12px"></i><i style="width:17px;height:17px"></i></div>
+      </div>
+      <div class="foto"><img src="../img/anpassung.jpg" alt="Frau Becker im Gespräch mit einem Kunden, der auf einen Auftragsordner zeigt"></div>
+    </div>
+    <div id="planBox"></div>
+    <ul class="liste" id="liste"></ul>
+    <div id="bq"></div>
+    <div class="row"><button class="btn" id="toC" disabled>Weiter zu Teil C</button></div>
+  </section>
+
+  <!-- C -->
+  <section class="card part" id="pC" hidden>
+    <h2>C · Welche Größe ändert sich?</h2>
+    <p>Anpassen heißt: Eine Größe in <b>x = T · λ · n</b> wird verändert – nach oben oder nach unten. Ordnen Sie zu.</p>
+    <div id="karten"></div>
+    <div class="row"><button class="btn" id="toD" disabled>Weiter zu Teil D</button></div>
+  </section>
+
+  <!-- D -->
+  <section class="card part" id="pD" hidden>
+    <h2>D · Rechnen wie im Abitur</h2>
+    <p>Im Abitur ist meist gefragt: Wie viel Zeit, welche Intensität oder wie viele Anlagen braucht man für eine Menge? Immer gilt <b>x = T · λ · n</b> – nach der gesuchten Größe umstellen.</p>
+    <div class="say"><b>Stanzanlage:</b> λ<sub>opt</sub> = 50 Stück/h, λ<sub>max</sub> = 60 Stück/h, Normalarbeitszeit 8 h pro Tag, 5 Tage pro Woche.</div>
+    <div id="dq"></div>
+    <div id="end" hidden>
+      <h2 style="margin-top:14px">Geschafft: Kapazität und Anpassung</h2>
+      <div class="merke"><ul>
+        <li><b>Kapazität:</b> x = T · λ · n – minimal mit λ<sub>min</sub>, optimal mit λ<sub>opt</sub>, maximal mit λ<sub>max</sub> (und T<sub>max</sub>).</li>
+        <li><b>Zeitliche Anpassung:</b> T ändert sich (Überstunden, Kurzarbeit). Normalfall für kurze Schwankungen, λ bleibt optimal.</li>
+        <li><b>Intensitätsmäßige Anpassung:</b> λ ändert sich – weg vom Optimum, jedes Stück wird teurer.</li>
+        <li><b>Quantitative Anpassung:</b> n ändert sich (Anlage kaufen oder stilllegen) – Fixkosten ändern sich, eher für dauerhafte Änderungen.</li>
+        <li><b>Kombiniert zeitlich-intensitätsmäßig:</b> erst die Zeit bis T<sub>max</sub> ausschöpfen, dann das Tempo erhöhen.</li>
+      </ul><p>Was die Anpassungen genau kosten, rechnen Sie in Station 5.</p></div>
+      <p class="legend">Weiter geht es in der App mit „Mission erledigt – weiter“.</p>
+    </div>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const de = (n, d = 0) => Number(n).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const zahl = (s) => { const t = String(s).trim().replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); return t === '' ? NaN : Number(t); };
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (el) => el.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' });
+
+  const MKEY = 'typb-mission4';
+  let M = {}; try { M = JSON.parse(localStorage.getItem(MKEY) || '{}'); } catch (e) { M = {}; }
+  let lehrkraft = false; try { lehrkraft = localStorage.getItem('typb-lehrkraft') === '1'; } catch (e) { /* */ }
+  const merke = () => { try { localStorage.setItem(MKEY, JSON.stringify(M)); } catch (e) { /* */ } };
+  const PARTS = ['A', 'B', 'C', 'D'], NAMES = { A: 'A Kapazität', B: 'B Großauftrag', C: 'C Zuordnen', D: 'D Abitur' };
+  let reached = lehrkraft ? 3 : Math.max(0, Math.min(3, M.reached || 0));
+  function showPart(i) {
+    reached = Math.max(reached, i); M.reached = Math.max(M.reached || 0, reached); merke();
+    PARTS.forEach((p, j) => { $('p' + p).hidden = j !== i; });
+    $('steps').innerHTML = PARTS.map((p, j) => `<button class="${j === i ? 'cur' : j < reached ? 'done' : ''}" data-p="${j}" ${j > reached ? 'disabled' : ''}>${NAMES[p]}</button>`).join('');
+    ['toB', 'toC', 'toD'].forEach((id, j) => { if (reached >= j + 1) $(id).disabled = false; });
+    go($('p' + PARTS[i]));
+  }
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (b && !b.disabled) showPart(Number(b.dataset.p)); });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-datenblatt]')) return;
+    if (parent !== window) parent.postMessage({ typb: 'datenblatt' }, '*'); else location.href = '../index.html#/datenblatt';
+  });
+
+  // ---------- A · Kapazität ----------
+  const KAP = [
+    { k: 'min', titel: 'Minimale Kapazität', farbe: '#A7B0BC', text: '8 h mit λ<sub>min</sub> = 2', w: 16, f: [[2, 'Das ist λ<sub>min</sub>. Mal 8 Stunden!'], [20, 'Normal sind 8 Stunden, nicht 10.']] },
+    { k: 'opt', titel: 'Optimale Kapazität', farbe: '#2E9E5B', text: '8 h mit λ<sub>opt</sub> = 10', w: 80, f: [[10, 'Das ist λ<sub>opt</sub>. Mal 8 Stunden!'], [100, 'Normal sind 8 Stunden, nicht 10.'], [400, 'Das ist die Woche (5 Tage). Gefragt ist ein Tag.']] },
+    { k: 'max', titel: 'Maximale Kapazität', farbe: '#D7263D', text: '8 h mit λ<sub>max</sub> = 15', w: 120, f: [[15, 'Das ist λ<sub>max</sub>. Mal 8 Stunden!'], [150, 'Mit 10 Stunden wären es 150 – hier sind es 8 Stunden.'], [80, 'Das ist die optimale Kapazität. Gefragt ist λ<sub>max</sub> = 15.']] }
+  ];
+  const kOk = Object.assign({}, M.kOk || {});
+  $('kap').innerHTML = KAP.map((c, i) => `<div class="kc${kOk[c.k] ? ' ok' : ''}" id="kc${i}" style="border-top-color:${c.farbe}"><h3>${c.titel}</h3><p style="font-size:14px;margin:2px 0">${c.text} → Gestelle pro Tag?</p>
+    <input class="num" id="ki${i}" inputmode="decimal" autocomplete="off" aria-label="${c.titel} in Gestellen pro Tag" ${kOk[c.k] ? `value="${c.w}" readonly` : ''}>
+    <div class="row" style="margin-top:6px"><button class="btn" data-k="${i}" ${kOk[c.k] ? 'hidden' : ''}>Prüfen</button></div><div id="kf${i}">${kOk[c.k] ? `<div class="fb ok">8 · ${c.w / 8} = ${c.w} Gestelle pro Tag</div>` : ''}</div></div>`).join('');
+  function lineal() {
+    const W = 340, X = (v) => 16 + v / 160 * (W - 32);
+    let g = `<line x1="${X(0)}" y1="40" x2="${X(160)}" y2="40" stroke="#1E2633" stroke-width="3"/>`;
+    for (let v = 0; v <= 160; v += 20) g += `<line x1="${X(v)}" y1="34" x2="${X(v)}" y2="46" stroke="#1E2633" stroke-width="2"/><text x="${X(v)}" y="64" font-size="13" font-weight="700" text-anchor="middle" fill="#2B3445">${v}</text>`;
+    KAP.forEach((c) => { if (kOk[c.k]) g += `<g class="pop"><circle cx="${X(c.w)}" cy="40" r="9" fill="${c.farbe}" stroke="#1E2633" stroke-width="2.5"/><text x="${X(c.w)}" y="20" font-size="13" font-weight="800" text-anchor="middle" fill="#1E2633">${c.k}</text></g>`; });
+    g += `<text x="${W - 4}" y="78" font-size="12" font-weight="700" text-anchor="end" fill="#2B3445">Gestelle pro Tag (8 h) →</text>`;
+    $('lin').innerHTML = g;
+  }
+  function doneA() {
+    if (KAP.every((c) => kOk[c.k])) {
+      $('aEnd').innerHTML = `<div class="fb ok">Alle drei Kapazitäten stehen. Zwischen 16 und 120 Gestellen pro Tag kann die Anlage bei 8 Stunden fahren – am günstigsten bei 80 (λ<sub>opt</sub>). Mit 2 Überstunden (T<sub>max</sub> = 10 h) wären maximal 10 · 15 = <b>150</b> möglich.</div>`;
+      $('toB').disabled = false;
+    }
+  }
+  $('kap').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const i = Number(b.dataset.k), c = KAP[i], v = zahl($('ki' + i).value);
+    if (Number.isNaN(v)) { $('kf' + i).innerHTML = '<div class="fb no">Bitte zuerst eine Zahl eingeben.</div>'; return; }
+    if (Math.abs(v - c.w) < 0.001) { kOk[c.k] = true; M.kOk = kOk; merke(); $('kc' + i).classList.add('ok'); b.hidden = true; $('ki' + i).readOnly = true; $('kf' + i).innerHTML = `<div class="fb ok">8 · ${c.w / 8} = ${c.w} Gestelle pro Tag</div>`; lineal(); doneA(); return; }
+    const f = c.f.find((x) => Math.abs(v - x[0]) < 0.001);
+    $('kf' + i).innerHTML = `<div class="fb no">${f ? f[1] : 'Noch nicht. Kapazität = Zeit · Intensität: 8 h · λ.'}</div>`;
+  });
+  $('kap').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('ki')) { const b = document.querySelector(`[data-k="${e.target.id.slice(2)}"]`); if (b && !b.hidden) b.click(); } });
+  lineal(); doneA();
+  $('toB').addEventListener('click', () => showPart(1));
+
+  // ---------- B · Großauftrag ----------
+  const BASIS = { T: 8, L: 10, N: 1 }, ZIEL = 600, TAGE = 5;
+  const GRENZE = { T: [4, 10, 1], L: [2, 15, 1], N: [1, 2, 1] };
+  const FORM = { T: ['T'], L: ['L'], N: ['N'], TL: ['T', 'L'], LN: ['L', 'N'] };
+  const FNAME = { T: 'zeitliche Anpassung', L: 'intensitätsmäßige Anpassung', N: 'quantitative Anpassung', TL: 'kombiniert zeitlich-intensitätsmäßige Anpassung', LN: 'kombiniert intensitätsmäßig-quantitative Anpassung' };
+  const B = Object.assign({ probiert: {}, erreicht: {}, frage: false }, M.B || {});
+  let form = null, S = Object.assign({}, BASIS);
+  const sichern = () => { M.B = B; merke(); };
+  function waehle(f) {
+    form = f; S = Object.assign({}, BASIS);
+    document.querySelectorAll('#denk [data-f]').forEach((b) => b.classList.toggle('an', b.dataset.f === f));
+    B.probiert[f] = true; sichern(); plan(); liste();
+  }
+  function pfeil(x) { return x > 0 ? '<b class="up">▲</b>' : x < 0 ? '<b class="down">▼</b>' : '<b class="eq">=</b>'; }
+  function plan() {
+    if (!form) { $('planBox').innerHTML = '<div class="say"><b>Frau Becker:</b> Ich denke laut nach … Tippen Sie auf einen meiner Gedanken.</div>'; return; }
+    const frei = FORM[form];
+    const H = { T: ['⏱ Zeit T', 'h pro Tag'], L: ['⚙ Tempo λ', 'Gestelle pro h'], N: ['🏭 Anlagen n', 'Stück'] };
+    const x = S.T * S.L * S.N * TAGE;
+    // qualitative Anzeigen
+    const kStueck = (S.T > 8 ? 1 : 0) + (S.L !== 10 ? 1 : 0) + (S.N > 1 ? 1 : 0);
+    const umsatz = x > 400 ? 1 : x < 400 ? -1 : 0;
+    let hinweis = '';
+    if (x >= ZIEL) {
+      B.erreicht[form] = true; sichern();
+      if (form === 'L') hinweis = 'Geschafft – aber nur mit Höchsttempo λ = 15. Die Anlage läuft am Limit: mehr Verschleiß, mehr Ausschuss, keine Reserve.';
+      else if (form === 'N') hinweis = 'Geschafft – sogar ' + de(x) + ' möglich. Aber eine zweite Anlage kaufen für einen einzigen Auftrag? Danach steht sie vielleicht still.';
+      else if (form === 'TL') hinweis = S.T < 10 ? 'Geschafft! Aber Frau Becker fragt: Warum schon schneller, obwohl noch Arbeitszeit frei ist? Jedes Tempo über λ<sub>opt</sub> macht jedes Gestell teurer – erst die Zeit ausschöpfen (10 h), dann das Tempo erhöhen.' : 'Geschafft: erst die Zeit bis 10 h ausgeschöpft, dann das Tempo nur so weit wie nötig erhöht – genau so steht es im Skript.';
+      else if (form === 'LN') hinweis = 'Geschafft – mit zwei Anlagen. Mit n = 2 könnte das Tempo sogar unter λ<sub>opt</sub> sinken. Aber auch hier: eine Anlage nur für einen Auftrag?';
+    } else if (form === 'T' && S.T === 10) hinweis = 'Mehr als 10 Stunden geht nicht (Höchstarbeitszeit). 10 · 10 · 5 = 500 – das reicht nicht. Zeit allein genügt nicht.';
+    else if (S.L === 15 && frei.includes('L')) hinweis = 'Mehr als λ<sub>max</sub> = 15 geht nicht.';
+    const grad = Math.min(100, x / 800 * 100);
+    $('planBox').innerHTML = `<div class="plan">${['T', 'L', 'N'].map((k) => `<div class="hebel${frei.includes(k) ? '' : ' zu'}"><div class="n">${H[k][0]}</div><div class="w">${de(S[k])}</div><div class="n">${H[k][1]}</div>${frei.includes(k) ? `<div class="stepper"><button class="btn ghost" data-h="${k}" data-d="-1" aria-label="${H[k][0]} verringern">−</button><button class="btn ghost" data-h="${k}" data-d="1" aria-label="${H[k][0]} erhöhen">+</button></div>` : '<div class="n">bleibt</div>'}</div>`).join('')}</div>
+      ${frei.includes('T') ? `<div class="schicht"><span class="n">Schichten:</span><button class="sch an" aria-pressed="true">1 Schicht</button><button class="sch" data-sch="2">🔒 2 Schichten</button><button class="sch" data-sch="3">🔒 3 Schichten (Nacht)</button></div><div id="schfb"></div>` : ''}
+      ${frei.includes('N') ? `<div class="say" style="margin-top:10px"><b>Frau Becker denkt:</b> Eine zweite Anlage ist eine Entscheidung für Jahre, nicht für eine Woche. Sie muss gekauft werden, braucht Platz, eine eigene Bedienmannschaft und Wartung – und das alles bleibt, auch wenn der Kunde danach nichts mehr bestellt. Ist das <b>langfristig</b> sinnvoll?
+        <div style="margin-top:6px"><b>Wann lohnt sich eine zweite Anlage?</b></div>
+        <div class="wahl" id="langfrist">${LANG.map((o, j) => `<button data-lf="${j}">${o[0]}</button>`).join('')}</div><div id="lffb"></div></div>` : ''}
+      <div class="formel">x = ${de(S.T)} h · ${de(S.L)} · ${de(S.N)} · 5 Tage = ${de(x)} Gestelle</div>
+      <div class="bar" aria-hidden="true"><i class="${x < ZIEL ? 'zuwenig' : ''}" style="width:${grad}%"></i><span class="ziel" style="left:75%"></span><b>${de(x)} von 600</b></div>
+      <div class="anz"><span>€ Kosten je Gestell ${pfeil(kStueck)}</span><span>Umsatz ${pfeil(umsatz)}</span><span>Gewinn <b>?</b></span></div>
+      <div class="fb ${x >= ZIEL ? 'ok' : 'hint'}" style="margin-top:8px"><b>${FNAME[form][0].toUpperCase() + FNAME[form].slice(1)}.</b> ${hinweis || (x < ZIEL ? 'Noch ' + de(ZIEL - x) + ' Gestelle zu wenig.' : '')}</div>
+      <p class="legend">Gewinn „?“: Mehr Umsatz, aber auch höhere Kosten – ob sich das lohnt, rechnen Sie in Station 5.</p>`;
+  }
+  const LANG = [
+    ['Wenn die Nachfrage dauerhaft über unserer Kapazität liegt.', true, 'Genau. Quantitative Anpassung lohnt sich, wenn wir die zusätzliche Menge auf Dauer verkaufen – dann verteilen sich die Kosten der neuen Anlage auf viele Aufträge.'],
+    ['Bei jedem Eilauftrag.', false, 'Für einzelne Eilaufträge reichen Überstunden oder etwas mehr Tempo. Die zweite Anlage würde danach stillstehen und trotzdem Kosten verursachen.'],
+    ['Wenn die erste Anlage gerade gut läuft.', false, 'Wie gut die erste Anlage läuft, ist nicht der Grund. Entscheidend ist, ob wir dauerhaft mehr verkaufen, als eine Anlage schafft.']
+  ];
+  $('planBox').addEventListener('click', (e) => {
+    const lf = e.target.closest('[data-lf]');
+    if (lf) { const o = LANG[Number(lf.dataset.lf)]; lf.classList.add(o[1] ? 'right' : 'wrong'); $('lffb').innerHTML = `<div class="fb ${o[1] ? 'ok' : 'no'}">${o[2]}</div>`; return; }
+    const sb = e.target.closest('[data-sch]');
+    if (sb) {
+      B.schicht = true; sichern();
+      $('schfb').innerHTML = `<div class="say"><b>Frau Becker denkt:</b> ${sb.dataset.sch === '2' ? 'Eine zweite Schicht wäre auch zeitliche Anpassung – die Anlage liefe 16 Stunden. Aber dafür brauche ich eine zweite Bedienmannschaft, und die bekomme ich bis nächste Woche nicht zusammen. Kurzfristig gehen nur Überstunden.' : 'Drei Schichten – die Anlage liefe rund um die Uhr. Dafür bräuchte ich zwei weitere Bedienmannschaften, und nachts gibt es Nachtzuschlag. Für einen einzelnen Auftrag nächste Woche plane ich das nicht.'} <i>Was Schichten und Zuschläge kosten, rechnen Sie in Station 5.</i></div>`;
+      return;
+    }
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    const k = b.dataset.h, [lo, hi, st] = GRENZE[k];
+    S[k] = Math.max(lo, Math.min(hi, S[k] + Number(b.dataset.d) * st)); plan(); liste();
+  });
+  $('denk').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) waehle(b.dataset.f); });
+  function liste() {
+    const p = B.probiert, r = B.erreicht;
+    const L = [['länger arbeiten ausprobiert', p.T], ['schneller laufen ausprobiert', p.L], ['zweite Anlage ausprobiert', p.N], ['ein + ausprobiert (Kombination)', p.TL || p.LN], ['600 Gestelle erreicht', Object.keys(r).length > 0]];
+    $('liste').innerHTML = L.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${t}</li>`).join('');
+    if (L.every((x) => x[1]) && !$('bfrage')) frage();
+    document.querySelectorAll('#denk .blase').forEach((b) => b.classList.toggle('done', !!p[b.dataset.f]));
+  }
+  function frage() {
+    const O = [
+      ['Zeit und Tempo kombinieren: 10 Stunden, dann λ = 12.', true, 'Genau. Für einen einmaligen Auftrag zuerst die Zeit nutzen, dann nur so viel Tempo wie nötig. Keine neue Anlage, keine Dauerbelastung am Limit.'],
+      ['Nur das Tempo: λ = 15 bei 8 Stunden.', false, 'Das reicht rechnerisch, aber die Anlage läuft die ganze Woche am Limit – teuer je Gestell, Verschleiß, Ausschuss und keine Reserve, falls etwas schiefgeht.'],
+      ['Eine zweite Anlage kaufen.', false, 'Für einen einzigen Auftrag zu teuer: Die Fixkosten bleiben, auch wenn die Anlage danach stillsteht. Quantitative Anpassung lohnt sich bei dauerhaft mehr Nachfrage.'],
+      ['Nur länger arbeiten.', false, 'Das haben Sie ausprobiert: Bei 10 Stunden sind es nur 500 Gestelle.']
+    ];
+    $('bq').innerHTML = `<div class="say" id="bfrage"><b>Frau Becker:</b> Und jetzt Ihre Empfehlung: Welche Lösung nehmen wir für diesen <b>einmaligen</b> Auftrag?</div>${O.map((o, j) => `<button class="opt" data-o="${j}">${esc(o[0])}</button>`).join('')}<div id="bfb"></div>`;
+    $('bq').querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+      const o = O[Number(b.dataset.o)];
+      b.classList.add(o[1] ? 'right' : 'wrong');
+      $('bfb').innerHTML = `<div class="fb ${o[1] ? 'ok' : 'no'}">${esc(o[2])}</div>`;
+      if (o[1]) { B.frage = true; sichern(); $('toC').disabled = false; }
+    }));
+    if (B.frage) { const r = $('bq').querySelector('[data-o="0"]'); r.classList.add('right'); $('bfb').innerHTML = `<div class="fb ok">${esc(O[0][2])}</div>`; $('toC').disabled = false; }
+  }
+  plan(); liste();
+  $('toC').addEventListener('click', () => showPart(2));
+
+  // ---------- C · Zuordnen ----------
+  const OPT = [['T', '⏱', 'zeitlich', 'T ändert sich'], ['L', '⚙', 'intensitätsmäßig', 'λ ändert sich'], ['N', '🏭', 'quantitativ', 'n ändert sich'], ['TL', '⏱ ⚙', 'kombiniert', 'erst T, dann λ']];
+  const KART = [
+    ['⏰', 'Eilauftrag! Meine Bediener machen eine Woche lang zwei Überstunden pro Tag.', 'T', 'T↑', 'Die Arbeitszeit T steigt, Tempo und Anlagen bleiben gleich.'],
+    ['🌗', 'Ab nächstem Monat läuft die Biegeanlage in zwei Schichten – 16 statt 8 Stunden, mit einer zweiten Bedienmannschaft.', 'T', 'T↑', 'Mehr Schichten = mehr Laufzeit T. Es bleibt eine Anlage mit gleichem Tempo.'],
+    ['📉', 'Weniger Aufträge: Die Biegeanlage läuft nur noch 6 statt 8 Stunden am Tag, im gleichen Tempo.', 'T', 'T↓', 'Auch nach unten: T sinkt – zeitliche Anpassung (z. B. Kurzarbeit).'],
+    ['🔥', 'Der Lackierofen läuft schon rund um die Uhr. Mehr Menge geht nur, wenn das Band schneller läuft.', 'L', 'λ↑', 'Die Zeit ist ausgeschöpft (24 h) – nur λ kann noch steigen.'],
+    ['🐢', 'Ich fahre die Biegeanlage bei gleicher Arbeitszeit von λ = 10 auf λ = 8 herunter.', 'L', 'λ↓', 'λ sinkt – intensitätsmäßige Anpassung nach unten.'],
+    ['📈', 'Die Nachfrage steigt dauerhaft. Wir kaufen eine zweite, baugleiche Biegeanlage.', 'N', 'n↑', 'Die Anzahl n steigt – quantitative Anpassung, mit höheren Fixkosten.'],
+    ['🏷️', 'Die Nachfrage bricht dauerhaft ein. Eine unserer drei Fräsanlagen wird verkauft.', 'N', 'n↓', 'n sinkt von 3 auf 2 – quantitative Anpassung nach unten.'],
+    ['🔁', 'Erst verlängern wir auf 10 Stunden. Als das nicht reicht, läuft die Anlage zusätzlich schneller.', 'TL', 'T↑ dann λ↑', 'Erst T bis T<sub>max</sub>, dann λ – kombiniert zeitlich-intensitätsmäßig.']
+  ];
+  const cOk = Object.assign({}, M.cOk || {});
+  const SEITEN = Math.ceil(KART.length / 2);
+  let cp = Math.max(0, Math.min(SEITEN - 1, Number(M.cp || 0)));
+  const formelC = (k, ok) => { const z = k[3], m = (c) => { const r = z.match(new RegExp(c + '[↑↓]')); return r ? `<b class="pfx">${r[0]}</b>` : c; }; const t = m('T'), l = m('λ'), n = m('n'); return ok ? `<div class="formC">x = ${t} · ${l} · ${n}</div>` : ''; };
+  function renderC() {
+    const alle = KART.every((_, i) => cOk[i]);
+    const idx = [cp * 2, cp * 2 + 1].filter((i) => i < KART.length);
+    const fertig = idx.every((i) => cOk[i]);
+    $('karten').innerHTML = `<div class="cdots">${Array.from({ length: SEITEN }, (_, p) => `<span class="${p === cp ? 'cur' : p < cp || [p * 2, p * 2 + 1].every((i) => i >= KART.length || cOk[i]) ? 'ok' : ''}"></span>`).join('')}<small>Seite ${cp + 1} von ${SEITEN}</small></div>` +
+      idx.map((i) => { const k = KART[i]; return `<div class="ckarte${cOk[i] ? ' ok' : ''}">
+        <div class="cbecker"><img src="../img/becker.jpg" alt=""><div class="cbubble"><span class="cemo" aria-hidden="true">${k[0]}</span><span>„${esc(k[1])}“</span></div></div>
+        <div class="ctiles">${OPT.map(([v, ic, t, sub]) => `<button class="ctile${cOk[i] && v === k[2] ? ' right' : ''}" data-c="${i}" data-v="${v}" ${cOk[i] ? 'disabled' : ''}><span class="ic">${ic}</span><span class="t">${t}</span><span class="s">${sub}</span></button>`).join('')}</div>
+        ${formelC(k, cOk[i])}<div id="cf${i}">${cOk[i] ? `<div class="fb ok">${k[4]}</div>` : ''}</div></div>`; }).join('') +
+      `<div class="row">${cp > 0 ? '<button class="btn ghost" id="cprev">← Zurück</button>' : ''}${cp < SEITEN - 1 ? `<button class="btn" id="cnext" ${fertig ? '' : 'disabled'}>Nächste Seite →</button>` : ''}</div>`;
+    if ($('cprev')) $('cprev').addEventListener('click', () => { cp--; M.cp = cp; merke(); renderC(); go($('pC')); });
+    if ($('cnext')) $('cnext').addEventListener('click', () => { cp++; M.cp = cp; merke(); renderC(); go($('pC')); });
+    if (alle) { $('toD').disabled = false; if (cp === SEITEN - 1) $('karten').insertAdjacentHTML('beforeend', '<div class="fb ok"><b>Alle zugeordnet!</b> Merke: Jede Anpassung verändert eine Größe in x = T · λ · n – nach oben oder nach unten. Bei der Kombination nacheinander zwei.</div>'); }
+  }
+  $('karten').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-c]'); if (!b || b.disabled) return;
+    const i = Number(b.dataset.c), k = KART[i];
+    if (cOk[i]) return;
+    if (b.dataset.v === k[2]) { cOk[i] = true; M.cOk = cOk; merke(); renderC(); return; }
+    b.classList.add('wrong');
+    const tipp = { T: 'Ändert sich wirklich die Arbeitszeit?', L: 'Ändert sich wirklich das Tempo der Anlage?', N: 'Ändert sich wirklich die Zahl der Anlagen?', TL: 'Ändern sich hier wirklich zwei Größen nacheinander?' }[b.dataset.v];
+    $('cf' + i).innerHTML = `<div class="fb no">${tipp} Fragen Sie sich: Welche Größe in x = T · λ · n wird verändert?</div>`;
+  });
+  renderC();
+  $('toD').addEventListener('click', () => showPart(3));
+
+  // ---------- D · Abitur ----------
+  const DQ = [
+    { q: 'Wie hoch ist die optimale Kapazität der Stanzanlage pro Tag?', w: 400, e: 'Stück', f: [[480, 'Das ist die maximale Kapazität (λ_max). Gefragt ist λ_opt = 50.'], [50, 'Das ist die Intensität pro Stunde. Mal 8 Stunden.'], [2000, 'Das ist die Woche. Gefragt ist ein Tag.']], h: 'x = T · λ_opt = 8 h · 50 Stück/h = 400 Stück pro Tag' },
+    { q: 'Ein Kunde bestellt 2.400 Stück für diese Woche. Die Anlage soll mit λ_opt laufen (rein zeitliche Anpassung). Wie viele Stunden muss sie pro Tag laufen?', w: 9.6, e: 'h', tol: 0.01, f: [[48, 'Das ist die Zeit für die ganze Woche. Teilen Sie noch durch 5 Tage.'], [8, 'Bei 8 h schaffen Sie nur 2.000 Stück. Stellen Sie um: T = x / (λ · Tage).'], [6, 'Sie haben mit λ_max = 60 gerechnet. Rein zeitlich heißt: λ bleibt bei λ_opt = 50.']], h: 'T = 2.400 / (50 · 5) = 9,6 h pro Tag' },
+    { q: 'Gleicher Auftrag (2.400 Stück), aber die Arbeitszeit bleibt bei 8 h pro Tag. Mit welcher Intensität muss die Anlage laufen?', w: 60, e: 'Stück/h', f: [[300, 'Das sind die Stück pro Tag. Teilen Sie noch durch 8 Stunden.'], [12, 'Teilen Sie durch die Stunden der ganzen Woche: 8 h · 5 = 40 h.'], [48, 'Rechnen Sie nach: 2.400 / (8 · 5).']], h: 'λ = 2.400 / (8 · 5) = 60 Stück/h – genau λ_max. Mehr geht nicht.' },
+    { q: 'Die Nachfrage steigt dauerhaft auf 5.000 Stück pro Woche. Alle Anlagen laufen mit λ_opt, 8 h pro Tag. Wie viele Stanzanlagen braucht der Betrieb?', w: 3, e: 'Anlagen', f: [[2.5, 'Rechnerisch 2,5 – aber halbe Anlagen gibt es nicht. Aufrunden!'], [2, 'Zwei Anlagen schaffen nur 4.000 Stück. Das reicht nicht.']], h: 'n = 5.000 / (50 · 8 · 5) = 2,5 → aufrunden auf 3 Anlagen' }
+  ];
+  let di = Math.max(0, Math.min(DQ.length, Number(M.di || 0)));
+  function renderDQ() {
+    if (di >= DQ.length) { $('dq').innerHTML = '<div class="fb ok">Alle Abitur-Aufgaben geschafft!</div>'; $('end').hidden = false; try { parent.postMessage({ typb: 'mission-done', station: 4 }, '*'); } catch (e) { /* */ } return; }
+    const q = DQ[di];
+    $('dq').innerHTML = `<div class="say"><b>Aufgabe ${di + 1}/${DQ.length}:</b> ${esc(q.q)}</div><div class="row" style="margin-top:0"><input class="num" id="din" inputmode="decimal" autocomplete="off" aria-label="Antwort"> <b>${q.e}</b><button class="btn" id="dchk">Prüfen</button><button class="btn ghost" id="dtip">Lösungsweg</button></div><div id="dfb"></div>`;
+    const chk = () => {
+      const v = zahl($('din').value);
+      if (Number.isNaN(v)) { $('dfb').innerHTML = '<div class="fb no">Bitte zuerst eine Zahl eingeben.</div>'; return; }
+      if (Math.abs(v - q.w) <= (q.tol || 0.001)) { $('dfb').innerHTML = `<div class="fb ok">Richtig! ${esc(q.h)}</div><div class="row"><button class="btn" id="dnext">Weiter</button></div>`; $('dnext').addEventListener('click', () => { di++; M.di = di; merke(); renderDQ(); }); return; }
+      const f = q.f.find((x) => Math.abs(v - x[0]) <= 0.01);
+      $('dfb').innerHTML = `<div class="fb no">${esc(f ? f[1] : 'Noch nicht. Stellen Sie x = T · λ · n nach der gesuchten Größe um.')}</div>`;
+    };
+    $('dchk').addEventListener('click', chk); $('din').addEventListener('keydown', (e) => { if (e.key === 'Enter') chk(); });
+    $('dtip').addEventListener('click', () => { $('dfb').innerHTML = `<div class="fb hint">Lösungsweg: ${esc(q.h)}</div>`; });
+  }
+  renderDQ();
+
+  showPart(0);
+  window.scrollTo(0, 0);
+  if (reached > 0) $('steps').insertAdjacentHTML('afterend', `<p class="legend">${lehrkraft ? 'Lehrkraft-Modus: alle Teile freigeschaltet.' : 'Sie waren schon weiter – über die Leiste oben können Sie direkt zu einem bereits erreichten Teil springen.'}</p>`);
+}
+</script>
+<script src="../js/icons.js"></script>
+<script src="gemeinsam.js"></script>
+</body>
+</html>

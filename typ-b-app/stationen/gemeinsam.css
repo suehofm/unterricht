@@ -1,0 +1,34 @@
+/* Gemeinsame Gestaltung aller Missionen: Bürodesign-CI */
+:root{--yellow:#FFC400;--bg:#F2F5F9;--navy:#0E2D5A;--blue-l:#DCE6F5}
+body{background:#F2F5F9 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H1440V110C1100%20180%20700%20130%20380%20155%20220%20166%2090%20180%200%20195Z%22%20fill%3D%22%230E2D5A%22/%3E%3Cpath%20d%3D%22M520%20152C820%20130%201120%20116%201440%2052V84C1130%20150%20830%20160%20520%20152Z%22%20fill%3D%22%23FFC400%22/%3E%3C/svg%3E") no-repeat top center/100% 170px}
+.top{color:#fff!important;opacity:.95}
+h1{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card{border-radius:18px}
+.say{border-left-color:var(--navy)}
+.steps button.cur{background:var(--yellow)}
+/* Hinweis an gesperrten Weiter-Knöpfen */
+.sperrhinweis{font-size:13px;font-weight:800;color:#4A5568;display:inline-flex;align-items:center;gap:4px}
+/* Fachbegriffe zum Antippen */
+.begriff{font:inherit;color:inherit;background:none;border:none;padding:0;border-bottom:2px dotted var(--navy);cursor:help;font-weight:inherit;min-height:0;box-shadow:none;border-radius:0;display:inline;line-height:inherit;transform:none}
+.begriff:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.gpop{position:fixed;z-index:100;max-width:300px;background:#fff;border:3px solid #1E2633;border-radius:14px;box-shadow:4px 4px 0 #1E2633;padding:8px 12px;font-size:15px;line-height:1.35;font-weight:600}
+.gpop b{display:block;font-family:'Baloo 2',system-ui,sans-serif;font-size:16px;margin-bottom:2px}
+.neustart{display:block;margin:18px auto 0;font:inherit;font-size:13px;font-weight:800;color:#4A5568;background:none;border:none;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){body{background-size:100% 240px}}
+html.eingebettet body{background:#F2F5F9}
+html.eingebettet h1{color:var(--navy);text-shadow:none}
+html.eingebettet .top{color:#4A5568!important}
+html.eingebettet .story:not(.keep){display:none}
+/* Im App-Rahmen: Missions-Leiste als Unterschritte von „Erkunden“ */
+html.eingebettet .steps{align-items:center;background:#fff;border:2px solid #C9D3E2;border-radius:12px;padding:6px 8px}
+html.eingebettet .steps::before{content:"Erkunden – Teil:";font-size:12px;font-weight:800;color:#4A5568;margin-right:4px}
+html.eingebettet .steps button{font-size:12px;border-width:2px;padding:2px 8px}
+
+html.eingebettet .intro{display:none}
+
+/* Eingebettet: Kopfzeile "Station … · Bürodesign GmbH" steht schon in der App-Leiste */
+html.eingebettet .top{display:none}
+/* Linien-Icons statt Emojis */
+.ico{display:inline-block;vertical-align:-.14em;flex-shrink:0}
+/* Baloo nur für große Überschriften */
+html h3{font-family:Nunito,system-ui,sans-serif;font-weight:800}
