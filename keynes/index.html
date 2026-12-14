@@ -75,10 +75,12 @@ dialog{max-width:min(720px,94vw);border:0;border-radius:16px;padding:0;backgroun
 dialog::backdrop{background:rgba(6,34,46,.55)}
 .dlg{padding:22px}.dlg details{border-bottom:1px solid var(--line);padding:6px 0}.dlg summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 @media(max-width:600px){.seq input{width:5.4em}.seq{font-size:17px}}
+.seq input:focus{width:min(12em,100%)}
+.kp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.kp button{min-width:46px;min-height:42px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:700 18px Inter,sans-serif}.kp button.ok{background:var(--blue);border-color:var(--blue);color:#fff;font-size:15px}
 .mono{font-family:Unbounded,sans-serif;font-size:15px}
 </style>
 <main class="main"><div id="app"></div>
-<p class="note">Alle Zahlen in den Aufgaben sind zufällig erzeugt. Dein Fortschritt wird nur in diesem Browser gespeichert. Rechenergebnisse bitte auf zwei Nachkommastellen runden; Komma oder Punkt sind beide erlaubt.</p>
+<p class="note">Alle Zahlen in den Aufgaben sind zufällig erzeugt. Dein Fortschritt wird nur in diesem Browser gespeichert. Rechenergebnisse bitte auf zwei Nachkommastellen runden; Komma oder Punkt sind beide erlaubt. Du kannst auch direkt im Feld rechnen, z. B. 950+80+60−200 – die Rechenzeichen findest du in der Leiste unter dem Feld.</p>
 </main>
 
 <dialog id="math"><div class="dlg">
@@ -114,7 +116,15 @@ const f=n=>{n=r2(n);return (n<0?'−':'')+Math.abs(n).toLocaleString('de-DE',{ma
 const pct=c=>f(c*100)+' %';
 const lin=(a,b)=>`${f(a)} + ${f(b)}·Y`.replace('+ −','− ');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function parse(s){s=String(s).trim().replace(/−|–/g,'-').replace(/\s/g,'');if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.').replace(/[^0-9.\-]/g,'');return s===''||s==='-'?NaN:parseFloat(s)}
+function calc(s){let i=0;const t=s.replace(/[·×*]/g,'*').replace(/[:÷/]/g,'/');
+ const num=()=>{const m=/^\d+(\.\d+)?/.exec(t.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};
+ const fac=()=>{if(t[i]==='-'){i++;return -fac()}if(t[i]==='+'){i++;return fac()}if(t[i]==='('){i++;const v=add();if(t[i]!==')')throw 0;i++;return v}return num()};
+ const mul=()=>{let v=fac();while(t[i]==='*'||t[i]==='/'){const o=t[i++],w=fac();v=o==='*'?v*w:v/w}return v};
+ const add=()=>{let v=mul();while(t[i]==='+'||t[i]==='-'){const o=t[i++],w=mul();v=o==='+'?v+w:v-w}return v};
+ const v=add();if(i!==t.length)throw 0;return v}
+function parse(s){s=String(s).trim().replace(/[−–]/g,'-').replace(/\s/g,'').replace(/(Mrd\.?|Mio\.?|GE|cm|€)/gi,'');if(s===''||s==='-')return NaN;
+ s=s.replace(/(?<![\d.])[1-9]\d{0,2}(\.\d{3})+(?!\d)/g,m=>m.replace(/\./g,'')).replace(/,/g,'.');
+ try{const v=calc(s);return isFinite(v)?v:NaN}catch(e){return NaN}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function base(){let b,Y;do{const c=pick([0.6,0.75,0.8]);b={Ca:R(50,150,10),c,s:r2(1-c),Ia:R(30,100,10)};Y=(b.Ca+b.Ia)/b.s}while(Y<300||Y>700);return b}
@@ -273,7 +283,7 @@ function drawPath(){const nd=Object.keys(S.done).filter(k=>S.done[k]).length;doc
 
 function field(F,i,pre){if(F.mc)return `<div class="mc" data-f="${pre}${i}">${F.mc.map((o,j)=>`<label><input type="radio" name="${pre}mc${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div>`;
  if(F.o)return `<select data-f="${pre}${i}" aria-label="Auswahl"><option value="">– bitte wählen –</option>${F.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
- return `<input data-f="${pre}${i}" inputmode="decimal" autocomplete="off" aria-label="Eingabe">`;}
+ return `<input data-f="${pre}${i}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Eingabe">`;}
 function rowsHTML(rows,fields,pre=''){return rows.map(r=>`<div class="row">${r.l?`<span class="lab">${r.l}</span>`:''}<div class="seq">${r.q.map(x=>typeof x==='number'?field(fields[x],x,pre):`<span>${x}</span>`).join('')}</div></div>`).join('')}
 function checkFields(root,fields,pre=''){let all=true;fields.forEach((F,i)=>{const el=root.querySelector(`[data-f="${pre}${i}"]`);let ok;
  if(F.mc){const r=el.querySelector('input:checked');ok=r&&F.mc[+r.value]===F.a}
@@ -343,6 +353,19 @@ function renderExam(fresh){const E=examGen(),s=ST[cur];
   m.className='msg show info';m.innerHTML=(p.draw?`<div class="fig">${graph(p.draw)}</div>`:'')+'<b>Lösung:</b> '+p.sol});
  document.getElementById('newEx').onclick=()=>{newTask(false);scrollTo(0,0)};}
 
+
+// Rechenzeichen-Leiste: das iPhone-Zahlenfeld hat kein Minus und keine Rechenzeichen
+const kp=document.createElement('div');kp.className='kp';kp.setAttribute('aria-label','Rechenzeichen');
+kp.innerHTML=['−','+','·',':','(',')',','].map(k=>`<button type="button" data-k="${k}" aria-label="${k}">${k}</button>`).join('')+'<button type="button" data-k="del" aria-label="Löschen">⌫</button><button type="button" class="ok" data-k="ok">Fertig</button>';
+let kpIn=null;
+document.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('input[data-f]')){kpIn=el;el.closest('.row').appendChild(kp)}});
+kp.addEventListener('pointerdown',e=>e.preventDefault());kp.addEventListener('mousedown',e=>e.preventDefault());
+kp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!kpIn)return;const k=b.dataset.k,el=kpIn;
+ if(k==='ok'){el.blur();kp.remove();return}
+ const a=el.selectionStart??el.value.length,z=el.selectionEnd??el.value.length;
+ if(k==='del'){const st=a===z?Math.max(0,a-1):a;el.value=el.value.slice(0,st)+el.value.slice(z);el.setSelectionRange(st,st)}
+ else{const ins=k==='−'?'-':k;el.value=el.value.slice(0,a)+ins+el.value.slice(z);el.setSelectionRange(a+ins.length,a+ins.length)}
+ el.focus()});
 // Kopfbereich
 const dlg=document.getElementById('math');
 document.getElementById('mathBtn').onclick=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
