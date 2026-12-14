@@ -61,6 +61,13 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
   const zText = { offen: 'noch nicht gebaut', stoerung: 'Störung – Wiederholung nötig', laeuft: 'läuft', aufbau: 'im Aufbau' };
   const zFarbe = { offen: 'var(--muted)', stoerung: 'var(--red)', laeuft: 'var(--green)', aufbau: 'var(--blue)' };
   const verfuegbar = (st) => aufgaben(st.nr, 'diagnose').length > 0 || !!st.mission;
+  // Kompetenzcheck einer Station erledigt (einmal durchgeführt – egal mit welchem Ergebnis)
+  const checkErledigt = (st) => !!(P.checkDone || {})[st.nr] || st.kann.every((k) => ampel(k) !== 'grau');
+  // Freigabe nach und nach: Station n erst, wenn der Kompetenzcheck von Station n-1 erledigt ist
+  const vorgaenger = (st) => { const i = D.stationen.indexOf(st); return i > 0 ? D.stationen[i - 1] : null; };
+  const freigegeben = (st) => verfuegbar(st) && (istLehrkraft() || !vorgaenger(st) || checkErledigt(vorgaenger(st)));
+  // als Nächstes: erste freigegebene Station ohne erledigten Check, sonst erste mit Störung
+  const naechsteStation = () => D.stationen.find((x) => freigegeben(x) && !checkErledigt(x)) || D.stationen.find((x) => freigegeben(x) && zustand(x) !== 'laeuft');
 
   function stufe() {
     const g = D.kann.filter((k) => ampel(k.id) === 'gruen').length;
@@ -334,7 +341,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
     if (stoer) return `Das Element „${stoer.element}“ meldet eine Störung. Schauen Sie sich Station ${stoer.nr} bitte noch einmal an – dort gibt es Wiederholungsaufgaben.`;
     const nichtsGemacht = D.kann.every((k) => ampel(k.id) === 'grau');
     if (nichtsGemacht) return 'Willkommen bei Bürodesign! Sie sind ab heute meine Assistenz. Unsere Halle wird gerade ausgebaut – fangen Sie im Materiallager an (Station 0): Was fließt eigentlich alles in ein Gestell hinein?';
-    const naechste = D.stationen.find((s) => zustand(s) !== 'laeuft' && verfuegbar(s));
+    const naechste = naechsteStation();
     const lob = D.stationen.some((s) => zustand(s) === 'laeuft') ? 'Gute Arbeit! ' : '';
     if (naechste) return lob + (naechste.weiter || `Als Nächstes: Station ${naechste.nr} – ${naechste.element} (${naechste.thema}).`);
     return 'Alle verfügbaren Elemente laufen. Die nächsten Stationen sind im Bau – ich melde mich, sobald es weitergeht!';
@@ -346,24 +353,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
     return `
       ${topbar('Werkhalle', false)}
       <h1 class="sr">Lern-App Produktionsfunktion Typ B</h1>
+      <div class="kopf">
       <section class="chefin" aria-label="Nachricht der Produktionsleiterin">
         <div class="avatar">${AVATAR}</div>
         <div class="bubble"><div class="who">Frau Becker, Produktionsleitung</div><p>${esc(beckerSagt())}</p></div>
       </section>
-      ${(() => { const n = D.stationen.find((s) => zustand(s) !== 'laeuft' && verfuegbar(s)); if (!n) return ''; const begonnen = (P.schritt || {})[n.nr] > 0 || (P.missionDone || {})[n.nr]; return `<a class="weiter-cta" href="#/station/${n.nr}"><span>${begonnen ? 'Weitermachen' : 'Los geht’s'}</span><b>Station ${n.nr} · ${esc(n.element)} →</b></a>`; })()}
-        <section class="werkhalle" aria-labelledby="wh">
-          <h2 id="wh">Werkhalle</h2>
-          <div class="kacheln">
-            ${(() => { const nx = D.stationen.find((x) => zustand(x) !== 'laeuft' && verfuegbar(x)); return D.stationen.map((s) => { const z = zustand(s), ok = verfuegbar(s), next = nx && nx.nr === s.nr;
-              const schild = !ok ? '<span class="schild zu">🔒 im Bau</span>' : z === 'laeuft' ? '<span class="schild ok">✓ erledigt</span>' : z === 'stoerung' ? '<span class="schild st">! wiederholen</span>' : next ? `<span class="schild go">${(P.schritt || {})[s.nr] > 0 ? 'Weiter' : 'Start'} →</span>` : '';
-              return `<button class="k ${z}${ok ? '' : ' gesperrt'}${next ? ' next' : ''}" ${ok ? `data-st="${s.nr}"` : 'disabled'} aria-label="Station ${s.nr} – ${esc(s.element)}: ${ok ? (next ? 'als Nächstes' : zText[z]) : 'im Bau, noch gesperrt'}">
-              <span class="bild">${s.bild ? `<img class="foto" src="${s.bild}" alt="">` : ICON[s.icon]}</span>
-              <span class="nr">${s.nr}</span>${schild}
-              <span class="cap">${esc(s.element)}</span>
-            </button>`; }).join(''); })()}
-          </div>
-          <p class="note" style="margin:8px 2px 0;color:#fff">Tippen Sie auf eine Station. Erledigte Stationen werden bunt und bekommen ein ✓.</p>
-        </section>
         <section class="idkarte bild" aria-label="Werksausweis">
           <div class="flip" id="flip">
             <div class="seite vorne">
@@ -382,6 +376,21 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
           </div>
           ${leg}
           <div class="row ausweisknoepfe"><button class="btn small ghost" data-flip>↻ Umdrehen</button><button class="btn small ghost" id="pass">📄 Berichtsheft</button><button class="btn small ghost" id="kliste">📖 Kann-Liste ausführlich</button></div>
+        </section>
+      ${(() => { const n = naechsteStation(); if (!n) return ''; const begonnen = (P.schritt || {})[n.nr] > 0 || (P.missionDone || {})[n.nr]; return `<a class="weiter-cta" href="#/station/${n.nr}"><span>${begonnen ? 'Weitermachen' : 'Los geht’s'}</span><b>Station ${n.nr} · ${esc(n.element)} →</b></a>`; })()}
+      </div>
+        <section class="werkhalle" aria-labelledby="wh">
+          <h2 id="wh">Werkhalle</h2>
+          <div class="kacheln">
+            ${(() => { const nx = naechsteStation(); return D.stationen.map((s) => { const z = zustand(s), ok = freigegeben(s), imBau = !verfuegbar(s), next = nx && nx.nr === s.nr;
+              const schild = !ok ? (imBau ? '<span class="schild zu">🔒 im Bau</span>' : '<span class="schild zu">🔒 gesperrt</span>') : z === 'laeuft' ? '<span class="schild ok">✓ erledigt</span>' : z === 'stoerung' ? '<span class="schild st">! wiederholen</span>' : next ? `<span class="schild go">${(P.schritt || {})[s.nr] > 0 ? 'Weiter' : 'Start'} →</span>` : '';
+              return `<button class="k ${z}${ok ? '' : ' gesperrt'}${next ? ' next' : ''}" ${ok ? `data-st="${s.nr}"` : 'disabled'} aria-label="Station ${s.nr} – ${esc(s.element)}: ${ok ? (next ? 'als Nächstes' : zText[z]) : imBau ? 'im Bau, noch gesperrt' : 'gesperrt – erst den Kompetenzcheck von Station ' + (s.nr - 1) + ' erledigen'}">
+              <span class="bild">${s.bild ? `<img class="foto" src="${s.bild}" alt="">` : ICON[s.icon]}</span>
+              <span class="nr">${s.nr}</span>${schild}
+              <span class="cap">${esc(s.element)}</span>
+            </button>`; }).join(''); })()}
+          </div>
+          <p class="note" style="margin:8px 2px 0;color:#fff">Die nächste Station wird frei, sobald Sie den Kompetenzcheck der vorherigen erledigt haben. Sicher beherrschte Stationen werden bunt und bekommen ein ✓.</p>
         </section>
       `;
   }
@@ -409,6 +418,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
   function seiteStation(nr, schritt) {
     const s = station(nr);
     if (!s) return seiteStart();
+    if (verfuegbar(s) && !freigegeben(s)) {
+      const v = vorgaenger(s);
+      return `${topbar('Station ' + nr, true)}
+        <h1>${nr} · ${esc(s.element)}</h1>
+        <section class="card bau"><div class="big" aria-hidden="true">🔒</div><h2>Noch gesperrt</h2>
+        <p>Diese Station wird frei, sobald Sie den <b>Kompetenzcheck von Station ${v.nr} (${esc(v.element)})</b> erledigt haben.</p>
+        <div class="row" style="justify-content:center"><a class="btn" href="#/station/${v.nr}">Zu Station ${v.nr}</a><a class="btn ghost" href="#/">Zur Werkhalle</a></div></section>`;
+    }
     if (!verfuegbar(s)) {
       return `${topbar('Station ' + nr, true)}
         <h1>${nr} · ${esc(s.element)}</h1>
@@ -569,6 +586,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
     box.innerHTML = `<h2>Kompetenzcheck</h2><p>${liste.length} kurze Aufgaben im Abiturstil. Tipps sind erlaubt, zählen aber als „mit Hilfe“.</p><div class="say"><b>Wichtig:</b> Während des Checks gibt es <b>keine Rückmeldung</b> – das ist Absicht, wie in einer Klausur. Am Ende sehen Sie jede Aufgabe mit Lösungsweg, und Ihr Werksausweis zeigt die Ampeln.</div>
       <div class="row"><button class="btn" id="go">Kompetenzcheck starten</button></div>`;
     box.querySelector('#go').addEventListener('click', () => { if (liste[0] && liste[0].satz) { P.satz = P.satz || {}; P.satz[nr] = liste[0].satz; save(); } player(box, liste, 'diagnose', (r) => {
+      P.checkDone = P.checkDone || {}; P.checkDone[nr] = true; save();
       const z = zustand(s);
       const zeilen = s.kann.map((k) => { const kk = D.kann.find((x) => x.id === k); return `<li><i class="lamp ${ampel(k)}" style="display:inline-block;vertical-align:-2px"></i> <b>${k}</b> ${esc(kk.text)}</li>`; }).join('');
       const richtig = r.filter((x) => x.ok).length;
@@ -576,6 +594,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
       if (z === 'laeuft') next = `<div class="fb ok">Das Element „${esc(s.element)}“ läuft! Neue Berechtigung auf Ihrem Werksausweis: Station ${nr}.</div><div class="row"><a class="btn" href="#/">Zur Werkhalle</a></div>`;
       else if (z === 'stoerung') next = `<div class="fb no">Das Element „${esc(s.element)}“ meldet noch eine Störung. Üben Sie mit den Wiederholungsaufgaben und machen Sie dann den Kompetenzcheck noch einmal.</div><div class="row"><button class="btn" data-go="2">Wiederholung</button><button class="btn ghost" id="redo">Kompetenzcheck wiederholen</button></div>`;
       else next = `<div class="row"><button class="btn ghost" id="redo">Kompetenzcheck wiederholen</button><a class="btn" href="#/">Zur Werkhalle</a></div>`;
+      const nachfolger = D.stationen[D.stationen.indexOf(s) + 1];
+      if (nachfolger && verfuegbar(nachfolger)) next = `<p class="note" style="margin:10px 0 6px"><b>Station ${nachfolger.nr} · ${esc(nachfolger.element)}</b> ist jetzt freigegeben.${z === 'laeuft' ? '' : ' Tipp: Erst die Störung beheben, dann weiter.'}</p>` + next;
       const einzeln = r.map((x, j) => `<details class="rev ${x.ok ? 'ok' : 'no'}"${x.ok ? '' : ' open'}><summary>${x.ok ? '✓' : '✗'} Aufgabe ${j + 1}${x.hilfe ? ' (mit Tipp)' : ''}: ${esc(x.a.frage)}</summary>
         <p>Ihre Antwort: <b>${esc(x.eingabe)}</b>${x.ok ? '' : ` · richtig: <b>${esc(x.loesung)}</b>`}</p>
         ${!x.ok && x.msg ? `<p>${esc(x.msg)}</p>` : ''}${!x.ok && x.a.hilfen ? `<p class="note">Lösungsweg: ${esc(x.a.hilfen[x.a.hilfen.length - 1])}</p>` : ''}</details>`).join('');

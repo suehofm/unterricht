@@ -90,3 +90,24 @@
     (document.querySelector('main') || document.body).appendChild(b);
   }
 })();
+
+// Schieberegler ohne eigene −/+ Knöpfe bekommen welche (wichtig fürs Handy)
+(function () {
+  function ausstatten(root) {
+    const liste = [...root.querySelectorAll('input[type=range]')];
+    if (root.matches && root.matches('input[type=range]')) liste.push(root);
+    liste.forEach((r) => {
+      const nb = (e) => e && e.tagName === 'BUTTON';
+      if (r.dataset.regler || nb(r.previousElementSibling) || nb(r.nextElementSibling)) return;
+      r.dataset.regler = '1';
+      const w = document.createElement('div'); w.className = 'regler';
+      r.parentNode.insertBefore(w, r);
+      const mk = (d, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'rs'; b.textContent = t; b.setAttribute('aria-label', d < 0 ? 'weniger' : 'mehr');
+        b.addEventListener('click', () => { const st = Number(r.step) || 1; const v = Math.min(Number(r.max), Math.max(Number(r.min), Number(r.value) + d * st)); if (v === Number(r.value)) return; r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); });
+        return b; };
+      w.append(mk(-1, '−'), r, mk(1, '+'));
+    });
+  }
+  ausstatten(document);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) ausstatten(n); }))).observe(document.body, { childList: true, subtree: true });
+})();

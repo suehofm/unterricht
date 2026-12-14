@@ -80,7 +80,7 @@ window.TYPB.aufgaben.push(...
   ],
   "hilfen": [
    "Typ B verbindet zwei Merkmale: die Beziehung der Faktoren zueinander und die Rolle der Maschine.",
-   "Denken Sie an Station 1: Was passierte mit dem Verbrauch je Gestell, als das Tempo verändert wurde?"
+   "Denken Sie an Teil C im Materiallager: Wovon hängt ab, wie viel die Biegeanlage verbraucht?"
   ],
   "nachlesen": "Skript 0.1 Potentialfaktoren und Repetierfaktoren",
   "geprueft": "2026-12-13"

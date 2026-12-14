@@ -99,12 +99,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .kbub{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700}
 .kbub .wer{display:block;font-size:12px;color:var(--muted);font-weight:800}
 .wahl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
-.wahl3 button{font:inherit;font-weight:800;border:3px solid var(--ink);border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.wahl3 button{font:inherit;font-weight:800;hyphens:manual;overflow-wrap:break-word;line-height:1.15;border:3px solid var(--ink);border-radius:12px;padding:8px 4px;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .wahl3 [data-z="P"]{background:#DCE6F5}.wahl3 [data-z="R"]{background:#FDE7D2}.wahl3 [data-z="X"]{background:#fff}
 .wahl3 button.wrong{background:#FBE3E6;border-color:var(--red)}
 .koerbe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .korb{border:3px solid var(--ink);border-radius:14px;padding:6px 8px;background:#fff;min-height:70px}
-.korb h3{font-size:15px}
+.korb h3{font-size:15px;hyphens:manual}
+@media(max-width:420px){.wahl3 button{font-size:14px;padding:8px 3px}}
 .korb ul{margin:4px 0 0;padding-left:16px;font-size:13px}
 @media(max-width:520px){.koerbe{grid-template-columns:1fr}}
 .rezept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -222,7 +223,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   function zeige(i) {
     akt = i; const h = HS[i]; renderHS();
     if (hOk[h.id]) { $('panel').innerHTML = `<div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer · ${esc(h.name)}</span>${esc(h.sagt)}</div></div><div class="fb ok">${h.ok}</div>`; return; }
-    $('panel').innerHTML = `<div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer · ${esc(h.name)}</span>${esc(h.sagt)}</div></div><div class="wahl3"><button data-z="P">Potentialfaktor</button><button data-z="R">Repetierfaktor</button><button data-z="X">kein Faktor</button></div><div id="hfb"></div>`;
+    $('panel').innerHTML = `<div class="kraemer"><img src="../img/kraemer.jpg" alt=""><div class="kbub"><span class="wer">Herr Krämer · ${esc(h.name)}</span>${esc(h.sagt)}</div></div><div class="wahl3"><button data-z="P">Potential&shy;faktor</button><button data-z="R">Repetier&shy;faktor</button><button data-z="X">kein Faktor</button></div><div id="hfb"></div>`;
     $('panel').querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => {
       if (b.dataset.z === h.z) { hOk[h.id] = true; M.hOk = hOk; merke(); zeige(i); return; }
       b.classList.add('wrong'); $('hfb').innerHTML = `<div class="fb no">${esc(h.tipp)}</div>`;
@@ -263,7 +264,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   const CK = [['Biegeanlage', 'V'], ['Strom', 'F'], ['Wartungszeit', 'F'], ['Aluprofil', 'F'], ['Gabelstapler', 'V']];
   const cOk = Object.assign({}, M.cOk || {});
   function renderC() {
-    $('cq').innerHTML = CK.map(([n, z], i) => `<div class="task${cOk[i] ? ' ok' : ''}" style="margin:6px 0"><b>${n}</b><div class="wahl3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-c="${i}" data-v="V" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'V' ? 'background:#E3F4EA' : ''}">verbrauchender Potentialfaktor</button><button data-c="${i}" data-v="F" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'F' ? 'background:#E3F4EA' : ''}">verbrauchter Faktor</button></div><div id="cf${i}"></div></div>`).join('');
+    $('cq').innerHTML = CK.map(([n, z], i) => `<div class="task${cOk[i] ? ' ok' : ''}" style="margin:6px 0"><b>${n}</b><div class="wahl3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-c="${i}" data-v="V" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'V' ? 'background:#E3F4EA' : ''}">verbrauchender Potential&shy;faktor</button><button data-c="${i}" data-v="F" ${cOk[i] ? 'disabled' : ''} style="${cOk[i] && z === 'F' ? 'background:#E3F4EA' : ''}">verbrauchter Faktor</button></div><div id="cf${i}"></div></div>`).join('');
     if (CK.every((_, i) => cOk[i])) { $('end').hidden = false; try { parent.postMessage({ typb: 'mission-done', station: 0 }, '*'); } catch (e) { /* */ } }
   }
   $('cq').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b || b.disabled) return; const i = Number(b.dataset.c);

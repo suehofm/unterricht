@@ -32,3 +32,17 @@ html.eingebettet .top{display:none}
 .ico{display:inline-block;vertical-align:-.14em;flex-shrink:0}
 /* Baloo nur für große Überschriften */
 html h3{font-family:Nunito,system-ui,sans-serif;font-weight:800}
+/* lange deutsche Wörter in Knöpfen dürfen umbrechen statt überzulaufen */
+html[lang="de"] button{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* Schieberegler: großer Griff, auf dem Handy gut zu greifen; vertikales Scrollen bleibt möglich */
+html input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;touch-action:pan-y;cursor:pointer;margin:2px 0}
+html input[type=range]:focus-visible{outline:3px solid #2D4FA0;outline-offset:2px;border-radius:8px}
+html input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:#C9D3E3;border:2px solid #1E2633}
+html input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:#FFC400;border:3px solid #1E2633;box-shadow:2px 2px 0 #1E2633;margin-top:-12px}
+html input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:#C9D3E3;border:2px solid #1E2633}
+html input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#FFC400;border:3px solid #1E2633;box-shadow:2px 2px 0 #1E2633}
+/* − / + neben Reglern als sichere Alternative zum Ziehen */
+.regler{display:flex;align-items:center;gap:8px}
+.regler input[type=range]{flex:1;min-width:0}
+.regler .rs{flex:none;width:40px;height:40px;border-radius:12px;border:3px solid #1E2633;background:#fff;font:inherit;font-weight:800;font-size:20px;line-height:1;cursor:pointer;padding:0;color:#1E2633;box-shadow:2px 2px 0 #1E2633}
+.regler .rs:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #1E2633}

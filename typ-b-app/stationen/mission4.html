@@ -64,7 +64,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .blase .f{font-size:11px;font-weight:800;color:var(--muted)}
 .blase.an{background:#FFF1B8;box-shadow:0 0 0 4px var(--yellow)}
 .blase.done:after{content:"✓";font-weight:800;color:var(--green)}
-.plus{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:#fff;font:inherit;font-weight:800;font-size:22px;cursor:pointer;line-height:1;padding:0;color:var(--ink)}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .plus.an{background:var(--yellow)}
 .kreise{display:flex;gap:4px;align-items:flex-end;margin:4px 0 0 18%;height:22px}
 .kreise i{display:block;border:2.5px solid var(--ink);border-radius:50%;background:#fff}
@@ -143,15 +143,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <!-- B -->
   <section class="card part" id="pB" hidden>
     <h2>B · Der Kunde will mehr</h2>
-    <p>Normal liefern wir <b>400 Gestelle pro Woche</b> (8 h · 10 · 1 Anlage · 5 Tage). Tippen Sie auf Frau Beckers Gedanken und probieren Sie aus, wie wir 600 schaffen. Auch die <b>+</b> lassen sich antippen.</p>
+    <p>Normal liefern wir <b>400 Gestelle pro Woche</b> (8 h · 10 · 1 Anlage · 5 Tage). Tippen Sie auf Frau Beckers Gedanken und probieren Sie aus, wie wir 600 schaffen. Sie können auch <b>mehrere Gedanken gleichzeitig</b> markieren.</p>
     <div class="comic">
       <div class="strip">
         <div class="sprech"><span class="wer">Kunde</span>„Wir brauchen nächste Woche 600 Gestelle statt 400!“</div>
         <div class="denk" id="denk">
           <button class="blase" data-f="T"><span class="ic">⏱</span><span class="t">länger arbeiten?</span><span class="f">Zeit T</span></button>
-          <button class="plus" data-f="TL" aria-label="Zeit und Tempo kombinieren">+</button>
+          <span class="plus" data-p="TL" aria-hidden="true">+</span>
           <button class="blase" data-f="L"><span class="ic">⚙</span><span class="t">schneller laufen?</span><span class="f">Tempo λ</span></button>
-          <button class="plus" data-f="LN" aria-label="Tempo und Anlagen kombinieren">+</button>
+          <span class="plus" data-p="LN" aria-hidden="true">+</span>
           <button class="blase" data-f="N"><span class="ic">🏭</span><span class="t">zweite Anlage?</span><span class="f">Anzahl n</span></button>
         </div>
         <div class="kreise" aria-hidden="true"><i style="width:8px;height:8px"></i><i style="width:12px;height:12px"></i><i style="width:17px;height:17px"></i></div>
@@ -258,20 +258,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   // ---------- B · Großauftrag ----------
   const BASIS = { T: 8, L: 10, N: 1 }, ZIEL = 600, TAGE = 5;
   const GRENZE = { T: [4, 10, 1], L: [2, 15, 1], N: [1, 2, 1] };
-  const FORM = { T: ['T'], L: ['L'], N: ['N'], TL: ['T', 'L'], LN: ['L', 'N'] };
-  const FNAME = { T: 'zeitliche Anpassung', L: 'intensitätsmäßige Anpassung', N: 'quantitative Anpassung', TL: 'kombiniert zeitlich-intensitätsmäßige Anpassung', LN: 'kombiniert intensitätsmäßig-quantitative Anpassung' };
+  const ORDNUNG = ['T', 'L', 'N'];
+  const FNAME = { T: 'zeitliche Anpassung', L: 'intensitätsmäßige Anpassung', N: 'quantitative Anpassung', TL: 'kombiniert zeitlich-intensitätsmäßige Anpassung', LN: 'kombiniert intensitätsmäßig-quantitative Anpassung', TN: 'kombiniert zeitlich-quantitative Anpassung', TLN: 'alle drei Anpassungsformen kombiniert' };
   const B = Object.assign({ probiert: {}, erreicht: {}, frage: false }, M.B || {});
-  let form = null, S = Object.assign({}, BASIS);
+  let form = null, wahl = new Set(), S = Object.assign({}, BASIS);
   const sichern = () => { M.B = B; merke(); };
+  // Gedanken an- und abwählen; mehrere markiert = Kombination
   function waehle(f) {
-    form = f; S = Object.assign({}, BASIS);
-    document.querySelectorAll('#denk [data-f]').forEach((b) => b.classList.toggle('an', b.dataset.f === f));
-    B.probiert[f] = true; sichern(); plan(); liste();
+    if (wahl.has(f)) wahl.delete(f); else wahl.add(f);
+    form = wahl.size ? ORDNUNG.filter((k) => wahl.has(k)).join('') : null;
+    ORDNUNG.forEach((k) => { if (!wahl.has(k) || k === 'N') S[k] = BASIS[k]; });
+    document.querySelectorAll('#denk .blase').forEach((b) => b.classList.toggle('an', wahl.has(b.dataset.f)));
+    document.querySelectorAll('#denk .plus').forEach((p) => p.classList.toggle('an', p.dataset.p.split('').every((k) => wahl.has(k))));
+    wahl.forEach((k) => { B.probiert[k] = true; });
+    if (form) B.probiert[form] = true;
+    sichern(); plan(); liste();
   }
   function pfeil(x) { return x > 0 ? '<b class="up">▲</b>' : x < 0 ? '<b class="down">▼</b>' : '<b class="eq">=</b>'; }
   function plan() {
     if (!form) { $('planBox').innerHTML = '<div class="say"><b>Frau Becker:</b> Ich denke laut nach … Tippen Sie auf einen meiner Gedanken.</div>'; return; }
-    const frei = FORM[form];
+    // Die zweite Anlage ist kurzfristig nicht zu haben: n bleibt gesperrt
+    const frei = form.split('').filter((k) => k !== 'N');
+    const mitN = form.includes('N');
     const H = { T: ['⏱ Zeit T', 'h pro Tag'], L: ['⚙ Tempo λ', 'Gestelle pro h'], N: ['🏭 Anlagen n', 'Stück'] };
     const x = S.T * S.L * S.N * TAGE;
     // qualitative Anzeigen
@@ -280,16 +288,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     let hinweis = '';
     if (x >= ZIEL) {
       B.erreicht[form] = true; sichern();
-      if (form === 'L') hinweis = 'Geschafft – aber nur mit Höchsttempo λ = 15. Die Anlage läuft am Limit: mehr Verschleiß, mehr Ausschuss, keine Reserve.';
-      else if (form === 'N') hinweis = 'Geschafft – sogar ' + de(x) + ' möglich. Aber eine zweite Anlage kaufen für einen einzigen Auftrag? Danach steht sie vielleicht still.';
-      else if (form === 'TL') hinweis = S.T < 10 ? 'Geschafft! Aber Frau Becker fragt: Warum schon schneller, obwohl noch Arbeitszeit frei ist? Jedes Tempo über λ<sub>opt</sub> macht jedes Gestell teurer – erst die Zeit ausschöpfen (10 h), dann das Tempo erhöhen.' : 'Geschafft: erst die Zeit bis 10 h ausgeschöpft, dann das Tempo nur so weit wie nötig erhöht – genau so steht es im Skript.';
-      else if (form === 'LN') hinweis = 'Geschafft – mit zwei Anlagen. Mit n = 2 könnte das Tempo sogar unter λ<sub>opt</sub> sinken. Aber auch hier: eine Anlage nur für einen Auftrag?';
-    } else if (form === 'T' && S.T === 10) hinweis = 'Mehr als 10 Stunden geht nicht (Höchstarbeitszeit). 10 · 10 · 5 = 500 – das reicht nicht. Zeit allein genügt nicht.';
+      const kern = frei.join('');
+      if (kern === 'L') hinweis = 'Geschafft – aber nur mit Höchsttempo λ = 15. Die Anlage läuft am Limit: mehr Verschleiß, mehr Ausschuss, keine Reserve.';
+      else if (kern === 'TL') hinweis = S.T < 10 ? 'Geschafft! Aber Frau Becker fragt: Warum schon schneller, obwohl noch Arbeitszeit frei ist? Jedes Tempo über λ<sub>opt</sub> macht jedes Gestell teurer – erst die Zeit ausschöpfen (10 h), dann das Tempo erhöhen.' : 'Geschafft: erst die Zeit bis 10 h ausgeschöpft, dann das Tempo nur so weit wie nötig erhöht – genau so steht es im Skript.';
+      if (mitN) hinweis = (hinweis ? hinweis + ' ' : 'Geschafft! ') + 'Die zweite Anlage war dafür gar nicht nötig.';
+    } else if (form === 'N') hinweis = 'Mit einer zweiten Anlage allein kommen wir nicht weiter – die gibt es bis nächste Woche nicht. Probieren Sie einen anderen Gedanken.';
+    else if (frei.join('') === 'T' && S.T === 10) hinweis = 'Mehr als 10 Stunden geht nicht (Höchstarbeitszeit). 10 · 10 · 5 = 500 – das reicht nicht. Zeit allein genügt nicht.' + (mitN ? ' Und die zweite Anlage ist kurzfristig nicht zu haben.' : '');
     else if (S.L === 15 && frei.includes('L')) hinweis = 'Mehr als λ<sub>max</sub> = 15 geht nicht.';
     const grad = Math.min(100, x / 800 * 100);
-    $('planBox').innerHTML = `<div class="plan">${['T', 'L', 'N'].map((k) => `<div class="hebel${frei.includes(k) ? '' : ' zu'}"><div class="n">${H[k][0]}</div><div class="w">${de(S[k])}</div><div class="n">${H[k][1]}</div>${frei.includes(k) ? `<div class="stepper"><button class="btn ghost" data-h="${k}" data-d="-1" aria-label="${H[k][0]} verringern">−</button><button class="btn ghost" data-h="${k}" data-d="1" aria-label="${H[k][0]} erhöhen">+</button></div>` : '<div class="n">bleibt</div>'}</div>`).join('')}</div>
+    $('planBox').innerHTML = `<div class="plan">${['T', 'L', 'N'].map((k) => `<div class="hebel${frei.includes(k) ? '' : ' zu'}"><div class="n">${H[k][0]}</div><div class="w">${de(S[k])}</div><div class="n">${H[k][1]}</div>${frei.includes(k) ? `<div class="stepper"><button class="btn ghost" data-h="${k}" data-d="-1" aria-label="${H[k][0]} verringern">−</button><button class="btn ghost" data-h="${k}" data-d="1" aria-label="${H[k][0]} erhöhen">+</button></div>` : (k === 'N' && mitN ? '<div class="n gesperrt">🔒 kurzfristig nicht möglich</div>' : '<div class="n">bleibt</div>')}</div>`).join('')}</div>
       ${frei.includes('T') ? `<div class="schicht"><span class="n">Schichten:</span><button class="sch an" aria-pressed="true">1 Schicht</button><button class="sch" data-sch="2">🔒 2 Schichten</button><button class="sch" data-sch="3">🔒 3 Schichten (Nacht)</button></div><div id="schfb"></div>` : ''}
-      ${frei.includes('N') ? `<div class="say" style="margin-top:10px"><b>Frau Becker denkt:</b> Eine zweite Anlage ist eine Entscheidung für Jahre, nicht für eine Woche. Sie muss gekauft werden, braucht Platz, eine eigene Bedienmannschaft und Wartung – und das alles bleibt, auch wenn der Kunde danach nichts mehr bestellt. Ist das <b>langfristig</b> sinnvoll?
+      ${mitN ? `<div class="say" style="margin-top:10px"><b>Frau Becker denkt:</b> Bis nächste Woche bekommen wir keine zweite Anlage – Lieferzeit mehrere Monate. Und selbst dann: Eine zweite Anlage ist eine Entscheidung für Jahre, nicht für eine Woche. Sie muss gekauft werden, braucht Platz, eine eigene Bedienmannschaft und Wartung – und das alles bleibt, auch wenn der Kunde danach nichts mehr bestellt. Ist das <b>langfristig</b> sinnvoll?
         <div style="margin-top:6px"><b>Wann lohnt sich eine zweite Anlage?</b></div>
         <div class="wahl" id="langfrist">${LANG.map((o, j) => `<button data-lf="${j}">${o[0]}</button>`).join('')}</div><div id="lffb"></div></div>` : ''}
       <div class="formel">x = ${de(S.T)} h · ${de(S.L)} · ${de(S.N)} · 5 Tage = ${de(x)} Gestelle</div>
@@ -319,10 +328,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   $('denk').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) waehle(b.dataset.f); });
   function liste() {
     const p = B.probiert, r = B.erreicht;
-    const L = [['länger arbeiten ausprobiert', p.T], ['schneller laufen ausprobiert', p.L], ['zweite Anlage ausprobiert', p.N], ['ein + ausprobiert (Kombination)', p.TL || p.LN], ['600 Gestelle erreicht', Object.keys(r).length > 0]];
+    const L = [['länger arbeiten ausprobiert', p.T], ['schneller laufen ausprobiert', p.L], ['zweite Anlage geprüft', p.N], ['eine Kombination ausprobiert (zwei Gedanken markiert)', Object.keys(p).some((k) => k.length > 1)], ['600 Gestelle erreicht', Object.keys(r).length > 0]];
     $('liste').innerHTML = L.map(([t, ok]) => `<li class="${ok ? 'ok' : ''}">${t}</li>`).join('');
     if (L.every((x) => x[1]) && !$('bfrage')) frage();
-    document.querySelectorAll('#denk .blase').forEach((b) => b.classList.toggle('done', !!p[b.dataset.f]));
+    document.querySelectorAll('#denk .blase').forEach((b) => b.classList.toggle('done', !!p[b.dataset.f] && !wahl.has(b.dataset.f)));
   }
   function frage() {
     const O = [
