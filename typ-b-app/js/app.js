@@ -4,8 +4,28 @@
   // Lehrkraft-Modus: index.html?lehrkraft schaltet alle Teile der Missionen frei, ?lehrkraft=0 schaltet ihn aus
   try {
     const q = new URLSearchParams(location.search);
-    if (q.has('lehrkraft')) { if (q.get('lehrkraft') === '0') localStorage.removeItem('typb-lehrkraft'); else localStorage.setItem('typb-lehrkraft', '1'); }
+    if (q.has('lehrkraft')) { if (q.get('lehrkraft') === '0') localStorage.removeItem('typb-lehrkraft'); else setTimeout(() => lehrkraftAnmelden(), 300); }
   } catch (e) { /* ohne Speicher */ }
+  // Lehrkraft-Modus nur mit Passwort (gespeichert ist nur der SHA-256-Fingerabdruck, nicht das Passwort selbst)
+  const LK_HASH = 'e87b56c57cd1595e29cf8f77b39a88d1d169db1ce8db098c1366d448161ed133';
+  async function sha256(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  function lehrkraftAnmelden() {
+    overlay(`<h2>Lehrkraft-Modus</h2><p>Bitte das Passwort eingeben. Im Lehrkraft-Modus sind alle Stationen und Teile freigeschaltet.</p>
+      <form id="lkform"><input id="lkpw" type="password" autocomplete="current-password" aria-label="Passwort" style="width:100%;font:inherit;padding:10px;border:2.5px solid var(--ink);border-radius:12px">
+      <div id="lkfb"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit">Anmelden</button><button class="btn ghost" type="button" data-close>Abbrechen</button></div></form>`, (ov) => {
+      const inp = ov.querySelector('#lkpw'); inp.focus();
+      ov.querySelector('#lkform').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let ok = false;
+        try { ok = (await sha256(inp.value)) === LK_HASH; } catch (err) { ok = false; }
+        if (ok) { try { localStorage.setItem('typb-lehrkraft', '1'); } catch (err) { /* ohne Speicher */ } ov.remove(); render(); }
+        else { ov.querySelector('#lkfb').innerHTML = '<div class="fb no" style="margin-top:8px">Das Passwort stimmt nicht.</div>'; inp.select(); }
+      });
+    });
+  }
   const app = document.getElementById('app');
   const KEY = 'typb-fortschritt-v1';
 
@@ -677,8 +697,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
       });
       ov.querySelector('#intro').addEventListener('click', () => { ov.remove(); willkommen(); });
       ov.querySelector('#lk').addEventListener('click', () => {
-        try { if (istLehrkraft()) localStorage.removeItem('typb-lehrkraft'); else localStorage.setItem('typb-lehrkraft', '1'); } catch (e) { /* ohne Speicher */ }
-        ov.remove(); render();
+        if (istLehrkraft()) { try { localStorage.removeItem('typb-lehrkraft'); } catch (e) { /* ohne Speicher */ } ov.remove(); render(); }
+        else { ov.remove(); lehrkraftAnmelden(); }
       });
       ov.querySelector('#wipe').addEventListener('click', () => {
         ov.querySelector('#wipeq').innerHTML = '<div class="fb no">Wirklich den gesamten Fortschritt auf diesem Gerät löschen?</div><div class="row"><button class="btn" id="wipeyes">Ja, löschen</button><button class="btn ghost" data-close>Nein</button></div>';
