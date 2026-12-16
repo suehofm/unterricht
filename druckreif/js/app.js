@@ -277,7 +277,7 @@
     { href: '#/mappe', text: '📁 Kreditmappe', farbe: 'petrol' },
     { href: '#/mappe/schluessel', text: '🔑 Janas Sammlung', farbe: 'senf' },
     { href: '#/mappe/sonstiges', text: '… Sonstiges', farbe: 'grau' }];
-  let stapelNr = null;   /* welches Blatt vorn liegt (nur Anzeige, keine Navigation) */
+  let stapelNr = null, sonstNr = 'kann';   /* welches Blatt vorn liegt (nur Anzeige, keine Navigation) */
   function mappeRaster() {
     const n = mappe().length, ns = naechsterSchritt();
     const nrn = blattNrn().concat(D.stationen.filter((st) => pause(st.nr)).map((st) => st.nr)).sort((x, y) => x - y);
@@ -757,31 +757,52 @@
       return;
     }
     const n = mappe().length;
-    app().innerHTML = kopf('Sonstiges', '#/') + `<main class="seite">${reiter}
-      <section class="karte mappe">
-        <h1>Kreditmappe DRUCKREIF</h1>
-        <div class="balken" role="progressbar" aria-valuemin="0" aria-valuemax="${mappeZiel()}" aria-valuenow="${n}"><span style="width:${n / mappeZiel() * 100}%"></span></div>
+    const BL = [{ id: 'kann', titel: 'Kann-Liste', f: 'f-fertig' }, { id: 'bericht', titel: 'Zwischenbericht', f: 'f-senf' }, { id: 'lehrkraft', titel: 'Lehrkraft', f: 'f-zu' }];
+    if (!BL.some((x) => x.id === sonstNr)) sonstNr = 'kann';
+    let vorne = '';
+    if (sonstNr === 'kann') {
+      vorne = `<p class="blatt-kopf"><span>Blatt A</span><span>Kann-Liste</span></p><h3>Was kann ich schon?</h3>${ampelHilfe()}
+        ${D.stationen.filter((st) => !pause(st.nr) && (st.kann || []).length).map((st) => `<h4 class="kann-st">Blatt ${st.nr} · ${esc(st.dokument)}</h4><ul class="kann">${D.kann.filter((k) => st.kann.includes(k.id)).map((k) =>
+          `<li><i class="lampe ${ampel(k.id)}" aria-label="${ampelWort[ampel(k.id)]}"></i><span>${esc(k.text)}</span></li>`).join('')}</ul>`).join('')}`;
+    } else if (sonstNr === 'bericht') {
+      vorne = `<p class="blatt-kopf"><span>Blatt B</span><span>Zwischenbericht</span></p><h3>Zwischenbericht an ${esc(KL.lehrer || LEHRER_STANDARD)}</h3>
+        <label class="feld-name">Dein Name <input id="name" value="${esc(P.name)}" autocomplete="name"></label>
+        <table class="zb-tab"><thead><tr><th>Blatt</th><th>Stand</th></tr></thead><tbody>${D.stationen.filter((st) => !pause(st.nr)).map((st) => {
+          const z = phasenVon(st.nr).filter((p) => stempel(st.nr, p.id)).length;
+          return `<tr><td>${st.nr} ${esc(st.dokument)}</td><td>${checkOk(st.nr) ? '✓ abgeheftet' : z ? z + ' von ' + phasenVon(st.nr).length + ' Phasen' : '–'}</td></tr>`; }).join('')}</tbody></table>
         <p class="ueber">Bankreife: ${n} von ${mappeZiel()} Dokumenten</p>
-        ${P.lehrkraft && !checkOk(8) ? `<p class="lk-finale"><a class="knopf" href="#/finale">🎉 Lehrkraft-Vorschau: Abschluss ansehen</a></p>` : ''}
+        <div class="reihe"><button class="knopf haupt" type="button" id="export">Als Bild speichern</button><a class="knopf" id="zb-mail" href="#">✉ Per Mail an ${esc(KL.lehrer || LEHRER_STANDARD)}</a></div>
+        <p class="ueber">Tipp: Das Bild kannst du in IServ hochladen. Die Mail enthält deinen Stand als Text.</p><div id="bild"></div>`;
+    } else {
+      vorne = `<p class="blatt-kopf"><span>Blatt C</span><span>Lehrkraft</span></p><h3>Codes &amp; Lehrkraft</h3>
+        ${P.abi ? '<p class="ueber"><b>Abitur-Modus aktiv:</b> Alle Stationen sind direkt ansteuerbar. Innerhalb einer Station gilt die normale Reihenfolge – du kannst aber jederzeit direkt zum Kompetenzcheck.</p>' : ''}
+        <label class="feld-name">Code (Lehrkraft · Abiturvorbereitung) <input id="code" autocomplete="off"></label>
+        <button class="knopf" type="button" id="alle">${P.lehrkraft || P.abi ? 'Sperre wieder einschalten' : 'Code einlösen'}</button><p id="code-info" class="ueber"></p>
+        ${P.lehrkraft && !checkOk(8) ? `<p class="lk-finale"><a class="knopf" href="#/finale">🎉 Vorschau: Abschluss ansehen</a></p>` : ''}
         ${checkOk(8) ? `<div class="kreditzusage-mappe"><img src="img/bund/kreditzusage.png" alt="Kreditzusage"><div><b>Kreditzusage erteilt</b><br><a href="#/finale">🎉 Finale noch einmal ansehen</a></div></div>` : ''}
-      </section>
-      ${D.kann.length ? `<section class="karte"><h2>Kann-Liste</h2>${ampelHilfe()}<ul class="kann">${D.kann.map((k) =>
-        `<li><i class="lampe ${ampel(k.id)}" aria-label="${ampelWort[ampel(k.id)]}"></i><span>${esc(k.text)}</span></li>`).join('')}</ul></section>` : ''}
-      <section class="karte"><h2>Name, Bild &amp; Codes</h2>
-        <label class="feld-name">Name <input id="name" value="${esc(P.name)}" autocomplete="name"></label>
-        <button class="knopf haupt" id="export">Mappe als Bild speichern</button>
-        <div id="bild"></div>
-        <details class="lehrkraft" ${P.abi ? 'open' : ''}><summary>Code eingeben (Lehrkraft · Abiturvorbereitung)</summary>
-          ${P.abi ? '<p class="ueber"><b>Abitur-Modus aktiv:</b> Alle Stationen sind direkt ansteuerbar. Innerhalb einer Station gilt die normale Reihenfolge – du kannst aber jederzeit direkt zum Kompetenzcheck.</p>' : ''}
-          <label class="feld-name">Code <input id="code" autocomplete="off"></label>
-          <button class="knopf" type="button" id="alle">${P.lehrkraft || P.abi ? 'Sperre wieder einschalten' : 'Code einlösen'}</button><p id="code-info" class="ueber"></p></details>
-        ${P.lehrkraft ? `<details class="lehrkraft" open><summary>Lehrkraft: Link für die Klasse</summary>
+        ${P.lehrkraft ? `<h4>Link für die Klasse</h4>
           <p class="ueber">Wähle die Stationen, die die Klasse bearbeiten muss. Abgewählte bleiben freiwillig offen und zählen nicht für die Kreditmappe. Fragen der Schüler gehen an deine Adresse.</p>
           <div class="pflichtwahl">${D.stationen.filter((st) => !pause(st.nr)).map((st) => `<label><input type="checkbox" data-pf="${st.nr}" ${pflicht(st.nr) ? 'checked' : ''}> ${st.nr} ${esc(st.titel)}</label>`).join('')}</div>
           <label class="feld-name">E-Mail für Fragen <input id="lk-mail" type="email" value="${esc(KL.mail || MAIL_STANDARD)}"></label>
           <label class="feld-name">Anrede <input id="lk-lehrer" value="${esc(KL.lehrer || LEHRER_STANDARD)}"></label>
           <button class="knopf" type="button" id="lk-link">Link erzeugen</button>
-          <div id="lk-aus"></div></details>` : ''}</section></main>`;
+          <div id="lk-aus"></div>` : ''}`;
+    }
+    const fae = BL.map((x, k) => `<button type="button" class="faehnchen ${x.f}${sonstNr === x.id ? ' vorn' : ''}" data-sonst="${x.id}" aria-pressed="${sonstNr === x.id}"><span>${x.titel}</span></button>`).join('');
+    app().innerHTML = kopf('Sonstiges', '#/') + `<main class="seite">${reiter}
+      <section class="mappe-deckel sonst"><div class="stapel"><div class="stapel-blaetter"><span class="hinten h2" aria-hidden="true"></span><span class="hinten h1" aria-hidden="true"></span>
+        <article class="vorderblatt">${vorne}</article></div><div class="faehnchen-leiste breit" role="group" aria-label="Blätter">${fae}</div></div></section></main>`;
+    app().querySelectorAll('[data-sonst]').forEach((b) => b.addEventListener('click', () => { sonstNr = b.dataset.sonst; if (window.Klang && Klang.papier) Klang.papier(); kreditmappe('sonstiges'); $('.vorderblatt').classList.add('umblaettern'); }));
+    if ($('#name')) $('#name').onchange = (e) => { P.name = e.target.value.trim(); save(); };
+    if ($('#zb-mail')) $('#zb-mail').onclick = (e) => {
+      e.preventDefault(); if ($('#name')) { P.name = $('#name').value.trim(); save(); }
+      const zeilen = D.stationen.filter((st) => !pause(st.nr)).map((st) => { const z = phasenVon(st.nr).filter((p) => stempel(st.nr, p.id)).length;
+        return `Blatt ${st.nr} ${st.dokument}: ${checkOk(st.nr) ? 'abgeheftet' : z ? z + ' von ' + phasenVon(st.nr).length + ' Phasen' : 'noch nicht begonnen'}`; });
+      const unsicher = D.kann.filter((k) => ['rot', 'gelb'].includes(ampel(k.id))).map((k) => '- ' + k.text);
+      const text = `Zwischenbericht DRUCKREIF\nName: ${P.name || '(kein Name)'}\nDatum: ${new Date().toLocaleDateString('de-DE')}\nBankreife: ${mappe().length} von ${mappeZiel()} Dokumenten\n\n${zeilen.join('\n')}${unsicher.length ? '\n\nDas übe ich noch:\n' + unsicher.join('\n') : ''}`;
+      location.href = `mailto:${encodeURIComponent(KL.mail || MAIL_STANDARD)}?subject=${encodeURIComponent('DRUCKREIF – Zwischenbericht ' + (P.name || ''))}&body=${encodeURIComponent(text)}`;
+    };
+    if (!$('#alle')) { if ($('#export')) $('#export').onclick = exportBild; return; }
     $('#alle').onclick = () => {
       if (P.lehrkraft || P.abi) { P.lehrkraft = false; P.abi = false; save(); return kreditmappe('sonstiges'); }
       const code = ($('#code').value || '').trim().toLowerCase();
@@ -789,7 +810,6 @@
       if (code === 'abitur') { P.abi = true; save(); if (window.Klang) Klang.tusch(); return go('#/'); }
       $('#code-info').textContent = 'Der Code stimmt nicht.';
     };
-    $('#name').onchange = (e) => { P.name = e.target.value.trim(); save(); };
     if ($('#lk-link')) $('#lk-link').onclick = () => {
       const nrn = [...document.querySelectorAll('[data-pf]')].filter((c) => c.checked).map((c) => c.dataset.pf);
       const basis = location.href.split('#')[0].split('?')[0];
@@ -800,7 +820,7 @@
       $('#lk-aus').innerHTML = `<p class="ueber">Diesen Link an die Klasse geben (z. B. über IServ). Er wird auf dem Schülergerät gemerkt.</p><input class="link-feld" readonly value="${esc(link)}"><button class="knopf" type="button" id="lk-kopie">Link kopieren</button>`;
       $('#lk-kopie').onclick = () => { const f = $('.link-feld'); f.select(); try { navigator.clipboard.writeText(link); } catch (e) { document.execCommand('copy'); } $('#lk-kopie').textContent = 'Kopiert ✓'; };
     };
-    $('#export').onclick = exportBild;
+    if ($('#export')) $('#export').onclick = exportBild;
   }
   function exportBild() {
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;

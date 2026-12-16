@@ -586,3 +586,13 @@ body.hg-start::before { background: linear-gradient(rgba(246,241,232,.78), rgba(
 @keyframes baumeln4 { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @media (max-width: 620px) { .hakenleiste { min-width: 0; grid-template-columns: repeat(4, 1fr); row-gap: 8px; } .hakenleiste::before { display: none; } .hl-platz { border-top: 14px solid #B98A55; border-radius: 3px; min-height: 200px; } .hl-platz .hl-anh img { height: 130px; max-width: 86px; } }
 @media (prefers-reduced-motion: reduce) { .hl-platz .hl-anh { animation: none; } }
+/* Sonstiges als Blätterstapel */
+.mappe-deckel.sonst { padding-top: 18px; }
+.faehnchen-leiste.breit .faehnchen { min-width: 120px; font-size: 13.5px; height: 40px; }
+.f-senf { background: var(--senf); color: #2a2a1f; }
+.vorderblatt h4 { margin: 14px 0 6px; font-size: 14px; color: var(--petrol); }
+.kann-st { border-top: 1px dashed #D8D0C2; padding-top: 8px; }
+.zb-tab { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.zb-tab th, .zb-tab td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #E5DED2; }
+.zb-tab td:last-child { white-space: nowrap; }
+@media (max-width: 520px) { .faehnchen-leiste.breit .faehnchen { min-width: 0; width: 34px; height: 92px; padding: 6px 0; justify-content: center; } .faehnchen-leiste.breit .faehnchen span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; } }
