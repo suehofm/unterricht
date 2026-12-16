@@ -4089,26 +4089,30 @@ DB.aufgaben = [
   "satz": "A",
   "sprecher": "mehmet",
   "typ": "zahl",
-  "frage": "An der Stickmaschine sind 1.000 Minuten frei. Der Cap-Auftrag umfasst 80 Caps zu je 8 Minuten. Wie viele Minuten bleiben danach noch frei?",
+  "frage": "An der Stickmaschine sind 1.000 Minuten frei. Zum Cap-Auftrag (80 Caps zu je 8 min) kommt eine zweite Anfrage: 30 gestickte Hoodies zu je 20 min. Reicht die freie Zeit für beide Aufträge? Wie viele Minuten fehlen? (Reicht sie, gib 0 ein.)",
   "antwort": {
-   "wert": 360.0,
+   "wert": 240.0,
    "einheit": "min",
    "toleranz": 0
   },
   "hilfen": [
-   "Erst den Bedarf berechnen: 80 · 8 min."
+   "Erst den Bedarf beider Aufträge berechnen und mit der freien Zeit vergleichen."
   ],
   "fehler": [
    {
-    "wert": 640.0,
-    "rueckmeldung": "Das ist der Bedarf des Auftrags. Gefragt ist, was danach frei bleibt."
+    "wert": 1240.0,
+    "rueckmeldung": "Das ist der gesamte Bedarf. Gefragt ist, wie viel davon fehlt."
    },
    {
-    "wert": 1000.0,
-    "rueckmeldung": "Das ist die freie Zeit vor dem Auftrag."
+    "wert": 360.0,
+    "rueckmeldung": "Das ist die Restzeit nach dem Cap-Auftrag. Die Hoodies brauchen aber auch Zeit."
+   },
+   {
+    "wert": 0.0,
+    "rueckmeldung": "Rechne nach: 640 min + 600 min sind mehr als 1.000 min."
    }
   ],
-  "erklaerung": "1.000 min − 640 min = 360 min.",
+  "erklaerung": "80 · 8 min + 30 · 20 min = 640 min + 600 min = 1.240 min. Frei sind 1.000 min, es fehlen 240 min – DRUCKREIF müsste einen Auftrag kürzen oder Überstunden machen.",
   "nachlesen": "Skript 4.1 Zusatzauftrag bei freier Kapazität",
   "geprueft": "2026-12-14"
  },
@@ -4127,7 +4131,7 @@ DB.aufgaben = [
   "antwort": {
    "wert": 39.67,
    "einheit": "€",
-   "toleranz": 0.01
+   "toleranz": 0.03
   },
   "hilfen": [
    "Langfristig müssen auch die Fixkosten gedeckt sein.",
@@ -4276,26 +4280,30 @@ DB.aufgaben = [
   "satz": "B",
   "sprecher": "jana",
   "typ": "zahl",
-  "frage": "Der Supermarkt-Auftrag bringt einen Zusatz-DB von 510 €. Im Normalmonat liegt das Betriebsergebnis bei 9.840 €. Wie hoch ist es mit dem Auftrag?",
+  "frage": "Der Supermarkt meldet sich noch einmal: Statt 300 Beuteln zu 4,50 € will er jetzt 600 Beutel, zahlt aber nur 3,20 € je Stück (kv = 2,80 €, Zeit ist genug frei). Um wie viel € verbessert dieses neue Angebot das Betriebsergebnis?",
   "antwort": {
-   "wert": 10350.0,
+   "wert": 240.0,
    "einheit": "€",
    "toleranz": 0.01
   },
   "hilfen": [
-   "Die Fixkosten ändern sich durch den Auftrag nicht."
+   "Zusatz-DB = (Preis − kv) · Menge – mit den neuen Zahlen."
   ],
   "fehler": [
    {
     "wert": 510.0,
-    "rueckmeldung": "Das ist nur die Verbesserung. Gefragt ist das neue Betriebsergebnis."
+    "rueckmeldung": "Das ist der Zusatz-DB des ersten Angebots."
    },
    {
-    "wert": 11190.0,
-    "rueckmeldung": "Du hast den Umsatz addiert. Es zählt nur der Zusatz-DB."
+    "wert": 1920.0,
+    "rueckmeldung": "Das ist der Umsatz des Auftrags."
+   },
+   {
+    "wert": -705.934065934066,
+    "rueckmeldung": "Fixkosten bleiben gleich – rechne ohne Fixkostenzuschlag."
    }
   ],
-  "erklaerung": "9.840 € + 510 € = 10.350 €.",
+  "erklaerung": "(3,20 € − 2,80 €) · 600 = 240 €. Mehr Menge, aber deutlich weniger Zusatz-DB als beim ersten Angebot (510 €).",
   "nachlesen": "Skript 4.1 Zusatzauftrag bei freier Kapazität",
   "geprueft": "2026-12-14"
  },
@@ -5001,7 +5009,7 @@ DB.aufgaben = [
     "rueckmeldung": "Du hast mit dem alten db gerechnet. kv ist auf 9,90 € gestiegen."
    }
   ],
-  "erklaerung": "9.840 € − 1.680 € + 200 · (−0,40 €) = 8.080 €.",
+  "erklaerung": "Wir streichen das Vereinsshirt so weit wie möglich: Sein bisheriger DB fällt weg (−1.680 €). Produziert wird nur noch die Pflichtmenge: 200 · (−0,40 €) = −80 €. Ergebnis: 9.840 € − 1.680 € − 80 € = 8.080 €.",
   "nachlesen": "Skript 5.2 Ein Produkt streichen",
   "geprueft": "2026-12-14"
  },
@@ -5191,7 +5199,7 @@ DB.aufgaben = [
     "rueckmeldung": "Das ist das Ergebnis mit allen 400 Shirts. Liefere nur die Pflichtmenge."
    }
   ],
-  "erklaerung": "9.840 € − 1.680 € + 200 · (−0,30 €) = 8.100 €.",
+  "erklaerung": "Wir streichen das Vereinsshirt so weit wie möglich: Sein bisheriger DB fällt weg (−1.680 €). Produziert wird nur noch die Pflichtmenge: 200 · (−0,30 €) = −60 €. Ergebnis: 9.840 € − 1.680 € − 60 € = 8.100 €.",
   "nachlesen": "Skript 5.2 Ein Produkt streichen",
   "geprueft": "2026-12-14"
  },
@@ -5739,7 +5747,7 @@ DB.aufgaben = [
   "satz": "A",
   "sprecher": "sophie",
   "typ": "zahl",
-  "frage": "Der DTF-Drucker spinnt. T-Shirt Print: db = 15,00 €, 4 min am DTF-Drucker. Wie hoch ist der relative db?",
+  "frage": "Der DTF-Drucker spinnt. Wir müssen untersuchen, welcher Auftrag gestrichen werden kann. T-Shirt Print: db = 15,00 €, 4 min am DTF-Drucker. Wie hoch ist der relative db?",
   "antwort": {
    "wert": 3.75,
    "einheit": "€/min",
@@ -7543,7 +7551,7 @@ DB.aufgaben = [
   "satz": "A",
   "sprecher": "bank",
   "typ": "zahl",
-  "frage": "Gartenmöbelwerk weiter (Ersatzwerte, falls Sie vorher anders gerechnet haben): Die Lackieranlage steht im Monat 160 Stunden zur Verfügung. Liege: 12 min, Absatz bis 400 Stück, relativer db 270 € je Stunde; Bank: 18 min, Absatz bis 300 Stück, relativer db 220 € je Stunde; Tisch: 40 min, Absatz bis 150 Stück, relativer db 135 € je Stunde. Wie viele Gartenbänke enthält das optimale Programm?",
+  "frage": "Gartenmöbelwerk weiter: Die Lackieranlage steht im Monat 160 Stunden zur Verfügung. Liege: 12 min, Absatz bis 400 Stück, relativer db 270 € je Stunde; Bank: 18 min, Absatz bis 300 Stück, relativer db 220 € je Stunde; Tisch: 40 min, Absatz bis 150 Stück, relativer db 135 € je Stunde. Wie viele Gartenbänke enthält das optimale Programm?",
   "antwort": {
    "wert": 266.0,
    "einheit": "Stück",
@@ -7738,7 +7746,7 @@ DB.aufgaben = [
   "satz": "B",
   "sprecher": "bank",
   "typ": "zahl",
-  "frage": "Kunststoffwerk weiter (Ersatzwerte, falls Sie vorher anders gerechnet haben): Die Spritzgussmaschine steht 190 Stunden im Monat zur Verfügung. Box: db 2,40 €, 1,50 min, Absatz bis 4.000 Stück, relativer db 96 € je Stunde; Deckel: db 0,90 €, 0,50 min, Absatz bis 6.000 Stück, relativer db 108 € je Stunde; Kiste: db 6,30 €, 6 min, Absatz bis 1.500 Stück, relativer db 63 € je Stunde. Ein Großkunde hat 500 Kisten fest bestellt. Wie hoch ist der Deckungsbeitrag des optimalen Programms?",
+  "frage": "Kunststoffwerk weiter: Die Spritzgussmaschine steht 190 Stunden im Monat zur Verfügung. Box: db 2,40 €, 1,50 min, Absatz bis 4.000 Stück, relativer db 96 € je Stunde; Deckel: db 0,90 €, 0,50 min, Absatz bis 6.000 Stück, relativer db 108 € je Stunde; Kiste: db 6,30 €, 6 min, Absatz bis 1.500 Stück, relativer db 63 € je Stunde. Ein Großkunde hat 500 Kisten fest bestellt. Wie hoch ist der Deckungsbeitrag des optimalen Programms?",
   "antwort": {
    "wert": 17190.0,
    "einheit": "€",
@@ -7960,7 +7968,7 @@ DB.aufgaben = [
   "stufe": "abinah",
   "sprecher": "bank",
   "typ": "zahl",
-  "frage": "Elektromotorenwerk weiter (Ersatzwerte: Kf = 76.000 €, kv = 34 €): Der Motor wird für 52,50 € verkauft. Wo liegt die Gewinnschwelle?",
+  "frage": "Elektromotorenwerk weiter (Es gilt: Kf = 76.000 €, kv = 34 €): Der Motor wird für 52,50 € verkauft. Wo liegt die Gewinnschwelle?",
   "antwort": {
    "wert": 4109.0,
    "einheit": "Stück",
@@ -7997,7 +8005,7 @@ DB.aufgaben = [
   "stufe": "abinah",
   "sprecher": "bank",
   "typ": "zahl",
-  "frage": "Elektromotorenwerk weiter (Ersatzwerte: Kf = 76.000 €, kv = 34 €, p = 52,50 €): Die Kapazität liegt bei 6.000 Motoren, die Nachfrage ist größer. Wie hoch ist der maximale Gewinn?",
+  "frage": "Elektromotorenwerk weiter (Es gilt: Kf = 76.000 €, kv = 34 €, p = 52,50 €): Die Kapazität liegt bei 6.000 Motoren, die Nachfrage ist größer. Wie hoch ist der maximale Gewinn?",
   "antwort": {
    "wert": 35000.0,
    "einheit": "€",

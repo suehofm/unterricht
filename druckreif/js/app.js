@@ -134,7 +134,7 @@
         <img src="img/duo.jpg" alt="Jana Weber und Lina Kraus, das Gründungsteam von DRUCKREIF">
         <div class="held-text">
           <p class="band">Willkommen bei DRUCKREIF!</p>
-          <p id="willkommen">Schön, dass ihr da seid! Wir sind Jana und Lina und haben DRUCKREIF vor zwei Jahren gegründet. In vier Wochen haben wir ein Gespräch bei der Bank: Wir brauchen einen Kredit für eine zweite Stickmaschine. Dafür müssen wir genau wissen, womit wir Geld verdienen. Helft uns, die Zahlen in den Griff zu bekommen!</p>
+          <p id="willkommen">Schön, dass ihr da seid! Wir sind Jana und Lina und haben DRUCKREIF vor zwei Jahren gegründet. Und dann ist da noch Mehmet – die gute Seele der Werkstatt. Er war von Anfang an dabei und weiß, wie jede Maschine tickt. In vier Wochen haben wir ein Gespräch bei der Bank: Wir brauchen einen Kredit für eine zweite Stickmaschine. Dafür müssen wir genau wissen, womit wir Geld verdienen. Helft uns, die Zahlen in den Griff zu bekommen!</p>
           ${vorleseKnopf('#willkommen')}
         </div>
       </section>
@@ -143,6 +143,7 @@
           <figure><img src="img/figuren/jana_zufrieden.webp" alt=""><figcaption><b>Jana Weber</b>, 28<br>Zahlen, Planung, Einkauf. Fragt immer: „Und was bleibt uns davon übrig?“</figcaption></figure>
           <figure><img src="img/figuren/lina_begeistert.webp" alt=""><figcaption><b>Lina Kraus</b>, 26<br>Design, Kunden, Ideen. Sagt am liebsten: „Das wird so schön!“</figcaption></figure>
         </div>
+        <div class="begleitung-klein"><img src="img/figuren/mehmet.webp" alt=""><p><b>Mehmet Arslan</b> · unsere gute Seele an der Stickmaschine. Sein Motto: „Die Maschine mag keine Eile.“</p></div>
         <button class="knopf haupt" id="los">${nochmal ? '‹ Zurück zur Werkstatt' : 'Los geht’s'}</button>
       </section></main>`;
     $('#los').onclick = () => { if (nochmal) return go('#/'); P.begruesst = true; save(); if (window.Klang) Klang.tusch(); go('#/station/0'); };
@@ -180,12 +181,14 @@
             <p class="ueber">Noch ${rest} Dokumente bis zum Bankgespräch</p>
             ${weiterKnopf}
           </div>
-        </section>` : ''}
+        </section>` : `<section class="titelbild" aria-label="DRUCKREIF"><img src="img/aussen.jpg" alt="Die Werkstatt von DRUCKREIF von außen"></section>`}
         ${plan}
-        <details class="weg" open><summary class="abschnitt">Euer Weg durch DRUCKREIF</summary>
-        <div class="weg-rahmen"><svg class="weg-linie" aria-hidden="true"></svg>
-        <ol class="stationen pfad schlange">${D.stationen.map(stationKachel).join('')}</ol></div></details>
-        <p class="geschichte-link"><a href="#/geschichte">📖 Unsere Geschichte noch einmal lesen</a></p>
+        <div class="unten">
+          <section class="karte weg-karte"><details class="weg" open><summary class="abschnitt">Euer Weg durch DRUCKREIF</summary>
+          <div class="weg-rahmen"><svg class="weg-linie" aria-hidden="true"></svg>
+          <ol class="stationen pfad schlange">${D.stationen.map(stationKachel).join('')}</ol></div></details></section>
+          <a class="karte geschichte-karte" href="#/geschichte"><img src="img/duo.jpg" alt=""><span><b>📖 Unsere Geschichte</b><br><small>Jana, Lina und Mehmet – noch einmal lesen</small></span></a>
+        </div>
       </main>`;
     app().querySelectorAll('.pin[href]').forEach((pin) => pin.addEventListener('click', hineinfahren));
     /* Kamerafahrt auch für „Weiter“ und die Wegkarten: über den passenden Pin im Plan */
@@ -193,6 +196,7 @@
       const pin = app().querySelector(`.pin[href="${a.getAttribute('href')}"]`);
       if (pin) a.addEventListener('click', (e) => { e.preventDefault(); pin.closest('.plan').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => fahre(pin), 500); });
     });
+    app().querySelector('details.weg').addEventListener('toggle', () => setTimeout(wegZeichnen, 30));
     wegZeichnen();
   }
 

@@ -420,3 +420,18 @@ body.hg-start .weg-rahmen { background: none; padding: 6px 0; }
 .frage-mini { background: var(--senf, #F2B544); color: #1d2b2e; border-color: var(--senf, #F2B544); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .frage-mini:hover { filter: brightness(1.06); }
 .frage-mini .brief { font-size: 1.25em; line-height: 1; vertical-align: -2px; }
+/* Sammeländerung 16.12.: Mehmet, Titelbild, ruhiger unterer Teil */
+.begleitung-klein { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 12px; background: var(--creme, #FBF7F0); border-radius: 12px; }
+.begleitung-klein img { width: 64px; height: 64px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--senf); background: #fff; flex: none; }
+.begleitung-klein p { margin: 0; font-size: 14.5px; }
+.titelbild { margin: 0 0 14px; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.titelbild img { display: block; width: 100%; height: clamp(110px, 22vw, 200px); object-fit: cover; object-position: center 22%; }
+.unten { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 14px; align-items: start; margin-top: 14px; }
+.unten:has(details[open]) .weg-karte { grid-column: 1 / -1; }
+.unten .weg-karte { margin: 0; }
+.unten details.weg { margin: 0; }
+.geschichte-karte { display: flex; align-items: center; gap: 12px; margin: 0; text-decoration: none; color: inherit; }
+.geschichte-karte img { width: 74px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; }
+.geschichte-karte b { color: var(--petrol); }
+@media (max-width: 620px) { .unten { grid-template-columns: 1fr; } }
+body.hg-start::before { background: linear-gradient(rgba(246,241,232,.78), rgba(246,241,232,.78)), url("../img/weg-hintergrund.jpg") center / cover no-repeat; }
