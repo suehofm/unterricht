@@ -87,7 +87,7 @@
       <button class="skript-mini" type="button" data-theorie="${esc(skriptVonHier())}" data-zu="Skript schließen" aria-label="Skript öffnen">Skript</button>
       <button class="frage-mini" type="button" data-frage aria-label="Frage an die Lehrkraft schicken"><span class="brief">✉</span><span class="breit-nur">&nbsp;Frage</span></button>
       <button class="ton" type="button" data-ton aria-label="Ton ${window.Klang && Klang.an() ? 'ausschalten' : 'einschalten'}">${tonIcon()}</button>
-      ${eggsGefunden().length && location.hash !== '#/mappe/schluessel' ? `<a class="schluessel-mini" href="#/mappe/schluessel" title="Janas Schlüsselbund" aria-label="Janas Schlüsselbund: ${eggsGefunden().length} von ${D.eggs.length} Anhängern">🔑<span class="breit-nur">&nbsp;${eggsGefunden().length}/${D.eggs.length}</span></a>` : ''}
+      ${eggsGefunden().length && location.hash !== '#/mappe/schluessel' ? `<a class="schluessel-mini" href="#/mappe/schluessel" title="Janas Sammlung" aria-label="Janas Anhänger-Sammlung: ${eggsGefunden().length} von ${D.eggs.length} Anhängern">🔑<span class="breit-nur">&nbsp;${eggsGefunden().length}/${D.eggs.length}</span></a>` : ''}
       ${['', '#/', '#'].includes(location.hash) ? '' : `<a class="mappe-mini" href="#/mappe" aria-label="Zur Kreditmappe: ${n} von ${mappeZiel()} Dokumenten">📁 ${n}/${mappeZiel()}</a>`}
     </header>`;
   }
@@ -275,7 +275,7 @@
   const REITER = [
     { href: '#/geschichte', text: '📖 Unsere Geschichte', farbe: 'koralle' },
     { href: '#/mappe', text: '📁 Kreditmappe', farbe: 'petrol' },
-    { href: '#/mappe/schluessel', text: '🔑 Schlüsselbund', farbe: 'senf' },
+    { href: '#/mappe/schluessel', text: '🔑 Janas Sammlung', farbe: 'senf' },
     { href: '#/mappe/sonstiges', text: '… Sonstiges', farbe: 'grau' }];
   let stapelNr = null;   /* welches Blatt vorn liegt (nur Anzeige, keine Navigation) */
   function mappeRaster() {
@@ -706,24 +706,21 @@
     runde(s, 'ueben', pool);
   }
 
-  /* ---------- Janas Schlüsselbund (Easter Eggs) ---------- */
-  function schluesselbund() {
-    const da = eggsGefunden().map((e) => e.id);
-    if (!da.length) return '';
+  /* ---------- Janas Sammlung (Easter Eggs): Anhänger an einer Hakenleiste ---------- */
+  function schluesselbund(immer) {
+    const gef = eggsGefunden(), da = gef.map((e) => e.id);
+    if (!gef.length && !immer) return '';
     const n = D.eggs.length, alle = da.length === n;
-    const gef = eggsGefunden();
-    /* gefundene Anhänger hängen in einer Reihe unter dem Ring */
-    const haken = gef.map((e, k) => `<span class="anh hat" style="animation-delay:${-k * 0.7}s" title="${esc(e.name)}">${e.bild ? `<img src="${esc(e.bild)}" alt="${esc(e.name)}">` : `<span class="ico">${e.icon}</span>`}</span>`).join('');
-    const leer = D.eggs.filter((e) => !da.includes(e.id)).map(() => '<span class="leer-haken">?</span>').join('');
-    return `<section class="karte" id="schluessel"><h2>Janas Schlüsselbund</h2>
-      <div class="bund2"><div class="ringzone"><img class="ring-bild2" src="img/bund/ring.png" alt="" aria-hidden="true"><span class="schl2" aria-hidden="true">🔑</span></div><div class="anh-reihe">${haken}</div></div>
-      ${leer ? `<div class="leer-reihe" title="noch nicht gefunden">${leer}</div>` : ''}
-      <p class="ueber">${da.length} von ${n} Anhängern gefunden.${alle ? ' <b>Ehrenstempel: Alle Geheimnisse von DRUCKREIF entdeckt!</b>' : ' Die anderen verstecken sich in den Räumen – sichtbar erst, wenn eine Station ganz geschafft ist.'}</p>
-      ${alle ? '<p class="ehrenstempel">★ Ehrenstempel ★</p>' : ''}
-      <ul class="eggliste">${gef.map((e) => `<li>${e.icon} ${esc(e.name)}${e.raum !== null && e.raum !== undefined ? ` <small>· Station ${e.raum}</small>` : ''}</li>`).join('')}</ul></section>`;
+    const haken = D.eggs.map((e, k) => { const g = gef.find((x) => x.id === e.id);
+      return `<li class="hl-platz${g ? ' voll' : ''}"><span class="hk" aria-hidden="true"></span>${g
+        ? `<span class="hl-anh" style="animation-delay:${-k * 0.6}s" title="${esc(g.name)}">${g.bild ? `<img src="${esc(g.bild)}" alt="${esc(g.name)}">` : `<span class="ico">${g.icon}</span>`}</span><small>${esc(g.name)}</small>`
+        : '<span class="fehlt" aria-label="noch nicht gefunden">?</span>'}</li>`; }).join('');
+    return `<section class="karte" id="schluessel"><h2>Janas Sammlung</h2>
+      <p class="ueber">Jana sammelt Schlüsselanhänger. In der Werkstatt sind ${n} versteckt – sichtbar, sobald eine Station ganz geschafft ist. Findest du alle?</p>
+      <div class="leiste-wand"><ul class="hakenleiste">${haken}</ul></div>
+      <p class="ueber">${da.length} von ${n} Anhängern gefunden.${alle ? ' <b>Ehrenstempel: Alle Geheimnisse von DRUCKREIF entdeckt!</b>' : ''}</p>
+      ${alle ? '<p class="ehrenstempel">★ Ehrenstempel ★</p>' : ''}</section>`;
   }
-
-  /* ---------- Finale nach bestandenem Check in Station 8 ---------- */
   function finale() {
     if (!checkOk(8) && !P.lehrkraft) return go('#/');
     const KL = window.Klang;
@@ -756,7 +753,7 @@
     if (teil === 'kann' || teil === 'speichern') teil = 'sonstiges';
     const reiter = `<nav class="reiter-leiste klein" aria-label="Register">${REITER.map((r) => `<a class="reiter r-${r.farbe}${location.hash === r.href ? ' aktiv' : ''}" href="${r.href}">${r.text}</a>`).join('')}</nav>`;
     if (teil === 'schluessel') {
-      app().innerHTML = kopf('Janas Schlüsselbund', '#/') + `<main class="seite">${reiter}${schluesselbund() || '<section class="karte"><h2>Janas Schlüsselbund</h2><p>Noch kein Anhänger gefunden. In den Räumen sind 7 Geheimnisse versteckt – sichtbar, sobald eine Station ganz geschafft ist.</p></section>'}</main>`;
+      app().innerHTML = kopf('Janas Sammlung', '#/') + `<main class="seite">${reiter}${schluesselbund(true)}</main>`;
       return;
     }
     const n = mappe().length;

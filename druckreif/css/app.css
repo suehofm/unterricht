@@ -572,3 +572,17 @@ body.hg-start::before { background: linear-gradient(rgba(246,241,232,.78), rgba(
   .vorderblatt .reihe { flex-direction: column; align-items: stretch; }
 }
 .f-fertig { background: #D3E8E5; color: var(--petrol); }
+/* Janas Sammlung: Hakenleiste */
+.leiste-wand { padding: 4px 0 6px; overflow-x: auto; }
+.hakenleiste { list-style: none; margin: 8px 0 0; padding: 0 6px; display: grid; grid-template-columns: repeat(7, minmax(78px, 1fr)); position: relative; min-width: 560px; }
+.hakenleiste::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; border-radius: 4px; background: linear-gradient(#C89A63, #A87A47); box-shadow: 0 3px 5px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.35); }
+.hl-platz { position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 10px; min-height: 230px; }
+.hk { position: relative; z-index: 2; width: 12px; height: 22px; border: 3px solid #8E9AA0; border-top: 0; border-radius: 0 0 8px 8px; margin-top: -2px; background: transparent; }
+.hk::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 8px; border-radius: 3px; background: #9AA3A8; }
+.hl-platz .hl-anh { display: block; margin-top: -10px; transform-origin: 50% 0; animation: baumeln4 3.4s ease-in-out infinite; }
+.hl-platz .hl-anh img { display: block; height: 170px; width: auto; max-width: 112px; object-fit: contain; object-position: top center; filter: drop-shadow(0 4px 5px rgba(0,0,0,.2)); }
+.hl-platz small { margin-top: 6px; font-size: 11.5px; text-align: center; color: var(--leise); line-height: 1.2; }
+.hl-platz .fehlt { margin-top: 6px; display: grid; place-items: center; width: 34px; height: 44px; border: 2px dashed #C9C2B5; border-radius: 6px; color: #A9A296; font-weight: 800; }
+@keyframes baumeln4 { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@media (max-width: 620px) { .hakenleiste { min-width: 0; grid-template-columns: repeat(4, 1fr); row-gap: 8px; } .hakenleiste::before { display: none; } .hl-platz { border-top: 14px solid #B98A55; border-radius: 3px; min-height: 200px; } .hl-platz .hl-anh img { height: 130px; max-width: 86px; } }
+@media (prefers-reduced-motion: reduce) { .hl-platz .hl-anh { animation: none; } }

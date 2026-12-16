@@ -91,7 +91,7 @@ function zeigeFund(e) {
   let f = {}; try { f = JSON.parse(localStorage.getItem('druckreif-eggs') || '{}'); } catch (x) { /* privat */ }
   const neu = !f[e.id]; f[e.id] = e.wert || true; try { localStorage.setItem('druckreif-eggs', JSON.stringify(f)); } catch (x) { /* privat */ }
   const alt = document.querySelector('.fund'); if (alt) alt.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div class="fund" role="dialog">${e.bild ? `<img src="${e.bild}" alt="">` : ''}<b>${e.titel}</b>${e.text}${neu ? '<br><small>🔑 Ein neuer Anhänger für Janas Schlüsselbund – schau in die Kreditmappe!</small>' : '<br><small>(Den hattest du schon entdeckt.)</small>'}<br><button type="button">Weiter umsehen</button></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div class="fund" role="dialog">${e.bild ? `<img src="${e.bild}" alt="">` : ''}<b>${e.titel}</b>${e.text}${neu ? '<br><small>🔑 Ein neuer Anhänger für Janas Sammlung – schau unter „Janas Sammlung“ nach!</small>' : '<br><small>(Den hattest du schon entdeckt.)</small>'}<br><button type="button">Weiter umsehen</button></div>`);
   document.querySelector('.fund button').onclick = () => document.querySelector('.fund').remove();
   if (window.Klang && Klang.tusch) Klang.tusch();
 }
