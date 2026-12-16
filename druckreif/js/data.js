@@ -107,3 +107,15 @@ DB.stationen = [
 /* Platzhalter, bis kann.js und aufgaben-pool.js vom Aufgaben-Agenten vorliegen */
 DB.kann = DB.kann || [];
 DB.aufgaben = DB.aufgaben || [];
+
+/* Berichte für die Kreditmappe – erscheinen nach dem bestandenen Check unten auf dem Blatt (Entwurf 16.12., von Susanne zu prüfen) */
+DB.berichte = {
+  0: 'DRUCKREIF hat im Monat Fixkosten von 26.900 € – vor allem Personal (18.500 €) und Miete (2.600 €). Sie fallen an, egal wie viel wir drucken. Dazu kommen variable Kosten für Rohlinge, Garn, Farbe und Verpackung, die mit jedem Stück steigen.',
+  1: 'Für die geplante Bauchtasche gilt K(x) = 2.400 € + 6,50 € · x. Je mehr Taschen wir fertigen, desto mehr verteilen sich die Fixkosten: Bei 300 Stück liegen die Stückkosten bei 14,50 €. Jede zusätzliche Tasche kostet uns 6,50 €.',
+  2: 'Bei einem Monatsumsatz von 54.600 € erwirtschaftet DRUCKREIF einen Deckungsbeitrag von 36.740 €. Nach Abzug der Fixkosten von 26.900 € bleibt ein Betriebsergebnis von 9.840 €. Alle sechs Produkte haben einen positiven Stückdeckungsbeitrag.',
+  3: 'Die Bauchtasche (Preis 18,00 €, db 11,50 €) deckt ihre zusätzlichen Fixkosten von 2.400 € ab 209 Stück im Monat. Bei den erwarteten 300 Stück bringt sie 1.050 € zusätzlichen Gewinn.',
+  4: 'Den Auftrag über 120 Abi-Hoodies zu 24,00 € nehmen wir an: Der Preis liegt über den variablen Kosten von 17,50 € (kurzfristige Preisuntergrenze). Jeder Pulli bringt 6,50 € Deckungsbeitrag, zusammen 780 €, und der DTF-Drucker hat genug freie Zeit.',
+  5: 'Das Vereinsshirt hat mit 4,20 € den kleinsten Stückdeckungsbeitrag, trägt aber 1.680 € im Monat zur Deckung der Fixkosten bei. Würden wir es streichen, sänke das Betriebsergebnis auf 8.160 €. Es bleibt im Sortiment.',
+  6: 'Im Dezember stehen an der Stickmaschine nur 4.150 Minuten zur Verfügung. Wir planen nach dem relativen Deckungsbeitrag: zuerst die Caps (2,34 € je Minute), dann die gestickten Hoodies (1,93 € je Minute). So erreichen wir 8.794,50 € Deckungsbeitrag statt 8.449,10 €.',
+  8: 'Frau Becker hat unsere Zahlen geprüft. Mit einem Betriebsergebnis von 9.840 € im Monat und sicheren Antworten zu Gewinnschwelle, Zusatzaufträgen und Engpässen erhält DRUCKREIF den Kredit für die zweite Stickmaschine.'
+};

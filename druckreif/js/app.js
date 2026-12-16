@@ -87,10 +87,8 @@
       <button class="skript-mini" type="button" data-theorie="${esc(skriptVonHier())}" data-zu="Skript schließen" aria-label="Skript öffnen">Skript</button>
       <button class="frage-mini" type="button" data-frage aria-label="Frage an die Lehrkraft schicken"><span class="brief">✉</span><span class="breit-nur">&nbsp;Frage</span></button>
       <button class="ton" type="button" data-ton aria-label="Ton ${window.Klang && Klang.an() ? 'ausschalten' : 'einschalten'}">${tonIcon()}</button>
-      ${eggsGefunden().length && location.hash !== '#/mappe' ? `<a class="schluessel-mini" href="#/mappe" title="Janas Schlüsselbund" aria-label="Janas Schlüsselbund: ${eggsGefunden().length} von ${D.eggs.length} Anhängern">🔑<span class="breit-nur">&nbsp;${eggsGefunden().length}/${D.eggs.length}</span></a>` : ''}
-      ${location.hash === '#/mappe'
-        ? `<a class="mappe-mini offen" href="${esc(vorMappe)}" aria-label="Kreditmappe schließen">Mappe zu</a>`
-        : `<a class="mappe-mini" href="#/mappe" aria-label="Kreditmappe öffnen: ${n} von ${mappeZiel()} Dokumenten">Mappe ${n}/${mappeZiel()}</a>`}
+      ${eggsGefunden().length && location.hash !== '#/mappe/schluessel' ? `<a class="schluessel-mini" href="#/mappe/schluessel" title="Janas Schlüsselbund" aria-label="Janas Schlüsselbund: ${eggsGefunden().length} von ${D.eggs.length} Anhängern">🔑<span class="breit-nur">&nbsp;${eggsGefunden().length}/${D.eggs.length}</span></a>` : ''}
+      ${['', '#/', '#'].includes(location.hash) ? '' : `<a class="mappe-mini" href="#/mappe" aria-label="Zur Kreditmappe: ${n} von ${mappeZiel()} Dokumenten">📁 ${n}/${mappeZiel()}</a>`}
     </header>`;
   }
 
@@ -169,10 +167,16 @@
           <div class="plan-bild"><img class="${alleOffen ? 'bunt' : 'sw'}" src="img/grundriss.jpg" alt="3D-Grundriss der Werkstatt von DRUCKREIF – offene Räume sind farbig">
           ${alleOffen ? '' : `<img class="farbe" src="img/grundriss.jpg" alt="" aria-hidden="true" style="-webkit-mask-image:${maske};mask-image:${maske}">`}
           ${D.stationen.map((s) => { const auf = offen(s.nr), fertig = checkOk(s.nr);
-            return `<a class="pin ${fertig ? 'fertig' : auf ? (abiModus ? 'offen abi' : 'offen') : 'zu'}${pflicht(s.nr) ? '' : ' frei'}" style="left:${s.plan.x}%;top:${s.plan.y}%" ${auf ? `href="#/station/${s.nr}"` : 'aria-disabled="true" tabindex="-1"'} title="Station ${s.nr}: ${esc(s.titel)}${pflicht(s.nr) ? '' : ' (freiwillig)'}" aria-label="Station ${s.nr}: ${esc(s.titel)}${fertig ? ', erledigt' : auf ? '' : ', noch gesperrt'}"><b>${fertig ? '✓ ' : auf ? '' : pause(s.nr) ? '🚧 ' : '🔒 '}S${s.nr}</b><span class="raum">${esc(s.plan.raum)}</span></a>`; }).join('')}
+            return `<a class="pin ${fertig ? 'fertig' : auf ? (abiModus ? 'offen abi' : 'offen') : 'zu'}${pflicht(s.nr) ? '' : ' frei'}${ns && ns.s.nr === s.nr ? ' jetzt' : ''}" style="left:${s.plan.x}%;top:${s.plan.y}%" ${auf ? `href="#/station/${s.nr}"` : 'aria-disabled="true" tabindex="-1"'} title="Station ${s.nr}: ${esc(s.titel)}${pflicht(s.nr) ? '' : ' (freiwillig)'}" aria-label="Station ${s.nr}: ${esc(s.titel)}${fertig ? ', erledigt' : auf ? '' : ', noch gesperrt'}"><b>${fertig ? '✓ ' : auf ? '' : pause(s.nr) ? '🚧 ' : '🔒 '}S${s.nr}</b><span class="raum">${esc(s.plan.raum)}</span></a>`; }).join('')}
           ${(D.planExtra || []).map((r) => `<span class="pin leer" style="left:${r.x}%;top:${r.y}%"><span class="raum">${esc(r.raum)}</span></span>`).join('')}
           </div>
-          ${erstes ? '' : `<div class="plan-weiter"><p class="ueber">Noch ${rest} ${rest === 1 ? 'Dokument' : 'Dokumente'} bis zum Bankgespräch</p>${weiterKnopf}</div>`}</section>`;
+          <p class="plan-tipp">Tipp auf einen farbigen Raum, um ihn zu betreten.</p></section>`;
+    const phName = ns && ns.ph ? ns.ph.name : '';
+    const naechster = erstes ? '' : `<section class="karte naechster">
+          <div><p class="ueber">${ns ? `Nächster Schritt · Blatt ${ns.s.nr}${phName ? ' · ' + esc(phName) : ''}` : 'Alle Blätter abgeheftet'}</p>
+          <h2>${ns ? esc(ns.s.titel) : 'Auf zur Bank!'}</h2>
+          <p class="ueber">Noch ${rest} ${rest === 1 ? 'Dokument' : 'Dokumente'} bis zum Bankgespräch</p></div>
+          ${ns ? `<a class="knopf haupt" href="#/station/${ns.s.nr}${ns.ph && phaseOffen(ns.s.nr, ns.ph.id) ? '/' + ns.ph.id : ''}">Weiter</a>` : weiterKnopf}</section>`;
     app().innerHTML = kopf('Zahlen und Planung') + `
       <main class="seite">
         ${erstes ? `<section class="karte held">
@@ -183,21 +187,12 @@
           </div>
         </section>` : `<section class="titelbild" aria-label="DRUCKREIF"><img src="img/aussen.jpg" alt="Die Werkstatt von DRUCKREIF von außen"></section>`}
         ${plan}
-        <div class="unten">
-          <section class="karte weg-karte"><details class="weg" open><summary class="abschnitt">Euer Weg durch DRUCKREIF</summary>
-          <div class="weg-rahmen"><svg class="weg-linie" aria-hidden="true"></svg>
-          <ol class="stationen pfad schlange">${D.stationen.map(stationKachel).join('')}</ol></div></details></section>
-          <a class="karte geschichte-karte" href="#/geschichte"><img src="img/duo.jpg" alt=""><span><b>📖 Unsere Geschichte</b><br><small>Jana, Lina und Mehmet – noch einmal lesen</small></span></a>
-        </div>
+        ${naechster}
+        ${mappeRaster()}
       </main>`;
     app().querySelectorAll('.pin[href]').forEach((pin) => pin.addEventListener('click', hineinfahren));
+    stapelBinden();
     /* Kamerafahrt auch für „Weiter“ und die Wegkarten: über den passenden Pin im Plan */
-    app().querySelectorAll('a[href^="#/station/"]:not(.pin)').forEach((a) => {
-      const pin = app().querySelector(`.pin[href="${a.getAttribute('href')}"]`);
-      if (pin) a.addEventListener('click', (e) => { e.preventDefault(); pin.closest('.plan').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => fahre(pin), 500); });
-    });
-    app().querySelector('details.weg').addEventListener('toggle', () => setTimeout(wegZeichnen, 30));
-    wegZeichnen();
   }
 
   /* Übergang: von oben in den Raum hineinzoomen, dann (wenn es ein Raumbild gibt) einmal rundum schauen,
@@ -277,43 +272,112 @@
       uhr.push(setTimeout(fertig, voll ? 2600 : 1600));
     }
   }
-  function stationKachel(s) {
-    const auf = offen(s.nr), fertig = checkOk(s.nr);
-    const zahl = phasenVon(s.nr).filter((p) => stempel(s.nr, p.id)).length;
-    return `<li><a class="kachel ${fertig ? 'fertig' : auf ? 'offen' : 'zu'}" ${auf ? `href="#/station/${s.nr}"` : 'aria-disabled="true"'}>
-      <span class="nr">${s.nr}</span>
-      <span class="kt"><b>${esc(s.titel)}</b><small>${esc(s.thema)}</small></span>
-      <span class="status">${fertig ? '✓' : auf ? zahl + '/' + phasenVon(s.nr).length : pause(s.nr) ? '<small>kommt später</small>' : '🔒'}</span></a></li>`;
+  const REITER = [
+    { href: '#/geschichte', text: '📖 Unsere Geschichte', farbe: 'koralle' },
+    { href: '#/mappe', text: '📁 Kreditmappe', farbe: 'petrol' },
+    { href: '#/mappe/schluessel', text: '🔑 Schlüsselbund', farbe: 'senf' },
+    { href: '#/mappe/sonstiges', text: '… Sonstiges', farbe: 'grau' }];
+  let stapelNr = null;   /* welches Blatt vorn liegt (nur Anzeige, keine Navigation) */
+  function mappeRaster() {
+    const n = mappe().length, ns = naechsterSchritt();
+    const nrn = blattNrn().concat(D.stationen.filter((st) => pause(st.nr)).map((st) => st.nr)).sort((x, y) => x - y);
+    if (stapelNr === null || !nrn.includes(stapelNr)) stapelNr = ns ? ns.s.nr : (D.stationen.filter((st) => checkOk(st.nr)).pop() || D.stationen[0]).nr;
+    const reiter = REITER.map((r) => `<a class="reiter r-${r.farbe}${r.href === '#/mappe' ? ' aktiv' : ''}" href="${r.href}">${r.text}${r.href.endsWith('schluessel') && eggsGefunden().length ? ` <small>${eggsGefunden().length}/${D.eggs.length}</small>` : ''}</a>`).join('');
+    const faehnchen = nrn.map((nr, k) => {
+      const st = D.stationen[nr], aktiv = ns && ns.s.nr === nr;
+      const art = checkOk(nr) ? 'fertig' : aktiv ? 'aktiv' : offen(nr) ? 'offen' : 'zu';
+      return `<button type="button" class="faehnchen f-${art}${stapelNr === nr ? ' vorn' : ''}" data-blatt="${nr}" style="--k:${k}" aria-label="Blatt ${nr}: ${esc(st.dokument)}" aria-pressed="${stapelNr === nr}"><span>${nr === 8 ? '8' : nr}</span>${checkOk(nr) ? '<i>✓</i>' : pause(nr) ? '<i>🚧</i>' : !offen(nr) ? '<i>🔒</i>' : ''}</button>`;
+    }).join('');
+    return `<section class="mappe-start" id="mappe" aria-label="Kreditmappe">
+      <nav class="reiter-leiste" aria-label="Register">${reiter}</nav>
+      <div class="mappe-deckel">
+        <div class="mappe-titel"><h2>Kreditmappe DRUCKREIF</h2><span class="mappe-zahl">${n} / ${mappeZiel()}</span></div>
+        <div class="balken" role="progressbar" aria-valuemin="0" aria-valuemax="${mappeZiel()}" aria-valuenow="${n}"><span style="width:${n / mappeZiel() * 100}%"></span></div>
+        <div class="stapel"><div class="stapel-blaetter"><span class="hinten h2" aria-hidden="true"></span><span class="hinten h1" aria-hidden="true"></span>${vorderblatt(stapelNr, ns)}</div>
+          <div class="faehnchen-leiste" role="group" aria-label="Blätter">${faehnchen}</div></div>
+      </div></section>`;
+  }
+  function stapelBinden() {
+    app().querySelectorAll('[data-blatt]').forEach((b) => b.addEventListener('click', () => {
+      stapelNr = Number(b.dataset.blatt);
+      const m = app().querySelector('.mappe-start'); if (!m) return;
+      m.outerHTML = mappeRaster(); stapelBinden();
+      const v = app().querySelector('.vorderblatt'); if (v) v.classList.add('umblaettern');
+      if (window.Klang && Klang.papier) Klang.papier();
+    }));
+  }
+  function vorderblatt(nr, ns) {
+    const s = D.stationen[nr], auf = offen(nr), fertig = checkOk(nr);
+    const naechste = auf && !fertig ? phasenVon(nr).find((p) => p.pflicht && !stempel(nr, p.id) && phaseOffen(nr, p.id)) : null;
+    const bericht = (D.berichte || {})[nr];
+    return `<article class="vorderblatt${fertig ? ' fertig' : ''}${auf ? '' : ' gesperrt'}">
+      <p class="blatt-kopf"><span>${nr === 8 ? 'Abschluss' : 'Blatt ' + nr}</span><span>${esc(s.dokument)}</span></p>
+      <h3>${esc(s.titel)}</h3>
+      ${pause(nr) ? '<p class="ueber">Dieses Blatt kommt später dazu.</p>' : !auf ? '<p class="ueber">🔒 Noch gesperrt – erst die Blätter davor abheften.</p>' : `
+      <ul class="mini-lauf">${phasenVon(nr).map((p) => `<li class="${stempel(nr, p.id) ? 'ok' : ''}${p.pflicht ? '' : ' frei'}">${stempel(nr, p.id) ? '✓' : '○'} ${esc(p.name)}</li>`).join('')}</ul>
+      <div class="reihe">${naechste ? `<a class="knopf haupt" href="#/station/${nr}/${naechste.id}">Weiter: ${esc(naechste.name)}</a>` : ''}<a class="knopf" href="#/station/${nr}">Blatt öffnen ›</a></div>`}
+      ${bericht && auf ? `<div class="bericht mini${fertig ? '' : ' leer'}"><h4>Bericht für die Bank</h4>${fertig ? `<p>${esc(bericht)}</p><span class="pruefstempel klein">Geprüft ✓</span>` : '<p>Füllt sich nach dem bestandenen Check.</p>'}</div>` : ''}
+    </article>`;
+  }
+  function blattKachel(s, ns) {
+    const auf = offen(s.nr), fertig = checkOk(s.nr), aktiv = ns && ns.s.nr === s.nr;
+    const zahl = phasenVon(s.nr).filter((p) => stempel(s.nr, p.id)).length, ges = phasenVon(s.nr).length;
+    const status = fertig ? 'Abgeheftet ✓' : pause(s.nr) ? 'kommt später' : !auf ? 'noch gesperrt' : zahl ? 'In Arbeit' : 'Blatt noch leer';
+    const ecke = fertig ? '✓' : pause(s.nr) ? '🚧' : !auf ? '🔒' : zahl + '/' + ges;
+    return `<li><a class="blatt-kachel ${fertig ? 'fertig' : aktiv ? 'aktiv' : auf ? 'offen' : 'zu'}${pause(s.nr) ? ' pause' : ''}${s.nr === 8 ? ' abschluss' : ''}" ${auf ? `href="#/station/${s.nr}"` : 'aria-disabled="true"'}>
+      <span class="bk-oben"><span class="bk-nr">${s.nr === 8 ? 'Abschluss' : 'Blatt ' + s.nr}</span><span class="bk-ecke">${ecke}</span></span>
+      <b>${esc(s.dokument)}</b><small>${esc(s.titel)}</small>
+      <span class="bk-status">${status}</span></a></li>`;
   }
 
-  /* ---------- Station mit Laufzettel ---------- */
+  /* ---------- Blatt der Kreditmappe (ersetzt die Stationsseite) ---------- */
+  const blattNrn = () => D.stationen.filter((st) => !pause(st.nr)).map((st) => st.nr);
   function station(nr) {
     const s = D.stationen[nr];
     if (!s || !offen(nr)) return go('#/');
     const frisch = P.neuStempel && P.neuStempel.nr === nr ? P.neuStempel : null;
     if (frisch) { delete P.neuStempel; save(); setTimeout(() => window.Klang && Klang.klack(), 650); }
-    app().innerHTML = kopf('Station ' + nr, '#/') + wegweiser() + `
+    const abheften = P.abheften === nr; if (abheften) { delete P.abheften; save(); }
+    const nrn = blattNrn(), i = nrn.indexOf(nr), vor = nrn[i - 1], nach = nrn[i + 1];
+    const naechste = phasenVon(nr).find((p) => p.pflicht && !stempel(nr, p.id) && phaseOffen(nr, p.id));
+    const bericht = (D.berichte || {})[nr];
+    const blaettern = `<nav class="blatt-nav" aria-label="Blättern">
+        ${vor !== undefined && offen(vor) ? `<a class="knopf leise" href="#/station/${vor}">‹ Blatt ${vor}</a>` : '<span></span>'}
+        <a class="knopf leise" href="#/">Zur Werkstatt</a>
+        ${nach !== undefined && offen(nach) ? `<a class="knopf leise" href="#/station/${nach}">Blatt ${nach} ›</a>` : '<span></span>'}</nav>`;
+    app().innerHTML = kopf('Blatt ' + nr, '#/') + `
       <main class="seite">
-        <section class="karte story">
-          <img src="${esc(s.bild)}" alt="">
-          <div><p class="ueber">${esc(s.ort)}</p><h1>${esc(s.titel)}</h1>
-            <div class="sprecher"><img class="figur" src="img/figuren/jana_nachdenklich.webp" alt="Jana">
-            <p class="blase" id="story">${esc(s.story)}</p></div>${vorleseKnopf('#story')}</div>
-        </section>
-        <section class="karte laufzettel" aria-label="Laufzettel">
-          <h2>Laufzettel</h2>
-          <ol>${phasenVon(nr).map((p, i) => {
-            const ok = stempel(nr, p.id), auf = phaseOffen(nr, p.id);
-            return `<li><a class="phase ${ok ? 'gestempelt' : ''} ${auf ? '' : 'zu'}" ${auf ? `href="#/station/${nr}/${p.id}"` : 'aria-disabled="true"'}>
-              <span class="feld">${ok ? `<span class="stempel${frisch && frisch.ph === p.id ? ' frisch' : ''}">✓</span>` : i + 1}</span>
-              <span>${esc(p.name)}${p.pflicht ? '' : ' <small>freiwillig</small>'}</span></a></li>`;
-          }).join('')}</ol>
-          ${(s.ohne || []).includes('verstehen') ? '<p class="hinweis">In dieser Station gibt es keinen Verstehen-Teil – nach dem Erkunden geht es gleich ans Üben.</p>' : ''}
-          ${checkOk(nr) ? '' : '<p class="hinweis">Du kannst das schon? Dann direkt zum Check.</p>'}
-        </section>
-        ${raumBlock(s)}
-        ${kannBlock(s.kann)}
+        ${blaettern}
+        <article class="blatt${checkOk(nr) ? ' fertig' : ''}">
+          <img class="blatt-klammer" src="${esc(s.bild)}" alt="">
+          <p class="blatt-kopf"><span>Blatt ${nr}</span><span>${esc(s.dokument)}</span></p>
+          <h1>${esc(s.titel)}</h1>
+          <div class="sprecher"><img class="figur" src="img/figuren/jana_nachdenklich.webp" alt="Jana">
+            <p class="blase" id="story">${esc(s.story)}</p></div>
+          <section class="laufzettel" aria-label="Laufzettel">
+            <h2>Laufzettel</h2>
+            <ol>${phasenVon(nr).map((p, k) => {
+              const ok = stempel(nr, p.id), auf = phaseOffen(nr, p.id);
+              return `<li><a class="phase ${ok ? 'gestempelt' : ''} ${auf ? '' : 'zu'}" ${auf ? `href="#/station/${nr}/${p.id}"` : 'aria-disabled="true"'}>
+                <span class="feld">${ok ? `<span class="stempel${frisch && frisch.ph === p.id ? ' frisch' : ''}">✓</span>` : k + 1}</span>
+                <span>${esc(p.name)}${p.pflicht ? '' : ' <small>freiwillig</small>'}</span></a></li>`;
+            }).join('')}</ol>
+            ${naechste && !checkOk(nr) ? `<a class="knopf haupt" href="#/station/${nr}/${naechste.id}">Weiter: ${esc(naechste.name)}</a>` : ''}
+            ${(s.ohne || []).includes('verstehen') ? '<p class="hinweis">In dieser Station gibt es keinen Verstehen-Teil – nach dem Erkunden geht es gleich ans Üben.</p>' : ''}
+            ${checkOk(nr) ? '' : '<p class="hinweis">Du kannst das schon? Dann direkt zum Check.</p>'}
+          </section>
+          ${raumBlock(s)}
+          ${kannBlock(s.kann)}
+          ${bericht ? `<section class="bericht${checkOk(nr) ? '' : ' leer'}${abheften ? ' abheften' : ''}">
+            <h2>Bericht für die Bank</h2>
+            ${checkOk(nr) ? `<p>${esc(bericht)}</p><span class="pruefstempel" aria-label="geprüft">Geprüft ✓<small>abgeheftet</small></span>`
+              : '<p>Dieser Teil füllt sich, sobald du den Check bestanden hast.</p><span class="linien" aria-hidden="true"></span>'}
+          </section>` : ''}
+          ${nr === 8 && checkOk(8) ? `<div class="kreditzusage-mappe"><img src="img/bund/kreditzusage.png" alt="Kreditzusage"><div><b>Kreditzusage erteilt</b><br><a href="#/finale">🎉 Finale noch einmal ansehen</a></div></div>` : ''}
+        </article>
+        ${blaettern}
       </main>`;
+    if (abheften) { setTimeout(() => window.Klang && Klang.papier(), 400); setTimeout(() => window.Klang && Klang.klack(), 1300); setTimeout(() => $('.bericht') && $('.bericht').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
   }
   /* Belohnung: Rundumblick durch den Raum. Von Anfang an zu sehen, aber verschwommen und grau;
      jeder Stempel macht ihn schärfer, der bestandene Check schaltet alles frei („Licht an“). */
@@ -345,7 +409,7 @@
     app().innerHTML = kopf(gross(raumTitel(s.raum.name)), '#/station/' + nr) + `<main class="seite breit">
       ${st < 4 ? `<p class="raum-hinweis">${raumGeschafft(nr)} von ${raumGesamt(nr)} Schritten geschafft – der Raum wird schärfer. Mit dem bestandenen Check geht das Licht an.</p>` : ''}
       <iframe class="mission raum" src="raum.html?${q.toString()}" title="Rundumblick: ${esc(s.raum.name)}" allow="fullscreen; gyroscope; accelerometer"></iframe>
-      <div class="reihe"><a class="knopf leise" href="#/station/${nr}">‹ Zurück zum Laufzettel</a></div></main>`;
+      <div class="reihe"><a class="knopf leise" href="#/station/${nr}">‹ Zurück zum Blatt</a></div></main>`;
     if (window.Klang) Klang.whoosh();
   }
   function kannBlock(ids) {
@@ -370,7 +434,7 @@
     if (eigene) {
       const name = ph === 'ueben' ? 'Üben' : 'Vertiefen';
       app().innerHTML = kopf(s.titel + ' · ' + name, '#/station/' + nr) + `<main class="seite breit"><iframe class="mission" src="stationen/${eigene}" title="${name}: ${esc(s.titel)}"></iframe>
-        <div class="reihe"><a class="knopf leise" href="#/station/${nr}">‹ Zurück zum Laufzettel</a></div></main>`;
+        <div class="reihe"><a class="knopf leise" href="#/station/${nr}">‹ Zurück zum Blatt</a></div></main>`;
       return;
     }
     const rolle = { ueben: 'ueben', vertiefen: 'vertiefen', check: 'check' }[ph];
@@ -392,7 +456,7 @@
   function erkunden(s) {
     const datei = `stationen/station${s.nr}.html`;
     app().innerHTML = kopf(s.titel, '#/station/' + s.nr) + `<main class="seite breit"><iframe class="mission" src="${datei}" title="Erkunden: ${esc(s.titel)}"></iframe>
-      <div class="reihe"><a class="knopf leise" href="#/station/${s.nr}">‹ Zurück zum Laufzettel</a><button class="knopf" id="ok">Erkunden abschließen</button></div></main>`;
+      <div class="reihe"><a class="knopf leise" href="#/station/${s.nr}">‹ Zurück zum Blatt</a><button class="knopf" id="ok">Erkunden abschließen</button></div></main>`;
     $('#ok').onclick = () => { setStempel(s.nr, 'erkunden'); go('#/station/' + s.nr); };
   }
   window.addEventListener('message', (e) => {
@@ -406,7 +470,7 @@
   function verstehen(s) {
     if (VERSTEHEN_SEITEN.includes(s.nr)) {
       app().innerHTML = kopf(s.titel, '#/station/' + s.nr) + `<main class="seite breit"><iframe class="mission" src="stationen/verstehen${s.nr}.html" title="Verstehen: ${esc(s.titel)}"></iframe>
-        <div class="reihe"><a class="knopf leise" href="#/station/${s.nr}">‹ Zurück zum Laufzettel</a></div></main>`;
+        <div class="reihe"><a class="knopf leise" href="#/station/${s.nr}">‹ Zurück zum Blatt</a></div></main>`;
       return;
     }
     app().innerHTML = kopf(s.titel, '#/station/' + s.nr) + `<main class="seite"><section class="karte">
@@ -494,22 +558,22 @@
         const fertig = uebersprungen === 0;
         if (fertig) setStempel(s.nr, ph);
         app().innerHTML = kopf(s.titel, '#/station/' + s.nr) + `<main class="seite"><section class="karte"><h2>${richtig} von ${pool.length} richtig</h2>
-          ${fertig ? `<p>Stempel „${esc(D.phasen.find((p) => p.id === ph).name)}“ ist auf deinem Laufzettel.</p>` : `<p>Du hast ${uebersprungen} ${uebersprungen === 1 ? 'Aufgabe' : 'Aufgaben'} übersprungen. Den Stempel gibt es, wenn du alle bearbeitet hast.</p>`}
-          <div class="reihe">${fertig ? '' : `<button class="knopf" type="button" id="nochmal-runde">Nochmal versuchen</button>`}<a class="knopf haupt" href="#/station/${s.nr}">Zum Laufzettel</a></div></section></main>`;
+          ${fertig ? `<p>Stempel „${esc(D.phasen.find((p) => p.id === ph).name)}“ ist auf deinem Blatt.</p>` : `<p>Du hast ${uebersprungen} ${uebersprungen === 1 ? 'Aufgabe' : 'Aufgaben'} übersprungen. Den Stempel gibt es, wenn du alle bearbeitet hast.</p>`}
+          <div class="reihe">${fertig ? '' : `<button class="knopf" type="button" id="nochmal-runde">Nochmal versuchen</button>`}<a class="knopf haupt" href="#/station/${s.nr}">Zum Blatt</a></div></section></main>`;
         if ($('#nochmal-runde')) $('#nochmal-runde').onclick = () => go('#/station/' + s.nr + '/' + ph);
         return;
       }
       P.check['versuch' + s.nr] = (P.check['versuch' + s.nr] || 0) + 1;
       const bestanden = richtig >= D.regeln.checkBestanden;
-      if (bestanden) { P.check[s.nr] = true; phasenVon(s.nr).forEach((p) => setStempel(s.nr, p.id, true)); if (window.Klang) { Klang.papier(); setTimeout(() => Klang.tusch(), 350); } }
+      if (bestanden) { P.check[s.nr] = true; P.abheften = s.nr; phasenVon(s.nr).forEach((p) => setStempel(s.nr, p.id, true)); if (window.Klang) { Klang.papier(); setTimeout(() => Klang.tusch(), 350); } }
       save();
       const wdh = D.kann.filter((k) => fehlerKann.has(k.id));
       app().innerHTML = kopf(s.titel, '#/station/' + s.nr) + `<main class="seite"><section class="karte ${bestanden ? 'geschafft' : ''}">
         <h2>${richtig} von ${pool.length} richtig</h2>
         ${bestanden ? `<p>Bestanden! Das Dokument <b>„${esc(s.dokument)}“</b> liegt jetzt in der Kreditmappe.</p>` : `<p>Für den Check brauchst du ${D.regeln.checkBestanden} von ${pool.length}. Übe gezielt:</p>
           <ul>${wdh.map((k) => `<li>${esc(k.text)}</li>`).join('')}</ul>`}
-        <div class="reihe">${bestanden && s.nr === 8 ? `<a class="knopf haupt ziel" href="#/finale">🎉 Zum Finale</a>` : bestanden ? `<a class="knopf haupt" href="#/mappe">Zur Kreditmappe</a>` : `<a class="knopf haupt" href="#/station/${s.nr}/wiederholung">Gezielt wiederholen</a>`}
-        <a class="knopf" href="#/station/${s.nr}">Zum Laufzettel</a></div></section></main>`;
+        <div class="reihe">${bestanden && s.nr === 8 ? `<a class="knopf haupt ziel" href="#/finale">🎉 Zum Finale</a>` : bestanden ? `<a class="knopf haupt" href="#/station/${s.nr}">📎 Blatt abheften</a>` : `<a class="knopf haupt" href="#/station/${s.nr}/wiederholung">Gezielt wiederholen</a>`}
+        ${bestanden && s.nr !== 8 ? '' : `<a class="knopf" href="#/station/${s.nr}">Zum Blatt</a>`}</div></section></main>`;
     };
     zeige();
   }
@@ -686,22 +750,27 @@
   }
 
   /* ---------- Kreditmappe ---------- */
-  function kreditmappe() {
+  /* „Mappe“ öffnet das aktuelle Blatt; Register-Reiter haben eigene Seiten */
+  function kreditmappe(teil) {
+    if (!teil) { start(); setTimeout(() => { const m = $('#mappe'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+    if (teil === 'kann' || teil === 'speichern') teil = 'sonstiges';
+    const reiter = `<nav class="reiter-leiste klein" aria-label="Register">${REITER.map((r) => `<a class="reiter r-${r.farbe}${location.hash === r.href ? ' aktiv' : ''}" href="${r.href}">${r.text}</a>`).join('')}</nav>`;
+    if (teil === 'schluessel') {
+      app().innerHTML = kopf('Janas Schlüsselbund', '#/') + `<main class="seite">${reiter}${schluesselbund() || '<section class="karte"><h2>Janas Schlüsselbund</h2><p>Noch kein Anhänger gefunden. In den Räumen sind 7 Geheimnisse versteckt – sichtbar, sobald eine Station ganz geschafft ist.</p></section>'}</main>`;
+      return;
+    }
     const n = mappe().length;
-    app().innerHTML = kopf('Kreditmappe', vorMappe) + `<main class="seite">
+    app().innerHTML = kopf('Sonstiges', '#/') + `<main class="seite">${reiter}
       <section class="karte mappe">
         <h1>Kreditmappe DRUCKREIF</h1>
         <div class="balken" role="progressbar" aria-valuemin="0" aria-valuemax="${mappeZiel()}" aria-valuenow="${n}"><span style="width:${n / mappeZiel() * 100}%"></span></div>
         <p class="ueber">Bankreife: ${n} von ${mappeZiel()} Dokumenten</p>
         ${P.lehrkraft && !checkOk(8) ? `<p class="lk-finale"><a class="knopf" href="#/finale">🎉 Lehrkraft-Vorschau: Abschluss ansehen</a></p>` : ''}
         ${checkOk(8) ? `<div class="kreditzusage-mappe"><img src="img/bund/kreditzusage.png" alt="Kreditzusage"><div><b>Kreditzusage erteilt</b><br><a href="#/finale">🎉 Finale noch einmal ansehen</a></div></div>` : ''}
-        <ul class="dokumente">${D.stationen.filter((s) => s.nr < 8 && !pause(s.nr)).map((s) =>
-          `<li class="${checkOk(s.nr) ? 'da' : ''}${pflicht(s.nr) ? '' : ' frei'}"><span class="haken">${checkOk(s.nr) ? '✓' : ''}</span>${esc(s.dokument)}<small>Station ${s.nr}${pflicht(s.nr) ? '' : ' · freiwillig'}</small></li>`).join('')}</ul>
       </section>
-      ${schluesselbund()}
       ${D.kann.length ? `<section class="karte"><h2>Kann-Liste</h2>${ampelHilfe()}<ul class="kann">${D.kann.map((k) =>
         `<li><i class="lampe ${ampel(k.id)}" aria-label="${ampelWort[ampel(k.id)]}"></i><span>${esc(k.text)}</span></li>`).join('')}</ul></section>` : ''}
-      <section class="karte"><h2>Für die Lehrkraft</h2>
+      <section class="karte"><h2>Name, Bild &amp; Codes</h2>
         <label class="feld-name">Name <input id="name" value="${esc(P.name)}" autocomplete="name"></label>
         <button class="knopf haupt" id="export">Mappe als Bild speichern</button>
         <div id="bild"></div>
@@ -717,7 +786,7 @@
           <button class="knopf" type="button" id="lk-link">Link erzeugen</button>
           <div id="lk-aus"></div></details>` : ''}</section></main>`;
     $('#alle').onclick = () => {
-      if (P.lehrkraft || P.abi) { P.lehrkraft = false; P.abi = false; save(); return kreditmappe(); }
+      if (P.lehrkraft || P.abi) { P.lehrkraft = false; P.abi = false; save(); return kreditmappe('sonstiges'); }
       const code = ($('#code').value || '').trim().toLowerCase();
       if (code === 'druckreif') { P.lehrkraft = true; save(); if (window.Klang) Klang.tusch(); return go('#/'); }
       if (code === 'abitur') { P.abi = true; save(); if (window.Klang) Klang.tusch(); return go('#/'); }
@@ -811,7 +880,7 @@
       return t[2] ? phase(nr, t[2]) : station(nr);
     }
     if (t[0] === 'raum' && t[1] !== undefined) return raumSeite(Number(t[1]));
-    if (t[0] === 'mappe') return kreditmappe();
+    if (t[0] === 'mappe') return kreditmappe(t[1]);
     if (t[0] === 'geschichte') return begruessung(true);
     if (t[0] === 'finale') return finale();
     start();
