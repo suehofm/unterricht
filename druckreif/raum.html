@@ -32,6 +32,7 @@ html, body { margin: 0; height: 100%; background: #1E2A30; }
 .egg.versand.s-ostern { background-image: url(img/bund/versand-ostern.png); }
 .egg.versand.s-sommer { background-image: url(img/bund/versand-sommer.png); }
 .egg.versand.s-halloween { background-image: url(img/bund/versand-halloween.png); }
+.egg.marke.anh { width: 64px; height: 84px; border-radius: 0; background: center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); transform: rotate(-8deg); }
 .egg:hover { box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 .fund { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86%, 360px); background: #fff; border: 3px solid #E3A72F; border-radius: 16px; padding: 16px 18px; font: 16px/1.45 system-ui, sans-serif; color: #1E2A30; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: fund .5s cubic-bezier(.2,.8,.3,1.2); }
 .fund b { display: block; font-size: 20px; margin-bottom: 6px; }
@@ -78,13 +79,13 @@ const VERSAND = {
   halloween: { text: 'Ein Kürbis grinst aus dem Regal, Spinnweben inklusive. Ben findet, der Versand braucht auch mal Deko.' }
 };
 const EGGS = {
-  'img/360-lager.jpg': [{ id: 'kabelkorb', yaw: -28, pitch: -13, marke: 'kabel', bild: 'img/egg-kabelkorb.webp', titel: '🎉 Easter Egg gefunden!', text: 'Frau Hofmanns Kabelkorb – irgendwo da drin muss doch das richtige HDMI-Kabel sein …' }],
-  'img/360-produktion.jpg': [{ id: 'tasse-rosemeyer', yaw: 27, pitch: -18, marke: 'tasse', bild: 'img/egg-tasse-rosemeyer.webp', titel: '🎉 Easter Egg gefunden!', text: 'Herr Rosemeyer war wohl zur Betriebsbesichtigung hier – und hat seinen Kaffee vergessen.' }],
-  'img/360-siebdruck.jpg': [{ id: 'thum-cap', yaw: 110, pitch: -15, marke: 'thum', bild: 'img/egg-thum-segeln.webp', titel: '🎉 Easter Egg gefunden!', text: 'Herr Thum hat Caps für seinen Segel-Kompaktkurs bedrucken lassen. Leinen los! Ob sich der Auftrag lohnt? Rechne den db aus!' }],
+  'img/360-lager.jpg': [{ id: 'kabelkorb', yaw: -28, pitch: -13, marke: 'anh', anh: 'img/bund/h-kabelkorb.webp', bild: 'img/egg-kabelkorb.webp', titel: '🎉 Easter Egg gefunden!', text: 'Frau Hofmanns Kabelkorb – irgendwo da drin muss doch das richtige HDMI-Kabel sein …' }],
+  'img/360-produktion.jpg': [{ id: 'tasse-rosemeyer', yaw: 27, pitch: -18, marke: 'anh', anh: 'img/bund/h-tasse-rosemeyer.webp', bild: 'img/egg-tasse-rosemeyer.webp', titel: '🎉 Easter Egg gefunden!', text: 'Herr Rosemeyer war wohl zur Betriebsbesichtigung hier – und hat seinen Kaffee vergessen.' }],
+  'img/360-siebdruck.jpg': [{ id: 'thum-cap', yaw: 110, pitch: -15, marke: 'anh', anh: 'img/bund/h-thum-cap.webp', bild: 'img/egg-thum-segeln.webp', titel: '🎉 Easter Egg gefunden!', text: 'Herr Thum hat Caps für seinen Segel-Kompaktkurs bedrucken lassen. Leinen los! Ob sich der Auftrag lohnt? Rechne den db aus!' }],
   'img/360-laden.jpg': [{ id: 'ksdill-hoodie', yaw: -119.1, pitch: 1.9, bild: 'img/ksdill-hoodie.webp', titel: '🎉 Easter Egg gefunden!', text: 'Ein Hoodie der Kaufmännischen Schulen Dillenburg – mitten im DRUCKREIF-Sortiment. Vielleicht der nächste Großauftrag? Rechne nach: lohnt er sich?' }],
-  'img/360-versand.jpg': [{ id: 'versand', wert: SAISON, yaw: 41, pitch: -17, marke: 'versand', bild: 'img/egg-versand-' + SAISON + '.jpg', titel: '🎉 Easter Egg gefunden!', text: VERSAND[SAISON].text + '<br><small>Schau zu einer anderen Jahreszeit wieder vorbei …</small>' }],
+  'img/360-versand.jpg': [{ id: 'versand', wert: SAISON, yaw: 41, pitch: -17, marke: 'anh', anh: 'img/bund/h-versand-' + SAISON + '.webp', bild: 'img/egg-versand-' + SAISON + '.jpg', titel: '🎉 Easter Egg gefunden!', text: VERSAND[SAISON].text + '<br><small>Schau zu einer anderen Jahreszeit wieder vorbei …</small>' }],
   'img/360-stickecke.jpg': [{ id: 'mehmet-zettel', yaw: 128, pitch: 5, marke: 'zettel', bild: 'img/bund/mehmet-zettel.png', titel: '🎉 Easter Egg gefunden!', text: 'Mehmets Zettel an der Pinnwand: <i>„Die Maschine mag keine Eile.“</i><br>Und genau deshalb ist die Stickmaschine unser Engpass.' }],
-  'img/360-eingang.jpg': [{ id: 'bank', yaw: 51, pitch: -25, marke: 'bank', bild: 'img/bund/bank.png', titel: '🎉 Easter Egg gefunden!', text: 'Auf dem Tischchen im Eingang liegt ein Schlüsselanhänger der Bank – ein Geschenk von Frau Becker zur Kreditzusage.' }]
+  'img/360-eingang.jpg': [{ id: 'bank', yaw: 51, pitch: -25, marke: 'anh', anh: 'img/bund/h-bank.webp', bild: 'img/bund/bank.png', titel: '🎉 Easter Egg gefunden!', text: 'Auf dem Tischchen im Eingang liegt ein Schlüsselanhänger der Bank – ein Geschenk von Frau Becker zur Kreditzusage.' }]
 };
 const eggs = stufe >= 4 ? (EGGS[bild] || []) : [];
 function zeigeFund(e) {
@@ -96,7 +97,7 @@ function zeigeFund(e) {
   if (window.Klang && Klang.tusch) Klang.tusch();
 }
 const v = pannellum.viewer('pano', {
-  hotSpots: eggs.map((e) => ({ pitch: e.pitch, yaw: e.yaw, cssClass: 'egg' + (e.marke ? ' marke ' + e.marke : '') + (e.wert ? ' s-' + e.wert : ''), createTooltipFunc: () => {}, clickHandlerFunc: () => zeigeFund(e) })),
+  hotSpots: eggs.map((e) => ({ pitch: e.pitch, yaw: e.yaw, cssClass: 'egg' + (e.marke ? ' marke ' + e.marke : '') + (e.wert ? ' s-' + e.wert : ''), createTooltipFunc: (div) => { if (e.anh) div.style.backgroundImage = 'url(' + e.anh + ')'; }, clickHandlerFunc: () => zeigeFund(e) })),
   type: 'equirectangular', panorama: bild, autoLoad: true,
   haov: HAOV, vaov: VAOV,
   /* Scrollbremse: nur so weit drehen/kippen, wie das Bild reicht – kein schwarzer Rand */
