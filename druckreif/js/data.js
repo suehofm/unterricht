@@ -47,13 +47,13 @@ DB.planExtra = [{ x: 79, y: 22, raum: 'DTF-Station' }];
 /* Easter Eggs im Rundumblick (Positionen in raum.html) – Anhänger an Janas Schlüsselbund.
    da: false = noch nicht versteckt (Haken bleibt leer, zählt aber mit) */
 DB.eggs = [
-  { id: 'kabelkorb', icon: '🔌', bild: 'img/bund/h-kabelkorb.png', name: 'Frau Hofmanns Kabelkorb', raum: 0 },
-  { id: 'tasse-rosemeyer', icon: '☕', bild: 'img/bund/h-tasse-rosemeyer.png', name: 'Herr Rosemeyers Tasse', raum: 2 },
-  { id: 'thum-cap', icon: '⛵', bild: 'img/bund/h-thum-cap.png', name: 'Herr Thums Segel-Cap', raum: 3 },
-  { id: 'ksdill-hoodie', icon: '🧥', bild: 'img/bund/h-ksdill-hoodie.png', name: 'KSDill-Hoodie', raum: 4 },
-  { id: 'versand', icon: '📦', bild: 'img/bund/h-versand-{wert}.png', name: 'Bens Saison-Paket', raum: 5 },
-  { id: 'mehmet-zettel', icon: '📝', bild: 'img/bund/h-mehmet-zettel.png', name: 'Mehmets Zettel', raum: 6 },
-  { id: 'bank', icon: '🏦', bild: 'img/bund/h-bank.png', name: 'Bank-Schlüsselanhänger', raum: 8 }
+  { id: 'kabelkorb', icon: '🔌', bild: 'img/bund/h-kabelkorb.webp', name: 'Frau Hofmanns Kabelkorb', raum: 0 },
+  { id: 'tasse-rosemeyer', icon: '☕', bild: 'img/bund/h-tasse-rosemeyer.webp', name: 'Herr Rosemeyers Tasse', raum: 2 },
+  { id: 'thum-cap', icon: '⛵', bild: 'img/bund/h-thum-cap.webp', name: 'Herr Thums Segel-Cap', raum: 3 },
+  { id: 'ksdill-hoodie', icon: '🧥', bild: 'img/bund/h-ksdill-hoodie.webp', name: 'KSDill-Hoodie', raum: 4 },
+  { id: 'versand', icon: '📦', bild: 'img/bund/h-versand-{wert}.webp', name: 'Bens Saison-Paket', raum: 5 },
+  { id: 'mehmet-zettel', icon: '📝', bild: 'img/bund/h-mehmet-zettel.webp', name: 'Mehmets Zettel', raum: 6 },
+  { id: 'bank', icon: '🏦', bild: 'img/bund/h-bank.webp', name: 'Bank-Schlüsselanhänger', raum: 8 }
 ];
 
 DB.personen = {

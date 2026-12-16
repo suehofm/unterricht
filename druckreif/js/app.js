@@ -192,6 +192,7 @@
       </main>`;
     app().querySelectorAll('.pin[href]').forEach((pin) => pin.addEventListener('click', hineinfahren));
     stapelBinden();
+    setTimeout(() => eggsGefunden().forEach((e) => { if (e.bild) { const i = new Image(); i.src = e.bild; } }), 800);
     /* Kamerafahrt auch für „Weiter“ und die Wegkarten: über den passenden Pin im Plan */
   }
 
@@ -713,7 +714,7 @@
     const n = D.eggs.length, alle = da.length === n;
     const haken = D.eggs.map((e, k) => { const g = gef.find((x) => x.id === e.id);
       return `<li class="hl-platz${g ? ' voll' : ''}"><span class="hk" aria-hidden="true"></span>${g
-        ? `<span class="hl-anh" style="animation-delay:${-k * 0.6}s" title="${esc(g.name)}">${g.bild ? `<img src="${esc(g.bild)}" alt="${esc(g.name)}">` : `<span class="ico">${g.icon}</span>`}</span><small>${esc(g.name)}</small>`
+        ? `<span class="hl-anh" style="animation-delay:${-k * 0.6}s" title="${esc(g.name)}">${g.bild ? `<img src="${esc(g.bild)}" alt="${esc(g.name)}" decoding="async" fetchpriority="high">` : `<span class="ico">${g.icon}</span>`}</span><small>${esc(g.name)}</small>`
         : '<span class="fehlt" aria-label="noch nicht gefunden">?</span>'}</li>`; }).join('');
     return `<section class="karte" id="schluessel"><h2>Janas Sammlung</h2>
       <p class="ueber">Jana sammelt Schlüsselanhänger. In der Werkstatt sind ${n} versteckt – sichtbar, sobald eine Station ganz geschafft ist. Findest du alle?</p>
