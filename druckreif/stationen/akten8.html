@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 8 · Üben</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 16px; }
+.inhalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 600px; }
+.sprecher img { width: 52px; flex: none; }
+.sprecher img.rund { border-radius: 50%; width: 48px; height: 48px; object-fit: cover; border: 2px solid #4B5563; }
+.sprecher .blase { flex: 1; margin: 0; }
+.sprecher .blase.bank { border-color: #4B5563; }
+/* Aktenauswahl */
+.akten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 600px; }
+.aktenkarte { position: relative; border: 0; border-radius: 10px; padding: 8px 8px 8px; color: #fff; text-align: center; font: inherit; cursor: pointer; display: grid; gap: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.14); transition: transform .2s; }
+.aktenkarte:hover { transform: translateY(-3px) rotate(-1deg); }
+.aktenkarte .ico { font-size: 20px; }
+.aktenkarte b { font-size: 15px; }
+.aktenkarte small { opacity: .85; font-size: 12.5px; }
+.aktenkarte .status { position: absolute; top: -10px; right: -8px; background: var(--gruen); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 800; }
+@media (max-width: 520px) { .akten { grid-template-columns: 1fr; } .aktenkarte { grid-template-columns: 44px 1fr; text-align: left; align-items: center; } .aktenkarte .ico { grid-row: span 3; } }
+.tisch8 { position: relative; width: 100%; max-width: 600px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.tisch8 > img { display: block; width: 100%; height: auto; }
+.tisch8 .hot { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 10px; transition: background .2s; }
+.tisch8 .hot:hover { background: rgba(255,255,255,.12); }
+.tisch8 .schild { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg); background: #fff; color: var(--tinte); border-radius: 6px; padding: 3px 9px; font-size: 13px; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,.25); border-left: 5px solid var(--f); }
+.tisch8 .schild small { display: block; font-weight: 500; font-size: 11px; color: var(--leise); }
+.tisch8 .hot.ok .schild::after { content: " ✓"; color: var(--gruen); }
+.tisch8 .hot:not(.ok) .schild { animation: winken 4s ease-in-out infinite; }
+@keyframes winken { 0%, 85%, 100% { transform: translate(-50%, -50%) rotate(-3deg); } 90% { transform: translate(-50%, -54%) rotate(-5deg); } 95% { transform: translate(-50%, -50%) rotate(-1deg); } }
+@media (max-width: 480px) { .tisch8 .schild { font-size: 11px; padding: 2px 6px; } .tisch8 .schild small { display: none; } }
+/* Aktenblatt */
+.blatt { width: 100%; max-width: 600px; background: #fff; border: 1px solid var(--linie); border-top: 6px solid var(--farbe); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.blatt .firma { flex-wrap: wrap; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--farbe); display: flex; justify-content: space-between; gap: 8px; }
+.blatt p { margin: 0; font-size: 15px; }
+.blatt table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.blatt th, .blatt td { padding: 4px 6px; border-bottom: 1px solid var(--linie); text-align: right; white-space: nowrap; }
+.blatt th:first-child, .blatt td:first-child { text-align: left; }
+.blatt th { font-size: 12px; color: var(--leise); }
+.blatt .pfl { color: var(--koralle); font-weight: 800; font-size: 12px; }
+@media (max-width: 480px) { .blatt table { font-size: 12.5px; } .blatt th, .blatt td { padding: 3px 3px; } }
+.ergebnisse { display: flex; flex-wrap: wrap; gap: 6px; }
+.ergebnisse span { background: #E6F4EC; border: 1px solid var(--gruen); color: var(--tinte); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; animation: rein .4s ease-out; }
+.teil { width: 100%; max-width: 600px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--leise); font-weight: 700; }
+.teil .punkte { display: flex; gap: 4px; }
+.teil .punkte i { width: 12px; height: 12px; border-radius: 50%; background: rgba(30,42,48,.12); }
+.teil .punkte i.da { background: var(--gruen); } .teil .punkte i.jetzt { background: var(--senf); }
+.operator { display: inline-block; background: var(--petrol); color: #fff; border-radius: 4px; padding: 0 6px; font-size: 13px; font-weight: 800; margin-right: 4px; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 600px; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 600px; }
+.option.gewaehlt { background: var(--petrol); color: #fff; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 600px; }
+.eingabe input { font: inherit; font-size: 20px; width: 8em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.rueck { width: 100%; max-width: 600px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.hinweis p { border-color: #E3C95A; background: #FCF3CF; }
+/* Rangfolge */
+.rangkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; width: 100%; max-width: 600px; }
+.rk { min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; hyphens: auto; position: relative; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 10px; font: inherit; color: inherit; cursor: pointer; text-align: center; }
+.rk.gesetzt { border-color: var(--gruen); cursor: default; }
+.rk .rang { position: absolute; top: -10px; right: -8px; width: 30px; height: 30px; border-radius: 50%; background: var(--koralle); color: #fff; display: grid; place-items: center; font-weight: 800; }
+/* Beurteilen */
+.antwortfeld { width: 100%; max-width: 600px; min-height: 110px; font: inherit; font-size: 15.5px; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; resize: vertical; }
+.muster { width: 100%; max-width: 600px; background: #E6F4EC; border: 2px solid var(--gruen); border-radius: 12px; padding: 12px 14px; animation: rein .4s ease-out; }
+.muster h3 { margin: 0 0 6px; font-size: 15px; color: var(--gruen); }
+.muster p { margin: 0; font-size: 15px; }
+.check { width: 100%; max-width: 600px; display: grid; gap: 6px; }
+.check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--gruen); flex: none; margin-top: 2px; }
+.lk-leiste { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 620px; width: 100%; justify-self: center; padding: 6px 10px; background: #EAF2F2; border: 1px dashed var(--petrol); border-radius: 10px; font-size: 13px; }
+.lk-leiste span { font-weight: 800; color: var(--petrol); }
+.lk-leiste .knopf { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+.ende-akte { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.ende-akte .stempel-gross { font-size: 22px; font-weight: 900; color: var(--koralle); border: 3px solid var(--koralle); border-radius: 10px; padding: 4px 14px; transform: rotate(-4deg); animation: rein .5s ease-out; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t" style="margin:0">Die drei Akten</h2>
+    <div id="lk"></div>
+    <div class="inhalt" id="inhalt" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script>
+{
+  /* Zahlen (per Code geprüft):
+     Speichenwerk: Kf 38.000 · Stadtrad 900/560 db 340, 80 St., 60 min · Trekkingrad 1.250/830 db 420, 60 St., 90 min · Lastenrad 3.200/2.300 db 900, 20 St., 150 min
+       Lackieranlage 180 h = 10.800 min, Bedarf 13.200 min = 220 h · rel. db 5,67 / 4,67 / 6,00 · Rang Lasten, Stadt, Trekking
+       20 Lasten (3.000), 80 Stadt (4.800), Rest 3.000 : 90 = 33,3 → 33 Trekking · DB 59.060 € · BE 21.060 € (nach db: 56.800 €)
+     Holzkern: Esstisch p 640, kv 380, db 260, Kf 31.500 · Gewinnschwelle 121,15 → 122 · Kapazität 180, Absatz 150 → BE 7.500 €
+       Hotel 30 Tische zu 420 € → +1.200 € · kurzfristige PUG 380 € · langfristige PUG bei 180 Tischen 380 + 31.500 : 180 = 555 €
+     Morgenrot: Kf Woche 2.900 · Bauernbrot 4,80/2,10 db 2,70, 3 min, 600 St. · Croissant 1,60/0,70 db 0,90, 0,25 min, 1.600 St. · Torte 32/14 db 18, 12 min, 40 St., Pflicht 30
+       Ofen 2.400 min, Bedarf 2.680 · Pflicht 30 Torten (360), Rang Croissant 3,60 > Torte 1,50 > Brot 0,90 · 1.600 Croissants (400), 10 Torten (120), Rest 1.520 : 3 = 506,7 → 506 Brote
+       DB 3.526,20 € · BE 626,20 € */
+  const $ = (s) => document.querySelector(s);
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  let LEHRKRAFT = false;
+  try { LEHRKRAFT = !!(JSON.parse(localStorage.getItem('druckreif-v1') || '{}').lehrkraft); } catch (e) { /* privat */ }
+  const SPEICHER = 'druckreif-akten8';
+  let erledigt = {}; try { erledigt = JSON.parse(localStorage.getItem(SPEICHER) || '{}') || {}; } catch (e) { erledigt = {}; }
+  const merke = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(erledigt)); } catch (e) { /* privat */ } };
+
+  const AKTEN = [
+    { id: 'rad', lage: 'left:36%;top:27%;width:35%;height:25%', name: 'Speichenwerk', art: 'Fahrradmanufaktur', ico: '🚲', farbe: '#5E7C80',
+      text: 'Die Lackieranlage fällt im Mai teilweise aus und steht nur <b>180 Stunden</b> zur Verfügung. Fixkosten: <b>38.000 €</b> im Monat.',
+      tabelle: [['', 'Preis', 'kv', 'Absatz', 'Lackieren'], ['Stadtrad', '900 €', '560 €', '80', '60 min'], ['Trekkingrad', '1.250 €', '830 €', '60', '90 min'], ['Lastenrad', '3.200 €', '2.300 €', '20', '150 min']],
+      schritte: [
+        { art: 'zahl', op: 'Prüfen Sie', frage: 'ob ein Engpass vorliegt. Wie viele <b>Stunden</b> bräuchte die Lackieranlage für alle Räder?', richtig: 220, einheit: 'h', tipp: 'Erst Minuten: 80 · 60 + 60 · 90 + 20 · 150. Dann durch 60 teilen.',
+          fehler: [{ wert: 13200, text: 'Das sind Minuten. Die Kapazität ist in Stunden angegeben – rechne um.' }, { wert: 300, text: 'Das ist nur die Zeit je Stück addiert. Multipliziere mit dem Absatz.' }], gut: '13.200 min = <b>220 h</b> &gt; 180 h → Engpass.', ergebnis: 'Bedarf 220 h > 180 h' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'den relativen db des <b>Trekkingrads</b> (€ je Lackierminute).', richtig: 420 / 90, toleranz: 0.0101, einheit: '€/min', tipp: 'db = 1.250 − 830 = 420 €. Dann durch die Lackierminuten teilen.',
+          fehler: [{ wert: 7, text: 'Du hast in Stunden gerechnet (420 : 60?). Teile durch die 90 Minuten je Rad.' }, { wert: 13.89, text: 'Das ist der Preis je Minute. Nimm den db, nicht den Preis.' }], gut: '420 : 90 = <b>4,67 €/min</b>. (Stadtrad 5,67 · Lastenrad 6,00)', ergebnis: 'rel. db Trekking 4,67 €/min' },
+        { art: 'rang', frage: 'Bringen Sie die Räder in die richtige Rangfolge – tippen Sie zuerst Rang 1 an.', karten: [['Stadtrad', '5,67 €/min'], ['Trekkingrad', '4,67 €/min'], ['Lastenrad', '6,00 €/min']], reihe: [2, 0, 1], nachDb: [2, 1, 0], ergebnis: 'Rang: Lasten, Stadt, Trekking' },
+        { art: 'zahl', op: 'Ermitteln Sie', frage: 'wie viele <b>Trekkingräder</b> im optimalen Programm lackiert werden.', richtig: 33, toleranz: 0, einheit: 'Stück', tipp: '20 Lastenräder · 150 + 80 Stadträder · 60 = 7.800 min. Was bleibt von 10.800 min? Dann durch 90, abrunden.',
+          fehler: [{ wert: 34, text: 'Aufgerundet – 34 Räder bräuchten 3.060 min, es sind nur 3.000 da.' }, { wert: 33.33, text: 'Nur ganze Räder – abrunden.' }, { wert: 60, text: 'Alle 60 passen nicht mehr hinein.' }], gut: 'Rest 3.000 min : 90 = 33,3 → <b>33 Trekkingräder</b>.', ergebnis: '20 Lasten · 80 Stadt · 33 Trekking' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'das Betriebsergebnis im Mai.', richtig: 21060, einheit: '€', tipp: 'Summe DB: 20 · 900 + 80 · 340 + 33 · 420. Dann minus Fixkosten.',
+          fehler: [{ wert: 59060, text: 'Das ist die Summe der DB. Die Fixkosten fehlen noch.' }, { wert: 18800, text: 'Das wäre der Plan nach dem absoluten db. Nimm die Mengen nach dem relativen db.' }], gut: '59.060 € − 38.000 € = <b>21.060 €</b>.', ergebnis: 'BE 21.060 €' },
+        { art: 'text', op: 'Beurteilen Sie', frage: 'ob Speichenwerk im Mai Trekkingräder zurückstellen sollte, obwohl sie einen höheren db haben als die Stadträder.',
+          muster: 'Bei einem Engpass entscheidet der db je Lackierminute. Das Trekkingrad bringt nur 4,67 €/min, das Stadtrad 5,67 €/min. Mit dem optimalen Programm erzielt Speichenwerk 59.060 € DB, nach dem absoluten db nur 56.800 € – also 2.260 € weniger. Es ist daher richtig, die Trekkingräder zurückzustellen. Allerdings könnten Kunden zur Konkurrenz abwandern, wenn sie zu lange warten. Speichenwerk sollte prüfen, ob Überstunden an der Lackieranlage oder ein späterer Liefertermin möglich sind.',
+          check: ['Zahlen genannt (rel. db oder DB-Vergleich)', 'Regel: Engpass → relativer db', 'klare Empfehlung', 'qualitatives Argument (Kunden, Überstunden, Lieferzeit)', 'ganze Sätze'] }
+      ] },
+    { id: 'holz', lage: 'left:1%;top:56%;width:37%;height:36%', name: 'Holzkern', art: 'Schreinerei', ico: '🪚', farbe: '#B8862E',
+      text: 'Holzkern stellt einen Esstisch her: Preis <b>640 €</b>, kv <b>380 €</b>, Fixkosten <b>31.500 €</b> im Monat. Kapazität 180 Tische, verkauft werden derzeit 150.',
+      tabelle: null,
+      schritte: [
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'die Gewinnschwelle.', richtig: 122, toleranz: 0, einheit: 'Tische', tipp: 'db = 640 − 380. Dann Fixkosten : db – und an das Runden denken.',
+          fehler: [{ wert: 121, text: 'Abgerundet! Bei 121 Tischen fehlen noch 40 €. Gewinnschwelle → aufrunden.' }, { wert: 121.15, text: 'Ganze Tische – und zwar aufgerundet.' }, { wert: 50, text: 'Du hast durch den Preis geteilt. Teile durch den db.' }], gut: '31.500 : 260 = 121,2 → <b>122 Tische</b>.', ergebnis: 'Gewinnschwelle 122 Tische' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'das Betriebsergebnis bei 150 Tischen.', richtig: 7500, einheit: '€', tipp: '150 · 260 − 31.500',
+          fehler: [{ wert: 39000, text: 'Das ist der DB. Zieh die Fixkosten ab.' }, { wert: 96000, text: 'Das ist der Umsatz. Gefragt ist das Betriebsergebnis.' }], gut: '39.000 € − 31.500 € = <b>7.500 €</b>.', ergebnis: 'BE 7.500 €' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'Ein Hotel will <b>30 Tische zu 420 €</b>. Um wie viel ändert sich das Betriebsergebnis, wenn Holzkern annimmt?', richtig: 1200, einheit: '€', tipp: 'Kapazität frei: 180 − 150 = 30. Also zählt nur der db je Tisch: 420 − 380.',
+          fehler: [{ wert: -4050, text: 'Du hast mit den Selbstkosten gerechnet. Die Fixkosten fallen ohnehin an.' }, { wert: 40, text: 'Das ist der db je Tisch. Es sind 30 Tische.' }, { wert: 12600, text: 'Das ist der Umsatz des Auftrags.' }], gut: '30 · (420 − 380) = <b>+1.200 €</b>.', ergebnis: 'Hotel: +1.200 €' },
+        { art: 'zahl', op: 'Nennen Sie', frage: 'die kurzfristige Preisuntergrenze je Tisch.', richtig: 380, einheit: '€', tipp: 'Kurzfristig muss nur gedeckt sein, was durch den Auftrag zusätzlich entsteht.',
+          fehler: [{ wert: 555, text: 'Das ist die langfristige Preisuntergrenze (Selbstkosten).' }, { wert: 640, text: 'Das ist der normale Preis.' }], gut: 'Kurzfristige PUG = kv = <b>380 €</b>.', ergebnis: 'kurzfr. PUG 380 €' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'die langfristige Preisuntergrenze bei voller Auslastung (180 Tische).', richtig: 555, einheit: '€', tipp: 'Selbstkosten je Stück: kv + Fixkosten : Menge',
+          fehler: [{ wert: 590, text: 'Das sind die Selbstkosten bei 150 Tischen. Rechne mit 180.' }, { wert: 175, text: 'Das ist nur der Fixkostenanteil. kv kommt dazu.' }], gut: '380 + 31.500 : 180 = <b>555 €</b>.', ergebnis: 'langfr. PUG 555 €' },
+        { art: 'text', op: 'Nehmen Sie Stellung', frage: 'Der Meister sagt: „420 € liegen unter unseren Selbstkosten – den Hotelauftrag lehnen wir ab.“',
+          muster: 'Der Einwand ist nicht richtig. Weil 30 Tische Kapazität frei sind, fallen die Fixkosten ohnehin an; maßgeblich ist die kurzfristige Preisuntergrenze von 380 €. Der Preis von 420 € liegt darüber, jeder Tisch bringt 40 € db, das Betriebsergebnis steigt um 1.200 €. Ich würde den Auftrag annehmen. Zu beachten ist, dass Stammkunden vom Sonderpreis erfahren könnten – Holzkern sollte ihn als einmaliges Objektgeschäft kennzeichnen. Auf Dauer muss der Preis aber die Selbstkosten von 555 € decken.',
+          check: ['Zahlen genannt (380 €, +1.200 €)', 'Regel: freie Kapazität → Vergleich mit kv', 'klare Empfehlung (annehmen)', 'qualitatives Argument (Stammkunden, Dauerhaftigkeit)', 'eigene Wertung in ganzen Sätzen'] }
+      ] },
+    { id: 'brot', lage: 'left:2%;top:25%;width:35%;height:31%', name: 'Morgenrot', art: 'Bäckerei', ico: '🥐', farbe: '#2B3A55',
+      text: 'Der große Ofen schafft diese Woche nur <b>2.400 min</b>. Mit dem Café Lindner gibt es einen Vertrag über <b>mindestens 30 Torten</b> pro Woche. Fixkosten: <b>2.900 €</b> pro Woche.',
+      tabelle: [['', 'Preis', 'kv', 'Absatz', 'Ofen'], ['Bauernbrot', '4,80 €', '2,10 €', '600', '3 min'], ['Croissant', '1,60 €', '0,70 €', '1.600', '0,25 min'], ['Torte <span class="pfl">🔒30</span>', '32,00 €', '14,00 €', '40', '12 min']],
+      schritte: [
+        { art: 'zahl', op: 'Prüfen Sie', frage: 'den Kapazitätsbedarf des Ofens für alle Bestellungen.', richtig: 2680, einheit: 'min', tipp: '600 · 3 + 1.600 · 0,25 + 40 · 12',
+          fehler: [{ wert: 15.25, text: 'Das ist nur die Zeit je Stück addiert.' }, { wert: 2320, text: 'Die Torten fehlen – rechne alle 40 mit.' }], gut: '1.800 + 400 + 480 = <b>2.680 min</b> &gt; 2.400 min → Engpass.', ergebnis: 'Bedarf 2.680 min > 2.400' },
+        { art: 'wahl', frage: 'Womit beginnt die Planung?', optionen: ['Mit den Croissants – sie haben den höchsten relativen db.', 'Mit 30 Torten für das Café Lindner.', 'Mit allen 40 Torten – sie haben den höchsten db.'], richtig: 1,
+          falsch: { 0: 'Der Rang kommt erst danach. Was steht im Vertrag?', 2: 'Der Vertrag verlangt 30. Über die Pflicht hinaus entscheidet der relative db.' }, gut: '<b>Pflichtmenge zuerst</b>: 30 Torten · 12 min = 360 min. Es bleiben 2.040 min.', ergebnis: 'Pflicht: 30 Torten (360 min)' },
+        { art: 'rang', frage: 'Rangfolge nach relativem db (€ je Ofenminute) – tippen Sie zuerst Rang 1 an.', karten: [['Bauernbrot', '2,70 € : 3 min'], ['Croissant', '0,90 € : 0,25 min'], ['Torte', '18,00 € : 12 min']], reihe: [1, 2, 0], nachDb: [2, 0, 1], ergebnis: 'Rang: Croissant 3,60 · Torte 1,50 · Brot 0,90' },
+        { art: 'zahl', op: 'Ermitteln Sie', frage: 'wie viele <b>Bauernbrote</b> gebacken werden.', richtig: 506, toleranz: 0, einheit: 'Stück', tipp: '2.040 min − 1.600 Croissants · 0,25 − 10 weitere Torten · 12 = Rest. Dann : 3, abrunden.',
+          fehler: [{ wert: 507, text: 'Aufgerundet: 507 Brote bräuchten 1.521 min, es sind nur 1.520 da.' }, { wert: 546, text: 'Die 10 zusätzlichen Torten (Rang 2) fehlen in deiner Rechnung.' }, { wert: 600, text: 'Alle 600 passen nicht in den Ofen.' }], gut: 'Rest 1.520 min : 3 = 506,7 → <b>506 Brote</b>.', ergebnis: '1.600 Croiss. · 40 Torten · 506 Brote' },
+        { art: 'zahl', op: 'Berechnen Sie', frage: 'das Betriebsergebnis dieser Woche.', richtig: 626.2, einheit: '€', tipp: '506 · 2,70 + 1.600 · 0,90 + 40 · 18 − 2.900',
+          fehler: [{ wert: 3526.2, text: 'Das ist die Summe der DB. Die Fixkosten fehlen.' }], gut: '3.526,20 € − 2.900 € = <b>626,20 €</b>.', ergebnis: 'BE 626,20 €' },
+        { art: 'text', op: 'Beurteilen Sie', frage: 'Frau Roth schlägt vor, das Bauernbrot zu streichen, weil es „am wenigsten bringt“ und nach Vollkosten Verlust macht.',
+          muster: 'Das Bauernbrot hat zwar den niedrigsten relativen db (0,90 €/min), aber einen positiven db von 2,70 € je Brot. Diese Woche trägt es 1.366,20 € zur Deckung der Fixkosten bei; ohne Brot sänke das Ergebnis entsprechend – die Fixkosten bleiben. Im Engpass wird es nur zuletzt eingeplant, gestrichen werden sollte es nicht. Dazu kommt: Bauernbrot ist ein Grundprodukt, viele Kunden kommen deswegen und kaufen zusätzlich Croissants oder Torten (Verbundeffekt).',
+          check: ['Zahlen genannt (db 2,70 € oder 1.366,20 €)', 'Regel: db > 0 und Fixkosten bleiben → nicht streichen', 'Unterschied: Rang im Engpass ≠ streichen', 'qualitatives Argument (Stammkunden, Verbund)', 'klares Urteil in ganzen Sätzen'] }
+      ] }
+  ];
+
+  /* ---------- Übersicht ---------- */
+  function uebersicht() {
+    const n = AKTEN.filter((a) => erledigt[a.id]).length;
+    $('#lk').innerHTML = '';
+    $('#inhalt').innerHTML = `<div class="sprecher"><img class="rund" src="${FIG('becker')}" alt="Frau Becker"><p class="blase bank">${n === 0 ? 'Drei Schulungsfälle, ganz wie im Abitur. Nehmen Sie sich eine Akte vor – in welcher Reihenfolge, ist Ihre Sache.' : n < AKTEN.length ? `${n} von ${AKTEN.length} Akten geschafft. Weiter so!` : 'Alle drei Akten bearbeitet. Ich bin beeindruckt.'}</p></div>
+      <div class="tisch8"><img src="../img/s8-akten-tisch.jpg" alt="Akten auf dem Schreibtisch der Beraterin">${AKTEN.map((a) => `<button class="hot ${erledigt[a.id] ? 'ok' : ''}" type="button" data-a="${a.id}" style="${a.lage}" aria-label="Akte ${a.name} öffnen"><span class="schild" style="--f:${a.farbe}">${a.ico} ${a.name}<small>${a.art}</small></span></button>`).join('')}</div>
+      <div class="akten">${AKTEN.map((a) => `<button class="aktenkarte" type="button" data-a="${a.id}" style="background:${a.farbe}"><span class="ico">${a.ico}</span><b>${a.name}</b><small>${a.art} · ${a.schritte.length} Teilaufgaben</small>${erledigt[a.id] ? '<span class="status">✓ erledigt</span>' : ''}</button>`).join('')}</div>
+      ${n === AKTEN.length ? '<button class="knopf haupt" type="button" id="abschl">Üben abschließen</button>' : ''}`;
+    document.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { K('papier'); starte(AKTEN.find((a) => a.id === b.dataset.a)); });
+    if ($('#abschl')) $('#abschl').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'ueben-fertig', station: 8 }, '*'); };
+    melde('Übersicht', '');
+  }
+
+  /* ---------- Eine Akte ---------- */
+  let A = null, schritt = 0, ergebnisse = [];
+  function starte(akte) { A = akte; schritt = 0; ergebnisse = []; zeigeSchritt(); }
+  function blatt() {
+    const tab = A.tabelle ? `<table>${A.tabelle.map((z, i) => `<tr>${z.map((c) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>` : '';
+    return `<div class="blatt" style="--farbe:${A.farbe}"><div class="firma"><span>${A.ico} Akte ${A.name} – ${A.art}</span><span>Schulungsfall</span></div><p>${A.text}</p>${tab}
+      ${ergebnisse.length ? `<div class="ergebnisse">${ergebnisse.map((e) => `<span>✓ ${e}</span>`).join('')}</div>` : ''}</div>`;
+  }
+  function zeigeSchritt() {
+    const s = A.schritte[schritt];
+    $('#lk').innerHTML = LEHRKRAFT ? `<div class="lk-leiste"><span>Lehrkraft</span><button class="knopf leise" type="button" id="lk-weiter">Teilaufgabe überspringen</button><button class="knopf leise" type="button" id="lk-zur">Zur Aktenübersicht</button></div>` : '';
+    if (LEHRKRAFT) { $('#lk-weiter').onclick = () => geschafft(s, true); $('#lk-zur').onclick = uebersicht; }
+    $('#inhalt').innerHTML = blatt() + `<div class="teil"><span>Teilaufgabe ${String.fromCharCode(97 + schritt)})</span><span class="punkte">${A.schritte.map((x, i) => `<i class="${i < schritt ? 'da' : i === schritt ? 'jetzt' : ''}"></i>`).join('')}</span></div>
+      <div id="aufgabe" style="display:contents"></div><div id="rueck" class="rueck"></div>`;
+    const kopf = s.op ? `<span class="operator">${s.op}</span>` : '';
+    if (s.art === 'zahl') zahlAufgabe(s, kopf);
+    else if (s.art === 'wahl') wahlAufgabe(s);
+    else if (s.art === 'rang') rangAufgabe(s);
+    else textAufgabe(s, kopf);
+    melde(`Teilaufgabe ${String.fromCharCode(97 + schritt)}`, s.frage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function geschafft(s, uebersprungen) {
+    if (s.ergebnis) ergebnisse.push(s.ergebnis + (uebersprungen ? ' (gezeigt)' : ''));
+    schritt++;
+    if (schritt < A.schritte.length) return zeigeSchritt();
+    erledigt[A.id] = true; merke(); K('tusch');
+    $('#lk').innerHTML = '';
+    $('#inhalt').innerHTML = blatt() + `<div class="ende-akte"><span class="stempel-gross">Akte ${A.name} erledigt</span>
+      <div class="sprecher"><img class="rund" src="${FIG('becker')}" alt="Frau Becker"><p class="blase bank">Sauber gelöst – genau so erwarte ich das im Abitur. Und im Kreditgespräch.</p></div>
+      <button class="knopf haupt" type="button" id="zurueck">Zurück zu den Akten</button></div>`;
+    $('#zurueck').onclick = uebersicht;
+  }
+  const weiterKnopf = (s) => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = schritt + 1 < A.schritte.length ? 'Nächste Teilaufgabe' : 'Akte abschließen'; b.onclick = () => geschafft(s); $('#inhalt').appendChild(b); setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250); };
+  function rueck(art, text, fig) { const r = $('#rueck'); r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function zahl(t) {
+    t = String(t).replace(/€|min|h|\s/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+  function zahlAufgabe(s, kopf) {
+    $('#aufgabe').innerHTML = `<p class="frage">${kopf}${s.frage}</p>
+      <div class="eingabe"><input inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${s.einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button></div>`;
+    const inp = $('#aufgabe input'), feld = inp.parentElement; let fertig = false;
+    const tol = s.toleranz !== undefined ? s.toleranz : 0.01;
+    const pruefe = () => {
+      if (fertig) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) return rueck('hinweis', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich');
+      if (Math.abs(v - s.richtig) <= tol) { fertig = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig'); rueck('gut', s.gut, 'jana_zufrieden'); $('#aufgabe .knoepfe').remove(); $('#aufgabe [data-pruef]').remove(); weiterKnopf(s); return; }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = (s.fehler || []).find((e) => Math.abs(v - e.wert) <= Math.max(0.006, Math.abs(e.wert) * 0.0005));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    $('#aufgabe [data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    $('#aufgabe [data-tipp]').onclick = () => { K('papier'); rueck('hinweis', s.tipp, 'jana_nachdenklich'); };
+  }
+  function wahlAufgabe(s) {
+    $('#aufgabe').innerHTML = `<p class="frage">${s.frage}</p><div class="optionen">${s.optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    let fertig = false;
+    document.querySelectorAll('#aufgabe [data-j]').forEach((b) => b.onclick = () => {
+      if (fertig) return; const j = Number(b.dataset.j);
+      document.querySelectorAll('#aufgabe [data-j]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      if (j === s.richtig) { fertig = true; K('richtig'); rueck('gut', s.gut, 'jana_zufrieden'); weiterKnopf(s); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (s.falsch && s.falsch[j]) || 'Noch nicht.', 'jana_skeptisch'); }
+    });
+  }
+  function rangAufgabe(s) {
+    $('#aufgabe').innerHTML = `<p class="frage">${s.frage}</p><div class="rangkarten">${s.karten.map((k, i) => `<button class="rk" type="button" data-k="${i}"><b>${k[0]}</b><br><small>${k[1]}</small></button>`).join('')}</div>`;
+    let pos = 0;
+    document.querySelectorAll('#aufgabe [data-k]').forEach((b) => b.onclick = () => {
+      if (b.classList.contains('gesetzt') || pos >= s.reihe.length) return;
+      const i = Number(b.dataset.k);
+      if (i === s.reihe[pos]) {
+        b.classList.add('gesetzt'); b.insertAdjacentHTML('beforeend', `<span class="rang">${pos + 1}</span>`); K('klack'); pos++;
+        if (pos === s.reihe.length - 1) { const l = $(`#aufgabe [data-k="${s.reihe[pos]}"]`); l.classList.add('gesetzt'); l.insertAdjacentHTML('beforeend', `<span class="rang">${pos + 1}</span>`); pos++; }
+        if (pos >= s.reihe.length) { K('richtig'); rueck('gut', 'Richtige Rangfolge – nach dem db je Engpassminute.', 'jana_zufrieden'); weiterKnopf(s); }
+      } else {
+        K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln');
+        rueck('schlecht', i === s.nachDb[pos] ? 'Das ist die Reihenfolge nach dem db je Stück. Im Engpass zählt der relative db – rechne db : Minuten.' : 'Noch nicht. Rechne für jede Karte db : Minuten.', 'jana_skeptisch');
+      }
+    });
+  }
+  function textAufgabe(s, kopf) {
+    $('#aufgabe').innerHTML = `<p class="frage">${kopf}${s.frage}</p>
+      <textarea class="antwortfeld" placeholder="Schreiben Sie Ihre Antwort in ganzen Sätzen."></textarea>
+      <button class="knopf" type="button" data-vgl disabled>Mit Musterlösung vergleichen</button>`;
+    const t = $('#aufgabe textarea'), v = $('#aufgabe [data-vgl]');
+    t.oninput = () => { v.disabled = t.value.trim().length < 20; };
+    v.onclick = () => {
+      v.remove(); t.readOnly = true; K('papier');
+      $('#aufgabe').insertAdjacentHTML('beforeend', `<div class="muster"><h3>Musterlösung</h3><p>${s.muster}</p></div>
+        <p class="frage">Vergleichen Sie: Was steckt auch in Ihrer Antwort?</p>
+        <div class="check">${s.check.map((c, i) => `<label><input type="checkbox" data-c="${i}"> ${c}</label>`).join('')}</div>`);
+      let einmal = false;
+      document.querySelectorAll('#aufgabe [data-c]').forEach((c) => c.onchange = () => {
+        K('klack');
+        const n = [...document.querySelectorAll('#aufgabe [data-c]')].filter((x) => x.checked).length;
+        rueck(n >= 4 ? 'gut' : 'hinweis', n >= 4 ? `${n} von ${s.check.length} Punkten – eine runde Beurteilung.` : `${n} von ${s.check.length} Punkten. Lies die Musterlösung noch einmal: Was fehlt bei dir?`, n >= 4 ? 'jana_zufrieden' : 'jana_nachdenklich');
+        if (!einmal) { einmal = true; weiterKnopf(s); } else $('#inhalt').appendChild($('#inhalt > .knopf.haupt'));
+      });
+    };
+  }
+  function melde(text, frage) {
+    if (window.parent === window) return;
+    parent.postMessage({ druckreif: 'ort', teil: 'Üben', text: A && text !== 'Übersicht' ? `Akte ${A.name} · ${text}` : 'Aktenübersicht', frage: String(frage || '').replace(/<[^>]+>/g, '') }, '*');
+  }
+
+  uebersicht();
+}
+</script>
+</body>
+</html>

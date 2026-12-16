@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 4 · Verstehen</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 64px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 50px; } .folie .blase { font-size: 15px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 40em; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 40em; }
+.eingabe input { font: inherit; font-size: 20px; width: 9em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; min-height: 0; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke b { color: var(--tinte); }
+.merke span { font-size: 15px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+
+.leitfrage { background: #FCE38A; color: #4A3B05; padding: 8px 12px; border-radius: 2px; transform: rotate(-1deg); margin: 0; font-size: 15px; }
+.fakten { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 560px; }
+.fakten span { background: #fff; border: 1px solid var(--linie); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.fakten b { font-variant-numeric: tabular-nums; }
+.zitat { margin: 0; font-style: italic; border-left: 3px solid var(--senf); padding: 4px 10px; max-width: 40em; width: 100%; }
+/* Auftragszettel */
+.zettel { width: 100%; max-width: 460px; background: #fff; border: 2px dashed var(--linie); border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; }
+.zettel h3 { margin: 0 0 4px; font-size: 15px; color: var(--leise); font-weight: 700; }
+.zettel div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--linie); font-size: 15px; }
+.zettel div:last-child { border-bottom: 0; }
+.zettel b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gross-zitat { font-size: 17px; }
+/* Regler „alle zum kv“ */
+.regler { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.regler input[type=range] { width: 100%; height: 36px; accent-color: var(--koralle); }
+.ergbalken { position: relative; height: 40px; background: rgba(30,42,48,.06); border-radius: 8px; }
+.ergbalken .null { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinte); }
+.ergbalken .wert { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; transition: all .2s; }
+.ergzahl { text-align: center; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
+.ergzahl.plus { color: var(--gruen); } .ergzahl.minus { color: var(--fix); }
+.pug { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 560px; }
+.pug div { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; text-align: center; }
+.pug b { font-size: 22px; }
+.pug .k b { color: var(--petrol); } .pug .l b { color: var(--fix); }
+.pug span { font-size: 13px; color: var(--leise); }
+/* Kapazität Stickmaschine */
+.kap { width: 100%; max-width: 600px; display: grid; gap: 6px; }
+.kapbalken { position: relative; display: flex; height: 54px; border: 2px solid var(--tinte); border-radius: 8px; overflow: visible; background: #fff; }
+.kapbalken > div { display: grid; place-items: center; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.15; transition: flex 1.6s ease, opacity .8s, transform 1.6s, background .8s; overflow: hidden; }
+.kapbalken .hs { background: #9CC9B4; } .kapbalken .cp { background: #CFE3D8; } .kapbalken .frei { background: repeating-linear-gradient(45deg, #fff, #fff 6px, #F2F2EE 6px, #F2F2EE 12px); color: var(--leise); }
+.kapbalken .abi { background: var(--koralle); color: #fff; }
+.kapbalken .raus { background: #9CC9B4; outline: 2px dashed var(--fix); }
+.ueberlauf { position: absolute; left: 100%; top: -2px; bottom: -2px; background: rgba(201,96,79,.2); border: 2px dashed var(--fix); border-left: 0; border-radius: 0 8px 8px 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--fix); transition: width 1.8s ease; overflow: hidden; white-space: nowrap; }
+.kapskala { display: flex; justify-content: space-between; font-size: 12px; color: var(--leise); }
+.rausfall { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; min-height: 10px; }
+.rausfall i { width: 10px; height: 14px; background: #9CC9B4; border-radius: 2px; animation: fall .7s ease-in both; animation-delay: calc(var(--i) * 25ms); }
+@keyframes fall { from { transform: translateY(-40px) rotate(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 620px) { .kapbalken { height: 64px; } .kapbalken > div { font-size: 10px; } .kap { padding-right: 70px; box-sizing: border-box; } }
+/* Sortieren */
+.karten { display: grid; gap: 8px; width: 100%; max-width: 600px; }
+.karte-arg { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: #fff; border: 2px solid var(--linie); border-radius: 10px; padding: 8px 10px; }
+.karte-arg p { margin: 0; font-size: 15px; }
+.karte-arg .zwei { display: flex; gap: 6px; }
+.karte-arg .zwei .knopf { min-height: 38px; padding: 4px 10px; font-size: 14px; }
+.karte-arg.ok-fuer { border-color: var(--gruen); background: #E6F4EC; }
+.karte-arg.ok-gegen { border-color: var(--fix); background: #FBECE8; }
+.karte-arg .marke { font-size: 13px; font-weight: 800; }
+@media (max-width: 520px) { .karte-arg { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Knifflige Anfragen an der Theke</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen geprüft (Skript 4.1–4.4, Musterunternehmen):
+     TSV 300 Vereinsshirts à 5,00 €, kv 5,30 € → db −0,30 € → −90 €; Siebdruck 6.000 min frei, Bedarf 600 min
+     Supermarkt 300 Beutel à 4,50 €, kv 2,80 € → db 1,70 € → +510 € → Betriebsergebnis 10.350 €
+     Alle Produkte zum kv: DB 0 → Ergebnis −26.900 €; Gewinn null bei Preisnachlass 73,2 % des db
+     Mia gestickt: 120 · 20 min = 2.400 min, frei 1.000 min, fehlen 1.400 min → 70 Hoodies Stick (rel. db 1,925 €/min < Cap 2,3375)
+     entgangener DB 70 · 38,50 = 2.695 € → PUG = 16,50 + 2.695 : 120 = 38,96 € */
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 8;
+
+  function zahl(t) {
+    t = String(t).replace(/€|\s/g, '').replace(/[−–]/g, '-');
+    if (!t) return NaN;
+    const minus = t.startsWith('-'); if (minus) t = t.slice(1);
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    const v = Number(t); return minus ? -v : v;
+  }
+  function theorie(id) {
+    if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*');
+    else window.open('../skript.html#' + id, '_blank');
+  }
+
+  const gehe = Folien([f0, fTsv, fTsv2, fBeutel, fAlleKv, fVerdr1, fVerdrBelegung, fVerdrWeichen, fVerdr2, fSortieren, fMerke], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) {
+    let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; $('#folie').appendChild(r); }
+    r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`;
+  }
+
+  /* Rechenfeld mit Tipp, Theorie und Fehlerrückmeldung (wie Verstehen 3) */
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript, fertig, gut }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    if (!$('#rueck')) { const r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; $('#folie').appendChild(r); }
+    else $('#folie').appendChild($('#rueck'));
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('tipp', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig();
+        return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('tipp', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+  }
+  /* Auswahlfrage */
+  function waehlen({ frage, optionen, richtig, gut, falsch, fertig }) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; $('#folie').appendChild($('#rueck')); }
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      if (j === richtig) { ok = true; K('richtig'); b.classList.remove('leise'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Noch nicht. Überleg noch mal.', 'jana_skeptisch'); }
+    });
+  }
+
+  const zettel = (titel, zeilen) => `<div class="zettel"><h3>${titel}</h3>${zeilen.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+
+  /* ---------- 0 Einstieg ---------- */
+  function f0() {
+    zeige(1, `<p class="leitfrage">Leitfrage: Wann lohnt sich ein Zusatzauftrag – und wann nicht?</p>
+      <img class="gross-figur" src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Die Abi-Pullis waren ein Glücksfall: Maschine frei, db positiv. Aber nicht jede Anfrage ist so einfach. Schauen wir uns ein paar knifflige Fälle an – jeder ein bisschen schwerer.</p>`);
+    weiterKnopf(fTsv);
+  }
+
+  /* ---------- 1 TSV: Hauptsache Auslastung? ---------- */
+  function fTsv() {
+    zeige(2, `<p class="aufgabe-titel">Fall 1 · Linas Fehler finden</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Herr Klein vom TSV will <b>zusätzlich 300 Vereinsshirts</b> – für <b>5,00 €</b> je Stück.</p></div>
+      <img class="gross-figur" src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase gross-zitat">Die Siebdruckmaschine steht eh still. Jeder Auftrag ist besser als keiner – also zusagen!</p>`);
+    weiterKnopf(fTsv2, 'Nachrechnen');
+  }
+  function fTsv2() {
+    zeige(2, `<p class="aufgabe-titel">Fall 1 · Linas Fehler finden</p>
+      ${zettel('Anfrage TSV', [['Menge', '300 Vereinsshirts'], ['Angebotspreis', '5,00 €'], ['variable Kosten (kv)', '5,30 €'], ['Siebdruck: Bedarf / frei', '600 / 6.000 min']])}`);
+    waehlen({
+      frage: 'Lina sagt „zusagen“. Wo liegt ihr Fehler?',
+      optionen: ['Die Kapazität reicht nicht.', 'Der db ist negativ – jedes Shirt verschlechtert das Ergebnis.', 'Die Fixkosten der Siebdruckmaschine sind nicht gedeckt.'],
+      richtig: 1,
+      falsch: ['Schau auf den Zettel: 600 min Bedarf, 6.000 min frei.', null, 'Die Fixkosten fallen sowieso an – ob mit oder ohne TSV-Auftrag. Schau auf Preis und kv.'],
+      gut: '5,00 € − 5,30 € = −0,30 € je Shirt. Freie Kapazität allein ist kein Grund: Ein Zusatzauftrag muss einen positiven db bringen.',
+      fertig: () => rechnen({
+        frage: 'Um wie viel € würde das Betriebsergebnis sinken, wenn DRUCKREIF trotzdem zusagt? (ohne Minus)',
+        richtig: 90, skript: 'k4-1',
+        fehler: [{ wert: 0.3, text: 'Das ist der Verlust je Shirt. Es sind 300 Shirts.' }, { wert: 1500, text: 'Das ist der Umsatz des Auftrags. Gefragt ist der zusätzliche (negative) DB.' }, { wert: 1590, text: 'Das sind die variablen Kosten insgesamt. Was bleibt nach Abzug vom Umsatz?' }],
+        tipp: 'db je Shirt · Menge – der db ist hier negativ.',
+        gut: '0,30 € · 300 = 90 € weniger. Ablehnen – oder Herrn Klein einen Preis über 5,30 € anbieten.',
+        fertig: () => weiterKnopf(fBeutel)
+      })
+    });
+  }
+
+  /* ---------- 2 Supermarkt: Zusatz-DB und neues Ergebnis ---------- */
+  function fBeutel() {
+    zeige(3, `<p class="aufgabe-titel">Fall 2 · in Teilschritten rechnen</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Ein Supermarkt will Stoffbeutel für eine Aktion. Rechne es Schritt für Schritt durch.</p></div>
+      ${zettel('Anfrage Supermarkt', [['Menge', '300 Stoffbeutel'], ['Angebotspreis', '4,50 €'], ['variable Kosten (kv)', '2,80 €'], ['Siebdruck: Bedarf / frei', '450 / 6.000 min'], ['Betriebsergebnis bisher', '9.840 €']])}`);
+    rechnen({
+      frage: '① db je Beutel?', richtig: 1.7, skript: 'k4-1',
+      fehler: [{ wert: 4.5, text: 'Das ist nur der Preis. Zieh die variablen Kosten ab.' }, { wert: 9.2, text: 'Das ist der db zum Normalpreis. Hier gilt der Angebotspreis von 4,50 €.' }],
+      tipp: 'db = Angebotspreis − kv', gut: '4,50 € − 2,80 € = 1,70 € – positiv, Kapazität frei → annehmen.',
+      fertig: () => rechnen({
+        frage: '② Zusatz-DB des Auftrags?', richtig: 510, skript: 'k4-1',
+        fehler: [{ wert: 1350, text: 'Das ist der Umsatz. Gefragt ist, was nach den variablen Kosten übrig bleibt.' }, { wert: 1.7, text: 'Das ist der db für einen Beutel. Es sind 300.' }],
+        tipp: 'db je Stück · Menge', gut: '1,70 € · 300 = 510 €.',
+        fertig: () => rechnen({
+          frage: '③ Neues Betriebsergebnis des Monats?', richtig: 10350, skript: 'k4-1',
+          fehler: [{ wert: 9330, text: 'Der Auftrag verbessert das Ergebnis – du hast abgezogen statt addiert.' }, { wert: 510, text: 'Das ist nur die Verbesserung. Wie hoch ist das Ergebnis insgesamt?' }],
+          tipp: 'Bisheriges Ergebnis + Zusatz-DB. Die Fixkosten ändern sich nicht.',
+          gut: '9.840 € + 510 € = 10.350 €. Die Fixkosten bleiben bei 26.900 €.',
+          fertig: () => weiterKnopf(fAlleKv)
+        })
+      })
+    });
+  }
+
+  /* ---------- 3 Warum nicht immer zum kv? ---------- */
+  function fAlleKv() {
+    zeige(4, `<p class="aufgabe-titel">Fall 3 · Gedankenexperiment</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Wenn alles über kv sich lohnt … dann machen wir doch einfach <b>alle</b> Preise billiger! Mehr Kunden, mehr Umsatz!</p></div>
+      <div class="regler">
+        <label for="r"><b>Preisnachlass auf allen Produkten:</b> <span id="rw">0 %</span> des db</label>
+        <input type="range" id="r" min="0" max="100" step="1" value="0">
+        <div class="ergbalken" aria-hidden="true"><div class="null" style="left:73.2%"></div><div class="wert" id="eb"></div></div>
+        <p class="ergzahl plus" id="ez">9.840 €</p>
+        <p class="rechnung" style="margin:0;text-align:center;color:var(--leise)" id="er"></p>
+      </div>`);
+    const MAXN = 26900, MAXP = 9840, null0 = 73.2;
+    const rechne = () => {
+      const r = Number($('#r').value) / 100, db = 36740 * (1 - r), e = Math.round(db - 26900);
+      $('#rw').textContent = Math.round(r * 100) + ' %';
+      const z = $('#ez'); z.textContent = eur(e); z.className = 'ergzahl ' + (e >= 0 ? 'plus' : 'minus');
+      const b = $('#eb');
+      if (e >= 0) { b.style.left = null0 + '%'; b.style.width = (e / MAXP * (100 - null0)) + '%'; b.style.background = 'var(--gruen)'; }
+      else { const w = -e / MAXN * null0; b.style.left = (null0 - w) + '%'; b.style.width = w + '%'; b.style.background = 'var(--fix)'; }
+      $('#er').innerHTML = `DB ${eur(Math.round(db))} − Fixkosten 26.900 € = <b>${eur(e)}</b>`;
+    };
+    let letzt = 0; $('#r').addEventListener('input', () => { if (Date.now() - letzt > 80) { K('klack'); letzt = Date.now(); } rechne(); }); rechne();
+    waehlen({
+      frage: 'Schieb ganz nach rechts: Alle Produkte werden nur noch zum kv verkauft. Wie hoch ist das Betriebsergebnis?',
+      optionen: ['0 € – die Kosten sind ja gedeckt', '−26.900 € – die Fixkosten bleiben komplett ungedeckt', '9.840 € – am Ergebnis ändert sich nichts'],
+      richtig: 1,
+      falsch: ['Gedeckt sind nur die variablen Kosten. Was ist mit Miete, Löhnen, Leasing?', null, 'Schieb den Regler und schau auf die Zahl.'],
+      gut: 'Genau. Zum kv bleibt kein Euro für die Mauer übrig. <b>Kurzfristig</b>, für einen einzelnen Zusatzauftrag, reicht ein Preis über kv. <b>Langfristig</b> müssen alle Produkte zusammen auch die Fixkosten decken.',
+      fertig: () => {
+        $('#folie').insertAdjacentHTML('beforeend', `<div class="pug"><div class="k"><span>kurzfristige Preisuntergrenze</span><b>kv</b><span>Hoodie Print: 17,50 €<br>Zusatzauftrag, freie Kapazität</span></div><div class="l"><span>langfristige Preisuntergrenze</span><b>Selbstkosten</b><span>Hoodie Print: 39,67 €<br>dauerhafte Preise fürs Sortiment</span></div></div>`);
+        $('#folie').appendChild($('#rueck'));
+        weiterKnopf(fVerdr1);
+      }
+    });
+  }
+
+  /* ---------- 4a Verdrängung: Mia will gestickt ---------- */
+  const kapBalken = (hs = 3000, hsTxt = 'Hoodies Stick<br>150 · 20 min', frei = 1000, freiTxt = 'frei<br>1.000 min', abi = false) => `
+      <div class="kap">
+        <div class="kapbalken" id="kb">
+          <div class="hs" id="bhs" style="flex:${hs}">${hsTxt}</div>
+          <div class="cp" style="flex:2000">Caps<br>250 · 8 min</div>
+          <div class="${abi ? 'abi' : 'frei'}" id="bfrei" style="flex:${frei}">${freiTxt}</div>
+          <div class="ueberlauf" id="ul" style="width:0"></div>
+        </div>
+        <div class="kapskala"><span>0</span><span>6.000 min</span></div>
+      </div>`;
+  function fVerdr1() {
+    zeige(5, `<p class="aufgabe-titel">Fall 4 · die schwerste Variante</p>
+      <img class="gross-figur" src="${FIG('mia')}" alt="Mia"><p class="blase">Wir haben noch mal abgestimmt: Die Hoodies sollen doch <b>gestickt</b> sein. Wieder 120 Stück, wieder 24 €.</p>`);
+    weiterKnopf(fVerdrBelegung);
+  }
+  function fVerdrBelegung() {
+    zeige(5, `<p class="aufgabe-titel">Fall 4 · die Stickmaschine</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase" id="text">So ist unsere Stickmaschine in einem normalen Monat belegt. Sie schafft <b>6.000 Minuten</b>. Frei sind nur noch <b>1.000 Minuten</b>.</p></div>
+      ${kapBalken()}
+      ${zettel('Abi-Auftrag (gestickt)', [['Menge', '120 Hoodies Stick'], ['Zeit je Hoodie', '20 min'], ['Angebotspreis', '24,00 €'], ['variable Kosten (kv)', '16,50 €']])}
+      <div class="knoepfe"><button class="knopf" type="button" id="plan">Abi-Auftrag einplanen</button></div>`);
+    $('#plan').onclick = () => {
+      $('#plan').remove(); document.querySelector('.zettel').remove(); K('surren');
+      $('#text').innerHTML = 'Ein gestickter Hoodie braucht 20 Minuten. 120 Hoodies brauchen also <b>2.400 Minuten</b> …';
+      setTimeout(() => { const f = $('#bfrei'); f.className = 'abi'; f.innerHTML = 'Abi<br>1.000 min'; K('plopp'); }, 1400);
+      setTimeout(() => {
+        $('#text').innerHTML = '… die freien 1.000 Minuten sind voll – und der Rest passt nicht mehr hinein.';
+        const ul = $('#ul'); ul.style.width = (1400 / 6000 * 100) + '%'; ul.textContent = 'passt nicht';
+      }, 3200);
+      setTimeout(() => {
+        K('hupe');
+        rechnen({
+          frage: 'Wie viele Minuten fehlen für den Abi-Auftrag?', einheit: 'min', richtig: 1400, toleranz: 0, skript: 'k4-4',
+          fehler: [{ wert: 2400, text: 'Das ist der ganze Bedarf. 1.000 Minuten sind aber noch frei.' }, { wert: 1000, text: 'Das sind die freien Minuten. Wie viele fehlen noch?' }],
+          tipp: 'Bedarf 2.400 min − frei 1.000 min',
+          gut: '2.400 min − 1.000 min = <b>1.400 Minuten</b> fehlen. Entweder Überstunden – oder wir müssen normale Aufträge streichen.',
+          fertig: () => { $('#ul').textContent = '+1.400 min'; weiterKnopf(fVerdrWeichen); }
+        });
+      }, 5200);
+    };
+  }
+  function fVerdrWeichen() {
+    zeige(6, `<p class="aufgabe-titel">Fall 4 · was muss weichen?</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">1.400 Minuten fehlen. Was machen wir jetzt?</p></div>
+      ${kapBalken(3000, 'Hoodies Stick<br>150 · 20 min', 1000, 'Abi<br>1.000 min', true)}`);
+    const ul = $('#ul'); ul.style.transition = 'none'; ul.style.width = (1400 / 6000 * 100) + '%'; ul.textContent = '+1.400 min';
+    waehlen({
+      frage: 'Sollen wir andere Aufträge streichen, damit Mias Hoodies hineinpassen?',
+      optionen: ['Ja, sofort – Hauptsache, Mia bekommt ihre Hoodies.', 'Nein, nie – unsere Stammkunden gehen immer vor.', 'Kommt drauf an: nur, wenn der Abi-Auftrag mehr bringt, als wir durchs Streichen verlieren.'],
+      richtig: 2,
+      falsch: ['Was wir streichen, bringt uns auch Deckungsbeitrag. Der fehlt dann.', 'Kann man so entscheiden – aber erst rechnen wir aus, was das Streichen kosten würde. Vielleicht lohnt es sich ja.'],
+      gut: 'Genau. Erst rechnen, dann entscheiden. Dafür müssen wir wissen, <b>was</b> wir streichen würden.',
+      fertig: () => waehlen({
+      frage: 'Wenn wir streichen: welche Aufträge?',
+      optionen: ['die Caps – sie bringen je Stück am wenigsten (db 18,70 €)', 'die Hoodies Stick – sie bringen je Maschinenminute am wenigsten (38,50 € : 20 min = 1,93 € je Minute)'],
+      richtig: 1,
+      falsch: ['Je Stück stimmt das – aber knapp sind die Minuten. Eine Cap bringt 18,70 € in 8 min, also 2,34 € je Minute. Das ist mehr als beim Hoodie.'],
+      gut: 'Richtig: An der knappen Maschine zählt, was ein Produkt <b>je Minute</b> bringt (relativer db – mehr dazu in Station 6). Die Hoodies Stick bringen je Minute am wenigsten.',
+      fertig: () => rechnen({
+        frage: 'Wie viele normale Hoodies Stick müssen für die 1.400 Minuten weichen?', einheit: 'Stück', richtig: 70, toleranz: 0, skript: 'k4-4',
+        fehler: [{ wert: 120, text: 'Es fehlen nicht 2.400 min, sondern nur 1.400 – die freien Minuten sind ja schon verplant.' }, { wert: 50, text: '50 Abi-Hoodies passen in die freien Minuten. Gefragt ist, wie viele normale Hoodies für den Rest weichen.' }],
+        tipp: 'Fehlende Minuten : 20 Minuten je Hoodie Stick',
+        gut: '1.400 min : 20 min = <b>70 Hoodies Stick</b> fallen weg.',
+        fertig: () => {
+          const h = $('#bhs'); h.style.flex = '1600'; h.innerHTML = 'Hoodies Stick<br>80 · 20 min';
+          const u = $('#ul'); u.style.transition = 'width 1.6s ease'; u.style.width = '0'; u.textContent = '';
+          const f2 = $('#bfrei'); f2.style.flex = '2400'; f2.innerHTML = 'Abi<br>120 · 20 min';
+          setTimeout(() => {
+            $('#kb').parentElement.insertAdjacentHTML('afterend', `<div class="rausfall" aria-label="70 Hoodies Stick fallen weg">${Array.from({ length: 70 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`);
+            K('plopp'); $('#folie').appendChild($('#rueck'));
+            setTimeout(() => weiterKnopf(fVerdr2), 1800);
+          }, 1600);
+        }
+      })
+      })
+    });
+  }
+
+  /* ---------- 4b Entgangener DB und neue Preisuntergrenze ---------- */
+  function fVerdr2() {
+    zeige(6, `<p class="aufgabe-titel">Fall 4 · was es kostet</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">70 normale Hoodies Stick weniger – deren Deckungsbeitrag fehlt uns dann. Den muss Mias Auftrag <b>zusätzlich</b> hereinholen.</p></div>
+      <div class="fakten"><span>Hoodie Stick db <b>38,50 €</b></span><span>verdrängt <b>70 Stück</b></span><span>Abi-Hoodie kv <b>16,50 €</b></span><span>Mias Angebot <b>24 €</b></span></div>`);
+    rechnen({
+      frage: '① Wie viel DB geht durch die 70 verdrängten Hoodies verloren?', richtig: 2695, skript: 'k4-4',
+      fehler: [{ wert: 4620, text: 'Du hast 120 Hoodies genommen. Verdrängt werden nur 70.' }, { wert: 3850, text: 'Das ist der Umsatz der 70 Hoodies (70 · 55 €). Verloren geht ihr Deckungsbeitrag.' }],
+      tipp: 'verdrängte Stück · db je Stück', gut: '70 · 38,50 € = 2.695 € entgangener DB.',
+      fertig: () => rechnen({
+        frage: '② Wie hoch ist jetzt die Preisuntergrenze je Abi-Hoodie?', richtig: 38.96, toleranz: 0.011, skript: 'k4-4',
+        fehler: [{ wert: 16.5, text: 'Das wäre die Grenze bei freier Kapazität. Jetzt muss jeder Abi-Hoodie auch einen Teil der 2.695 € hereinholen.' }, { wert: 22.46, text: 'Das ist der entgangene DB je Abi-Hoodie. Die variablen Kosten kommen noch dazu.' }, { wert: 55.0, text: 'Das ist der Normalpreis. Gefragt ist die Untergrenze.' }],
+        tipp: 'PUG = kv + entgangener DB : Anzahl Abi-Hoodies', gut: '16,50 € + 2.695 € : 120 = 16,50 € + 22,46 € = 38,96 €.',
+        fertig: () => waehlen({
+          frage: '③ Mia bietet 24 €. Was sagt Jana?',
+          optionen: ['Zusagen – 24 € liegen über kv (16,50 €).', 'Absagen – oder mindestens 38,96 € verlangen bzw. mit Überstunden rechnen.'],
+          richtig: 1,
+          falsch: ['Bei voller Maschine reicht „über kv“ nicht: Wir verlören 2.695 € DB und bekämen nur 120 · 7,50 € = 900 € dazu.'],
+          gut: 'Genau. Bei voller Kapazität gilt: <b>Preis > kv + entgangener DB je Stück</b>. Alternative: Überstunden – dann steigen aber die kv durch Zuschläge.',
+          fertig: () => weiterKnopf(fSortieren)
+        })
+      })
+    });
+  }
+
+  /* ---------- 5 Qualitative Gründe sortieren ---------- */
+  const ARG = [
+    ['Zufriedene Abiturienten empfehlen DRUCKREIF weiter.', 'f'],
+    ['Stammkunden erfahren vom Sonderpreis und wollen auch weniger zahlen.', 'g'],
+    ['Nächstes Jahr kommt der nächste Jahrgang – ein möglicher Folgeauftrag.', 'f'],
+    ['Wird es eng, drohen Überstunden, Stress und Fehler.', 'g'],
+    ['Freie Maschinen und Mitarbeiter sind besser ausgelastet.', 'f'],
+    ['Dauerhafte Billigpreise passen nicht zum Image einer Manufaktur.', 'g']
+  ];
+  function fSortieren() {
+    zeige(7, `<p class="aufgabe-titel">Fall 5 · nicht nur rechnen</p>
+      <div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Im Abitur heißt es oft „<b>beurteilen</b>“. Dann reicht die Rechnung nicht – du brauchst auch Gründe, die man nicht in Euro ausdrücken kann. Sortier sie: Spricht das <b>für</b> oder <b>gegen</b> einen Zusatzauftrag zum Sonderpreis?</p></div>
+      <div class="karten">${ARG.map(([t, a], j) => `<div class="karte-arg" data-j="${j}"><p>${t}</p><div class="zwei"><button class="knopf leise" type="button" data-w="f">dafür</button><button class="knopf leise" type="button" data-w="g">dagegen</button></div></div>`).join('')}</div>`);
+    let offen = ARG.length;
+    document.querySelectorAll('.karte-arg').forEach((k) => {
+      const soll = ARG[Number(k.dataset.j)][1];
+      k.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => {
+        if (k.classList.contains('ok-fuer') || k.classList.contains('ok-gegen')) return;
+        if (b.dataset.w === soll) {
+          K('klack'); k.classList.add(soll === 'f' ? 'ok-fuer' : 'ok-gegen');
+          k.querySelector('.zwei').innerHTML = `<span class="marke" style="color:${soll === 'f' ? 'var(--gruen)' : 'var(--fix)'}">${soll === 'f' ? '✓ dafür' : '✓ dagegen'}</span>`;
+          if (--offen === 0) {
+            K('tusch');
+            rueck('gut', 'Alle richtig sortiert. Im Abitur: erst rechnen, dann Gründe abwägen und zu einem <b>klaren Urteil</b> kommen.', 'jana_zufrieden');
+            weiterKnopf(fMerke);
+          }
+        } else { K('falsch'); k.classList.remove('wackeln'); void k.offsetWidth; k.classList.add('wackeln'); }
+      });
+    });
+  }
+
+  /* ---------- 6 Merke ---------- */
+  function fMerke() {
+    zeige(8, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Das ist unser Prüfschema für jede Anfrage an der Theke:</p></div>
+      <div class="merke"><h3>Merke: Zusatzauftrag prüfen</h3>
+        <div><b>1. Kapazität prüfen</b><span>Reicht die freie Zeit an der Maschine?</span></div>
+        <div><b>2. db = Angebotspreis − kv</b><span>Die Fixkosten bleiben außen vor – sie fallen sowieso an.</span></div>
+        <div><b>3. Entscheiden</b><span>Freie Kapazität: annehmen, wenn db > 0. Keine freie Kapazität: annehmen, wenn Preis > kv + entgangener DB je Stück.</span></div>
+        <div><b>4. Zusatz-DB und neues Betriebsergebnis</b><span>db · Menge; das Ergebnis steigt um genau diesen Betrag.</span></div>
+        <div><b>5. Qualitative Gründe abwägen</b><span>Folgeaufträge, Preisgefüge, Auslastung, Image – dann klar urteilen.</span></div>
+        <div><b>Preisuntergrenze</b><span>kurzfristig = kv · langfristig = Selbstkosten</span></div>
+      </div>
+      <div class="knoepfe"><button class="knopf" type="button" id="skript">Im Skript nachlesen (Kapitel 4)</button><button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button></div>`);
+    $('#skript').onclick = () => theorie('k4');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 4 }, '*'); };
+  }
+
+  gehe(f0);
+}
+</script>
+</body>
+</html>

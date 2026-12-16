@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 5 · Üben: Sortiment aufräumen</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.kopfzeile { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.zaehler { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--leise); flex-wrap: wrap; }
+.zaehler i { width: 14px; height: 14px; border-radius: 50%; background: rgba(30,42,48,.1); display: inline-block; }
+.zaehler i.ok { background: var(--gruen); } .zaehler i.nok { background: #E3A72F; }
+.navi { display: flex; gap: 8px; align-items: center; }
+.navi .knopf { min-height: 38px; padding: 4px 12px; }
+.buehne { position: relative; display: grid; justify-items: center; gap: 12px; min-height: 380px; }
+.stapel { position: relative; width: min(100%, 360px); height: 300px; }
+.stapel .hinten { position: absolute; inset: 10px 8px -10px 8px; background: #fff; border: 1px solid var(--linie); border-radius: 18px; transform: rotate(2deg); opacity: .6; }
+.karte-w { position: absolute; inset: 0; background: #fff; border: 2px solid var(--linie); border-radius: 18px; padding: 16px; display: grid; align-content: start; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.12); touch-action: pan-y; user-select: none; cursor: grab; transition: transform .35s ease, opacity .35s ease; }
+.karte-w.zieht { transition: none; cursor: grabbing; }
+.karte-w .emoji { font-size: 44px; line-height: 1; }
+.karte-w h3 { margin: 0; font-size: 20px; }
+.karte-w .zeilen { display: grid; gap: 3px; font-size: 15px; }
+.karte-w .zeilen div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--linie); padding: 2px 0; }
+.karte-w .zeilen b { font-variant-numeric: tabular-nums; }
+.karte-w .notiz { font-size: 14px; background: #FCF3CF; border-radius: 8px; padding: 6px 10px; }
+.karte-w .stempelw { position: absolute; top: 18px; padding: 4px 12px; border: 3px solid; border-radius: 8px; font-weight: 900; font-size: 20px; opacity: 0; transform: rotate(-12deg); }
+.karte-w .stempelw.l { right: 16px; color: var(--fix); border-color: var(--fix); }
+.karte-w .stempelw.r { right: 16px; color: var(--gruen); border-color: var(--gruen); transform: rotate(-8deg); }
+.knoepfe { display: flex; gap: 14px; justify-content: center; }
+.knoepfe .knopf { min-height: 48px; min-width: 140px; font-size: 17px; }
+.knoepfe .weg { border-color: var(--fix); color: var(--fix); }
+.knoepfe .bleibt { border-color: var(--gruen); color: var(--gruen); }
+.hinweis-w { margin: 0; font-size: 13px; color: var(--leise); text-align: center; }
+.auswertung { width: min(100%, 560px); display: grid; gap: 10px; }
+.rm { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+.rm.gut { background: #E6F4EC; border: 2px solid var(--gruen); }
+.rm.schlecht { background: #FCEAE6; border: 2px solid var(--rot); }
+.rm.loesung { background: var(--creme); border: 2px solid var(--holz); }
+.frage { margin: 0; font-weight: 700; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.eingabe input { width: 140px; font-size: 18px; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.eingabe .knopf { min-height: 42px; }
+.ende { display: grid; gap: 10px; justify-items: center; }
+.ende .reihe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.stempelkarte { background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 12px 16px; max-width: 520px; text-align: center; }
+.lk-leiste { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 10px; background: #EAF2F2; border: 1px dashed var(--petrol); border-radius: 10px; font-size: 13px; }
+.lk-leiste span { font-weight: 800; color: var(--petrol); }
+.lk-leiste .knopf { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <div class="kopfzeile">
+      <h2 id="t" style="margin:0">Sortiment aufräumen</h2>
+      <div class="navi"><button class="knopf leise" type="button" id="zur" aria-label="Vorige Karte">‹</button><span id="pos" class="zaehler"></span><button class="knopf leise" type="button" id="vor" aria-label="Nächste Karte">›</button></div>
+    </div>
+    <div class="zaehler" id="zaehler"></div>
+    <div id="buehne" class="buehne"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script>
+{
+  /* Wisch-Karten: Produkt streichen (links) oder behalten (rechts), danach die Änderung des Monatsergebnisses beim Streichen.
+     Fälle (je Fünferblock einmal, gemischt):
+     A db negativ → streichen, Änderung +|DB|
+     B db positiv, keine eigenen Fixkosten → behalten, Änderung −DB
+     C eigene Fixkosten kündbar und > DB → streichen, Änderung +(F − DB)
+     D eigene Fixkosten kündbar, aber < DB → behalten, Änderung −(DB − F)
+     E eigene Fixkosten, aber nicht kündbar → behalten, Änderung −DB
+     Stempel nach 8 Karten, danach beliebig weiter. */
+  const $ = (s) => document.querySelector(s);
+  const klang = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+  const vz = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + eur(Math.abs(v));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const misch = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ZIEL = 8;
+  let LEHRKRAFT = false;
+  try { LEHRKRAFT = !!(JSON.parse(localStorage.getItem('druckreif-v1') || '{}').lehrkraft); } catch (e) { /* privat */ }
+
+  const PRODUKTE = [['🧣', 'Bandana mit Logo'], ['🧦', 'Socken mit Druck'], ['🎽', 'Laufshirt'], ['🧢', 'Beanie-Mütze'], ['👕', 'Poloshirt'], ['🛍️', 'Turnbeutel'], ['🍼', 'Babybody'], ['🐶', 'Hundehalstuch'], ['🎄', 'Weihnachtspulli'], ['🧥', 'Regenjacke Print'], ['👜', 'Kosmetiktasche'], ['🧤', 'Handschuhe Stick']];
+  const MASCHINE = ['eine Transferpresse', 'eine Strick-Stickeinheit', 'einen Kleinplotter', 'eine Nähmaschine', 'eine Spezialpresse'];
+
+  function fall(typ) {
+    const [emoji, name] = pick(PRODUKTE), masch = pick(MASCHINE);
+    const p = rnd(12, 70) / 2;                                  // Preis 6,00 – 35,00 €
+    const kv = typ === 'A' ? r2(p + rnd(1, 6) / 2) : r2(Math.max(p * 0.35, p - rnd(2, 16) / 2));
+    const db = r2(p - kv);
+    const x = typ === 'C' ? pick([20, 30, 40, 50]) : typ === 'D' ? pick([100, 120, 150, 200]) : pick([30, 40, 50, 60, 80, 100, 150]);
+    const DB = r2(db * x);
+    let F = 0, kuendbar = null, richtig, aend, grund;
+    if (typ === 'A') { richtig = 'streichen'; aend = r2(-DB); grund = `Der db ist negativ (${eur(db)}). Jedes Stück verschlechtert das Ergebnis – streichen bringt ${vz(aend)}.`; }
+    if (typ === 'B') { richtig = 'behalten'; aend = r2(-DB); grund = `db positiv (${eur(db)}), es fallen keine Fixkosten weg. Ohne das Produkt fehlt sein DB: ${vz(aend)}.`; }
+    if (typ === 'C') { F = (Math.floor(DB / 50) + rnd(1, 4)) * 50; kuendbar = true; richtig = 'streichen'; aend = r2(F - DB); grund = `Der DB (${eur(DB)}) reicht nicht für die eigenen Fixkosten (${eur(F)}). Die fallen beim Streichen weg: ${vz(aend)}.`; }
+    if (typ === 'D') { F = Math.max(50, (Math.ceil(DB / 50) - rnd(1, 3)) * 50); if (F >= DB) F = Math.max(50, Math.floor(DB / 100) * 50); kuendbar = true; richtig = 'behalten'; aend = r2(F - DB); grund = `Die eigenen Fixkosten (${eur(F)}) fielen zwar weg, aber der DB (${eur(DB)}) ist höher. Streichen: ${vz(aend)}.`; }
+    if (typ === 'E') { F = pick([150, 200, 250, 300, 400]); kuendbar = false; richtig = 'behalten'; aend = r2(-DB); grund = `Die ${eur(F)} für ${masch} laufen weiter (Vertrag nicht kündbar). Es fällt nur der DB weg: ${vz(aend)}. Also behalten – zumindest bis der Vertrag endet.`; }
+    return { typ, emoji, name, p, kv, x, db, DB, F, kuendbar, masch, richtig, aend, grund };
+  }
+
+  const karten = []; let block = [], aktuell = -1, stempelGezeigt = false;
+  const naechsterTyp = () => { if (!block.length) block = misch(['A', 'B', 'C', 'D', 'E']); return block.shift(); };
+  const geschafft = () => karten.filter((k) => k.fertig && !k.gezeigt).length;
+
+  function zaehler() {
+    const n = geschafft();
+    $('#zaehler').innerHTML = 'Geschafft: ' + Array.from({ length: Math.max(ZIEL, karten.length) }, (_, i) => { const k = karten[i]; return `<i class="${k && k.fertig && !k.gezeigt ? (k.ersterTreffer ? 'ok' : 'nok') : ''}"></i>`; }).join('') + ` <b>${n}</b>${n < ZIEL ? ` von ${ZIEL}` : ' – Stempel verdient!'}`;
+    $('#pos').textContent = karten.length ? `Karte ${aktuell + 1}` : '';
+    $('#zur').disabled = aktuell <= 0;
+    $('#vor').disabled = !(aktuell < karten.length - 1 || (LEHRKRAFT && karten.length));
+  }
+
+  function neueKarte() {
+    karten.push({ d: fall(naechsterTyp()), wahl: null, antwort: null, versuche: 0, fertig: false });
+    aktuell = karten.length - 1; zeige();
+  }
+
+  function zeige() {
+    const K = karten[aktuell], d = K.d;
+    const zeilen = [['Preis', eur(d.p)], ['variable Kosten (kv)', eur(d.kv)], ['Absatz im Monat', d.x + ' Stück']];
+    const notiz = d.F ? `Nur für dieses Produkt: ${d.masch}, ${eur(d.F)} im Monat – ${d.kuendbar ? 'monatlich kündbar' : 'Vertrag läuft noch 18 Monate, nicht kündbar'}.` : 'Keine eigenen Fixkosten – Miete, Löhne und Leasing bleiben in jedem Fall.';
+    $('#buehne').innerHTML = `${LEHRKRAFT ? `<div class="lk-leiste"><span>Lehrkraft</span>${K.fertig ? '' : '<button class="knopf leise" type="button" id="lk-l">Lösung zeigen</button>'}<button class="knopf leise" type="button" id="lk-n">Nächste Karte</button></div>` : ''}
+      <div class="stapel"><div class="hinten"></div>
+        <article class="karte-w" id="kw" aria-label="Produktkarte ${d.name}">
+          <span class="stempelw l">STREICHEN</span><span class="stempelw r">BEHALTEN</span>
+          <div class="emoji" aria-hidden="true">${d.emoji}</div><h3>${d.name}</h3>
+          <div class="zeilen">${zeilen.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+          <p class="notiz">${notiz}</p>
+        </article></div>
+      ${K.wahl ? '' : `<p class="hinweis-w">Wisch nach links zum Streichen, nach rechts zum Behalten – oder tipp unten.</p>
+      <div class="knoepfe"><button class="knopf weg" type="button" id="kweg">✗ streichen</button><button class="knopf bleibt" type="button" id="kbleibt">✓ behalten</button></div>`}
+      <div class="auswertung" id="aw"></div>`;
+    if (!K.wahl) wischbar();
+    else auswerten(true);
+    if (LEHRKRAFT) {
+      if ($('#lk-l')) $('#lk-l').onclick = () => { K.wahl = K.d.richtig; K.antwort = K.d.aend; K.fertig = true; K.gezeigt = true; zeige(); zaehler(); };
+      $('#lk-n').onclick = neueKarte;
+    }
+    zaehler();
+    if (window.parent !== window) parent.postMessage({ druckreif: 'ort', teil: 'Üben', text: `Karte ${aktuell + 1} (${d.name})`, frage: `${d.name}: Preis ${eur(d.p)}, kv ${eur(d.kv)}, ${d.x} Stück. ${notiz}` }, '*');
+  }
+
+  function wischbar() {
+    const kw = $('#kw'); let x0 = null, dx = 0;
+    const setze = (v) => { kw.style.transform = `translateX(${v}px) rotate(${v / 18}deg)`; kw.querySelector('.l').style.opacity = Math.max(0, -v / 100); kw.querySelector('.r').style.opacity = Math.max(0, v / 100); };
+    kw.addEventListener('pointerdown', (e) => { x0 = e.clientX; dx = 0; kw.classList.add('zieht'); kw.setPointerCapture(e.pointerId); });
+    kw.addEventListener('pointermove', (e) => { if (x0 === null) return; dx = e.clientX - x0; setze(dx); });
+    const los = () => { if (x0 === null) return; x0 = null; kw.classList.remove('zieht'); if (dx < -90) entscheide('streichen'); else if (dx > 90) entscheide('behalten'); else setze(0); };
+    kw.addEventListener('pointerup', los); kw.addEventListener('pointercancel', los);
+    $('#kweg').onclick = () => entscheide('streichen');
+    $('#kbleibt').onclick = () => entscheide('behalten');
+  }
+
+  function entscheide(w) {
+    const K = karten[aktuell]; if (K.wahl) return;
+    K.wahl = w; K.ersterTreffer = w === K.d.richtig;
+    const kw = $('#kw');
+    kw.style.transform = `translateX(${w === 'streichen' ? -40 : 40}px) rotate(${w === 'streichen' ? -4 : 4}deg)`;
+    kw.querySelector(w === 'streichen' ? '.l' : '.r').style.opacity = 1;
+    klang(w === 'streichen' ? 'whoosh' : 'klack');
+    document.querySelectorAll('.knoepfe, .hinweis-w').forEach((e) => e.remove());
+    auswerten(false);
+  }
+
+  function auswerten(wieder) {
+    const K = karten[aktuell], d = K.d, aw = $('#aw');
+    const kw = $('#kw');
+    if (wieder) { kw.style.transform = `translateX(${K.wahl === 'streichen' ? -40 : 40}px) rotate(${K.wahl === 'streichen' ? -4 : 4}deg)`; kw.querySelector(K.wahl === 'streichen' ? '.l' : '.r').style.opacity = 1; }
+    const ok = K.wahl === d.richtig;
+    aw.innerHTML = `<p class="rm ${K.gezeigt ? 'loesung' : ok ? 'gut' : 'schlecht'}">${K.gezeigt ? '<b>Lösung:</b> ' : ok ? '<b>Richtig!</b> ' : `<b>Nicht ganz – richtig wäre „${d.richtig}“.</b> `}${d.grund}</p>
+      <p class="frage">Um wie viel ändert sich das Monatsergebnis, wenn das Produkt gestrichen wird? (mit + oder −)</p>
+      <div class="eingabe" id="eg"><input id="ein" inputmode="decimal" aria-label="Änderung in Euro" ${K.fertig ? `value="${vz(d.aend)}" readonly` : ''}><span>€</span>${K.fertig ? '' : '<button class="knopf" type="button" id="pr">Prüfen</button>'}</div>
+      <div id="rm2"></div><div id="ende"></div>`;
+    if (!wieder) klang(ok ? 'richtig' : 'falsch');
+    if (K.fertig) { $('#rm2').innerHTML = `<p class="rm ${K.versuche > 1 || K.gezeigt ? 'loesung' : 'gut'}">${erklaere(d)}</p>`; ende(); return; }
+    const pr = () => {
+      let t = String($('#ein').value).replace(/\s|€/g, '').replace(/[−–]/g, '-');
+      if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^[+-]?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+      const v = Number(t);
+      if (!t || isNaN(v)) { $('#rm2').innerHTML = '<p class="rm schlecht">Gib eine Zahl ein, z. B. −250 oder +50.</p>'; return; }
+      K.versuche++;
+      if (Math.abs(v - d.aend) < 0.011 || (K.versuche >= 2)) {
+        const richtig = Math.abs(v - d.aend) < 0.011;
+        K.antwort = v; K.fertig = true; $('#ein').readOnly = true; $('#pr').remove();
+        klang(richtig ? 'richtig' : 'falsch');
+        $('#rm2').innerHTML = `<p class="rm ${richtig ? 'gut' : 'loesung'}">${richtig ? '' : '<b>So geht’s:</b> '}${erklaere(d)}</p>`;
+        ende(); zaehler();
+      } else {
+        klang('falsch'); $('#eg').classList.remove('wackeln'); void $('#eg').offsetWidth; $('#eg').classList.add('wackeln');
+        const tipp = Math.abs(v + d.aend) < 0.011 ? 'Der Betrag stimmt, aber das Vorzeichen nicht: Wird das Ergebnis besser oder schlechter?'
+          : (d.F && Math.abs(Math.abs(v) - d.DB) < 0.011) ? 'Denk an die eigenen Fixkosten: Fallen sie weg oder nicht?'
+          : 'Was fällt weg? Der DB des Produkts – und eigene Fixkosten nur, wenn sie kündbar sind.';
+        $('#rm2').innerHTML = `<p class="rm schlecht">${tipp} Noch ein Versuch.</p>`;
+      }
+    };
+    $('#pr').onclick = pr; $('#ein').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pr(); } });
+    setTimeout(() => $('#ein') && $('#ein').focus({ preventScroll: true }), 200);
+  }
+  const erklaere = (d) => {
+    const teile = [`DB fällt weg: −${eur(Math.abs(d.DB))}${d.DB < 0 ? ' (negativer DB, also eine Verbesserung)' : ''}`];
+    if (d.F) teile.push(d.kuendbar ? `Fixkosten fallen weg: +${eur(d.F)}` : `Fixkosten bleiben (nicht kündbar): ±0 €`);
+    return `${teile.join(' · ')} → <b>${vz(d.aend)}</b>`;
+  };
+
+  function ende() {
+    const n = geschafft();
+    let html = '';
+    if (n >= ZIEL && !stempelGezeigt) { stempelGezeigt = true; klang('tusch'); html = `<div class="stempelkarte"><b>${ZIEL} Karten geschafft – der Üben-Stempel ist verdient!</b><br>Du kannst weiter aufräumen, so lange du magst.</div>`; }
+    $('#ende').innerHTML = `<div class="ende">${html}<div class="reihe"><button class="knopf haupt" type="button" id="neu">Nächste Karte</button>${n >= ZIEL ? '<button class="knopf" type="button" id="abschl">Üben abschließen</button>' : ''}<button class="knopf leise" type="button" id="theo">Theorie</button></div></div>`;
+    $('#neu').onclick = () => { klang('papier'); neueKarte(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    if ($('#abschl')) $('#abschl').onclick = () => { klang('tusch'); parent.postMessage({ druckreif: 'ueben-fertig', station: 5 }, '*'); };
+    $('#theo').onclick = () => parent.postMessage({ druckreif: 'theorie', id: 'k5' }, '*');
+  }
+
+  $('#zur').onclick = () => { if (aktuell > 0) { aktuell--; klang('papier'); zeige(); } };
+  $('#vor').onclick = () => { if (aktuell < karten.length - 1) { aktuell++; klang('papier'); zeige(); } else if (LEHRKRAFT) neueKarte(); };
+  neueKarte();
+}
+</script>
+</body>
+</html>

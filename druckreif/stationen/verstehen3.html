@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 3 · Verstehen: Die Bank fragt nach</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 64px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 50px; } .folie .blase { font-size: 15px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 40em; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 40em; }
+.eingabe input { font: inherit; font-size: 20px; width: 9em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; min-height: 0; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+/* Begriffe zuordnen */
+.taschenbild { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.gesamt { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.balken { display: flex; height: 58px; }
+.balken .mat { flex: 6.5; background: #F4E9D8; border: 2px solid var(--holz); border-radius: 8px 0 0 8px; }
+.balken .fix { flex: 12; background: var(--fix); color: #fff; border-radius: 0 8px 8px 0; }
+.balken > div, .gesamt, .stueck { position: relative; }
+.balken > div { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; gap: 2px; }
+.stueck { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.slot { min-width: 64px; min-height: 30px; border: 2px dashed currentColor; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; cursor: pointer; background: rgba(255,255,255,.2); }
+.slot.voll { border-style: solid; background: #fff; color: var(--petrol); border-color: var(--gruen); cursor: default; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.chip { font: inherit; font-weight: 800; font-size: 18px; min-width: 64px; min-height: 48px; border-radius: 999px; border: 2px solid var(--petrol); background: #fff; color: var(--petrol); cursor: pointer; }
+.chip.gewaehlt { background: var(--petrol); color: #fff; transform: scale(1.08); }
+.chip.weg { visibility: hidden; }
+/* Linas Zettel */
+.zettel { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--linie); border-radius: 4px; padding: 14px 16px 18px; box-shadow: 0 3px 0 rgba(0,0,0,.05); transform: rotate(-1deg); background-image: repeating-linear-gradient(#fff 0 31px, #e6eef0 31px 32px); font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; }
+.zettel h3 { margin: 0 0 6px; font-family: var(--schrift); font-size: 14px; color: var(--leise); }
+.zeile { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; background: transparent; border: 0; border-radius: 6px; padding: 4px 6px; cursor: pointer; color: #2a3a8a; }
+.zeile:hover { background: #FCF3CF; }
+.zeile.falsch { background: #FCEAE6; text-decoration: line-through; text-decoration-color: var(--rot); }
+.zeile.fest { cursor: default; }
+/* Produkte und Monatszettel */
+.karten { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.pkarte { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; display: grid; justify-items: center; gap: 2px; min-width: 140px; }
+.pkarte img { width: 90px; height: 70px; object-fit: contain; }
+.pkarte b { color: var(--petrol); }
+.monat { background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--petrol); border-radius: 8px; padding: 10px 14px; min-width: 150px; display: grid; gap: 2px; }
+.monat small { color: var(--leise); }
+.monat b { font-size: 20px; }
+.differenz { display: grid; grid-template-columns: auto auto; gap: 6px 12px; align-items: center; background: #FCF3CF; border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 460px; }
+.formel { font-weight: 800; color: var(--petrol); font-size: 18px; text-align: center; }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke b { color: var(--tinte); }
+.merke span { font-size: 15px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+/* Treppe bauen */
+.treppe { width: 100%; max-width: 460px; display: grid; gap: 6px; }
+.stufe { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; min-height: 46px; padding: 6px 10px; border: 2px dashed var(--linie); border-radius: 10px; background: rgba(255,255,255,.6); cursor: pointer; font: inherit; text-align: left; color: var(--tinte); }
+.stufe.voll { border-style: solid; background: #fff; cursor: default; }
+.stufe.voll.zw { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+.stufe.voll.fix { border-color: var(--fix); }
+.stufe.voll.end { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+.stufe .zeichen { font-weight: 800; font-size: 20px; text-align: center; }
+.stufe .betrag { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.stufe .leer { color: var(--leise); font-size: 14px; }
+.chips .chip { font-size: 15px; padding: 0 14px; }
+.mini-mauer { display: grid; grid-template-columns: repeat(27, 1fr); gap: 1px; width: 100%; max-width: 420px; }
+.mini-mauer i { aspect-ratio: 2 / 1; background: var(--fix); border-radius: 1px; }
+.mini-mauer i.weg { background: transparent; outline: 1px dashed rgba(201,96,79,.35); }
+.mini-mauer i.gw { background: var(--gruen); }
+/* Diagramm */
+.diagramm { width: 100%; max-width: 560px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 6px; }
+.diagramm svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.diagramm .linie { cursor: pointer; }
+.diagramm .treffer { stroke: transparent; stroke-width: 22; cursor: pointer; }
+.diagramm .zone { cursor: pointer; fill: transparent; }
+.diagramm .zone.verlust.an { fill: rgba(201,96,79,.22); }
+.diagramm .zone.gewinn.an { fill: rgba(46,139,87,.22); }
+.chips.klein .chip { font-size: 16px; min-height: 44px; }
+.vergleich2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 560px; }
+.vergleich2 .monat2 { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; font-size: 14px; }
+.vergleich2 b { font-size: 16px; }
+.balken2 { height: 14px; border-radius: 7px; background: rgba(201,96,79,.18); overflow: hidden; }
+.balken2 span { display: block; height: 100%; background: var(--petrol); }
+.vergleich2 small { color: var(--leise); }
+.stifte { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.stift { font: inherit; font-weight: 700; font-size: 15px; min-height: 42px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--c, var(--linie)); color: var(--c, var(--tinte)); background: #fff; cursor: pointer; }
+.stift.an { background: var(--c); color: #fff; }
+.stift.leer { --c: #8a959c; }
+.diagramm.zeichnen svg { touch-action: none; cursor: crosshair; }
+.hinweis-klein { margin: 0; font-size: 13px; color: var(--leise); text-align: center; max-width: 40em; }
+.pruefliste { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; width: 100%; max-width: 560px; font-size: 14px; }
+.pruefliste li.ok { color: #1d6b43; } .pruefliste li.nein { color: var(--rot); }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Die Bank fragt nach</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 10;
+
+  /* Zahl aus Eingabe lesen: 8 | 8,00 | 1.400 | 1400,00 € */
+  function zahl(t) {
+    t = String(t).replace(/€|\s/g, '').replace(/[−–]/g, '-');
+    if (!t) return NaN;
+    const minus = t.startsWith('-'); if (minus) t = t.slice(1);
+    const v = zahlOhne(t); return minus ? -v : v;
+  }
+  function zahlOhne(t) {
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+  function theorie(id) {
+    if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*');
+    else window.open('../skript.html#' + id, '_blank');
+  }
+
+  /* ---------- Folien mit „Eine Folie zurück“ ---------- */
+  const gehe = Folien([f1, fSkizze, f2, f3, f4, f5, f6, f7a, f7b, f8, f9], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); };
+  function rueck(art, text, fig) {
+    const r = $('#rueck'); if (!r) return;
+    r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`;
+  }
+
+  /* ---------- Rechenaufgabe mit Tipp, Theorie und Fehlerrückmeldung ---------- */
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript, fertig, gut }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    if (!$('#rueck')) { const r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; $('#folie').appendChild(r); }
+    else $('#folie').appendChild($('#rueck'));
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('tipp', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig();
+        return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('tipp', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+  }
+
+  /* ---------- Diagramm E(x) und K(x) ---------- */
+  const X = (v) => 46 + v / 350 * 340, Y = (v) => 205 - v / 7000 * 190;
+  function diagramm({ kv = 6.5, kf = 2400, p = 18, alt = null, beschriftet = true, zonen = false, mitTreffer = false } = {}) {
+    const E = (x) => p * x, Kx = (x) => kf + kv * x, gs = kf / (p - kv);
+    let s = `<line x1="46" y1="205" x2="392" y2="205" stroke="#1E2A30"/><line x1="46" y1="10" x2="46" y2="205" stroke="#1E2A30"/>`;
+    [0, 100, 200, 300].forEach((v) => s += `<text x="${X(v)}" y="220" font-size="11" text-anchor="middle" fill="#5B6670">${v}</text>`);
+    [0, 2000, 4000, 6000].forEach((v) => s += `<line x1="42" y1="${Y(v)}" x2="392" y2="${Y(v)}" stroke="rgba(30,42,48,.08)"/><text x="40" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#5B6670">${v.toLocaleString('de-DE')}</text>`);
+    s += `<text x="392" y="198" font-size="11" text-anchor="end" fill="#5B6670">Taschen x</text><text x="50" y="18" font-size="11" fill="#5B6670">€</text>`;
+    if (zonen) {
+      s += `<polygon class="zone verlust" data-z="v" points="${X(0)},${Y(Kx(0))} ${X(gs)},${Y(Kx(gs))} ${X(0)},${Y(E(0))}"/>`;
+      s += `<polygon class="zone gewinn" data-z="g" points="${X(gs)},${Y(E(gs))} ${X(350)},${Y(E(350))} ${X(350)},${Y(Kx(350))}"/>`;
+    }
+    if (alt) s += `<line x1="${X(0)}" y1="${Y(alt.kf)}" x2="${X(350)}" y2="${Y(alt.kf + alt.kv * 350)}" stroke="#C9604F" stroke-width="2" stroke-dasharray="5 4" opacity=".5"/>`;
+    const farbeE = beschriftet ? '#1F5F63' : '#8a959c', farbeK = beschriftet ? '#C9604F' : '#8a959c';
+    s += `<line class="linie" data-l="E" x1="${X(0)}" y1="${Y(0)}" x2="${X(350)}" y2="${Y(E(350))}" stroke="${farbeE}" stroke-width="3"/>`;
+    s += `<line class="linie" data-l="K" x1="${X(0)}" y1="${Y(kf)}" x2="${X(350)}" y2="${Y(Kx(350))}" stroke="${farbeK}" stroke-width="3"/>`;
+    if (mitTreffer) {
+      s += `<line class="treffer" data-l="E" x1="${X(0)}" y1="${Y(0)}" x2="${X(350)}" y2="${Y(E(350))}"/>`;
+      s += `<line class="treffer" data-l="K" x1="${X(0)}" y1="${Y(kf)}" x2="${X(350)}" y2="${Y(Kx(350))}"/>`;
+    }
+    if (beschriftet) {
+      s += `<text x="${X(338)}" y="${Y(E(338)) - 8}" font-size="13" font-weight="700" text-anchor="end" fill="#1F5F63">E(x)</text>`;
+      s += `<text x="${X(338)}" y="${Y(Kx(338)) + 18}" font-size="13" font-weight="700" text-anchor="end" fill="#C9604F">K(x)</text>`;
+    }
+    return { svg: s, gs };
+  }
+  const svgBox = (inhalt, id = 'dg') => `<div class="diagramm"><svg id="${id}" viewBox="0 0 400 230" role="img" aria-label="Diagramm Erlös und Kosten der Bauchtasche">${inhalt}</svg></div>`;
+  const ganz = (v) => Math.ceil(v - 1e-9);
+
+  /* ---------- Folie 1 ---------- */
+  function f1() {
+    zeige(1, `<img class="gross-figur" src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Für den Kredit will die Bank bei jedem neuen Produkt wissen, ab wann es Gewinn bringt – und zwar als Diagramm. Hilf mir, das Diagramm für die Bauchtasche zu lesen.</p>`);
+    weiterKnopf(fSkizze);
+  }
+
+
+  /* ---------- Folie 1b: selbst skizzieren ---------- */
+  function fSkizze() {
+    zeige(2, `<p class="aufgabe-titel">Erst selbst skizzieren</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Bevor ich dir das Diagramm zeige: Skizzier selbst, wie die beiden Linien für die Bauchtasche aussehen. Wähl einen Stift und zieh mit dem Finger eine Linie.</p></div>
+      <div class="stifte" role="group" aria-label="Stift wählen">
+        <button class="stift an" type="button" data-s="E" style="--c:#1F5F63">Erlös E(x)</button>
+        <button class="stift" type="button" data-s="K" style="--c:#C9604F">Kosten K(x)</button>
+        <button class="stift leer" type="button" id="loeschen">Löschen</button>
+      </div>
+      <div class="diagramm zeichnen"><svg id="zf" viewBox="0 0 400 230" role="img" aria-label="Leeres Diagramm zum Zeichnen">${achsen()}<g id="striche"></g><g id="loesung"></g></svg></div>
+      <p class="hinweis-klein">Tipp: 0 Taschen ganz links, 350 Taschen ganz rechts. Bei der Bauchtasche: Preis 18 €, Material 6,50 €, Fixkosten 2.400 €.</p>
+      <div class="knoepfe"><button class="knopf" type="button" id="vergleichen" disabled>Mit der Lösung vergleichen</button></div>
+      <ul class="pruefliste" id="pruef"></ul>
+      <div class="rueck" id="rueck"></div>`);
+    let stift = 'E'; const linien = { E: null, K: null };
+    const svg = $('#zf'), striche = $('#striche');
+    document.querySelectorAll('.stift[data-s]').forEach((b) => b.onclick = () => { document.querySelectorAll('.stift').forEach((x) => x.classList.remove('an')); b.classList.add('an'); stift = b.dataset.s; K('klack'); });
+    $('#loeschen').onclick = () => { linien.E = linien.K = null; striche.innerHTML = ''; $('#loesung').innerHTML = ''; $('#pruef').innerHTML = ''; $('#rueck').innerHTML = ''; $('#rueck').className = 'rueck'; $('#vergleichen').disabled = true; K('papier'); };
+    const punkt = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return [Math.max(46, Math.min(392, p.x)), Math.max(10, Math.min(205, p.y))]; };
+    let aktuell = null;
+    svg.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); svg.setPointerCapture(e.pointerId);
+      linien[stift] = [punkt(e)];
+      let pfad = striche.querySelector(`[data-s="${stift}"]`);
+      if (!pfad) { pfad = document.createElementNS('http://www.w3.org/2000/svg', 'polyline'); pfad.dataset.s = stift; pfad.setAttribute('fill', 'none'); pfad.setAttribute('stroke', stift === 'E' ? '#1F5F63' : '#C9604F'); pfad.setAttribute('stroke-width', '3.5'); pfad.setAttribute('stroke-linecap', 'round'); pfad.setAttribute('stroke-linejoin', 'round'); striche.appendChild(pfad); }
+      aktuell = pfad; aktuell.setAttribute('points', linien[stift].map((q) => q.join(',')).join(' '));
+    });
+    svg.addEventListener('pointermove', (e) => { if (!aktuell) return; linien[stift].push(punkt(e)); aktuell.setAttribute('points', linien[stift].map((q) => q.join(',')).join(' ')); });
+    const ende = () => { if (!aktuell) return; aktuell = null; if (linien[stift] && linien[stift].length < 3) { linien[stift] = null; striche.querySelector(`[data-s="${stift}"]`)?.remove(); } $('#vergleichen').disabled = !(linien.E && linien.K); };
+    svg.addEventListener('pointerup', ende); svg.addEventListener('pointercancel', ende);
+    $('#vergleichen').onclick = () => {
+      const wert = (y) => (205 - y) / 190 * 7000, menge = (x) => (x - 46) / 340 * 350;
+      const info = (l) => { const s = [...l].sort((a, b) => a[0] - b[0]); const a = s[0], z = s[s.length - 1]; return { x0: menge(a[0]), v0: wert(a[1]), x1: menge(z[0]), v1: wert(z[1]) }; };
+      const e = info(linien.E), k = info(linien.K);
+      const am = (i, x) => i.v0 + (i.v1 - i.v0) * (x - i.x0) / Math.max(1, i.x1 - i.x0);
+      const tests = [
+        [e.v0 < 900, 'E(x) beginnt bei 0 € – ohne verkaufte Tasche kein Erlös.'],
+        [k.v0 > 1500 && k.v0 < 3400, 'K(x) beginnt bei den Fixkosten (2.400 €), nicht bei 0.'],
+        [e.v1 - e.v0 > 0 && k.v1 - k.v0 > 0, 'Beide Linien steigen mit der Menge.'],
+        [(e.v1 - e.v0) / Math.max(1, e.x1 - e.x0) > (k.v1 - k.v0) / Math.max(1, k.x1 - k.x0), 'E(x) steigt steiler als K(x) (18 € gegenüber 6,50 € je Tasche).'],
+        [am(e, 330) > am(k, 330) && am(e, 20) < am(k, 20), 'Die Linien kreuzen sich – vorher Verlust, danach Gewinn.']
+      ];
+      $('#pruef').innerHTML = tests.map(([ok, t]) => `<li class="${ok ? 'ok' : 'nein'}">${ok ? '✓' : '✗'} ${t}</li>`).join('');
+      const d = diagramm({});
+      $('#loesung').innerHTML = d.svg.replace(/<line x1="46" y1="205"[^>]*\/>|<line x1="46" y1="10"[^>]*\/>|<text[^>]*>[^<]*<\/text>|<line x1="42"[^>]*\/>/g, '').replace(/stroke-width="3"/g, 'stroke-width="2" stroke-dasharray="6 4" opacity=".85"');
+      const richtig = tests.filter((t) => t[0]).length;
+      K(richtig >= 4 ? 'tusch' : 'papier');
+      rueck(richtig >= 4 ? 'gut' : 'tipp', richtig === 5 ? 'Stark skizziert! Die gestrichelten Linien sind die genaue Lösung.' : richtig >= 3 ? 'Schon nah dran. Vergleich deine Skizze mit den gestrichelten Linien – was ist anders?' : 'Vergleich deine Skizze mit den gestrichelten Linien. Schau besonders, wo die Linien beginnen.', richtig >= 4 ? 'jana_zufrieden' : 'jana_nachdenklich');
+      if (!$('#folie > .knopf.haupt')) weiterKnopf(f2);
+    };
+  }
+  function achsen() {
+    let s = `<line x1="46" y1="205" x2="392" y2="205" stroke="#1E2A30"/><line x1="46" y1="10" x2="46" y2="205" stroke="#1E2A30"/>`;
+    [0, 100, 200, 300].forEach((v) => s += `<text x="${X(v)}" y="220" font-size="11" text-anchor="middle" fill="#5B6670">${v}</text>`);
+    [0, 2000, 4000, 6000].forEach((v) => s += `<line x1="42" y1="${Y(v)}" x2="392" y2="${Y(v)}" stroke="rgba(30,42,48,.08)"/><text x="40" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#5B6670">${v.toLocaleString('de-DE')}</text>`);
+    return s + `<text x="392" y="198" font-size="11" text-anchor="end" fill="#5B6670">Taschen x</text><text x="50" y="18" font-size="11" fill="#5B6670">€</text>`;
+  }
+
+  /* ---------- Folie 2: Linien zuordnen ---------- */
+  function f2() {
+    zeige(3, `<p class="aufgabe-titel">Aufgabe 1 · Zwei Linien</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Eine Linie zeigt den Erlös E(x) – was wir einnehmen. Die andere die Gesamtkosten K(x). Tipp erst einen Begriff an, dann die passende Linie.</p></div>
+      ${svgBox(diagramm({ beschriftet: false, mitTreffer: true }).svg)}
+      <div class="chips klein"><button class="chip" type="button" data-c="E">Erlös E(x)</button><button class="chip" type="button" data-c="K">Kosten K(x)</button></div>
+      <div class="rueck" id="rueck"></div>`);
+    let wahl = null, rest = 2;
+    document.querySelectorAll('.chip').forEach((c) => c.onclick = () => { document.querySelectorAll('.chip').forEach((x) => x.classList.remove('gewaehlt')); wahl = c.dataset.c; c.classList.add('gewaehlt'); K('klack'); });
+    document.querySelectorAll('#dg .treffer').forEach((t) => t.onclick = () => {
+      if (!wahl) { rueck('tipp', 'Tipp zuerst unten einen Begriff an.', 'jana_nachdenklich'); return; }
+      const l = t.dataset.l;
+      if (l === wahl) {
+        const linie = document.querySelector(`#dg .linie[data-l="${l}"]`); linie.setAttribute('stroke', l === 'E' ? '#1F5F63' : '#C9604F');
+        document.querySelector(`.chip[data-c="${l}"]`).classList.add('weg'); t.remove(); wahl = null; rest--; K('plopp');
+        rueck('gut', l === 'E' ? 'Richtig: Ohne verkaufte Tasche nehmen wir nichts ein – E(x) beginnt bei 0 und steigt mit jeder Tasche um 18 €.' : 'Richtig: K(x) beginnt bei 2.400 € – die Fixkosten fallen schon an, bevor wir eine Tasche verkaufen. Jede Tasche kostet 6,50 € dazu.', 'jana_zufrieden');
+        if (!rest) { K('tusch'); weiterKnopf(f3); }
+      } else {
+        K('falsch'); rueck('schlecht', wahl === 'E' ? 'Schau, wo die Linie beginnt: Nehmen wir schon Geld ein, wenn wir noch keine Tasche verkauft haben?' : 'Schau, wo die Linie beginnt: Die Kosten starten nicht bei 0 – die Fixkosten sind schon da.', 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- Folie 3: Schnittpunkt und Zonen ---------- */
+  function f3() {
+    const d = diagramm({ zonen: true });
+    zeige(4, `<p class="aufgabe-titel">Aufgabe 2 · Diagramm lesen</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase" id="auftrag">Wo ist die Gewinnschwelle? Tipp auf die Stelle im Diagramm.</p></div>
+      ${svgBox(d.svg + `<circle id="sp" cx="${X(d.gs)}" cy="${Y(18 * d.gs)}" r="16" fill="transparent" style="cursor:pointer"/>`)}
+      <div class="rueck" id="rueck"></div>`);
+    let schritt = 0;
+    const svg = $('#dg');
+    svg.addEventListener('click', (e) => {
+      const ziel = e.target;
+      if (schritt === 0) {
+        if (ziel.id === 'sp') {
+          schritt = 1; K('richtig');
+          ziel.setAttribute('fill', '#E8604C'); ziel.setAttribute('r', '7'); ziel.setAttribute('stroke', '#fff'); ziel.setAttribute('stroke-width', '2');
+          svg.insertAdjacentHTML('beforeend', `<line x1="${X(d.gs)}" y1="${Y(18 * d.gs)}" x2="${X(d.gs)}" y2="205" stroke="#E8604C" stroke-dasharray="4 3"/><text x="${X(d.gs) - 8}" y="${Y(18 * d.gs) - 12}" font-size="12" font-weight="700" text-anchor="end" fill="#E8604C">209 Taschen</text>`);
+          rueck('gut', 'Genau: Wo sich E(x) und K(x) schneiden, sind Erlös und Kosten gleich – bei rund 209 Taschen. Das ist die Gewinnschwelle.', 'jana_zufrieden');
+          $('#auftrag').textContent = 'Jetzt tipp die Fläche an, in der wir Verlust machen.';
+        } else { K('falsch'); rueck('schlecht', 'Die Gewinnschwelle liegt dort, wo Erlös und Kosten genau gleich sind. Wo treffen sich die beiden Linien?', 'jana_skeptisch'); }
+      } else if (schritt === 1) {
+        if (ziel.dataset && ziel.dataset.z === 'v') {
+          schritt = 2; ziel.classList.add('an'); K('plopp');
+          rueck('gut', 'Richtig: Links vom Schnittpunkt liegt K(x) über E(x) – die Kosten sind höher als der Erlös. Verlustzone.', 'jana_zufrieden');
+          $('#auftrag').textContent = 'Und wo machen wir Gewinn?';
+        } else { K('falsch'); rueck('schlecht', 'Verlust heißt: Die Kosten sind höher als der Erlös. Wo liegt die rote Linie über der petrolfarbenen?', 'jana_skeptisch'); }
+      } else if (schritt === 2) {
+        if (ziel.dataset && ziel.dataset.z === 'g') {
+          schritt = 3; ziel.classList.add('an'); K('tusch');
+          rueck('gut', 'Genau: Rechts vom Schnittpunkt liegt E(x) über K(x). Je weiter rechts, desto größer der Abstand – desto größer der Gewinn.', 'jana_zufrieden');
+          weiterKnopf(f4);
+        } else { K('falsch'); rueck('schlecht', 'Gewinn heißt: Der Erlös ist höher als die Kosten. Wo liegt die petrolfarbene Linie oben?', 'jana_skeptisch'); }
+      }
+    });
+  }
+
+  /* ---------- Folie 4: Linas Rundungsfehler ---------- */
+  function f4() {
+    zeige(5, `<p class="aufgabe-titel">Aufgabe 3 · Fehler finden</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Ich hab die Gewinnschwelle für die Bank schon ausgerechnet!</p></div>
+      <div class="zettel"><h3>Linas Zettel – tipp die falsche Zeile an</h3>
+        <button class="zeile" type="button" data-z="0">Fixkosten: 2.400 €</button>
+        <button class="zeile" type="button" data-z="1">db = 18,00 € − 6,50 € = 11,50 €</button>
+        <button class="zeile" type="button" data-z="2">2.400 € : 11,50 € = 208,7</button>
+        <button class="zeile" type="button" data-z="3">→ gerundet: 208 Taschen</button></div>
+      <div class="rueck" id="rueck"></div>`);
+    let gefunden = false;
+    document.querySelectorAll('.zeile').forEach((z) => z.onclick = () => {
+      if (gefunden) return;
+      if (z.dataset.z === '3') {
+        gefunden = true; z.classList.add('falsch'); K('richtig');
+        document.querySelectorAll('.zeile').forEach((x) => x.classList.add('fest'));
+        rueck('gut', 'Erwischt! Kaufmännisch runden geht hier nicht: Mit 208 Taschen fehlt noch etwas.', 'jana_zufrieden');
+        rechnen({
+          frage: 'Ab wie vielen Taschen sind die Fixkosten wirklich gedeckt?', einheit: 'Taschen', richtig: 209, skript: 'k3',
+          tipp: 'Rechne nach: Reichen 208 · 11,50 €, um 2.400 € zu decken?',
+          fehler: [{ wert: 208, text: '208 · 11,50 € = 2.392 € – es fehlen noch 8 €. Eine Tasche mehr!' },
+            { wert: 208.7, text: 'Eine 0,7-Tasche gibt es nicht. Ganze Taschen – auf- oder abrunden?' }],
+          gut: 'Richtig: Bei der Gewinnschwelle wird immer aufgerundet. 209 · 11,50 € = 2.403,50 € – erst jetzt sind die 2.400 € gedeckt.',
+          fertig: () => weiterKnopf(f5)
+        });
+      } else {
+        K('falsch'); z.classList.remove('wackeln'); void z.offsetWidth; z.classList.add('wackeln');
+        rueck('schlecht', z.dataset.z === '2' ? 'Die Rechnung stimmt: 208,7. Aber was macht Lina danach daraus?' : 'Diese Zeile stimmt. Schau weiter unten.', 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- Folie 5: Gewinn bei 250 Taschen ---------- */
+  function f5() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 4 · Gewinn bei einer Menge</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Die Bank fragt: Was bleibt übrig, wenn wir im Monat 250 Taschen verkaufen?</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist der Gewinn G bei 250 Taschen?', richtig: 475, skript: 'k3',
+      tipp: 'G(x) = db · x − Fixkosten = 11,50 € · 250 − 2.400 €.',
+      fehler: [{ wert: 2875, text: 'Das ist der Deckungsbeitrag aller 250 Taschen. Die Fixkosten müssen noch abgezogen werden.' },
+        { wert: 2100, text: 'Du hast mit dem Preis gerechnet (250 · 18 €). Das Material muss auch bezahlt werden.' },
+        { wert: 4500, text: 'Das ist der Erlös E(250). Kosten fehlen noch.' },
+        { wert: -475, text: 'Vorzeichen! 250 Taschen liegen über der Gewinnschwelle – also Gewinn.' }],
+      gut: 'Richtig: 250 · 11,50 € = 2.875 € DB, minus 2.400 € Fixkosten = 475 € Gewinn. Das ist die Gewinnfunktion G(x) = db · x − Kf.',
+      fertig: () => weiterKnopf(f6)
+    });
+  }
+
+  /* ---------- Folie 6: Zielgewinn ---------- */
+  function f6() {
+    zeige(7, `<p class="aufgabe-titel">Aufgabe 5 · Zielgewinn</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Ich will mit der Bauchtasche 1.000 € Gewinn im Monat machen! Wie viele muss ich dafür verkaufen?</p></div>`);
+    rechnen({
+      frage: 'Wie viele Taschen braucht Lina für 1.000 € Gewinn?', einheit: 'Taschen', richtig: 296, skript: 'k3',
+      tipp: 'Der DB muss die Fixkosten UND den Gewinn decken: (2.400 € + 1.000 €) : 11,50 €. Dann aufrunden.',
+      fehler: [{ wert: 295.65, text: 'Fast – ganze Taschen! Auf- oder abrunden?' }, { wert: 295.7, text: 'Fast – ganze Taschen! Auf- oder abrunden?' },
+        { wert: 295, text: '295 · 11,50 € − 2.400 € = 992,50 € – knapp zu wenig. Aufrunden!' },
+        { wert: 87, text: '1.000 € : 11,50 € reicht nicht – erst müssen ja die Fixkosten gedeckt sein.' },
+        { wert: 209, text: 'Das ist die Gewinnschwelle – dort ist der Gewinn 0 €. Lina will 1.000 €.' },
+        { wert: 189, text: 'Du hast durch den Preis geteilt. Nur der db trägt zu Fixkosten und Gewinn bei.' }],
+      gut: 'Richtig: 3.400 € : 11,50 € = 295,7 → 296 Taschen. Mehr als die geplanten 300 sind es nicht – Linas Ziel ist also knapp erreichbar.',
+      fertig: () => weiterKnopf(f7a)
+    });
+  }
+
+  /* ---------- Folie 7: Was wäre wenn? ---------- */
+  function f7a() {
+    zeige(8, `<p class="aufgabe-titel">Aufgabe 6 · Der Lieferant erhöht die Preise</p>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Schlechte Nachricht: Der Rohling kostet jetzt mehr. Das Material liegt bei 8,50 € statt 6,50 €. Preis und Fixkosten bleiben.</p></div>`);
+    rechnen({
+      frage: 'Wo liegt die Gewinnschwelle jetzt?', einheit: 'Taschen', richtig: 253, skript: 'k3',
+      tipp: 'Neuer db = 18 € − 8,50 €. Dann 2.400 € durch den neuen db und aufrunden.',
+      fehler: [{ wert: 252, text: '252 · 9,50 € = 2.394 € – reicht noch nicht. Aufrunden!' }, { wert: 252.63, text: 'Ganze Taschen – aufrunden!' }, { wert: 252.6, text: 'Ganze Taschen – aufrunden!' },
+        { wert: 209, text: 'Das war die alte Gewinnschwelle. Mit teurerem Material bleibt je Tasche weniger übrig.' },
+        { wert: 283, text: '2.400 € : 8,50 € – das ist das Material, nicht der db.' }],
+      gut: 'Richtig: db = 9,50 €, 2.400 € : 9,50 € = 252,6 → 253 Taschen. Die Kostenlinie wird steiler, der Schnittpunkt wandert nach rechts.',
+      fertig: () => {
+        $('#folie').insertAdjacentHTML('beforeend', svgBox(diagramm({ kv: 8.5, alt: { kf: 2400, kv: 6.5 } }).svg, 'dg2'));
+        $('#folie').appendChild($('#rueck')); weiterKnopf(f7b);
+      }
+    });
+  }
+  function f7b() {
+    zeige(8, `<p class="aufgabe-titel">Aufgabe 6 · Mehr Werbung</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Anderer Fall: Das Material bleibt bei 6,50 €. Aber ich will mehr Werbung machen – 460 € mehr im Monat. Die Fixkosten der Tasche steigen auf 2.860 €.</p></div>`);
+    rechnen({
+      frage: 'Wo liegt die Gewinnschwelle dann?', einheit: 'Taschen', richtig: 249, skript: 'k3',
+      tipp: 'Der db bleibt 11,50 €. Neue Fixkosten 2.860 € durch 11,50 €, dann aufrunden.',
+      fehler: [{ wert: 248, text: '248 · 11,50 € = 2.852 € – reicht noch nicht. Aufrunden!' }, { wert: 248.7, text: 'Ganze Taschen – aufrunden!' },
+        { wert: 209, text: 'Das war die alte Gewinnschwelle. Mit höheren Fixkosten muss mehr gedeckt werden.' },
+        { wert: 159, text: 'Durch den Preis geteilt? Nur der db deckt die Fixkosten.' }],
+      gut: 'Richtig: 2.860 € : 11,50 € = 248,7 → 249 Taschen. Die Kostenlinie startet höher, bleibt aber gleich steil – der Schnittpunkt wandert nach rechts. Ob sich die Werbung lohnt, hängt davon ab, ob sie mindestens 40 Taschen mehr verkauft.',
+      fertig: () => {
+        $('#folie').insertAdjacentHTML('beforeend', svgBox(diagramm({ kf: 2860, alt: { kf: 2400, kv: 6.5 } }).svg, 'dg3'));
+        $('#folie').appendChild($('#rueck')); weiterKnopf(f8);
+      }
+    });
+  }
+
+  /* ---------- Folie 8: Mehrere Produkte ---------- */
+  function f8() {
+    zeige(9, `<p class="aufgabe-titel">Zum Nachdenken · Und ganz DRUCKREIF?</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Dann rechnen wir das doch einfach für die ganze Firma aus: Ab wie vielen verkauften Teilen sind die 26.900 € gedeckt?</p></div>
+      <div class="vergleich2">
+        <div class="monat2"><b>Monat A</b>1.000 T-Shirts verkauft<small>db je Stück 15,00 €</small><div class="balken2"><span style="width:${(15000 / 26900 * 100).toFixed(1)}%"></span></div><small>15.000 € von 26.900 € gedeckt</small></div>
+        <div class="monat2"><b>Monat B</b>1.000 Vereinsshirts verkauft<small>db je Stück 4,20 €</small><div class="balken2"><span style="width:${(4200 / 26900 * 100).toFixed(1)}%"></span></div><small>4.200 € von 26.900 € gedeckt</small></div>
+      </div>
+      <p class="frage">Kann man für DRUCKREIF als Ganzes sagen: „Ab so und so vielen Teilen sind die Fixkosten gedeckt“?</p>
+      <div class="optionen" id="opts"></div><div class="rueck" id="rueck"></div>`);
+    const o = ['Ja, man teilt 26.900 € durch den durchschnittlichen Preis.', 'Nein – es kommt darauf an, welche Produkte verkauft werden.'];
+    $('#opts').innerHTML = o.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('');
+    let fertig = false;
+    document.querySelectorAll('#opts button').forEach((b) => b.onclick = () => {
+      if (fertig) return;
+      if (b.dataset.j === '1') {
+        fertig = true; K('tusch');
+        rueck('gut', 'Genau. Gleich viele Teile, aber völlig unterschiedlich viel Deckung: Jedes Produkt hat seinen eigenen db. Eine Gewinnschwelle in Stück gibt es nur für ein einzelnes Produkt mit eigenen Fixkosten – wie die Bauchtasche. Für die ganze Firma zählt die Mischung.', 'jana_zufrieden');
+        weiterKnopf(f9);
+      } else { K('falsch'); rueck('schlecht', 'Schau auf die beiden Monate: Gleich viele Teile – aber deckt jeder Monat gleich viel?', 'jana_skeptisch'); }
+    });
+  }
+
+  /* ---------- Folie 9: Merke ---------- */
+  function f9() {
+    zeige(10, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Damit überzeugen wir die Bank. Das kommt in deine Mappe:</p></div>
+      <div class="merke"><h3>Merke</h3>
+        <div><b>Gewinnschwelle = Fixkosten : db</b><span>Immer aufrunden – erst dann sind die Fixkosten wirklich gedeckt.</span></div>
+        <div><b>E(x) = K(x)</b><span>Im Diagramm: der Schnittpunkt von Erlös- und Kostenlinie. Links Verlustzone, rechts Gewinnzone.</span></div>
+        <div><b>G(x) = db · x − Kf</b><span>Gewinn (oder Verlust) bei x verkauften Stück</span></div>
+        <div><b>Zielgewinn: (Kf + Gewinn) : db</b><span>Wie viel Stück für einen gewünschten Gewinn nötig sind</span></div>
+        <div><b>Höherer Preis oder niedrigere kv → größerer db → niedrigere Gewinnschwelle</b><span>Höhere Fixkosten → höhere Gewinnschwelle</span></div>
+        <div><b>Nur für ein Produkt mit eigenen Fixkosten</b><span>Bei mehreren Produkten hängt es von der Mischung ab.</span></div>
+      </div>
+      <div class="knoepfe"><button class="knopf" type="button" id="skript">Im Skript nachlesen (Kapitel 3)</button><button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button></div>`);
+    $('#skript').onclick = () => theorie('k3');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 3 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 1 · Verstehen: Linas Rechenzettel</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 64px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 50px; } .folie .blase { font-size: 15px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 40em; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 40em; }
+.eingabe input { font: inherit; font-size: 20px; width: 9em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; min-height: 0; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+/* Begriffe zuordnen */
+.taschenbild { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.gesamt { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.balken { display: flex; height: 58px; }
+.balken .mat { flex: 6.5; background: #F4E9D8; border: 2px solid var(--holz); border-radius: 8px 0 0 8px; }
+.balken .fix { flex: 12; background: var(--fix); color: #fff; border-radius: 0 8px 8px 0; }
+.balken > div, .gesamt, .stueck { position: relative; }
+.balken > div { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; gap: 2px; }
+.stueck { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.slot { min-width: 64px; min-height: 30px; border: 2px dashed currentColor; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; cursor: pointer; background: rgba(255,255,255,.2); }
+.slot.voll { border-style: solid; background: #fff; color: var(--petrol); border-color: var(--gruen); cursor: default; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.chip { font: inherit; font-weight: 800; font-size: 18px; min-width: 64px; min-height: 48px; border-radius: 999px; border: 2px solid var(--petrol); background: #fff; color: var(--petrol); cursor: pointer; }
+.chip.gewaehlt { background: var(--petrol); color: #fff; transform: scale(1.08); }
+.chip.weg { visibility: hidden; }
+/* Linas Zettel */
+.zettel { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--linie); border-radius: 4px; padding: 14px 16px 18px; box-shadow: 0 3px 0 rgba(0,0,0,.05); transform: rotate(-1deg); background-image: repeating-linear-gradient(#fff 0 31px, #e6eef0 31px 32px); font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; }
+.zettel h3 { margin: 0 0 6px; font-family: var(--schrift); font-size: 14px; color: var(--leise); }
+.zeile { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; background: transparent; border: 0; border-radius: 6px; padding: 4px 6px; cursor: pointer; color: #2a3a8a; }
+.zeile:hover { background: #FCF3CF; }
+.zeile.falsch { background: #FCEAE6; text-decoration: line-through; text-decoration-color: var(--rot); }
+.zeile.fest { cursor: default; }
+/* Produkte und Monatszettel */
+.karten { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.pkarte { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; display: grid; justify-items: center; gap: 2px; min-width: 140px; }
+.pkarte img { width: 90px; height: 70px; object-fit: contain; }
+.pkarte b { color: var(--petrol); }
+.monat { background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--petrol); border-radius: 8px; padding: 10px 14px; min-width: 150px; display: grid; gap: 2px; }
+.monat small { color: var(--leise); }
+.monat b { font-size: 20px; }
+.differenz { display: grid; grid-template-columns: auto auto; gap: 6px 12px; align-items: center; background: #FCF3CF; border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 460px; }
+.formel { font-weight: 800; color: var(--petrol); font-size: 18px; text-align: center; }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke b { color: var(--tinte); }
+.merke span { font-size: 15px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Linas Rechenzettel</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 7;
+
+  /* Zahl aus Eingabe lesen: 8 | 8,00 | 1.400 | 1400,00 € */
+  function zahl(t) {
+    t = String(t).replace(/€|\s/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+  function theorie(id) {
+    if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*');
+    else window.open('../skript.html#' + id, '_blank');
+  }
+
+  /* ---------- Folien mit „Eine Folie zurück“ ---------- */
+  const gehe = Folien([f1, f2, f3, f4, f5, f6a, f6b, f6c, f6d, f7], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); };
+  function rueck(art, text, fig) {
+    const r = $('#rueck'); if (!r) return;
+    r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`;
+  }
+
+  /* ---------- Rechenaufgabe mit Tipp, Theorie und Fehlerrückmeldung ---------- */
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript, fertig, gut }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    if (!$('#rueck')) { const r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; $('#folie').appendChild(r); }
+    else $('#folie').appendChild($('#rueck'));
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('tipp', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig();
+        return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('tipp', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+  }
+
+  /* ---------- Folie 1: Lina ---------- */
+  function f1() {
+    zeige(1, `<img class="gross-figur" src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Ich hab’s kapiert! Ab jetzt rechne ich selbst. Jana meint allerdings, du sollst meine Zettel prüfen. Bitte schön!</p>`);
+    weiterKnopf(f2);
+  }
+
+  /* ---------- Folie 2: Begriffe zuordnen ---------- */
+  const BEGRIFFE = {
+    kv: 'variable Kosten je Stück – das Material einer Tasche',
+    kf: 'fixe Kosten je Stück – der Anteil einer Tasche am Fixkostenblock',
+    k: 'Stückkosten – alles zusammen, was eine Tasche kostet',
+    K: 'Gesamtkosten K(x) – die Kosten aller Taschen zusammen'
+  };
+  function f2() {
+    zeige(2, `<p class="aufgabe-titel">Aufgabe 1 · Begriffe</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Ich bring die Abkürzungen immer durcheinander. Tipp erst einen Begriff an und dann die Stelle, an die er gehört.</p></div>
+      <div class="taschenbild">
+        <div class="gesamt"><span>Alle 200 Taschen zusammen: <b>3.700,00 €</b></span><span class="slot" data-ziel="K" tabindex="0" role="button" aria-label="Feld Gesamtkosten">?</span></div>
+        <div class="balken"><div class="mat"><span class="slot" data-ziel="kv" tabindex="0" role="button" aria-label="Feld Material">?</span>6,50 €</div><div class="fix"><span class="slot" data-ziel="kf" tabindex="0" role="button" aria-label="Feld Fixanteil">?</span>12,00 €</div></div>
+        <div class="stueck"><span>Eine Tasche insgesamt: <b>18,50 €</b></span><span class="slot" data-ziel="k" tabindex="0" role="button" aria-label="Feld Stückkosten">?</span></div>
+      </div>
+      <div class="chips">${['k', 'K', 'kv', 'kf'].map((c) => `<button class="chip" type="button" data-c="${c}">${c === 'K' ? 'K(x)' : c}</button>`).join('')}</div>
+      <div class="rueck" id="rueck"></div>`);
+    let wahl = null, rest = 4;
+    document.querySelectorAll('.chip').forEach((c) => c.onclick = () => {
+      document.querySelectorAll('.chip').forEach((x) => x.classList.remove('gewaehlt'));
+      wahl = c.dataset.c; c.classList.add('gewaehlt'); K('klack');
+    });
+    const setze = (slot) => {
+      if (!wahl || slot.classList.contains('voll')) { if (!wahl) rueck('tipp', 'Tipp zuerst unten einen Begriff an.', 'jana_nachdenklich'); return; }
+      const name = wahl === 'K' ? 'K(x)' : wahl;
+      if (slot.dataset.ziel === wahl) {
+        slot.textContent = name; slot.classList.add('voll'); K('plopp');
+        $(`.chip[data-c="${wahl}"]`).classList.add('weg'); wahl = null; rest--;
+        rueck('gut', `Richtig: ${name} = ${BEGRIFFE[slot.dataset.ziel]}.`, 'jana_zufrieden');
+        if (!rest) { K('tusch'); rueck('gut', 'Alle vier richtig! Merk dir: Kleine Buchstaben gelten für ein Stück, großes K für alle zusammen.', 'jana_zufrieden'); weiterKnopf(f3); }
+      } else {
+        K('falsch'); slot.classList.remove('wackeln'); void slot.offsetWidth; slot.classList.add('wackeln');
+        rueck('schlecht', `„${name}“ heißt: ${BEGRIFFE[wahl]}. Passt das an diese Stelle?`, 'jana_skeptisch');
+      }
+    };
+    document.querySelectorAll('.slot').forEach((s) => { s.onclick = () => setze(s); s.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setze(s); } }; });
+  }
+
+  /* ---------- Folie 3: Stückkosten bei 300 Taschen ---------- */
+  function f3() {
+    zeige(3, `<p class="aufgabe-titel">Aufgabe 2 · Stückkosten</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Nächsten Monat machen wir 300 Bauchtaschen. Fixkosten 2.400 €, Material 6,50 € je Tasche. Was kostet uns dann eine Tasche?</p></div>`);
+    rechnen({
+      frage: 'Schritt 1: Wie groß ist der Fixanteil kf je Tasche?', richtig: 8, skript: 'k1-2',
+      tipp: 'Die 2.400 € Fixkosten werden auf 300 Taschen verteilt: 2.400 € : 300.',
+      fehler: [{ wert: 2400, text: 'Das sind die Fixkosten für alle Taschen zusammen. Wie viel davon trägt eine Tasche?' },
+        { wert: 14.5, text: 'Das sind schon die ganzen Stückkosten. Gefragt ist nur der Fixanteil.' },
+        { wert: 6.5, text: '6,50 € ist das Material. Gesucht ist der Anteil am Fixkostenblock.' }],
+      gut: 'Genau: 2.400 € : 300 = 8,00 € Fixanteil je Tasche.',
+      fertig: () => rechnen({
+        frage: 'Schritt 2: Wie hoch sind die Stückkosten k?', richtig: 14.5, skript: 'k1-2',
+        tipp: 'Stückkosten = Material + Fixanteil, also k = kv + kf.',
+        fehler: [{ wert: 8, text: 'Das ist nur der Fixanteil. Das Material fehlt noch.' },
+          { wert: 1.5, text: 'Abgezogen statt addiert? Eine Tasche braucht Material UND trägt ihren Fixanteil.' },
+          { wert: 4350, text: 'Das sind die Gesamtkosten aller 300 Taschen. Gefragt ist eine Tasche.' }],
+        gut: 'Richtig: 6,50 € + 8,00 € = 14,50 € je Tasche. Bei 200 Taschen waren es noch 18,50 €.',
+        fertig: () => weiterKnopf(f4)
+      })
+    });
+  }
+
+  /* ---------- Folie 4: Fehler finden ---------- */
+  function f4() {
+    zeige(4, `<p class="aufgabe-titel">Aufgabe 3 · Fehler finden</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Der TSV will 50 Caps mehr mit Stick. Hab ich schon ausgerechnet!</p></div>
+      <div class="zettel"><h3>Linas Zettel – tipp die falsche Zeile an</h3>
+        <button class="zeile" type="button" data-z="0">50 Caps mehr besticken</button>
+        <button class="zeile" type="button" data-z="1">Selbstkosten je Cap: 18,62 €</button>
+        <button class="zeile" type="button" data-z="2">Mehrkosten = 50 · 18,62 € = 931 €</button></div>
+      <div class="rueck" id="rueck"></div>`);
+    let gefunden = false;
+    document.querySelectorAll('.zeile').forEach((z) => z.onclick = () => {
+      if (gefunden) return;
+      if (z.dataset.z === '2') {
+        gefunden = true; z.classList.add('falsch'); K('richtig');
+        document.querySelectorAll('.zeile').forEach((x) => x.classList.add('fest'));
+        rueck('gut', 'Erwischt! In den Selbstkosten steckt ein Stück vom Fixkostenblock. Der wird aber nicht größer, wenn wir 50 Caps mehr besticken.', 'jana_zufrieden');
+        rechnen({
+          frage: 'Rechne richtig: Ein Cap mit Stick hat variable Kosten von 6,30 €. Wie viel kosten die 50 Caps zusätzlich?', richtig: 315, skript: 'k1-3',
+          tipp: 'Zusätzliche Stück kosten nur ihre variablen Kosten: Menge · kv.',
+          fehler: [{ wert: 931, text: 'Das ist Linas Rechnung mit den Selbstkosten – genau die war falsch.' },
+            { wert: 6.3, text: 'Das kostet ein Cap mehr. Gefragt sind 50 Caps.' },
+            { wert: 616, text: 'Du hast den Unterschied 931 − 315 ausgerechnet. Gefragt sind die Mehrkosten.' }],
+          gut: 'Richtig: 50 · 6,30 € = 315 €. Lina hätte mit 931 € fast dreimal so viel angesetzt.',
+          fertig: () => weiterKnopf(f5)
+        });
+      } else {
+        K('falsch'); z.classList.remove('wackeln'); void z.offsetWidth; z.classList.add('wackeln');
+        rueck('schlecht', z.dataset.z === '0' ? 'Das ist nur der Auftrag – der stimmt.' : 'Die Selbstkosten je Cap sind richtig berechnet. Aber passen sie für zusätzliche Caps?', 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- Folie 5: Grenzkosten zweier Produkte ---------- */
+  function f5() {
+    zeige(5, `<p class="aufgabe-titel">Aufgabe 4 · Zusatzbestellung</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Eine Schule bestellt zusätzlich 100 T-Shirts Print und 40 Hoodies Print. Was kostet uns das mehr?</p></div>
+      <div class="karten">
+        <div class="pkarte"><img src="../img/produkte/tshirt.webp" alt="T-Shirt Print">T-Shirt Print<span>kv <b>7,00 €</b></span><small>100 Stück mehr</small></div>
+        <div class="pkarte"><img src="../img/produkte/hoodie-print.webp" alt="Hoodie Print">Hoodie Print<span>kv <b>17,50 €</b></span><small>40 Stück mehr</small></div>
+      </div>`);
+    rechnen({
+      frage: 'Wie hoch sind die Mehrkosten insgesamt?', richtig: 1400, skript: 'k1-3',
+      tipp: 'Rechne jedes Produkt einzeln (Menge · kv) und zähle dann zusammen.',
+      fehler: [{ wert: 700, text: 'Das ist erst ein Produkt. Zufall: Beide kommen auf 700 €. Zusammen?' },
+        { wert: 24.5, text: 'Du hast nur die beiden kv addiert. Wie viele Stück kommen jeweils dazu?' },
+        { wert: 3430, text: 'Du hast alle 140 Teile mit 24,50 € gerechnet. Jedes Produkt hat seine eigene Menge.' }],
+      gut: 'Richtig: 100 · 7,00 € + 40 · 17,50 € = 700 € + 700 € = 1.400 €. Miete und Gehälter bleiben, wie sie sind.',
+      fertig: () => weiterKnopf(f6a)
+    });
+  }
+
+  /* ---------- Folie 6: zwei Monatswerte (mehrere Teilfolien) ---------- */
+  const MONATE = `<div class="karten"><div class="monat"><small>Siebdrucklinie · März</small>800 Beutel<b>3.540 €</b></div><div class="monat"><small>Siebdrucklinie · April</small>1.200 Beutel<b>4.660 €</b></div></div>`;
+  function f6a() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Kosten aus zwei Monaten</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Frau Roth hat die Kosten der Siebdrucklinie aus zwei Monaten geschickt. Dort liefen nur Stoffbeutel. Sie will wissen: Wie viel davon ist fix, und wie viel kommt je Beutel dazu?</p></div>
+      ${MONATE}
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Easy: 3.540 € : 800 = 4,43 € je Beutel. Das sind die variablen Kosten!</p></div>
+      <p class="frage">Hat Lina recht?</p>
+      <div class="optionen" id="opts"></div><div class="rueck" id="rueck"></div>`);
+    const o = ['Ja, so berechnet man kv.', 'Nein, in den 3.540 € stecken auch die Fixkosten.'];
+    $('#opts').innerHTML = o.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('');
+    let fertig = false;
+    document.querySelectorAll('#opts button').forEach((b) => b.onclick = () => {
+      if (fertig) return;
+      if (b.dataset.j === '1') {
+        fertig = true; K('richtig');
+        rueck('gut', 'Genau. 4,43 € sind die Stückkosten k mit Fixanteil. Das variable kv bekommen wir nur über den Unterschied der beiden Monate.', 'jana_zufrieden');
+        weiterKnopf(f6b);
+      } else { K('falsch'); rueck('schlecht', 'Dann wären in den 3.540 € keine Fixkosten. Aber die Siebdruckmaschine kostet Leasing – auch im März.', 'jana_skeptisch'); }
+    });
+  }
+  function f6b() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Schritt 1: Unterschied bilden</p>${MONATE}
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Vom März zum April ändern sich nur die variablen Kosten. Die Fixkosten bleiben gleich. Also schauen wir auf den Unterschied.</p></div>`);
+    rechnen({
+      frage: 'Wie viele Beutel wurden im April mehr hergestellt?', einheit: 'Beutel', richtig: 400, skript: 'k1-4',
+      tipp: '1.200 Beutel − 800 Beutel.', fehler: [{ wert: 2000, text: 'Addiert statt abgezogen. Gesucht ist der Unterschied.' }],
+      gut: '400 Beutel mehr.',
+      fertig: () => rechnen({
+        frage: 'Um wie viel Euro sind die Kosten gestiegen?', richtig: 1120, skript: 'k1-4',
+        tipp: '4.660 € − 3.540 €.', fehler: [{ wert: 8200, text: 'Addiert statt abgezogen. Gesucht ist der Unterschied.' }],
+        gut: 'Richtig: 1.120 € mehr – und das nur wegen der 400 zusätzlichen Beutel.',
+        fertig: () => weiterKnopf(f6c)
+      })
+    });
+  }
+  function f6c() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Schritt 2: variable Kosten je Beutel</p>
+      <div class="differenz"><span>400 Beutel mehr</span><b>+ 1.120 €</b></div>`);
+    rechnen({
+      frage: 'Wie hoch sind die variablen Kosten kv je Beutel?', richtig: 2.8, skript: 'k1-4',
+      tipp: 'Die 1.120 € Mehrkosten verteilen sich auf die 400 zusätzlichen Beutel: 1.120 € : 400.',
+      fehler: [{ wert: 4.43, text: 'Das ist Linas Rechnung – darin stecken noch Fixkosten.' },
+        { wert: 4.425, text: 'Das ist Linas Rechnung – darin stecken noch Fixkosten.' },
+        { wert: 3.88, text: '4.660 € : 1.200 sind auch Stückkosten mit Fixanteil. Nimm die Unterschiede.' },
+        { wert: 0.36, text: 'Umgekehrt geteilt: Euro durch Beutel, nicht Beutel durch Euro.' }],
+      gut: 'Richtig: 1.120 € : 400 = 2,80 € je Beutel. Das ist kv.',
+      fertig: () => weiterKnopf(f6d)
+    });
+  }
+  function f6d() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Schritt 3: Fixkosten</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Im März: 800 Beutel, 3.540 € Kosten. 2,80 € je Beutel sind variabel. Der Rest muss fix sein.</p></div>`);
+    rechnen({
+      frage: 'Wie hoch sind die Fixkosten Kf der Siebdrucklinie?', richtig: 1300, skript: 'k1-4',
+      tipp: 'Kf = Gesamtkosten − variable Kosten = 3.540 € − 2,80 € · 800.',
+      fehler: [{ wert: 2240, text: 'Das sind die variablen Kosten im März (2,80 € · 800). Was bleibt von den 3.540 € übrig?' },
+        { wert: 3540, text: 'Das sind die gesamten Kosten im März. Zieh die variablen Kosten ab.' }],
+      gut: 'Richtig: 3.540 € − 2.240 € = 1.300 €. Das ist genau die Leasingrate der Siebdruckmaschine! Die Kostenfunktion lautet K(x) = 1.300 € + 2,80 € · x.',
+      fertig: () => { K('tusch'); weiterKnopf(f7); }
+    });
+  }
+
+  /* ---------- Folie 7: Merke ---------- */
+  function f7() {
+    zeige(7, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Linas Zettel sind geprüft. Das hier kommt in deine Mappe:</p></div>
+      <div class="merke"><h3>Merke</h3>
+        <div><b>K(x) = Kf + kv · x</b><span>Gesamtkosten = Fixkostenblock + Material für alle Stück</span></div>
+        <div><b>k = K(x) : x = kf + kv</b><span>Je mehr Stück, desto kleiner der Fixanteil kf (Fixkostendegression). kv bleibt gleich.</span></div>
+        <div><b>Grenzkosten = kv</b><span>Zusätzliche Stück kosten nur ihre variablen Kosten – nie die Selbstkosten.</span></div>
+        <div><b>kv = (K₂ − K₁) : (x₂ − x₁)</b><b>Kf = K₁ − kv · x₁</b><span>Aus zwei Monatswerten: erst den Unterschied, dann den Rest.</span></div>
+      </div>
+      <div class="knoepfe"><button class="knopf" type="button" id="skript">Im Skript nachlesen (1.1–1.4)</button><button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button></div>`);
+    $('#skript').onclick = () => theorie('k1');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 1 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

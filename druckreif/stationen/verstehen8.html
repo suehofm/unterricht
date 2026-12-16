@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 8 · Verstehen</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.folie { display: grid; gap: 22px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 32em; width: 100%; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 580px; }
+.sprecher img { width: 56px; flex: none; }
+.sprecher .blase { flex: 1; }
+.sprecher .blase.lina { border-color: var(--senf); }
+@media (max-width: 620px) { .sprecher img { width: 44px; } .folie .blase { font-size: 15px; } .folie { gap: 16px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--petrol); font-weight: 800; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 580px; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 580px; }
+.option.gewaehlt { background: var(--petrol); color: #fff; }
+.rueck { width: 100%; max-width: 580px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 580px; }
+.eingabe input { font: inherit; font-size: 20px; width: 8em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.foto { width: 100%; max-width: 520px; border-radius: 12px; display: block; }
+.zettel { width: min(100%, 360px); background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--koralle); border-radius: 8px; padding: 10px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.08); font-size: 14.5px; line-height: 1.5; }
+.zettel b.kopf-z { display: block; color: var(--koralle); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* Abitur-Schema */
+.schema { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 14.5px; background: #fff; border-radius: 10px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.schema th, .schema td { padding: 6px 10px; border-bottom: 1px solid var(--linie); text-align: right; white-space: nowrap; }
+.schema th:first-child, .schema td:first-child { text-align: left; color: var(--leise); white-space: normal; }
+.schema th { background: var(--creme); font-size: 13px; }
+.schema tr.block td { border-top: 2px solid var(--petrol); }
+.schema td.leer::after { content: "?"; color: #c4c8cb; font-weight: 800; }
+.schema td.neu { background: #E6F4EC; font-weight: 800; animation: rein .5s ease-out; }
+.schema td.jetzt { background: #FCF3CF; box-shadow: inset 0 0 0 2px #E3C95A; }
+.schema td.jetzt::after { content: "?"; color: #8a7417; font-weight: 800; }
+.schema tr.summe td { font-weight: 800; color: var(--tinte); }
+@media (max-width: 480px) { .schema { font-size: 13px; } .schema th, .schema td { padding: 5px 6px; } }
+
+/* Magnettafel */
+.tafel { width: 100%; max-width: 600px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.tafel .titel { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.leiste { position: relative; height: 34px; border-radius: 8px; background: #EEF0F1; display: flex; gap: 2px; overflow: hidden; }
+.magnet { height: 100%; width: 0; transition: width 1.6s cubic-bezier(.4,.1,.3,1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; border-radius: 6px; text-overflow: ellipsis; }
+.magnet.vertrag { background: repeating-linear-gradient(135deg, var(--koralle), var(--koralle) 8px, #d4513e 8px, #d4513e 16px); }
+.magnet.beutel { background: var(--petrol); }
+.magnet.c { background: #6FA8A6; }
+.rueck.hinweis p { border-color: #E3C95A; background: #FCF3CF; }
+.magnet.rest { background: transparent; box-shadow: none; }
+.legende { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--leise); }
+.legende i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+.vergleich { width: 100%; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vergleich div { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px; text-align: center; font-size: 13.5px; line-height: 1.4; animation: rein .5s ease-out; }
+.vergleich b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.vergleich .ok { border-color: var(--gruen); background: #E6F4EC; }
+.vergleich .nein { border-style: dashed; color: var(--leise); }
+.vergleich .nein b { text-decoration: line-through; text-decoration-color: var(--fix); }
+
+/* Kapazität Januar */
+.kap { width: 100%; max-width: 560px; display: grid; gap: 6px; font-size: 13px; color: var(--leise); }
+.kap .balken { position: relative; height: 30px; background: rgba(30,42,48,.06); border-radius: 8px; overflow: hidden; }
+.kap .balken span { position: absolute; top: 0; bottom: 0; left: 0; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; }
+.kap .bedarf span { background: var(--petrol); }
+.kap .kapaz span { background: var(--gruen); }
+
+/* Regler nur Caps */
+.regler { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.regler input[type=range] { width: 100%; accent-color: var(--petrol); }
+.regler .werte { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 13px; color: var(--leise); }
+.regler .werte b { display: block; white-space: nowrap; font-size: 20px; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.stopp { justify-self: center; background: var(--fix); color: #fff; font-weight: 800; padding: 8px 14px; border-radius: 10px; font-size: 14px; animation: wackeln .45s; }
+.stopp.versteckt { display: none; }
+
+/* Merke */
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke span { font-size: 15px; color: var(--leise); }
+
+/* Linas Probeklausur */
+.klausur { width: 100%; max-width: 560px; background: #FFFDF6; border: 1px solid #E8DFC8; border-radius: 6px; padding: 14px 16px 12px 40px; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,.08); background-image: repeating-linear-gradient(#FFFDF6, #FFFDF6 31px, #E7EEF4 31px, #E7EEF4 32px); }
+.klausur::before { content: ""; position: absolute; left: 28px; top: 0; bottom: 0; border-left: 2px solid #F2B8AE; }
+.klausur .kopf-k { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--leise); margin-bottom: 6px; }
+.klausur .aufg { font-size: 14.5px; margin: 0 0 8px; color: var(--tinte); }
+.zeilen { display: grid; gap: 2px; }
+.zeile-k { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16.5px; line-height: 30px; text-align: left; background: none; border: 0; padding: 0 6px; color: #1F3A8A; cursor: pointer; border-radius: 6px; position: relative; }
+.zeile-k:hover { background: rgba(31,95,99,.06); }
+.zeile-k.ok-m::after { content: "✓"; position: absolute; right: -6px; color: var(--gruen); font-family: inherit; font-weight: 800; }
+.zeile-k.falsch-m { text-decoration: line-through; text-decoration-color: var(--rot); text-decoration-thickness: 2px; }
+.zeile-k.falsch-m::after { content: "✗"; position: absolute; right: -6px; color: var(--rot); font-weight: 800; }
+.zeile-k.gesperrt { cursor: default; }
+.korrektur { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: var(--rot); font-size: 16px; padding-left: 6px; animation: rein .4s ease-out; }
+.lina-note { position: absolute; right: -6px; top: -12px; background: #FCE38A; color: #4A3B05; font-size: 12px; font-weight: 700; padding: 3px 8px; transform: rotate(4deg); box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+/* Operatoren zuordnen */
+.paare { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; width: 100%; max-width: 580px; }
+.paare .knopf { min-height: 48px; font-size: 14.5px; text-align: left; justify-content: flex-start; }
+.paare .knopf.an { background: var(--petrol); color: #fff; }
+.paare .knopf.fertig { border-color: var(--gruen); background: #E6F4EC; color: var(--tinte); pointer-events: none; }
+@media (max-width: 480px) { .paare { grid-template-columns: 1fr 1.4fr; } .paare .knopf { font-size: 13px; padding: 6px 8px; } }
+/* Beurteilen */
+.antwortfeld { width: 100%; max-width: 580px; min-height: 120px; font: inherit; font-size: 15.5px; padding: 10px 12px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; resize: vertical; }
+.antwortfeld:focus { outline: none; border-color: var(--petrol); }
+.muster { width: 100%; max-width: 580px; background: #E6F4EC; border: 2px solid var(--gruen); border-radius: 12px; padding: 12px 14px; animation: rein .4s ease-out; }
+.muster h3 { margin: 0 0 6px; font-size: 15px; color: var(--gruen); }
+.muster p { margin: 0; font-size: 15px; }
+.check { width: 100%; max-width: 580px; display: grid; gap: 6px; }
+.check label { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--gruen); flex: none; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Linas Probeklausur</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen:
+     Speichenwerk Lastenrad: p 2.400, kv 1.650, db 750, Kf 12.500 → 16,67 → 17 Räder (16 · 750 = 12.000 < 12.500)
+     Holzkern Hoteltische: kv 180, Selbstkosten 260, Angebot 220, 40 Stück, Kapazität frei → db 40, Zusatz-DB 1.600 €
+     Morgenrot Ofen 580 min: Bauernbrot db 2,40 €, 1 min, Absatz 200 · Torte db 9,00 €, 6 min, Absatz 80 · Bedarf 680
+       rel. db Brot 2,40 / Torte 1,50 → Brot zuerst: 200 Brote, Rest 380 : 6 = 63,3 → 63 Torten · DB 480 + 567 = 1.047 €
+       Linas Plan Torte zuerst: 80 Torten (480 min), 100 Brote → 960 € */
+  const $ = (s) => document.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 7;
+
+  const gehe = Folien([f0, fGs, fZa, fRang, fRunden, fOperatoren, fBeurteilen, fMerke], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  }
+  const weiter = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => gehe(fn); $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueckBox() { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; } $('#folie').appendChild(r); return r; }
+  function rueck(art, text, fig) { const r = rueckBox(); r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function theorie(id) { if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*'); else window.open('../skript.html#' + id, '_blank'); }
+  const skriptlink = (id, text) => `<div class="skriptlink"><span>📖 ${text}</span><button class="knopf" type="button" data-skript="${id}">Im Skript lesen</button></div>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-skript]'); if (b) { K('papier'); theorie(b.dataset.skript); } });
+  function zahl(t) {
+    t = String(t).replace(/€|min|\s/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+  function waehlen(frage, optionen, richtig, gut, falsch, fertig) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      box.querySelectorAll('[data-j]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      if (j === richtig) { ok = true; K('richtig'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(box); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Noch nicht. Überleg noch mal.', 'jana_skeptisch'); }
+    });
+    return box;
+  }
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript = 'k6-2', gut, fertig }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('hinweis', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig(box); return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('hinweis', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+    return box;
+  }
+  /* nacheinander: gelöste Frage verschwindet nach kurzer Zeit, die nächste kommt */
+  function kette(schritte, ende) {
+    let i = 0;
+    const naechster = (alt) => {
+      if (alt) alt.remove();
+      if (i >= schritte.length) return ende && ende();
+      const s = schritte[i++];
+      const f = s.fertig;
+      const fertig = (box) => { f && f(); setTimeout(() => naechster(box), 1500); };
+      s.vorher && s.vorher();
+      if (s.art === 'wahl') waehlen(s.frage, s.optionen, s.richtig, s.gut, s.falsch, fertig);
+      else rechnen({ ...s, fertig });
+    };
+    naechster();
+  }
+
+  /* Fehler in Linas Zettel finden: zeilen = [{t, falsch?}], danach Korrektur */
+  function fehlerSuchen({ firma, aufgabe, zeilen, hinweis, gut, danach }) {
+    $('#folie').insertAdjacentHTML('beforeend', `<div class="klausur"><span class="lina-note">Lina</span><div class="kopf-k">${firma}</div><p class="aufg">${aufgabe}</p>
+      <div class="zeilen">${zeilen.map((z, i) => `<button class="zeile-k" type="button" data-z="${i}">${z.t}</button>`).join('')}</div></div>
+      <p class="frage" id="such">Tipp auf die Zeile, in der Linas Fehler steckt.</p>`);
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    let gefunden = false;
+    document.querySelectorAll('.zeile-k').forEach((b) => b.onclick = () => {
+      if (gefunden || b.classList.contains('ok-m')) return;
+      const z = zeilen[Number(b.dataset.z)];
+      if (z.falsch) {
+        gefunden = true; K('richtig'); b.classList.add('falsch-m');
+        document.querySelectorAll('.zeile-k').forEach((x) => x.classList.add('gesperrt'));
+        $('#such').remove(); rueck('gut', gut, 'jana_zufrieden');
+        setTimeout(danach, 1200);
+      } else { K('klack'); b.classList.add('ok-m'); rueck('hinweis', 'Diese Zeile stimmt. ' + (hinweis || ''), 'jana_nachdenklich'); }
+    });
+  }
+  const korrigiere = (i, text) => { const z = document.querySelector(`.zeile-k[data-z="${i}"]`); if (z) z.insertAdjacentHTML('afterend', `<span class="korrektur">→ ${text}</span>`); K('papier'); };
+
+  /* ---------- 0 Einstieg ---------- */
+  function f0() {
+    zeige(1, `<div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase lina">Während Frau Becker kurz telefoniert hat, hab ich mir eine Akte geschnappt und schnell alles durchgerechnet. Läuft bei mir! Schaust du mal drüber?</p></div>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Lina rechnet schnell. Aber nicht immer richtig. In jeder Aufgabe steckt <b>ein typischer Abiturfehler</b>. Findest du ihn?</p></div>`);
+    weiter(fGs);
+  }
+
+  /* ---------- 1 Gewinnschwelle abgerundet ---------- */
+  function fGs() {
+    zeige(2, `<p class="aufgabe-titel">Fehler 1 · Speichenwerk</p>`);
+    fehlerSuchen({ firma: 'Akte Speichenwerk – Fahrradmanufaktur',
+      aufgabe: 'Neues Lastenrad: Preis 2.400 €, kv 1.650 €, zusätzliche Fixkosten 12.500 € im Monat. Berechnen Sie die Gewinnschwelle.',
+      zeilen: [{ t: 'db = 2.400 − 1.650 = 750 €' }, { t: 'x = 12.500 : 750 = 16,67' }, { t: '→ Gewinnschwelle bei 16 Rädern', falsch: true }],
+      hinweis: 'Schau dir an, wie Lina rundet.',
+      gut: 'Gefunden: Lina hat <b>abgerundet</b>. Bei 16 Rädern sind erst 16 · 750 = 12.000 € gedeckt – es fehlen noch 500 €.',
+      danach: () => rechnen({ frage: 'Wie lautet die richtige Gewinnschwelle?', einheit: 'Räder', richtig: 17, toleranz: 0, skript: 'k3',
+        tipp: 'Bei der Gewinnschwelle wird immer aufgerundet: Erst mit dem nächsten ganzen Rad sind die Fixkosten gedeckt.', fehler: [{ wert: 16.67, text: 'Halbe Räder verkauft niemand – runde.' }, { wert: 16, text: 'Das ist Linas Fehler: 16 Räder reichen nicht.' }],
+        gut: '<b>17 Räder</b>: 17 · 750 = 12.750 € ≥ 12.500 €. Merke: Gewinnschwelle → <b>aufrunden</b>.', fertig: () => { korrigiere(2, '17 Räder (aufrunden!)'); weiter(fZa); } }) });
+  }
+
+  /* ---------- 2 Zusatzauftrag mit Selbstkosten verglichen ---------- */
+  function fZa() {
+    zeige(3, `<p class="aufgabe-titel">Fehler 2 · Holzkern</p>`);
+    fehlerSuchen({ firma: 'Akte Holzkern – Schreinerei',
+      aufgabe: 'Ein Hotel bietet 220 € je Tisch für 40 Tische. kv = 180 €, Selbstkosten = 260 € je Tisch. Die Werkstatt hat freie Kapazität. Soll Holzkern annehmen?',
+      zeilen: [{ t: 'Angebot: 220 € je Tisch' }, { t: '220 € < 260 € Selbstkosten', falsch: true }, { t: '→ Verlust, Auftrag ablehnen' }],
+      hinweis: 'Womit vergleicht Lina den Preis?',
+      gut: 'Genau: Lina vergleicht mit den <b>Selbstkosten</b>. Die Fixkosten sind aber schon da – bei freier Kapazität zählt nur <b>kv</b>.',
+      danach: () => rechnen({ frage: 'Um wie viel steigt das Betriebsergebnis, wenn Holzkern annimmt?', einheit: '€', richtig: 1600, skript: 'k4',
+        tipp: 'db je Tisch = 220 − 180. Dann mal 40 Tische.', fehler: [{ wert: 40, text: 'Das ist der db je Tisch. Wie viele Tische sind es?' }, { wert: -1600, text: 'Das ist Linas Denkfehler mit den Selbstkosten. Rechne mit kv.' }, { wert: 8800, text: 'Das ist der Umsatz. Gefragt ist der zusätzliche DB.' }],
+        gut: '40 · (220 − 180) = <b>+1.600 €</b>. Also: <b>annehmen</b> – der Preis liegt über kv.', fertig: () => { korrigiere(1, '220 € > 180 € kv → db 40 €, annehmen'); weiter(fRang); } }) });
+  }
+
+  /* ---------- 3 Rangfolge nach absolutem db ---------- */
+  function fRang() {
+    zeige(4, `<p class="aufgabe-titel">Fehler 3 · Morgenrot</p>`);
+    fehlerSuchen({ firma: 'Akte Morgenrot – Bäckerei',
+      aufgabe: 'Der Ofen hat diese Woche nur 580 min. Bauernbrot: db 2,40 €, 1 min, Absatz 200. Torte: db 9,00 €, 6 min, Absatz 80. Ermitteln Sie das optimale Programm.',
+      zeilen: [{ t: 'Bedarf: 200 + 480 = 680 min > 580 min → Engpass' }, { t: 'Rang 1: Torte, weil 9,00 € > 2,40 €', falsch: true }, { t: '80 Torten (480 min), dann 100 Brote' }],
+      hinweis: 'Der Engpass ist richtig erkannt.',
+      gut: 'Richtig: Lina sortiert nach dem <b>absoluten</b> db. Bei einem Engpass zählt der db je Ofenminute.',
+      danach: () => waehlen('Welche Rangfolge ist richtig?', ['Torte zuerst – 9,00 € : 6 = 1,50 €/min', 'Bauernbrot zuerst – 2,40 € : 1 = 2,40 €/min'], 1,
+        'Das Brot bringt <b>2,40 €</b> je Ofenminute, die Torte nur <b>1,50 €</b>. Brot hat Rang 1.', { 0: 'Rechne den db je Minute aus: 9,00 : 6 und 2,40 : 1.' },
+        () => { korrigiere(1, 'rel. db Brot 2,40 > Torte 1,50 → Brot zuerst'); weiter(fRunden); }) });
+  }
+
+  /* ---------- 4 Engpassmenge aufgerundet ---------- */
+  function fRunden() {
+    zeige(5, `<p class="aufgabe-titel">Fehler 4 · Morgenrot, zweiter Versuch</p>
+      <div class="sprecher"><img src="${FIG('lina_protestierend')}" alt="Lina"><p class="blase lina">Okay, okay – Brot zuerst. Hab's neu gerechnet!</p></div>`);
+    fehlerSuchen({ firma: 'Akte Morgenrot – Bäckerei (neu)',
+      aufgabe: 'Ofen 580 min. Rang 1 Bauernbrot (1 min, Absatz 200), Rang 2 Torte (6 min, Absatz 80).',
+      zeilen: [{ t: '200 Brote · 1 min = 200 min' }, { t: 'Rest: 580 − 200 = 380 min' }, { t: '380 : 6 = 63,33 → 64 Torten', falsch: true }],
+      hinweis: 'Rechne die Zeile nach.',
+      gut: 'Gefunden: <b>aufgerundet</b>. 64 Torten bräuchten 384 min – es sind nur 380 da.',
+      danach: () => rechnen({ frage: 'Wie hoch ist der DB des richtigen Programms?', einheit: '€', richtig: 1047, skript: 'k6-3',
+        tipp: '200 Brote · 2,40 € + 63 Torten · 9,00 €', fehler: [{ wert: 1056, text: 'Das wären 64 Torten – dafür reicht der Ofen nicht.' }, { wert: 960, text: 'Das ist Linas erster Plan mit Torte zuerst.' }],
+        gut: '480 € + 567 € = <b>1.047 €</b>. Merke: Engpassmenge → <b>abrunden</b>, Gewinnschwelle → aufrunden.', fertig: () => { korrigiere(2, '63 Torten (abrunden!)'); weiter(fOperatoren); } }) });
+  }
+
+  /* ---------- 5 Operatoren ---------- */
+  function fOperatoren() {
+    const P = [
+      ['berechnen', 'Rechenweg nachvollziehbar zeigen, Ergebnis mit Einheit'],
+      ['erläutern', 'erklären und mit Zahlen oder Beispielen veranschaulichen'],
+      ['beurteilen', 'an Kriterien prüfen und zu einem begründeten Urteil kommen'],
+      ['Stellung nehmen', 'wie beurteilen – plus eigene, begründete Wertung']
+    ];
+    const rechts = P.map((p, i) => i).sort(() => Math.random() - 0.5);
+    zeige(6, `<p class="aufgabe-titel">Was will die Aufgabe von mir?</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Lina hat überall nur Zahlen hingeschrieben – auch da, wo „beurteilen“ stand. Ordne zu: Was verlangt welcher <b>Operator</b>?</p></div>
+      <div class="paare">${P.map((p, i) => `<button class="knopf leise" type="button" data-l="${i}">${p[0]}</button><button class="knopf leise" type="button" data-r="${rechts[i]}">${P[rechts[i]][1]}</button>`).join('')}</div>`);
+    let links = null, fertig = 0;
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { document.querySelectorAll('[data-l]').forEach((x) => x.classList.remove('an')); b.classList.add('an'); links = b.dataset.l; K('klack'); });
+    document.querySelectorAll('[data-r]').forEach((b) => b.onclick = () => {
+      if (links === null) return rueck('hinweis', 'Tipp zuerst links einen Operator an.', 'jana_nachdenklich');
+      if (b.dataset.r === links) {
+        document.querySelector(`[data-l="${links}"]`).classList.add('fertig'); document.querySelector(`[data-l="${links}"]`).classList.remove('an'); b.classList.add('fertig');
+        K('richtig'); links = null; fertig++;
+        if (fertig === P.length) { rueck('gut', 'Alles zugeordnet. Bei <b>beurteilen</b> und <b>Stellung nehmen</b> reicht die Rechnung nie allein – es braucht ein klares Urteil mit Begründung.', 'jana_zufrieden'); weiter(fBeurteilen); }
+        else rueck('gut', 'Passt.', 'jana_zufrieden');
+      } else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', 'Das passt nicht zu diesem Operator.', 'jana_skeptisch'); }
+    });
+  }
+
+  /* ---------- 6 Beurteilen mit Musterlösung ---------- */
+  function fBeurteilen() {
+    zeige(7, `<p class="aufgabe-titel">Jetzt du: beurteilen</p>
+      <div class="klausur"><div class="kopf-k">Akte Holzkern – Schreinerei</div><p class="aufg"><b>Beurteilen Sie</b>, ob Holzkern den Auftrag des Hotels (40 Tische zu 220 €, kv 180 €, freie Kapazität) annehmen sollte.</p></div>
+      <textarea class="antwortfeld" id="antwort" placeholder="Schreib hier deine Beurteilung – in ganzen Sätzen."></textarea>
+      <button class="knopf" type="button" id="vergleich" disabled>Mit Musterlösung vergleichen</button>`);
+    const a = $('#antwort'), v = $('#vergleich');
+    a.oninput = () => { v.disabled = a.value.trim().length < 20; };
+    v.onclick = () => {
+      v.remove(); a.readOnly = true; K('papier');
+      $('#folie').insertAdjacentHTML('beforeend', `<div class="muster"><h3>Musterlösung</h3><p>Der Preis von 220 € liegt über den variablen Kosten von 180 €. Jeder Tisch bringt einen db von 40 €, insgesamt steigt das Betriebsergebnis um 1.600 €. Da freie Kapazität vorhanden ist, werden keine anderen Aufträge verdrängt, und die Fixkosten fallen ohnehin an. Holzkern sollte den Auftrag daher <b>annehmen</b>. Zu bedenken ist, dass Stammkunden vom Sonderpreis erfahren und ebenfalls Rabatt verlangen könnten; außerdem kann ein Hotel als Referenzkunde neue Aufträge bringen.</p></div>
+        <p class="frage">Vergleiche: Was steckt auch in deiner Antwort?</p>
+        <div class="check">${['die Zahlen aus der Rechnung (db 40 €, +1.600 €)', 'die passende Regel (freie Kapazität → Preis über kv)', 'eine klare Empfehlung (annehmen)', 'mindestens ein qualitatives Argument (z. B. Stammkunden, Referenz)', 'ganze Sätze mit Antwortsatz'].map((t, i) => `<label><input type="checkbox" data-c="${i}"> ${t}</label>`).join('')}</div>`);
+      const cs = document.querySelectorAll('[data-c]');
+      let fertig = false;
+      cs.forEach((c) => c.onchange = () => {
+        K('klack');
+        const n = [...cs].filter((x) => x.checked).length;
+        if (!fertig) { fertig = true; weiter(fMerke); }
+        rueck(n >= 4 ? 'gut' : 'hinweis', n >= 4 ? `Stark – ${n} von 5 Punkten drin. So sieht eine Beurteilung im Abitur aus.` : `${n} von 5 Punkten. Schreib deine Antwort im Kopf noch einmal mit den fehlenden Punkten – genau das bringt im Abitur die Punkte.`, n >= 4 ? 'jana_zufrieden' : 'jana_nachdenklich');
+        $('#folie').appendChild($('#folie > .knopf.haupt'));
+      });
+    };
+  }
+
+  /* ---------- Merke ---------- */
+  function fMerke() {
+    zeige(7, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Linas Fehler sind die Klassiker. Hier die Checkliste für jede Abituraufgabe:</p></div>
+      <div class="merke"><h3>Merke: typische Fehler vermeiden</h3>
+        <div><b>Runden</b><span>Gewinnschwelle → <b>aufrunden</b>. Engpassmenge → <b>abrunden</b>.</span></div>
+        <div><b>Zusatzauftrag bei freier Kapazität</b><span>mit kv vergleichen, nicht mit den Selbstkosten.</span></div>
+        <div><b>Engpass</b><span>erst prüfen, ob einer vorliegt – dann nach relativem db sortieren, nicht nach db.</span></div>
+        <div><b>Einheiten</b><span>Stunden und Minuten nie mischen.</span></div>
+        <div><b>Operatoren</b><span>„beurteilen“ und „Stellung nehmen“ verlangen Zahlen <b>und</b> Argumente <b>und</b> ein klares Urteil.</span></div>
+      </div>
+      <button class="knopf leise" type="button" data-skript="k8">📖 Skript 8.3 und 8.4 lesen</button>
+      <button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button>`);
+    document.querySelector('[data-skript]').onclick = () => theorie('k8');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 8 }, '*'); };
+  }
+
+  gehe(f0);
+}
+</script>
+</body>
+</html>

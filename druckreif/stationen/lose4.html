@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 4 · Üben: Lostrommel</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.kopfzeile { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.zaehler { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--leise); }
+.zaehler i { width: 14px; height: 14px; border-radius: 50%; background: rgba(30,42,48,.1); display: inline-block; }
+.zaehler i.gruen { background: #3F9A62; } .zaehler i.gelb { background: #E3A72F; } .zaehler i.rot { background: var(--fix); }
+.navi { display: flex; gap: 8px; align-items: center; }
+.navi .knopf { min-height: 38px; padding: 4px 12px; }
+.trommel { display: grid; justify-items: center; gap: 12px; padding: 8px 0 18px; position: relative; }
+.trommel svg { width: min(78%, 280px); height: auto; overflow: visible; }
+.trommel #drum { transform-origin: 140px 92px; transform-box: view-box; }
+.trommel #drum.dreht { animation: drumdreh 1.8s cubic-bezier(.45,.05,.35,1); }
+@keyframes drumdreh { from { transform: rotate(0); } to { transform: rotate(720deg); } }
+.trommel #lose rect { transition: transform .3s; }
+.trommel #drum.dreht #lose { animation: ruettel .18s linear 9; }
+@keyframes ruettel { 0%,100% { transform: translate(0,0); } 25% { transform: translate(3px,-4px); } 75% { transform: translate(-3px,4px); } }
+.ticket { position: absolute; left: 50%; top: 32%; width: 64px; height: 34px; margin-left: -32px; border-radius: 4px; border: 2px dashed rgba(255,255,255,.8); box-shadow: 0 6px 14px rgba(0,0,0,.25); display: grid; place-items: center; font-size: 18px; z-index: 5; animation: rausfallen 1s cubic-bezier(.3,.6,.4,1) forwards; }
+.ticket.gruen { background: #3F9A62; } .ticket.gelb { background: #E3A72F; } .ticket.rot { background: var(--fix); }
+@keyframes rausfallen { 0% { transform: scale(.2) rotate(0); opacity: 0; } 30% { transform: translateY(-30px) scale(1) rotate(-20deg); opacity: 1; } 100% { transform: translateY(150px) scale(1.6) rotate(8deg); opacity: 1; } }
+.los { position: relative; background: #fff; border: 2px dashed var(--linie); border-radius: 12px; padding: 14px 16px 12px; display: grid; gap: 8px; animation: rein .45s ease-out; max-width: 620px; width: 100%; justify-self: center; box-sizing: border-box; }
+@keyframes rein { from { transform: translateY(-14px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.los.gruen { border-color: #3F9A62; } .los.gelb { border-color: #E3A72F; } .los.rot { border-color: var(--fix); }
+.los .marke { position: absolute; top: -12px; right: 12px; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; color: #fff; }
+.los.gruen .marke { background: #3F9A62; } .los.gelb .marke { background: #E3A72F; color: #4A3B05; } .los.rot .marke { background: var(--fix); }
+.los h3 { margin: 0; font-size: 18px; }
+.los .auftrag { margin: 0; font-size: 16px; }
+.daten { display: flex; flex-wrap: wrap; gap: 6px; }
+.daten span { background: var(--creme); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.daten b { font-variant-numeric: tabular-nums; }
+.zitat { margin: 0; font-style: italic; font-size: 14px; border-left: 3px solid #E3A72F; padding-left: 10px; color: var(--leise); }
+.schritt { display: grid; gap: 8px; padding: 12px 0 4px; border-top: 1px solid var(--linie); max-width: 620px; width: 100%; justify-self: center; animation: rein2 .35s ease-out; }
+@keyframes rein2 { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.schritt .frage { margin: 0; font-weight: 700; }
+.schritt .frage .nr { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--petrol); color: #fff; font-size: 13px; margin-right: 6px; }
+.eingabe { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.eingabe input { width: 140px; font-size: 17px; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.eingabe .knopf { min-height: 42px; }
+.wahl { display: grid; gap: 6px; }
+.rm { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+.rm.gut { background: #E6F4EC; border: 2px solid var(--gruen); }
+.rm.schlecht { background: #FCEAE6; border: 2px solid var(--rot); }
+.rm.loesung { background: var(--creme); border: 2px solid var(--holz); }
+.erledigt input, .erledigt button { pointer-events: none; }
+.knopf.gewaehlt, .knopf.gewaehlt:disabled { opacity: 1; background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.lk-leiste { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 620px; width: 100%; justify-self: center; padding: 6px 10px; background: #EAF2F2; border: 1px dashed var(--petrol); border-radius: 10px; font-size: 13px; }
+.lk-leiste span { font-weight: 800; color: var(--petrol); }
+.lk-leiste .knopf { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+.ende { display: grid; gap: 10px; justify-items: center; text-align: center; padding-top: 10px; }
+.ende .knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.stempelkarte { background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 12px 16px; max-width: 520px; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <div class="kopfzeile">
+      <h2 id="t" style="margin:0">Die Lostrommel an der Theke</h2>
+      <div class="navi"><button class="knopf leise" type="button" id="zur" aria-label="Voriges Los">‹</button><span id="pos" class="zaehler"></span><button class="knopf leise" type="button" id="vor" aria-label="Nächstes Los">›</button></div>
+    </div>
+    <div class="zaehler" id="zaehler" aria-label="Geschaffte Lose"></div>
+    <div id="buehne"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script>
+{
+  /* Zufallslose zum Zusatzauftrag. Farben: grün = Kapazität frei, db > 0 · gelb = Falle (db < 0 oder Vollkosten-Argument)
+     · rot = Kapazität reicht nicht → Verdrängung, Preisuntergrenze steigt. In jedem Dreierblock je eine Farbe.
+     Stempel nach 6 geschafften Losen, danach beliebig weiter. Zahlen: Musterunternehmen DRUCKREIF. */
+  const $ = (s) => document.querySelector(s);
+  const klang = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+  const zahl = (v) => v.toLocaleString('de-DE');
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const misch = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ZIEL = 6;
+  /* Lehrkraft-Modus (Code in der Kreditmappe): Lösungen sofort zeigen, jederzeit neues Los, schnelle Trommel */
+  let LEHRKRAFT = false;
+  try { LEHRKRAFT = !!(JSON.parse(localStorage.getItem('druckreif-v1') || '{}').lehrkraft); } catch (e) { /* privat */ }
+
+  const PROD = {
+    tshirt: { name: 'T-Shirts Print', m: 'Folien-Drucker (DTF)', min: 4, p: 22, kv: 7 },
+    hoodiep: { name: 'Hoodies Print', m: 'Folien-Drucker (DTF)', min: 8, p: 45, kv: 17.5 },
+    hoodies: { name: 'Hoodies Stick', m: 'Stickmaschine', min: 20, p: 55, kv: 16.5 },
+    cap: { name: 'Caps Stick', m: 'Stickmaschine', min: 8, p: 25, kv: 6.3 },
+    beutel: { name: 'Stoffbeutel', m: 'Siebdruck', min: 1.5, p: 12, kv: 2.8 }
+  };
+  const AN = { 'Folien-Drucker (DTF)': 'am Folien-Drucker (DTF)', 'Stickmaschine': 'an der Stickmaschine', 'Siebdruck': 'im Siebdruck' };
+  const FREI = { 'Folien-Drucker (DTF)': 3200, 'Stickmaschine': 1000, 'Siebdruck': 6000 };
+  const KUNDEN = ['Kindergarten Sonnenschein', 'Jugendfeuerwehr Haiger', 'Autohaus Weber', 'Chor Harmonie', 'Lauftreff Dillenburg', 'Bäckerei Krumm', 'Tanzschule Step', 'Handballverein HSG', 'Sommerfest der Stadt', 'Pflegedienst Lahn-Dill', 'Musikschule Klangwerk', 'Imkerverein Westerwald'];
+  const ZUSCHLAG = 26900 / 54600;   // Janas Vollkosten: Fixkosten 49,3 % des Umsatzes
+
+  /* ----- Lose erzeugen ----- */
+  function losGruen(kunde) {
+    const id = pick(['tshirt', 'hoodiep', 'beutel', 'cap']), pr = PROD[id];
+    const frei = FREI[pr.m];
+    let menge = pick([40, 50, 60, 80, 100, 120, 150, 200, 250, 300]);
+    while (menge * pr.min > frei * 0.8) menge = Math.round(menge / 2 / 10) * 10;
+    const preis = Math.round((pr.kv + (pr.p - pr.kv) * (0.15 + Math.random() * 0.45)) * 2) / 2;
+    const db = r2(preis - pr.kv);
+    return { farbe: 'gruen', kunde, pr, menge, preis, frei, schritte: [
+      { typ: 'janein', f: `Reicht die freie Kapazität ${AN[pr.m]}?`, ok: 'ja', erkl: `${zahl(menge)} · ${zahl(pr.min)} min = ${zahl(menge * pr.min)} min – frei sind ${zahl(frei)} min. Das passt.` },
+      { typ: 'zahl', f: 'Wie hoch ist der db je Stück?', ok: db, einheit: '€', fallen: [[preis, 'Du hast nur den Preis genommen. Zieh die variablen Kosten ab.'], [r2(preis - pr.kv - preis * ZUSCHLAG), 'Das ist mit Fixkostenanteil gerechnet – beim Zusatzauftrag zählen nur die variablen Kosten.']], erkl: `db = ${eur(preis)} − ${eur(pr.kv)} = ${eur(db)}` },
+      { typ: 'janein', f: 'Annehmen?', ok: 'ja', erkl: `db > 0 und Kapazität frei → annehmen.` },
+      { typ: 'zahl', f: 'Um wie viel € steigt das Betriebsergebnis?', ok: r2(db * menge), einheit: '€', fallen: [[db, 'Das ist der db für ein Stück. Wie viele Stück sind es?'], [r2(preis * menge), 'Das ist der Umsatz. Gefragt ist der zusätzliche Deckungsbeitrag.']], erkl: `${eur(db)} · ${zahl(menge)} = ${eur(r2(db * menge))} – die Fixkosten bleiben gleich.` }
+    ] };
+  }
+  function losGelb(kunde) {
+    const variante = pick(['minus', 'vollkosten']);
+    const id = pick(['tshirt', 'hoodiep', 'beutel', 'cap']), pr = PROD[id], frei = FREI[pr.m];
+    let menge = pick([50, 80, 100, 150, 200]);
+    while (menge * pr.min > frei * 0.8) menge = Math.round(menge / 2 / 10) * 10;
+    if (variante === 'minus') {
+      const preis = Math.round((pr.kv - (0.3 + Math.random() * 1.5)) * 2) / 2;
+      const db = r2(preis - pr.kv);
+      return { farbe: 'gelb', kunde, pr, menge, preis, frei, zitat: `Lina: „Hauptsache Auslastung! Ein Auftrag ist ein Auftrag.“`, schritte: [
+        { typ: 'janein', f: `Reicht die freie Kapazität ${AN[pr.m]}?`, ok: 'ja', erkl: `${zahl(menge * pr.min)} min Bedarf, ${zahl(frei)} min frei – passt.` },
+        { typ: 'zahl', f: 'Wie hoch ist der db je Stück?', ok: db, einheit: '€', fallen: [[-db, 'Achte aufs Vorzeichen: Der Preis liegt unter den variablen Kosten.']], erkl: `db = ${eur(preis)} − ${eur(pr.kv)} = ${eur(db)}` },
+        { typ: 'janein', f: 'Annehmen?', ok: 'nein', erkl: `Der db ist negativ: Jedes Stück verschlechtert das Ergebnis. Auslastung allein bringt nichts.` },
+        { typ: 'zahl', f: 'Um wie viel € würde das Betriebsergebnis sinken, wenn wir trotzdem annehmen? (positive Zahl)', ok: r2(-db * menge), einheit: '€', fallen: [[r2(db * menge), 'Richtig gerechnet – gib den Betrag aber ohne Minus ein.']], erkl: `${eur(-db)} · ${zahl(menge)} = ${eur(r2(-db * menge))} weniger.` }
+      ] };
+    }
+    const preis = Math.round((pr.kv + (pr.p - pr.kv) * (0.15 + Math.random() * 0.3)) * 2) / 2;
+    const sk = r2(pr.kv + pr.p * ZUSCHLAG), db = r2(preis - pr.kv);
+    return { farbe: 'gelb', kunde, pr, menge, preis, frei, zitat: `Ben aus dem Versand: „Die Selbstkosten liegen bei ${eur(sk)}. Bei ${eur(preis)} legen wir drauf – absagen!“`, schritte: [
+      { typ: 'janein', f: `Reicht die freie Kapazität ${AN[pr.m]}?`, ok: 'ja', erkl: `${zahl(menge * pr.min)} min Bedarf, ${zahl(frei)} min frei – passt.` },
+      { typ: 'zahl', f: 'Wie hoch ist der db je Stück?', ok: db, einheit: '€', fallen: [[r2(preis - sk), 'Das ist Bens Rechnung mit Selbstkosten. Für den db zählen nur die variablen Kosten.']], erkl: `db = ${eur(preis)} − ${eur(pr.kv)} = ${eur(db)}` },
+      { typ: 'janein', f: 'Annehmen?', ok: 'ja', erkl: `db > 0, Kapazität frei → annehmen, auch wenn der Preis unter den Selbstkosten liegt.` },
+      { typ: 'wahl', f: 'Warum ist Bens Rechnung hier falsch?', ok: 0, opt: misch([
+        ['In den Selbstkosten stecken Fixkosten, die auch ohne den Auftrag anfallen.', 0],
+        ['Ben hat die Selbstkosten falsch addiert.', 1],
+        ['Bei Zusatzaufträgen gibt es keine variablen Kosten.', 2]]), erkl: 'Die Fixkosten (Miete, Löhne, Leasing) ändern sich durch den Auftrag nicht. Entscheidend ist nur, was zusätzlich kommt: der db.' }
+    ] };
+  }
+  function losRot(kunde) {
+    /* Stickmaschine (verdrängt Hoodies Stick, 20 min, db 38,50) oder Folien-Drucker diesen Monat voll (verdrängt Hoodies Print, 8 min, db 27,50) */
+    const art = pick(['stick', 'stick', 'dtf']);
+    let pr, frei, verd, menge;
+    if (art === 'stick') {
+      pr = PROD.cap; verd = { name: 'Hoodies Stick', min: 20, db: 38.5 }; frei = pick([400, 600, 800, 1000]);
+      do { menge = pick([150, 175, 200, 225, 250]); } while ((menge * 8 - frei) <= 0 || (menge * 8 - frei) % 20);
+    } else {
+      pr = PROD.tshirt; verd = { name: 'Hoodies Print', min: 8, db: 27.5 }; frei = pick([200, 400, 480, 600]);
+      do { menge = pick([200, 250, 300, 350, 400]); } while ((menge * 4 - frei) <= 0 || (menge * 4 - frei) % 8);
+    }
+    const bedarf = menge * pr.min, fehlt = bedarf - frei, anzahl = fehlt / verd.min, entg = r2(anzahl * verd.db);
+    const pug = r2(pr.kv + entg / menge);
+    const ja = Math.random() < 0.5;
+    let preis = ja ? Math.ceil((pug + 0.3) * 2) / 2 : Math.floor((pug - 0.3) * 2) / 2;
+    if (preis <= pr.kv + 0.5) preis = Math.ceil((pr.kv + 0.6) * 2) / 2;
+    const okJa = preis > pug;
+    return { farbe: 'rot', kunde, pr, menge, preis, frei, verd, zitat: art === 'dtf' ? 'Sophie: „Der Folien-Drucker ist diesen Monat fast ausgebucht.“' : null, schritte: [
+      { typ: 'janein', f: `Reicht die freie Kapazität ${AN[pr.m]}?`, ok: 'nein', erkl: `Bedarf ${zahl(menge)} · ${zahl(pr.min)} min = ${zahl(bedarf)} min, frei nur ${zahl(frei)} min. Es fehlen ${zahl(fehlt)} min.` },
+      { typ: 'zahl', f: `Für die fehlenden Minuten müssten wir ${verd.name} (${verd.min} min, db ${eur(verd.db)}) streichen. Wie viel DB geht dadurch verloren?`, ok: entg, einheit: '€', fallen: [[r2(bedarf / verd.min * verd.db), 'Du hast den ganzen Bedarf genommen. Verdrängt werden nur die fehlenden Minuten – die freien sind ja frei.']], erkl: `${zahl(fehlt)} min : ${verd.min} min = ${zahl(anzahl)} ${verd.name} · ${eur(verd.db)} = ${eur(entg)} entgangener DB.` },
+      { typ: 'zahl', f: 'Wie hoch ist jetzt die Preisuntergrenze je Stück?', ok: pug, einheit: '€', tol: 0.011, fallen: [[pr.kv, 'Das wäre die Grenze bei freier Kapazität. Hier muss der Auftrag auch den entgangenen DB ersetzen.'], [r2(entg / menge), 'Das ist nur der entgangene DB je Stück – die variablen Kosten fehlen noch.']], erkl: `PUG = kv + entgangener DB : Menge = ${eur(pr.kv)} + ${eur(entg)} : ${zahl(menge)} = ${eur(pug)}` },
+      { typ: 'janein', f: `${kunde} bietet ${eur(preis)}. Annehmen?`, ok: okJa ? 'ja' : 'nein', erkl: okJa ? `${eur(preis)} liegt über der Preisuntergrenze von ${eur(pug)} → annehmen.` : `${eur(preis)} liegt zwar über kv (${eur(pr.kv)}), aber unter der Preisuntergrenze von ${eur(pug)}. Wir verlören mehr DB, als wir gewinnen → ablehnen.` }
+    ] };
+  }
+  const MACHER = { gruen: losGruen, gelb: losGelb, rot: losRot };
+
+  /* ----- Zustand ----- */
+  const lose = [];            // {daten, antworten:[], schritt, fertig}
+  let blockFarben = [], kundenRest = misch(KUNDEN), aktuell = -1, stempelGezeigt = false;
+  const naechsteFarbe = () => { if (!blockFarben.length) blockFarben = misch(['gruen', 'gelb', 'rot']); return blockFarben.shift(); };
+  const naechsterKunde = () => { if (!kundenRest.length) kundenRest = misch(KUNDEN); return kundenRest.shift(); };
+  const geschafft = () => lose.filter((l) => l.fertig && !l.gezeigt).length;
+
+  function zaehler() {
+    const n = geschafft();
+    $('#zaehler').innerHTML = `Geschafft: ` + Array.from({ length: Math.max(ZIEL, lose.length) }, (_, i) => {
+      const l = lose[i]; return `<i class="${l && l.fertig && !l.gezeigt ? l.daten.farbe : ''}"></i>`;
+    }).join('') + ` <b>${n}</b>${n < ZIEL ? ` von ${ZIEL}` : ' – Stempel verdient!'}`;
+    $('#pos').textContent = lose.length ? `Los ${aktuell + 1}` : '';
+    $('#zur').disabled = aktuell <= 0;
+    $('#vor').disabled = !LEHRKRAFT && aktuell >= lose.length - 1;
+  }
+
+  /* Lostrommel als Zeichnung: Holzgestell, Gittertrommel (Achteck) mit bunten Losen, Kurbel */
+  function trommelSvg() {
+    const cx = 140, cy = 92, r = 66;
+    const ecke = (i, rr = r) => [cx + rr * Math.cos(Math.PI / 8 + i * Math.PI / 4), cy + rr * Math.sin(Math.PI / 8 + i * Math.PI / 4)];
+    const acht = Array.from({ length: 8 }, (_, i) => ecke(i).map((v) => v.toFixed(1)).join(',')).join(' ');
+    const speichen = Array.from({ length: 8 }, (_, i) => { const [x, y] = ecke(i); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#8A6A45" stroke-width="1.5" opacity=".35"/>`; }).join('');
+    const gitter = Array.from({ length: 9 }, (_, i) => `<line x1="${cx - r + i * r / 4}" y1="${cy - r}" x2="${cx - r + i * r / 4}" y2="${cy + r}" stroke="#B9A07A" stroke-width="1" opacity=".5"/>`).join('');
+    const farben = ['#3F9A62', '#E3A72F', '#C9604F'];
+    let lose = '';
+    for (let i = 0; i < 18; i++) {
+      const a = (i * 137.5) % 360, d = 12 + (i * 7) % 40;
+      const x = cx + d * Math.cos(a * Math.PI / 180) - 9, y = cy + 18 + (d * Math.sin(a * Math.PI / 180)) * 0.6 - 5;
+      lose += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="18" height="10" rx="2" fill="${farben[i % 3]}" transform="rotate(${(i * 47) % 90 - 45} ${(x + 9).toFixed(1)} ${(y + 5).toFixed(1)})"/>`;
+    }
+    return `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs><clipPath id="innen"><polygon points="${acht}"/></clipPath></defs>
+      <rect x="40" y="186" width="200" height="12" rx="4" fill="#A9825A"/>
+      <line x1="80" y1="188" x2="132" y2="96" stroke="#8A6A45" stroke-width="9" stroke-linecap="round"/>
+      <line x1="200" y1="188" x2="148" y2="96" stroke="#8A6A45" stroke-width="9" stroke-linecap="round"/>
+      <g id="drum">
+        <polygon points="${acht}" fill="#FBF6EC" stroke="#8A6A45" stroke-width="5" stroke-linejoin="round"/>
+        <g clip-path="url(#innen)">${gitter}<g id="lose">${lose}</g></g>
+        ${speichen}
+        <polygon points="${acht}" fill="none" stroke="#8A6A45" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="${cx - 16}" y="${cy - r - 4}" width="32" height="10" rx="3" fill="#D9A520" stroke="#8A6A45" stroke-width="2"/>
+        <line x1="${cx}" y1="${cy}" x2="${cx + 44}" y2="${cy + 30}" stroke="#5E4630" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="${cx + 44}" cy="${cy + 30}" r="7" fill="#E8573F" stroke="#5E4630" stroke-width="2"/>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="8" fill="#5E4630"/>
+    </svg>`;
+  }
+  function trommel(text) {
+    $('#buehne').innerHTML = `<div class="trommel" id="tr">${trommelSvg()}
+      <p style="margin:0;max-width:30em;text-align:center">${text}</p>
+      <button class="knopf haupt" type="button" id="ziehen">Los ziehen</button></div>`;
+    $('#ziehen').onclick = ziehen;
+    setTimeout(() => $('#ziehen') && $('#ziehen').focus({ preventScroll: true }), 300);
+  }
+  function ziehen() {
+    $('#ziehen').disabled = true; klang('surren', 1);
+    const farbe = naechsteFarbe();
+    $('#drum').classList.add('dreht'); if (LEHRKRAFT) $('#drum').style.animationDuration = '.7s';
+    setTimeout(() => {
+      klang('plopp');
+      $('#tr').insertAdjacentHTML('beforeend', `<div class="ticket ${farbe}" aria-hidden="true">🎟️</div>`);
+    }, LEHRKRAFT ? 500 : 1750);
+    setTimeout(() => {
+      lose.push({ daten: MACHER[farbe](naechsterKunde()), antworten: [], schritt: 0, fertig: false, versuche: {} });
+      aktuell = lose.length - 1; klang('papier'); zeigeLos();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, LEHRKRAFT ? 900 : 2800);
+  }
+
+  const MARKE = { gruen: 'grünes Los', gelb: 'gelbes Los · Achtung, Falle', rot: 'rotes Los · knifflig' };
+  function zeigeLos() {
+    const L = lose[aktuell], d = L.daten, pr = d.pr;
+    $('#buehne').innerHTML = `<article class="los ${d.farbe}">
+        <span class="marke">${MARKE[d.farbe]}</span>
+        <h3>${d.kunde}</h3>
+        <p class="auftrag">möchte <b>${zahl(d.menge)} ${pr.name}</b> für <b>${eur(d.preis)}</b> je Stück.</p>
+        <div class="daten"><span>Normalpreis <b>${eur(pr.p)}</b></span><span>kv <b>${eur(pr.kv)}</b></span><span>${pr.m}: <b>${zahl(pr.min)} min</b>/Stück</span><span>frei: <b>${zahl(d.frei)} min</b></span></div>
+        ${d.zitat ? `<p class="zitat">${d.zitat}</p>` : ''}
+      </article>${LEHRKRAFT ? `<div class="lk-leiste"><span>Lehrkraft</span>${L.fertig ? '' : '<button class="knopf leise" type="button" id="lk-loes">Lösung zeigen</button>'}<button class="knopf leise" type="button" id="lk-neu">Nächstes Los</button></div>` : ''}<div id="schritte"></div><div id="ende"></div>`;
+    for (let i = 0; i <= Math.min(L.schritt, d.schritte.length - 1); i++) schritt(i);
+    if (LEHRKRAFT) {
+      const lo = $('#lk-loes');
+      if (lo) lo.onclick = () => {
+        d.schritte.forEach((st, i) => { if (L.antworten[i] === undefined) { L.antworten[i] = st.ok; L.versuche[i] = 0; } });
+        L.schritt = d.schritte.length - 1; L.fertig = true; L.gezeigt = true; klang('papier'); zeigeLos();
+      };
+      $('#lk-neu').onclick = () => { aktuell = lose.length - 1; trommel('Neues Los.'); zaehler(); $('#ziehen').click(); };
+    }
+    if (L.fertig) endeLos();
+    zaehler();
+    if (window.parent !== window) parent.postMessage({ druckreif: 'ort', teil: 'Üben', text: `Los ${aktuell + 1} (${MARKE[d.farbe]})`, frage: `${d.kunde} möchte ${zahl(d.menge)} ${pr.name} für ${eur(d.preis)} je Stück.` }, '*');
+  }
+
+  function schritt(i) {
+    const L = lose[aktuell], s = L.daten.schritte[i], fertig = L.antworten[i] !== undefined;
+    const box = document.createElement('div'); box.className = 'schritt' + (fertig ? ' erledigt' : ''); box.id = 's' + i;
+    let feld = '';
+    if (s.typ === 'zahl') feld = `<div class="eingabe"><input type="text" inputmode="decimal" aria-label="Antwort in Euro" ${fertig ? `value="${String(L.antworten[i]).replace('.', ',')}" disabled` : ''}> <span>${s.einheit}</span>${fertig ? '' : '<button class="knopf" type="button">Prüfen</button>'}</div>`;
+    if (s.typ === 'janein') feld = `<div class="eingabe">${['ja', 'nein'].map((w) => `<button class="knopf leise${fertig && L.antworten[i] === w ? ' gewaehlt' : ''}" type="button" data-w="${w}">${w}</button>`).join('')}</div>`;
+    if (s.typ === 'wahl') feld = `<div class="wahl">${s.opt.map(([t, j]) => `<button class="option knopf leise${fertig && String(L.antworten[i]) === String(j) ? ' gewaehlt' : ''}" type="button" data-w="${j}">${t}</button>`).join('')}</div>`;
+    box.innerHTML = `<p class="frage"><span class="nr">${i + 1}</span>${s.f}</p>${feld}<div class="rmw"></div>`;
+    $('#schritte').appendChild(box);
+    if (fertig) { zeigeRm(box, L.gezeigt || L.versuche[i] > 1 ? 'loesung' : 'gut', s.erkl); return; }
+    const pruefe = (wert, knopf) => {
+      let ok = false, tipp = '';
+      if (s.typ === 'zahl') {
+        const v = Number(String(wert).replace(/\s|€/g, '').replace(/\./g, '').replace(',', '.'));
+        if (!String(wert).trim() || isNaN(v)) { zeigeRm(box, 'schlecht', 'Gib eine Zahl ein, z. B. 6,50.'); return; }
+        ok = Math.abs(v - s.ok) <= (s.tol || 0.005);
+        if (!ok) { const f = (s.fallen || []).find(([w]) => Math.abs(v - w) <= 0.011); tipp = f ? f[1] : 'Das stimmt noch nicht. Rechne Schritt für Schritt nach.'; }
+        wert = v;
+      } else { ok = String(wert) === String(s.ok); if (!ok) tipp = s.typ === 'wahl' ? 'Überleg noch mal: Welche Kosten ändern sich durch den Auftrag?' : 'Schau noch einmal auf die Zahlen im Los.'; }
+      L.versuche[i] = (L.versuche[i] || 0) + 1;
+      if (ok || L.versuche[i] >= 2) {
+        L.antworten[i] = wert; box.classList.add('erledigt');
+        box.querySelectorAll('button,input').forEach((e) => { e.disabled = true; });
+        if (knopf) knopf.classList.add('gewaehlt');
+        klang(ok ? 'richtig' : 'falsch');
+        zeigeRm(box, ok ? 'gut' : 'loesung', (ok ? '' : '<b>So geht’s:</b> ') + s.erkl);
+        if (i + 1 < L.daten.schritte.length) { L.schritt = i + 1; schritt(i + 1); box.nextElementSibling && box.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        else { L.fertig = true; endeLos(); zaehler(); }
+      } else {
+        klang('falsch'); (knopf || box).classList.remove('wackeln'); void (knopf || box).offsetWidth; (knopf || box).classList.add('wackeln');
+        zeigeRm(box, 'schlecht', tipp + ' Noch ein Versuch.');
+      }
+    };
+    if (s.typ === 'zahl') {
+      const inp = box.querySelector('input'), b = box.querySelector('button');
+      b.onclick = () => pruefe(inp.value, null);
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(inp.value, null); } });
+      setTimeout(() => inp.focus({ preventScroll: true }), 200);
+    } else box.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => pruefe(b.dataset.w, b); });
+  }
+  function zeigeRm(box, art, text) { box.querySelector('.rmw').innerHTML = `<p class="rm ${art}">${text}</p>`; }
+
+  function endeLos() {
+    const n = geschafft();
+    const e = $('#ende');
+    let html = '';
+    if (n >= ZIEL && !stempelGezeigt) {
+      stempelGezeigt = true; klang('tusch');
+      html = `<div class="stempelkarte"><b>${ZIEL} Lose geschafft – der Üben-Stempel ist verdient!</b><br>Du kannst weiter Lose ziehen, so lange du magst.</div>`;
+    }
+    const fertigKnopf = n >= ZIEL ? '<button class="knopf" type="button" id="abschl">Üben abschließen</button>' : '';
+    e.innerHTML = `<div class="ende">${html}<div class="knoepfe"><button class="knopf haupt" type="button" id="neu">Nächstes Los ziehen</button>${fertigKnopf}
+      <button class="knopf leise" type="button" id="theo">Theorie</button></div></div>`;
+    $('#neu').onclick = () => { aktuell = lose.length - 1; trommel('Neues Los, neuer Kunde.'); zaehler(); $('#ziehen').click(); };
+    if ($('#abschl')) $('#abschl').onclick = () => { klang('tusch'); parent.postMessage({ druckreif: 'ueben-fertig', station: 4 }, '*'); };
+    $('#theo').onclick = () => parent.postMessage({ druckreif: 'theorie', id: lose[aktuell].daten.farbe === 'rot' ? 'k4-4' : 'k4-1' }, '*');
+  }
+
+  $('#zur').onclick = () => { if (aktuell > 0) { aktuell--; klang('papier'); zeigeLos(); } };
+  $('#vor').onclick = () => {
+    if (aktuell < lose.length - 1) { aktuell++; klang('papier'); zeigeLos(); }
+    else if (LEHRKRAFT && $('#ziehen') === null) { trommel('Neues Los.'); zaehler(); $('#ziehen').click(); }
+    else if (LEHRKRAFT && $('#ziehen')) $('#ziehen').click();
+  };
+
+  zaehler();
+  trommel('An der Theke stapeln sich die Anfragen. Zieh ein Los – jedes ist ein Zusatzauftrag. Prüfe ihn Schritt für Schritt wie Jana. Nach 6 Losen gibt es den Stempel.');
+}
+</script>
+</body>
+</html>

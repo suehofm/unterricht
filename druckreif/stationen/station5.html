@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 5 · Vereinsshirt streichen?</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.folie { display: grid; gap: 24px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 32em; width: 100%; }
+.gross-figur { width: min(48%, 200px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 580px; }
+.sprecher img { width: 56px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 44px; } .folie .blase { font-size: 15px; } .folie { gap: 18px; } }
+.leitfrage { background: #FCE38A; color: #4A3B05; padding: 8px 12px; border-radius: 2px; transform: rotate(-1deg); margin: 0; font-size: 15px; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 580px; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 580px; }
+.rueck { width: 100%; max-width: 580px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* Vollkosten-Zettel */
+.vk { width: 100%; max-width: 560px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; box-shadow: 0 2px 0 rgba(0,0,0,.04); }
+.vk h3 { margin: 0 0 6px; font-size: 14px; color: var(--leise); font-weight: 700; }
+.vk table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vk td, .vk th { padding: 5px 6px; border-bottom: 1px solid var(--linie); text-align: right; }
+.vk td:first-child, .vk th:first-child { text-align: left; }
+.vk th { font-size: 12px; color: var(--leise); font-weight: 700; }
+.vk tr.rot td { color: var(--fix); font-weight: 700; }
+.vk tr.rot td:first-child::before { content: "▲ "; font-size: 10px; }
+.vk td:not(:first-child), .vk th:not(:first-child) { white-space: nowrap; }
+.vk small { font-size: 11px; color: var(--leise); font-weight: 400; }
+@media (max-width: 520px) { .vk { padding: 8px 8px; } .vk table { font-size: 12.5px; } .vk td, .vk th { padding: 4px 3px; } }
+
+/* Denkblasen */
+.denken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 620px; align-items: end; }
+.denker { display: grid; justify-items: center; gap: 4px; }
+.denker img { width: min(70%, 150px); height: auto; }
+.denker .name { font-size: 13px; color: var(--leise); font-weight: 700; }
+.denkblase { position: relative; background: #fff; border: 2px solid var(--petrol); border-radius: 26px; padding: 10px 14px; font-size: 15px; line-height: 1.4; margin-bottom: 22px; font-style: italic; opacity: 0; animation: denk .6s ease-out forwards; }
+.denkblase.lina { border-color: var(--senf, #E3A72F); }
+.denkblase::before, .denkblase::after { content: ""; position: absolute; background: #fff; border: 2px solid; border-color: inherit; border-radius: 50%; left: 50%; }
+.denkblase::before { width: 14px; height: 14px; bottom: -14px; transform: translateX(-10px); }
+.denkblase::after { width: 8px; height: 8px; bottom: -24px; transform: translateX(-2px); }
+.denker:nth-child(2) .denkblase { animation-delay: 1.3s; }
+@keyframes denk { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+/* Kandidaten-Karten */
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 640px; }
+@media (max-width: 560px) { .karten { grid-template-columns: 1fr; } }
+.kand { background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: 10px; display: grid; gap: 6px; justify-items: center; text-align: center; position: relative; }
+.kand .bild { height: 70px; display: grid; place-items: center; position: relative; }
+.kand .bild img { height: 70px; width: auto; }
+.kand.glitzer .bild img { filter: hue-rotate(250deg) saturate(1.6) brightness(1.15); }
+.kand.glitzer .bild::after { content: "✨"; position: absolute; right: -10px; top: -4px; font-size: 20px; }
+.kand.kinder .bild img { height: 50px; }
+.kand b { font-size: 15px; }
+.kand .vkz { color: var(--fix); font-weight: 800; font-size: 14px; }
+.kand .wahl { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.kand .wahl .knopf { min-height: 36px; padding: 4px 8px; font-size: 14px; flex: 1 1 80px; min-width: 0; }
+.kand .wahl .knopf.an { background: var(--petrol); border-color: var(--petrol); color: #fff; }
+.kand .ergebnis { font-size: 13px; font-weight: 700; }
+.kand.richtig { border-color: var(--gruen); }
+.kand.falsch { border-color: var(--fix); }
+
+/* echte Wendekarten */
+.kand { perspective: 900px; padding: 0; border: 0; background: transparent; }
+.kand .innen { position: relative; width: 100%; display: grid; min-height: 220px; transition: transform .8s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+.kand.umgedreht .innen { transform: rotateY(180deg); }
+.kand .vorne, .kand .hinten { grid-area: 1 / 1; position: relative; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: 10px; display: grid; gap: 6px; justify-items: center; align-content: center; text-align: center; }
+.kand .hinten { transform: rotateY(180deg); background: var(--creme); border-color: var(--petrol); }
+.kand .hinten .fakt { font-size: 13.5px; line-height: 1.4; }
+.kand .hinten { gap: 4px; }
+.kand .ergebnis-z { font-size: 16px !important; white-space: nowrap; }
+.kand .hinten .fakt b { font-size: 16px; }
+.kand.fertig .hinten { border-color: var(--gruen); background: #E6F4EC; }
+.kand.fertig.daneben .hinten { border-color: var(--fix); background: #FBECE8; }
+.kand .hinten .knopf { min-height: 40px; font-size: 14px; padding: 6px 12px; }
+.kand .ergebnis-z { font-weight: 800; font-size: 18px; }
+@media (max-width: 560px) { .kand .innen { min-height: 200px; } }
+.legende-vs { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--leise); }
+.legende-vs i { display: inline-block; width: 16px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+.mauer .stein.vs { background: var(--petrol); opacity: 1; animation: pulsvs 1.6s ease-in-out 2; }
+.mauer .stein.loch { opacity: 1; background: repeating-linear-gradient(45deg, var(--fix), var(--fix) 3px, #fff 3px, #fff 5px); outline: 1px solid var(--fix); animation: pulsvs 1.6s ease-in-out 2; }
+.mauer .stein.halbvs { opacity: 1; background: linear-gradient(90deg, var(--petrol) 50%, var(--fix) 50%); animation: pulsvs 1.6s ease-in-out 2; }
+.mauer .stein.plotter-offen { opacity: 1; background: var(--fix); }
+.mauer .stein.raus { transform: translateY(-26px) scale(.3) rotate(-30deg); opacity: 0 !important; transition: transform .6s ease-in, opacity .6s ease-in; }
+@keyframes pulsvs { 50% { filter: brightness(1.35); } }
+/* Mauer + Gewinn (wie Station 2/4) */
+.anzeige { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; max-width: 460px; font-size: 13px; }
+.anzeige div { border-right: 1px solid var(--linie); padding: 2px 8px; text-align: center; color: var(--leise); }
+.anzeige div:last-child { border-right: 0; }
+.anzeige b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--tinte); }
+.anzeige .gewinn b { color: var(--gruen); }
+.mboard { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; width: 100%; max-width: 620px; align-items: end; }
+.mboard figure { margin: 0; display: grid; gap: 6px; }
+.mboard figcaption { font-size: 13px; color: var(--leise); text-align: center; line-height: 1.3; }
+.mboard figcaption b { display: block; color: var(--tinte); font-size: 15px; }
+.mauer { display: grid; grid-template-columns: repeat(23, 1fr); gap: 1px; }
+.mauer .luecke { aspect-ratio: 2 / 1; }
+.mauer .stein { aspect-ratio: 2 / 1; border-radius: 1px; background: var(--fix); opacity: .3; transition: opacity .4s, transform .4s, background .4s; }
+
+.mauer .stein.offen { opacity: 1; background: var(--fix); animation: zurueck .5s ease-out; }
+@keyframes zurueck { from { transform: translateY(-18px) scale(1.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.gewinnstapel { display: flex; flex-wrap: wrap-reverse; gap: 1px; align-content: flex-start; }
+.gewinnstapel i { width: calc((100% - 9px) / 10); aspect-ratio: 2 / 1; background: var(--gruen); border-radius: 1px; opacity: .75; transition: opacity .3s, transform .3s; }
+.gewinnstapel i.weg { opacity: 0; transform: translateY(10px) scale(.5); }
+.gewinnstapel i.neu { opacity: 1; box-shadow: 0 0 0 1px #fff inset; animation: rein .4s ease-out; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+
+/* Münze Glitzer */
+.muenze { width: 100%; max-width: 460px; display: grid; gap: 6px; }
+.muenze .leiste { position: relative; height: 40px; border-radius: 10px; background: rgba(30,42,48,.06); }
+.muenze .kv { position: absolute; left: 0; top: 0; bottom: 0; background: #F4E9D8; border: 1px solid var(--holz); border-radius: 10px 0 0 10px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #5a4a2e; }
+.muenze .preis { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--tinte); }
+.muenze .preis span { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.muenze .minus { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, var(--fix), var(--fix) 5px, #d97a69 5px, #d97a69 10px); display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 800; }
+
+/* kleine Plotter-Mauer */
+.plotter { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; width: 100%; max-width: 520px; }
+.plotter figure { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.plotter figcaption { font-size: 13px; color: var(--leise); text-align: center; }
+.plotter figcaption b { display: block; color: var(--tinte); }
+.ministeine { display: flex; gap: 3px; }
+.ministeine i { width: 44px; height: 22px; border-radius: 3px; background: var(--fix); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; }
+.ministeine i.db { background: var(--petrol); }
+.ministeine i.halb { background: linear-gradient(90deg, var(--petrol) 50%, rgba(30,42,48,.12) 50%); }
+.vs-zeichen { font-size: 22px; font-weight: 800; color: var(--leise); }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 580px; }
+.eingabe input { font: inherit; font-size: 20px; width: 7em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+
+/* Telefon */
+.telefon { width: min(100%, 360px); background: #1E2A30; color: #fff; border-radius: 26px; padding: 18px 16px; display: grid; gap: 12px; justify-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+.telefon .icon { font-size: 44px; }
+.telefon.klingelt .icon { animation: klingeln .6s ease-in-out infinite; }
+@keyframes klingeln { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-18deg); } 40% { transform: rotate(16deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+.telefon .wer { font-weight: 800; font-size: 18px; }
+.telefon .wer small { display: block; font-weight: 500; font-size: 13px; opacity: .75; }
+.telefon .abnehmen { background: #3F9A62; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 800; cursor: pointer; }
+.gespraech { display: grid; gap: 8px; width: 100%; max-width: 580px; }
+.zeile { display: flex; gap: 8px; align-items: flex-end; }
+.zeile .sp { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1E2A30; color: #fff; display: grid; place-items: center; font-size: 18px; }
+.zeile p { margin: 0; padding: 8px 12px; border-radius: 14px; background: #fff; border: 2px solid var(--linie); }
+.zeile.ich { justify-content: flex-end; }
+.zeile.ich p { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+
+/* Telefonat beendet, Janas Fazit klar getrennt */
+.aufgelegt { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; color: var(--leise); font-size: 13px; font-weight: 700; }
+.aufgelegt::before, .aufgelegt::after { content: ""; flex: 1; border-top: 2px dashed var(--linie); }
+.nachher { width: 100%; max-width: 580px; display: grid; gap: 8px; margin-top: 26px; padding-top: 18px; border-top: 3px solid var(--petrol); animation: rein .5s ease-out; }
+.nachher-titel { margin: 0; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--petrol); font-weight: 800; }
+/* Merke */
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke span { font-size: 15px; color: var(--leise); }
+.tabelle { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 10px; overflow: hidden; }
+.tabelle th, .tabelle td { padding: 7px 8px; border-bottom: 1px solid var(--linie); text-align: left; }
+.tabelle th { background: var(--creme); font-size: 12px; }
+.tabelle .ok { color: var(--gruen); font-weight: 700; } .tabelle .nok { color: var(--fix); font-weight: 700; }
+@media (max-width: 560px) { .mboard { grid-template-columns: 1fr; gap: 10px; } .mboard .gewinnstapel { max-width: 70%; margin: 0 auto; } }
+.mboard figure { min-width: 0; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Aufräumen im Sortiment</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen (Skript Kap. 5, Musterunternehmen; Testprodukte November):
+     Vereinsshirt p 9,50 kv 5,30 db 4,20 · 400 Stück · DB 1.680 € · Fixkostenanteil 49,27 % v. Umsatz 3.800 € = 1.872,16 € → Vollkosten −192,16 €
+       streichen: Betriebsergebnis 9.840 → 8.160 € (−1.680 €); Rahmenvertrag Pflichtmenge 200
+     Glitzer-Shirt (Test) p 19,90 kv 21,40 db −1,50 · 60 Stück · DB −90 € · Anteil 588,25 € → −678,25 €; streichen: +90 €
+     Kinder-Shirt-Linie (Test) p 14 kv 9 db 5 · 50 Stück · DB 250 € · eigener Schneideplotter 300 €/Monat (monatlich kündbar) · Anteil 344,87 € → −394,87 €
+       streichen: +50 €; lohnt ab 300 : 5 = 60 → 61 Stück */
+  const $ = (s) => document.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+  const klang = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 6;
+  const KAND = [
+    { id: 'verein', name: 'Vereinsshirt', bild: '../img/produkte/vereinsshirt.webp', vk: -192, richtig: 'behalten', klasse: '' },
+    { id: 'glitzer', name: 'Glitzer-Shirt', zusatz: 'Test', bild: '../img/produkte/tshirt.webp', vk: -678, richtig: 'streichen', klasse: 'glitzer' },
+    { id: 'kinder', name: 'Kinder-Shirts', zusatz: 'Test', bild: '../img/produkte/tshirt.webp', vk: -395, richtig: 'streichen', klasse: 'kinder' }
+  ];
+  const tipp = {}, probiert = {};
+  let gedreht = false;
+  const RUECK = {
+    verein: { fakt: 'db <b>+4,20 €</b> · 400 Stück<br>DB <b>+1.680 €</b><br>keine eigenen Fixkosten', folie: () => fVerein },
+    glitzer: { fakt: 'Preis 19,90 € · kv 21,40 €<br>db <b>−1,50 €</b> · 60 Stück<br>DB <b>−90 €</b>', folie: () => fGlitzer },
+    kinder: { fakt: 'db <b>+5,00 €</b> · 50 Stück<br>DB <b>+250 €</b><br>eigener Plotter <b>300 €</b>/Monat', folie: () => fKinder }
+  };
+  const WIRKUNG = { verein: '−1.680 €', glitzer: '+90 €', kinder: '+50 €' };
+
+  const gehe = Folien([f1, f2, f3, fVerein, fGlitzer, fKinder, fRueck, fTelefon, fMerke], () => klang('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  }
+  const weiter = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => gehe(fn); $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; $('#folie').appendChild(r); } r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function waehlen(frage, optionen, richtig, gut, falsch, fertig) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; $('#folie').appendChild($('#rueck')); }
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      if (j === richtig) { ok = true; klang('richtig'); b.classList.remove('leise'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(); }
+      else { klang('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Noch nicht. Überleg noch mal.', 'jana_skeptisch'); }
+    });
+  }
+  const steine = (n, cls = '') => Array.from({ length: n }, () => `<span class="stein ${cls}"></span>`).join('');
+
+  /* ---------- 1 Frau Roths Zettel ---------- */
+  function f1() {
+    zeige(1, `<p class="leitfrage">Leitfrage: Wann sollte man ein Produkt aus dem Sortiment streichen?</p>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Frau Roths <b>Vollkostenrechnung</b> für November: Sie verteilt alle Fixkosten auf die Produkte. Drei stehen rot da.</p></div>
+      <div class="vk"><h3>Vollkostenergebnis November (Auszug)</h3><table>
+        <tr><th>Produkt</th><th>DB</th><th>Fixkosten</th><th>Ergebnis</th></tr>
+        <tr><td>T-Shirt Print</td><td>9.000 €</td><td>6.503 €</td><td>+2.497 €</td></tr>
+        <tr><td>Stoffbeutel</td><td>7.360 €</td><td>4.730 €</td><td>+2.630 €</td></tr>
+        <tr class="rot"><td>Vereinsshirt</td><td>1.680 €</td><td>1.872 €</td><td>−192 €</td></tr>
+        <tr class="rot"><td>Glitzer-Shirt <small>Test</small></td><td>−90 €</td><td>588 €</td><td>−678 €</td></tr>
+        <tr class="rot"><td>Kinder-Shirts <small>Test</small></td><td>250 €</td><td>645 €<small>*</small></td><td>−395 €</td></tr>
+      </table><p style="margin:6px 0 0;font-size:12px;color:var(--leise)">* 345 € Anteil + 300 € Leasing für einen eigenen Schneideplotter</p></div>`);
+    weiter(f2);
+  }
+  /* ---------- 2 Denkblasen ---------- */
+  function f2() {
+    zeige(1, `<div class="denken">
+        <div class="denker"><p class="denkblase">Drei Verlustbringer. Die fliegen alle raus – dann steigt unser Ergebnis!</p><img src="${FIG('jana_skeptisch')}" alt=""><span class="name">Jana denkt …</span></div>
+        <div class="denker"><p class="denkblase lina">Nicht das Vereinsshirt! Herr Klein ist unser treuester Kunde. Und meine Kinder-Shirts sind so süß …</p><img src="${FIG('lina_protestierend')}" alt=""><span class="name">Lina denkt …</span></div>
+      </div>`);
+    setTimeout(() => klang('plopp'), 200); setTimeout(() => klang('plopp'), 1500);
+    weiter(f3);
+  }
+  /* ---------- 3 Entscheiden, Karten umdrehen, einzeln ausprobieren ---------- */
+  function f3() {
+    const alle = KAND.every((k) => probiert[k.id]);
+    zeige(2, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase" id="t3">${!gedreht ? 'Was meinst du? Entscheide bei jedem Produkt: <b>streichen</b> oder <b>behalten</b>. Danach drehen wir die Karten um.'
+        : alle ? 'Alle drei Karten ausprobiert. Schauen wir, wie gut deine Tipps waren.' : 'Auf der Rückseite stehen die Zahlen, die Frau Roth nicht zeigt. Tipp eine Karte an und probier aus, was beim Streichen passiert.'}</p></div>
+      <div class="karten">${KAND.map((k) => `<div class="kand ${k.klasse}${gedreht ? ' umgedreht' : ''}${probiert[k.id] ? ' fertig' : ''}${probiert[k.id] && tipp[k.id] !== k.richtig ? ' daneben' : ''}" data-id="${k.id}"><div class="innen">
+        <div class="vorne"><div class="bild"><img src="${k.bild}" alt=""></div><b>${k.name}${k.zusatz ? ` <small>(${k.zusatz})</small>` : ''}</b><span class="vkz">Vollkosten ${eur(k.vk)}</span>
+          <div class="wahl"><button class="knopf leise${tipp[k.id] === 'streichen' ? ' an' : ''}" type="button" data-w="streichen">streichen</button><button class="knopf leise${tipp[k.id] === 'behalten' ? ' an' : ''}" type="button" data-w="behalten">behalten</button></div></div>
+        <div class="hinten"><b>${k.name}</b><span class="fakt">${RUECK[k.id].fakt}</span>
+          ${probiert[k.id] ? `<span class="ergebnis-z">Streichen: ${WIRKUNG[k.id]}</span><span>${k.richtig === tipp[k.id] ? '✓ dein Tipp stimmt' : '✗ richtig wäre: ' + k.richtig}</span>`
+            : '<button class="knopf haupt" type="button" data-probe>Streichen ausprobieren</button>'}</div>
+      </div></div>`).join('')}</div>`);
+    const pruefe = () => { if (!gedreht && KAND.every((k) => tipp[k.id]) && !document.querySelector('#umdrehen')) { const b = weiter(f3, 'Karten umdrehen'); b.id = 'umdrehen'; b.onclick = umdrehen; } };
+    document.querySelectorAll('.kand').forEach((c) => c.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => {
+      if (gedreht) return;
+      tipp[c.dataset.id] = b.dataset.w; klang('klack');
+      c.querySelectorAll('[data-w]').forEach((x) => x.classList.toggle('an', x === b));
+      pruefe();
+    }));
+    document.querySelectorAll('[data-probe]').forEach((b) => b.onclick = () => { klang('papier'); gehe(RUECK[b.closest('.kand').dataset.id].folie()); });
+    if (gedreht && alle) weiter(fRueck, 'Zum Rückblick');
+    pruefe();
+  }
+  function umdrehen() {
+    gedreht = true; $('#umdrehen').remove();
+    document.querySelectorAll('.kand').forEach((c, i) => setTimeout(() => { c.classList.add('umgedreht'); klang('papier'); }, i * 350));
+    setTimeout(() => { $('#t3').innerHTML = 'Auf der Rückseite stehen die Zahlen, die Frau Roth nicht zeigt. Tipp eine Karte an und probier aus, was beim Streichen passiert.'; }, 1200);
+  }
+  const zurueckZuKarten = (id) => { probiert[id] = true; const b = weiter(f3, 'Zurück zu den Karten'); b.onclick = () => { klang('papier'); gehe(f3, true); }; };
+
+  const deinTipp = (id) => tipp[id] ? `Du hattest „${tipp[id]}“ gewählt. ` : '';
+
+  /* ---------- 4 Vereinsshirt: Mauer ---------- */
+  function fVerein() {
+    zeige(3, `<div class="sprecher"><img id="fig" src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase" id="text">Unser normaler Monat: Alle Produkte zusammen bezahlen die Mauer. Den <b>blauen Teil</b> bezahlt das Vereinsshirt mit seinem DB von 1.680 €.</p></div>
+      <div class="anzeige"><div>Fixkosten<b>26.900 €</b></div><div class="gewinn">Monatsergebnis<b id="g">9.840 €</b></div></div>
+      <div class="mboard">
+        <figure><div class="mauer" id="m" aria-hidden="true">${'<span class="luecke"></span>'.repeat(23 * 12 - 269)}${steine(17, 'vs')}${steine(252)}</div><figcaption><b>Fixkosten 26.900 €</b></figcaption></figure>
+        <figure><div class="gewinnstapel" id="gs" aria-hidden="true">${'<i></i>'.repeat(98)}</div><figcaption><b>Gewinn</b>1 Stein = 100 €</figcaption></figure>
+      </div>
+      <div class="legende-vs"><span><i style="background:var(--petrol)"></i>bezahlt das Vereinsshirt</span><span><i style="background:var(--fix);opacity:.35"></i>bezahlen die anderen Produkte</span></div>
+      <div class="knoepfe"><button class="knopf" type="button" id="weg">Vereinsshirt streichen</button></div>`);
+    $('#weg').onclick = () => {
+      $('#weg').remove(); klang('whoosh');
+      $('#text').innerHTML = 'Ohne Vereinsshirt ist der blaue Teil der Mauer wieder <b>offen</b> – Miete, Löhne und Leasing bleiben ja …';
+      const vs = [...document.querySelectorAll('#m .stein.vs')];
+      vs.forEach((st, i) => setTimeout(() => { st.classList.remove('vs'); st.classList.add('offen'); klang('klack'); }, 400 + i * 120));
+      setTimeout(() => {
+        $('#text').innerHTML = '… also müssen die anderen Produkte ihn bezahlen – <b>aus unserem Gewinn</b>.';
+        const g = [...document.querySelectorAll('#gs i')];
+        for (let i = g.length - 1, n = 0; n < 17; i--, n++) setTimeout(() => g[i].classList.add('weg'), n * 90);
+        setTimeout(() => {
+          $('#g').textContent = '8.160 €';
+          const ok = tipp.verein === 'behalten';
+          $('#fig').src = FIG(ok ? 'jana_zufrieden' : 'jana_nachdenklich');
+          $('#text').innerHTML = 'Das Monatsergebnis <b>sinkt um 1.680 € auf 8.160 €</b>.';
+          rueck(ok ? 'gut' : 'schlecht', `${deinTipp('verein')}Der „Verlust“ von 192 € entsteht nur, weil Frau Roth dem Vereinsshirt Fixkosten zurechnet. Die verschwinden beim Streichen nicht. Solange der db positiv ist, hilft das Shirt beim Bezahlen der Mauer → <b>behalten</b>.`, ok ? 'jana_zufrieden' : 'jana_nachdenklich');
+          klang(ok ? 'richtig' : 'falsch');
+          zurueckZuKarten('verein');
+        }, 17 * 90 + 500);
+      }, 400 + 17 * 120 + 600);
+    };
+  }
+
+  /* ---------- Gemeinsame Mauer-Szene für die Rückseiten ----------
+     extra = Steine oben auf der Mauer (nur bei diesem Produkt), vs = Steine, die das Produkt bezahlt */
+  function szene({ extra = '', extraN = 0, vs = 0, gewinn, legende }) {
+    const total = 269 + extraN, luecken = Math.ceil(total / 23) * 23 - total;
+    return `<div class="anzeige"><div>Fixkosten<b id="fk">${eur(26900 + (extra.includes('halbvs') ? 300 : 0))}</b></div><div class="gewinn">Monatsergebnis<b id="g">${eur(gewinn)}</b></div></div>
+      <div class="mboard">
+        <figure><div class="mauer" id="m" aria-hidden="true">${'<span class="luecke"></span>'.repeat(luecken)}${extra}${steine(vs, 'vs')}${steine(269 - vs)}</div><figcaption><b>Fixkosten</b></figcaption></figure>
+        <figure><div class="gewinnstapel" id="gs" aria-hidden="true">${'<i></i>'.repeat(Math.floor(gewinn / 100))}</div><figcaption><b>Gewinn</b>1 Stein = 100 €</figcaption></figure>
+      </div>
+      <div class="legende-vs">${legende}</div>`;
+  }
+  const gewinnDazu = (n) => { const gs = $('#gs'); for (let i = 0; i < n; i++) setTimeout(() => { gs.insertAdjacentHTML('beforeend', '<i class="neu"></i>'); klang('klack'); }, i * 200); };
+
+  /* ---------- 5 Glitzer-Shirt: db negativ ---------- */
+  function fGlitzer() {
+    zeige(4, `<div class="sprecher"><img id="fig" src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase" id="text">Ein Monat mit meinem Glitzer-Shirt. Die Glitzerfolie ist so teuer, dass jedes Shirt <b>1,50 € mehr kostet, als es bringt</b>. Der gestreifte Stein: 90 € Verlust, den die anderen Produkte zusätzlich bezahlen.</p></div>
+      ${szene({ extra: '<span class="stein loch"></span>', extraN: 1, gewinn: 9750, legende: '<span><i style="background:repeating-linear-gradient(45deg,var(--fix),var(--fix) 3px,#fff 3px,#fff 5px)"></i>Verlust durch das Glitzer-Shirt (90 €)</span><span><i style="background:var(--fix);opacity:.35"></i>bezahlen die anderen Produkte</span>' })}
+      <div class="knoepfe"><button class="knopf" type="button" id="weg">Glitzer-Shirt streichen</button></div>`);
+    $('#weg').onclick = () => {
+      $('#weg').remove(); klang('whoosh');
+      $('#m .loch').classList.add('raus');
+      $('#text').innerHTML = 'Ohne Glitzer-Shirt fällt der gestreifte Stein weg – die anderen müssen nichts mehr draufzahlen …';
+      setTimeout(() => {
+        gewinnDazu(1);
+        $('#g').textContent = '9.840 €';
+        const ok = tipp.glitzer === 'streichen';
+        $('#fig').src = FIG('lina_protestierend');
+        $('#text').innerHTML = '… und das Ergebnis <b>steigt um 90 € auf 9.840 €</b>.';
+        rueck(ok ? 'gut' : 'schlecht', `${deinTipp('glitzer')}19,90 € − 21,40 € = <b>−1,50 € je Shirt</b>. Bei negativem db macht jedes verkaufte Stück das Ergebnis schlechter → <b>streichen</b> (oder teurer verkaufen).`, ok ? 'jana_zufrieden' : 'jana_nachdenklich');
+        klang(ok ? 'richtig' : 'falsch');
+        zurueckZuKarten('glitzer');
+      }, 900);
+    };
+  }
+
+  /* ---------- 6 Kinder-Shirts: eigene Fixkosten ---------- */
+  function fKinder() {
+    zeige(5, `<div class="sprecher"><img id="fig" src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase" id="text">Ein Monat mit meinen Kinder-Shirts. Für sie haben wir extra einen <b>Schneideplotter</b> geleast: 3 Steine (300 €) oben auf der Mauer. Die Kinder-Shirts bezahlen davon <b>2½ Steine</b> (DB 250 €).</p></div>
+      ${szene({ extra: '<span class="stein vs"></span><span class="stein vs"></span><span class="stein halbvs"></span>', extraN: 3, gewinn: 9790, legende: '<span><i style="background:var(--petrol)"></i>bezahlen die Kinder-Shirts</span><span><i style="background:var(--fix)"></i>offen</span><span><i style="background:var(--fix);opacity:.35"></i>bezahlen die anderen Produkte</span>' })}
+      <p class="frage" style="text-align:center;font-weight:400;font-size:14px;margin:0">Der Plotter ist monatlich kündbar.</p>
+      <div class="knoepfe"><button class="knopf" type="button" id="weg">Kinder-Shirts streichen und Plotter kündigen</button></div>`);
+    $('#weg').onclick = () => {
+      $('#weg').remove(); klang('whoosh');
+      const oben = [...document.querySelectorAll('#m .stein')].slice(0, 3);
+      oben.forEach((st, i) => setTimeout(() => { st.classList.add('raus'); klang('klack'); }, i * 250));
+      $('#text').innerHTML = 'Plotter weg, Kinder-Shirts weg: Die 3 Steine verschwinden – aber auch die 2½, die die Kinder-Shirts bezahlt haben …';
+      setTimeout(() => {
+        gewinnDazu(1);
+        $('#g').textContent = '9.840 €'; $('#fk').textContent = '26.900 €';
+        $('#text').innerHTML = '… unterm Strich: −250 € DB, +300 € gespart = <b>+50 €</b>. Das Ergebnis steigt auf 9.840 €.';
+        const ok = tipp.kinder === 'streichen';
+        rueck(ok ? 'gut' : 'schlecht', `${deinTipp('kinder')}Hier fallen durch das Streichen <b>Fixkosten wirklich weg</b> – und die sind höher als der DB. Das ist der Unterschied zum Vereinsshirt → <b>streichen</b>.`, ok ? 'jana_zufrieden' : 'jana_nachdenklich');
+        klang(ok ? 'richtig' : 'falsch');
+        const box = document.createElement('div'); box.style.display = 'contents';
+        box.innerHTML = `<p class="frage">Lina gibt nicht auf: „Und wenn wir mehr verkaufen?“ Ab wie vielen Kinder-Shirts im Monat lohnt sich die Linie mit Plotter?</p>
+          <div class="eingabe" id="eg"><input id="kz" inputmode="numeric" aria-label="Anzahl Kinder-Shirts"><span>Stück</span><button class="knopf" type="button" id="kp">Prüfen</button></div>`;
+        $('#folie').appendChild(box);
+        const r2b = document.createElement('div'); r2b.className = 'rueck'; r2b.id = 'rueck2'; $('#folie').appendChild(r2b);
+        const sag = (art, text, fig) => { r2b.className = 'rueck ' + art; r2b.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; };
+        const pr = () => {
+          const v = Number(String($('#kz').value).replace(/\D/g, ''));
+          if (v === 61) { $('#eg').classList.add('ok'); $('#kz').readOnly = true; $('#kp').remove(); klang('tusch'); sag('gut', 'Genau wie die Bauchtasche in Station 3: 300 € : 5 € = 60 – ab dem <b>61. Kinder-Shirt</b> bringt die Linie Gewinn. Bei 50 Stück noch nicht.', 'jana_zufrieden'); zurueckZuKarten('kinder'); }
+          else if (v === 60) { klang('falsch'); sag('tipp', 'Bei 60 Stück sind die 300 € genau gedeckt – Gewinn gibt es erst mit dem nächsten Shirt.', 'jana_nachdenklich'); }
+          else { klang('falsch'); sag('schlecht', 'Wie bei der Bauchtasche: Fixkosten : db = Menge – und dann aufrunden.', 'jana_skeptisch'); }
+        };
+        $('#kp').onclick = pr; $('#kz').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pr(); } });
+        $('#kz').focus({ preventScroll: true });
+      }, 1300);
+    };
+  }
+
+  /* ---------- 7 Rückblick ---------- */
+  function fRueck() {
+    const zeile = (k, grund) => { const ok = tipp[k.id] === k.richtig; return `<tr><td><b>${k.name}</b></td><td>${tipp[k.id] || '–'}</td><td class="${ok ? 'ok' : 'nok'}">${k.richtig} ${ok ? '✓' : ''}</td><td>${grund}</td></tr>`; };
+    const n = KAND.filter((k) => tipp[k.id] === k.richtig).length;
+    zeige(5, `<div class="sprecher"><img src="${FIG(n === 3 ? 'jana_zufrieden' : 'jana_nachdenklich')}" alt="Jana"><p class="blase">${n === 3 ? 'Alle drei richtig eingeschätzt!' : `${n} von 3 richtig eingeschätzt.`} Auf die Vollkosten hätten wir uns bei keinem verlassen dürfen – rot waren alle drei.</p></div>
+      <table class="tabelle"><tr><th>Produkt</th><th>dein Tipp</th><th>richtig</th><th>warum</th></tr>
+        ${zeile(KAND[0], 'db positiv, Fixkosten bleiben → −1.680 €')}
+        ${zeile(KAND[1], 'db negativ → +90 €')}
+        ${zeile(KAND[2], 'eigene Fixkosten fallen weg → +50 €')}</table>`);
+    weiter(fTelefon);
+  }
+
+  /* ---------- 8 Telefon: Herr Klein ---------- */
+  function fTelefon() {
+    zeige(6, `<div class="telefon klingelt" id="tel"><div class="icon" aria-hidden="true">📞</div><div class="wer">Herr Klein<small>TSV · Vorsitzender</small></div><button class="abnehmen" type="button" id="ab">Abnehmen</button></div>
+      <div class="gespraech" id="gs"></div>`);
+    klang('klingeln'); let ring = setInterval(() => { if (!document.querySelector('#tel.klingelt')) return clearInterval(ring); klang('klingeln'); }, 2000);
+    const sag = (wer, text) => { $('#gs').insertAdjacentHTML('beforeend', `<div class="zeile ${wer === 'ich' ? 'ich' : ''}">${wer === 'ich' ? '' : '<span class="sp">👤</span>'}<p>${text}</p></div>`); klang('plopp'); };
+    $('#ab').onclick = () => {
+      clearInterval(ring); $('#tel').classList.remove('klingelt'); $('#ab').remove();
+      sag('klein', 'Hallo! Klein hier vom TSV. Man hört, ihr wollt unsere Vereinsshirts streichen?');
+      setTimeout(() => {
+        $('#gs').insertAdjacentHTML('beforeend', `<div class="optionen" id="ant">
+          <button class="option knopf leise" type="button" data-a="0">Keine Sorge, wir liefern weiter wie vereinbart.</button>
+          <button class="option knopf leise" type="button" data-a="1">Ja, die Shirts lohnen sich für uns nicht.</button></div>`);
+        document.querySelectorAll('#ant [data-a]').forEach((b) => b.onclick = () => {
+          const a = b.dataset.a; $('#ant').remove();
+          sag('ich', b.textContent);
+          setTimeout(() => {
+            if (a === '1') sag('klein', 'Moment mal – wir haben einen <b>Rahmenvertrag</b>: mindestens <b>200 Shirts im Monat</b>. Und unsere Trainer-Hoodies und Fan-Caps bestellen wir auch bei euch …');
+            else sag('klein', 'Da bin ich froh! Wir haben ja auch einen <b>Rahmenvertrag</b> über mindestens <b>200 Shirts im Monat</b>. Und für die Trainer brauchen wir bald wieder Hoodies und Caps.');
+            setTimeout(() => {
+              $('#gs').insertAdjacentHTML('beforeend', '<div class="aufgelegt"><span>📵 Gespräch beendet</span></div>');
+              klang('klack');
+              setTimeout(() => {
+                $('#folie').insertAdjacentHTML('beforeend', `<div class="nachher"><p class="nachher-titel">Nach dem Telefonat</p>
+                  <div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Zwei Dinge, die in keiner Rechnung stehen: Die <b>Pflichtmenge</b> von 200 Stück müssen wir liefern – egal, was die Rechnung sagt. Und wer das Vereinsshirt streicht, riskiert auch die Hoodie- und Cap-Aufträge (<b>Verbundeffekt</b>).</p></div></div>`);
+                klang('papier');
+                $('#folie').insertAdjacentHTML('beforeend', '<div class="reihe"><button class="knopf leise" type="button" id="nochmal">↻ Gespräch wiederholen</button></div>');
+                $('#nochmal').onclick = () => fTelefon();
+                weiter(fMerke);
+              }, 1100);
+            }, 1200);
+          }, 900);
+        });
+      }, 1100);
+    };
+  }
+
+  /* ---------- 9 Merke ---------- */
+  function fMerke() {
+    zeige(6, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Mein neues Prüfschema, bevor irgendetwas aus dem Sortiment fliegt:</p></div>
+      <div class="merke"><h3>Merke: Produkt streichen?</h3>
+        <div><b>1. Ist der db negativ?</b><span>Ja → streichen (oder Preis erhöhen). Jedes Stück macht das Ergebnis schlechter.</span></div>
+        <div><b>2. Fallen durch das Streichen Fixkosten weg?</b><span>Nur wenn sie wirklich wegfallen (kündbar) und höher sind als der DB → streichen.</span></div>
+        <div><b>3. Sonst: behalten</b><span>Ein positiver DB hilft, die Fixkosten zu decken. Ohne das Produkt sinkt das Ergebnis um genau seinen DB.</span></div>
+        <div><b>Immer prüfen</b><span>Pflichtmengen aus Verträgen, Verbundeffekte, Kundenbindung, Image.</span></div>
+        <div><b>Vollkostenergebnis ≠ Entscheidung</b><span>Der „Verlust“ entsteht oft nur durch die Verteilung der Fixkosten.</span></div>
+      </div>`);
+    const z = weiter(fMerke, 'Erkunden abschließen');
+    z.onclick = () => { klang('tusch'); parent.postMessage({ druckreif: 'erkunden-fertig', station: 5 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

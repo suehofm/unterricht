@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 2 · Verstehen: Frau Roths Monatsabschluss</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 64px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 50px; } .folie .blase { font-size: 15px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 40em; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 40em; }
+.eingabe input { font: inherit; font-size: 20px; width: 9em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; min-height: 0; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+/* Begriffe zuordnen */
+.taschenbild { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.gesamt { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.balken { display: flex; height: 58px; }
+.balken .mat { flex: 6.5; background: #F4E9D8; border: 2px solid var(--holz); border-radius: 8px 0 0 8px; }
+.balken .fix { flex: 12; background: var(--fix); color: #fff; border-radius: 0 8px 8px 0; }
+.balken > div, .gesamt, .stueck { position: relative; }
+.balken > div { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; gap: 2px; }
+.stueck { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.slot { min-width: 64px; min-height: 30px; border: 2px dashed currentColor; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; cursor: pointer; background: rgba(255,255,255,.2); }
+.slot.voll { border-style: solid; background: #fff; color: var(--petrol); border-color: var(--gruen); cursor: default; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.chip { font: inherit; font-weight: 800; font-size: 18px; min-width: 64px; min-height: 48px; border-radius: 999px; border: 2px solid var(--petrol); background: #fff; color: var(--petrol); cursor: pointer; }
+.chip.gewaehlt { background: var(--petrol); color: #fff; transform: scale(1.08); }
+.chip.weg { visibility: hidden; }
+/* Linas Zettel */
+.zettel { width: 100%; max-width: 460px; background: #fff; border: 1px solid var(--linie); border-radius: 4px; padding: 14px 16px 18px; box-shadow: 0 3px 0 rgba(0,0,0,.05); transform: rotate(-1deg); background-image: repeating-linear-gradient(#fff 0 31px, #e6eef0 31px 32px); font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; }
+.zettel h3 { margin: 0 0 6px; font-family: var(--schrift); font-size: 14px; color: var(--leise); }
+.zeile { display: block; width: 100%; text-align: left; font: inherit; font-size: 17px; background: transparent; border: 0; border-radius: 6px; padding: 4px 6px; cursor: pointer; color: #2a3a8a; }
+.zeile:hover { background: #FCF3CF; }
+.zeile.falsch { background: #FCEAE6; text-decoration: line-through; text-decoration-color: var(--rot); }
+.zeile.fest { cursor: default; }
+/* Produkte und Monatszettel */
+.karten { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.pkarte { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; display: grid; justify-items: center; gap: 2px; min-width: 140px; }
+.pkarte img { width: 90px; height: 70px; object-fit: contain; }
+.pkarte b { color: var(--petrol); }
+.monat { background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--petrol); border-radius: 8px; padding: 10px 14px; min-width: 150px; display: grid; gap: 2px; }
+.monat small { color: var(--leise); }
+.monat b { font-size: 20px; }
+.differenz { display: grid; grid-template-columns: auto auto; gap: 6px 12px; align-items: center; background: #FCF3CF; border-radius: 10px; padding: 10px 14px; width: 100%; max-width: 460px; }
+.formel { font-weight: 800; color: var(--petrol); font-size: 18px; text-align: center; }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke b { color: var(--tinte); }
+.merke span { font-size: 15px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+/* Treppe bauen */
+.treppe { width: 100%; max-width: 460px; display: grid; gap: 6px; }
+.stufe { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; min-height: 46px; padding: 6px 10px; border: 2px dashed var(--linie); border-radius: 10px; background: rgba(255,255,255,.6); cursor: pointer; font: inherit; text-align: left; color: var(--tinte); }
+.stufe.voll { border-style: solid; background: #fff; cursor: default; }
+.stufe.voll.zw { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+.stufe.voll.fix { border-color: var(--fix); }
+.stufe.voll.end { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+.stufe .zeichen { font-weight: 800; font-size: 20px; text-align: center; }
+.stufe .betrag { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.stufe .leer { color: var(--leise); font-size: 14px; }
+.chips .chip { font-size: 15px; padding: 0 14px; }
+.mini-mauer { display: grid; grid-template-columns: repeat(27, 1fr); gap: 1px; width: 100%; max-width: 420px; }
+.mini-mauer i { aspect-ratio: 2 / 1; background: var(--fix); border-radius: 1px; }
+.mini-mauer i.weg { background: transparent; outline: 1px dashed rgba(201,96,79,.35); }
+.mini-mauer i.gw { background: var(--gruen); }
+.wuerfelfeld { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 560px; }
+.wurf { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 8px; display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 13px; }
+.wurf img { width: 56px; height: 44px; object-fit: contain; }
+.wuerfel { width: 70px; height: 70px; border-radius: 14px; background: linear-gradient(145deg, #ffffff 0%, #f1ede6 100%); box-shadow: inset -4px -5px 8px rgba(0,0,0,.08), inset 3px 3px 6px rgba(255,255,255,.9), 0 6px 12px rgba(30,42,48,.22); border: 1px solid #ddd6cb; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 9px; box-sizing: border-box; margin: 4px 0; }
+.wuerfel i { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #3a4a52, #11191d); place-self: center; visibility: hidden; }
+.wuerfel i.p { visibility: visible; }
+.wuerfel.rollt { animation: kullern .6s cubic-bezier(.3,.6,.4,1); }
+@keyframes kullern { 0% { transform: translateY(-26px) rotate(-200deg) scale(.9); } 60% { transform: translateY(4px) rotate(20deg); } 80% { transform: translateY(-3px) rotate(-6deg); } 100% { transform: none; } }
+@media (max-width: 620px) { .wuerfel { width: 58px; height: 58px; padding: 7px; } .wuerfel i { width: 11px; height: 11px; } }
+.wurf small { color: var(--leise); font-size: 11px; }
+.wurf .menge { font-weight: 800; color: var(--petrol); min-height: 1.2em; }
+.bilanz { margin: 0; color: var(--leise); font-size: 14px; min-height: 1.2em; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Frau Roths Monatsabschluss</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 8;
+
+  /* Zahl aus Eingabe lesen: 8 | 8,00 | 1.400 | 1400,00 € */
+  function zahl(t) {
+    t = String(t).replace(/€|\s/g, '').replace(/[−–]/g, '-');
+    if (!t) return NaN;
+    const minus = t.startsWith('-'); if (minus) t = t.slice(1);
+    const v = zahlOhne(t); return minus ? -v : v;
+  }
+  function zahlOhne(t) {
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+  function theorie(id) {
+    if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*');
+    else window.open('../skript.html#' + id, '_blank');
+  }
+
+  /* ---------- Folien mit „Eine Folie zurück“ ---------- */
+  const gehe = Folien([f1, f2, f3, f4, f5, f6a, f6b, f6c, f7], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); };
+  function rueck(art, text, fig) {
+    const r = $('#rueck'); if (!r) return;
+    r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`;
+  }
+
+  /* ---------- Rechenaufgabe mit Tipp, Theorie und Fehlerrückmeldung ---------- */
+  function rechnenIn(ziel, opts) { const f = $('#folie'); const alt = f.appendChild.bind(f); f.appendChild = (n) => ziel.appendChild(n); try { rechnen(opts); } finally { f.appendChild = alt; } }
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript, fertig, gut }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    if (!$('#rueck')) { const r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; $('#folie').appendChild(r); }
+    else $('#folie').appendChild($('#rueck'));
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('tipp', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig();
+        return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('tipp', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+  }
+
+  /* ---------- Folie 1 ---------- */
+  function f1() {
+    zeige(1, `<img class="gross-figur" src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Frau Roth, unsere Steuerberaterin, kommt zum Monatsabschluss. Sie prüft unsere Zahlen ganz genau – und Linas Zettel erst recht. Hilfst du mir?</p>`);
+    weiterKnopf(f2);
+  }
+
+  /* ---------- Folie 2: Treppe bauen ---------- */
+  const STUFEN = [
+    { n: 'Umsatz', z: '', b: '54.600 €', k: '', tipp: 'Ganz oben steht, was insgesamt reinkommt.' },
+    { n: 'variable Kosten', z: '−', b: '17.860 €', k: '', tipp: 'Als Erstes gehen die Kosten ab, die mit jedem Stück entstehen: Rohlinge, Farbe, Garn.' },
+    { n: 'Deckungsbeitrag DB', z: '=', b: '36.740 €', k: 'zw', tipp: 'Was bleibt nach dem Material übrig? Das ist der Betrag, der zur Deckung der Fixkosten beiträgt.' },
+    { n: 'Fixkosten', z: '−', b: '26.900 €', k: 'fix', tipp: 'Jetzt kommen die Kosten, die jeden Monat gleich anfallen – egal, wie viel wir verkaufen.' },
+    { n: 'Betriebsergebnis', z: '=', b: '9.840 €', k: 'end', tipp: 'Was ganz am Ende übrig bleibt.' }
+  ];
+  function f2() {
+    const reihe = [3, 0, 4, 2, 1];
+    zeige(2, `<p class="aufgabe-titel">Aufgabe 1 · Das Schema</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Frau Roth will das Ergebnis immer als Treppe sehen. Tipp die Begriffe in der richtigen Reihenfolge an – von oben nach unten.</p></div>
+      <div class="treppe">${STUFEN.map((s, i) => `<div class="stufe" data-i="${i}"><span class="zeichen">${s.z}</span><span class="leer">?</span><span class="betrag"></span></div>`).join('')}</div>
+      <div class="chips">${reihe.map((i) => `<button class="chip" type="button" data-i="${i}">${STUFEN[i].n}</button>`).join('')}</div>
+      <div class="rueck" id="rueck"></div>`);
+    let pos = 0;
+    document.querySelectorAll('.chips .chip').forEach((c) => c.onclick = () => {
+      const i = Number(c.dataset.i);
+      if (i === pos) {
+        const st = document.querySelector(`.stufe[data-i="${pos}"]`);
+        st.classList.add('voll'); if (STUFEN[pos].k) st.classList.add(STUFEN[pos].k);
+        st.querySelector('.leer').textContent = STUFEN[pos].n; st.querySelector('.leer').className = '';
+        st.querySelector('.betrag').textContent = STUFEN[pos].b;
+        c.classList.add('weg'); K('plopp'); pos++;
+        if (pos === STUFEN.length) { $('.chips').remove(); K('tusch'); rueck('gut', 'Perfekt! So sieht jeder Monatsabschluss aus: Umsatz − variable Kosten = DB, DB − Fixkosten = Betriebsergebnis.', 'jana_zufrieden'); weiterKnopf(f3); }
+        else { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; }
+      } else {
+        K('falsch'); c.classList.remove('wackeln'); void c.offsetWidth; c.classList.add('wackeln');
+        rueck('schlecht', `„${STUFEN[i].n}“ kommt noch nicht. ${STUFEN[pos].tipp}`, 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- Folie 3: db je Stück ---------- */
+  function f3() {
+    zeige(3, `<p class="aufgabe-titel">Aufgabe 2 · db je Stück</p>
+      <div class="karten"><div class="pkarte"><img src="../img/produkte/kappe-stick.webp" alt="Cap Stick">Cap Stick<span>Preis <b>25,00 €</b></span><span>variable Kosten <b>6,30 €</b></span></div></div>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Frau Roth fragt: Wie viel trägt <i>eine</i> Cap zur Deckung der Fixkosten bei? Das ist der Stückdeckungsbeitrag – kleines db.</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist der Stückdeckungsbeitrag db einer Cap?', richtig: 18.7, skript: 'k2',
+      tipp: 'db = Preis − variable Kosten je Stück.',
+      fehler: [{ wert: 31.3, text: 'Addiert statt abgezogen. Das Material muss vom Preis bezahlt werden.' },
+        { wert: 4675, text: 'Das ist der DB aller 250 Caps im Monat. Gefragt ist eine Cap.' },
+        { wert: 6.3, text: 'Das sind die variablen Kosten. Was bleibt vom Preis übrig?' }],
+      gut: 'Richtig: 25,00 € − 6,30 € = 18,70 €. Jede verkaufte Cap trägt 18,70 € zur Deckung der Fixkosten bei.',
+      fertig: () => weiterKnopf(f4)
+    });
+  }
+
+  /* ---------- Folie 4: DB gesamt ---------- */
+  function f4() {
+    zeige(4, `<p class="aufgabe-titel">Aufgabe 3 · DB eines Produkts</p>
+      <div class="karten"><div class="pkarte"><img src="../img/produkte/beutel.webp" alt="Stoffbeutel">Stoffbeutel<span>Preis <b>12,00 €</b> · kv <b>2,80 €</b></span><small>800 Stück im Monat</small></div></div>`);
+    rechnen({
+      frage: 'Wie hoch ist der Deckungsbeitrag DB aller Stoffbeutel im Monat?', richtig: 7360, skript: 'k2',
+      tipp: 'Erst db je Beutel (12,00 € − 2,80 €), dann mal 800.',
+      fehler: [{ wert: 9600, text: 'Das ist der Umsatz. Die variablen Kosten fehlen noch.' },
+        { wert: 9.2, text: 'Das ist der db eines Beutels. Wir haben 800 verkauft.' },
+        { wert: 2240, text: 'Das sind die variablen Kosten aller Beutel. Gesucht ist, was übrig bleibt.' },
+        { wert: 11840, text: 'Addiert statt abgezogen.' }],
+      gut: 'Richtig: 800 · 9,20 € = 7.360 €. Es geht auch andersherum: Umsatz 9.600 € − variable Kosten 2.240 € = 7.360 €. Kleines db gilt für ein Stück, großes DB für alle.',
+      fertig: () => weiterKnopf(f5)
+    });
+  }
+
+  /* ---------- Folie 5: Linas Fehler ---------- */
+  function f5() {
+    zeige(5, `<p class="aufgabe-titel">Aufgabe 4 · Fehler finden</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Ich hab den db vom Hoodie Print schon ausgerechnet. Ganz genau – sogar mit Fixkosten!</p></div>
+      <div class="zettel"><h3>Linas Zettel – tipp die falsche Zeile an</h3>
+        <button class="zeile" type="button" data-z="0">Preis Hoodie Print: 45,00 €</button>
+        <button class="zeile" type="button" data-z="1">− variable Kosten: 17,50 €</button>
+        <button class="zeile" type="button" data-z="2">− Fixkostenanteil je Hoodie: 8,00 €</button>
+        <button class="zeile" type="button" data-z="3">= db: 19,50 €</button></div>
+      <div class="rueck" id="rueck"></div>`);
+    let gefunden = false;
+    document.querySelectorAll('.zeile').forEach((z) => z.onclick = () => {
+      if (gefunden) return;
+      if (z.dataset.z === '2') {
+        gefunden = true; z.classList.add('falsch'); K('richtig');
+        document.querySelectorAll('.zeile').forEach((x) => x.classList.add('fest'));
+        rueck('gut', 'Erwischt! Die Fixkosten fallen sowieso an – egal, ob wir einen Hoodie mehr oder weniger verkaufen. Sie werden einmal vom DB aller Produkte zusammen abgezogen, nicht von jedem Stück.', 'jana_zufrieden');
+        rechnen({
+          frage: 'Wie hoch ist der richtige db des Hoodie Print?', richtig: 27.5, skript: 'k2',
+          tipp: 'db = Preis − variable Kosten. Die Fixkosten bleiben draußen.',
+          fehler: [{ wert: 19.5, text: 'Das ist Linas Ergebnis – mit dem Fixkostenanteil. Lass ihn weg.' },
+            { wert: 62.5, text: 'Addiert statt abgezogen.' }],
+          gut: 'Richtig: 45,00 € − 17,50 € = 27,50 €.',
+          fertig: () => weiterKnopf(f6a)
+        });
+      } else if (z.dataset.z === '3') {
+        K('falsch'); rueck('schlecht', 'Das Ergebnis ist falsch – aber der Fehler steckt schon weiter oben. Welche Zeile gehört nicht in den db?', 'jana_skeptisch');
+      } else {
+        K('falsch'); z.classList.remove('wackeln'); void z.offsetWidth; z.classList.add('wackeln');
+        rueck('schlecht', 'Diese Zeile stimmt. Welche Kosten haben im db nichts zu suchen?', 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- Folie 6: Was wäre wenn? ---------- */
+  function f6a() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Dezember</p>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">Im Dezember verkaufen wir 200 Hoodies Print mehr als im November. Sonst bleibt alles gleich. Im November hatten wir 9.840 € Betriebsergebnis.</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist das Betriebsergebnis im Dezember?', richtig: 15340, skript: 'k2',
+      tipp: 'Die 200 Hoodies bringen je 27,50 € db zusätzlich. Die Fixkosten bleiben 26.900 €.',
+      fehler: [{ wert: 5500, text: 'Das ist nur der zusätzliche DB. Rechne ihn zum November-Ergebnis dazu.' },
+        { wert: 13740, text: 'Du hast für die 200 Hoodies zusätzlich Fixkosten abgezogen. Die Fixkosten bleiben aber 26.900 €.' },
+        { wert: 18840, text: 'Du hast mit dem ganzen Preis gerechnet. Das Material für die Hoodies muss auch bezahlt werden.' },
+        { wert: 4340, text: 'Abgezogen statt dazugerechnet? Mehr Verkäufe bringen mehr DB.' }],
+      gut: 'Richtig: 9.840 € + 200 · 27,50 € = 15.340 €. Weil die Fixkosten schon gedeckt sind, landet jeder zusätzliche Euro DB direkt im Gewinn.',
+      fertig: () => weiterKnopf(f6b)
+    });
+  }
+  function f6b() {
+    zeige(6, `<p class="aufgabe-titel">Aufgabe 5 · Januar</p>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Und dann kommt der Januar. Kaum Aufträge: Alle Produkte zusammen bringen nur 24.500 € Deckungsbeitrag. Die Fixkosten sind wie immer 26.900 €.</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist das Betriebsergebnis im Januar? (Ein Verlust bekommt ein Minus.)', richtig: -2400, skript: 'k2',
+      tipp: 'Betriebsergebnis = DB − Fixkosten = 24.500 € − 26.900 €.',
+      fehler: [{ wert: 2400, text: 'Fast! Achte auf das Vorzeichen: Der DB reicht nicht für die Fixkosten.' },
+        { wert: 51400, text: 'Addiert statt abgezogen.' }],
+      gut: 'Richtig: −2.400 € – ein Verlust. 2.400 € Fixkosten bleiben ungedeckt.',
+      fertig: () => {
+        const m = document.createElement('div'); m.className = 'mini-mauer'; m.setAttribute('aria-label', '2.400 € Fixkosten bleiben ungedeckt');
+        m.innerHTML = Array.from({ length: 269 }, (_, i) => `<i class="${i >= 245 ? '' : 'weg'}"></i>`).join('');
+        $('#folie').appendChild(m);
+        const box = document.createElement('div'); box.style.display = 'contents';
+        box.innerHTML = `<p class="frage">Lina: „Dann hätten wir im Januar besser gar nichts verkauft!“ Stimmt das?</p><div class="optionen" id="opts"></div>`;
+        $('#folie').appendChild(box); $('#folie').appendChild($('#rueck'));
+        const o = ['Ja, dann gäbe es keinen Verlust.', 'Nein, dann wäre der Verlust viel größer.'];
+        $('#opts').innerHTML = o.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('');
+        let fertig = false;
+        document.querySelectorAll('#opts button').forEach((b) => b.onclick = () => {
+          if (fertig) return;
+          if (b.dataset.j === '1') {
+            fertig = true; K('tusch');
+            rueck('gut', 'Genau. Ohne Verkäufe wären keine Fixkosten gedeckt: 26.900 € Verlust. Die 24.500 € DB haben den Verlust um genau diese 24.500 € verkleinert. Jeder positive DB hilft – auch in einem schlechten Monat.', 'jana_zufrieden');
+            weiterKnopf(f6c);
+          } else { K('falsch'); rueck('schlecht', 'Die Miete, die Gehälter und das Leasing müssen wir trotzdem zahlen. Wie groß wäre der Verlust dann?', 'jana_skeptisch'); }
+        });
+      }
+    });
+  }
+
+
+  /* ---------- Folie 6c: Würfelmonat ---------- */
+  const WP = [
+    { n: 'T-Shirts Print', bild: 'tshirt', je: 100, db: 15 },
+    { n: 'Hoodies Print', bild: 'hoodie-print', je: 50, db: 27.5 },
+    { n: 'Stoffbeutel', bild: 'beutel', je: 150, db: 9.2 }
+  ];
+  const REST_DB = 12130;   // Hoodie Stick 5.775 + Cap 4.675 + Vereinsshirt 1.680 – laufen wie immer
+  const PUNKTE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const augen = (n) => Array.from({ length: 9 }, (_, k) => `<i class="${PUNKTE[n].includes(k) ? 'p' : ''}"></i>`).join('');
+  const bilanz = { gewinn: 0, verlust: 0 };
+  function f6c() {
+    zeige(7, `<p class="aufgabe-titel">Spiel · Der Würfelmonat</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Wie viel wir verkaufen, weiß man vorher nie. Würfel unseren Monat! Hoodie Stick, Caps und Vereinsshirts laufen wie immer und bringen zusammen 12.130 € DB.</p></div>
+      <div class="wuerfelfeld">${WP.map((w, i) => `<div class="wurf"><img src="../img/produkte/${w.bild}.webp" alt=""><div class="wuerfel" id="w${i}" aria-label="Würfel">${augen(1 + i * 2)}</div><b>${w.n}</b><small>1 Auge = ${w.je} Stück<br>db ${w.db.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €</small><span class="menge" id="m${i}"></span></div>`).join('')}</div>
+      <div class="knoepfe"><button class="knopf haupt" type="button" id="wuerfeln">Würfeln</button></div>
+      <p class="bilanz" id="bilanz"></p>
+      <div id="rechnung"></div><div class="rueck" id="rueck"></div>`);
+    zeigeBilanz();
+    $('#wuerfeln').onclick = wuerfeln;
+  }
+  function zeigeBilanz() {
+    const b = $('#bilanz'); if (!b) return;
+    b.textContent = bilanz.gewinn + bilanz.verlust ? `Bisher: ${bilanz.gewinn} Gewinnmonat${bilanz.gewinn === 1 ? '' : 'e'} · ${bilanz.verlust} Verlustmonat${bilanz.verlust === 1 ? '' : 'e'}` : '';
+  }
+  function wuerfeln() {
+    const knopf = $('#wuerfeln'); knopf.disabled = true;
+    const r = $('#rueck'); if (r) { $('#folie').appendChild(r); r.innerHTML = ''; r.className = 'rueck'; }
+    $('#rechnung').innerHTML = '';
+    const ergebnis = WP.map(() => 1 + Math.floor(Math.random() * 6));
+    WP.forEach((_, i) => { const w = $('#w' + i); w.classList.remove('rollt'); void w.offsetWidth; w.classList.add('rollt'); $('#m' + i).textContent = ''; });
+    let t = 0;
+    const iv = setInterval(() => {
+      WP.forEach((_, i) => { $('#w' + i).innerHTML = augen(1 + Math.floor(Math.random() * 6)); });
+      if (t % 2 === 0) K('klack'); t++;
+      if (t >= 8) {
+        clearInterval(iv);
+        WP.forEach((w, i) => { const e = $('#w' + i); e.innerHTML = augen(ergebnis[i]); e.setAttribute('aria-label', 'Würfel zeigt ' + ergebnis[i]); $('#m' + i).textContent = `${ergebnis[i]} · ${w.je} = ${(ergebnis[i] * w.je).toLocaleString('de-DE')} Stück`; });
+        K('plopp'); knopf.disabled = false; knopf.textContent = 'Nochmal würfeln'; knopf.classList.remove('haupt');
+        aufgabe(ergebnis);
+      }
+    }, 75);
+  }
+  function aufgabe(erg) {
+    const dbs = WP.map((w, i) => erg[i] * w.je * w.db), summe = dbs.reduce((a, b) => a + b, 0);
+    const gesamt = summe + REST_DB, be = Math.round((gesamt - 26900) * 100) / 100;
+    $('#rechnung').style.display = 'contents';
+    const ziel = $('#rechnung');
+    rechnenIn(ziel, {
+      frage: `Wie hoch ist der DB der drei gewürfelten Produkte zusammen?`, richtig: summe, skript: 'k2',
+      tipp: `Je Produkt: Stückzahl · db. ${WP.map((w, i) => `${(erg[i] * w.je).toLocaleString('de-DE')} · ${w.db.toLocaleString('de-DE', { minimumFractionDigits: 2 })} €`).join(' + ')}`,
+      fehler: [{ wert: summe + REST_DB, text: 'Das ist schon der DB aller Produkte. Gefragt sind erst die drei gewürfelten.' }],
+      gut: `Richtig: ${dbs.map((d) => eur(d)).join(' + ')} = ${eur(summe)}.`,
+      fertig: () => rechnenIn(ziel, {
+        frage: 'Wie hoch ist das Betriebsergebnis des Monats? (Verlust mit Minus)', richtig: be, skript: 'k2',
+        tipp: `DB gesamt = ${eur(summe)} + 12.130 € (die anderen Produkte). Dann minus 26.900 € Fixkosten.`,
+        fehler: [{ wert: Math.round((summe - 26900) * 100) / 100, text: 'Die anderen Produkte (12.130 € DB) fehlen noch.' }, { wert: -be, text: 'Achte auf das Vorzeichen!' }],
+        gut: be >= 0 ? `Richtig: ${eur(gesamt)} DB − 26.900 € = ${eur(be)}. Ein Gewinnmonat! 🎉` : `Richtig: ${eur(gesamt)} DB − 26.900 € = ${eur(be)}. Ein Verlustmonat – die Fixkosten sind nicht ganz gedeckt.`,
+        fertig: () => {
+          be >= 0 ? (bilanz.gewinn++, K('tusch')) : (bilanz.verlust++, K('falsch'));
+          zeigeBilanz();
+          if (!$('#folie > .knopf.haupt')) weiterKnopf(f7);
+        }
+      })
+    });
+  }
+
+  /* ---------- Folie 7: Merke ---------- */
+  function f7() {
+    zeige(8, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Frau Roth ist zufrieden. Das hier kommt in deine Mappe:</p></div>
+      <div class="merke"><h3>Merke</h3>
+        <div><b>Umsatz − variable Kosten = DB</b><b>DB − Fixkosten = Betriebsergebnis</b><span>Das Schema für jeden Monatsabschluss</span></div>
+        <div><b>db = p − kv</b><span>Stückdeckungsbeitrag: was ein Stück zur Deckung der Fixkosten beiträgt</span></div>
+        <div><b>DB = db · x = Umsatz − variable Kosten</b><span>Deckungsbeitrag eines Produkts oder aller Produkte zusammen</span></div>
+        <div><b>Fixkosten nie auf das einzelne Stück verteilen</b><span>Sie werden einmal vom gesamten DB abgezogen.</span></div>
+        <div><b>Betriebsergebnis negativ = Verlust</b><span>Jeder positive DB verkleinert den Verlust.</span></div>
+      </div>
+      <div class="knoepfe"><button class="knopf" type="button" id="skript">Im Skript nachlesen (Kapitel 2)</button><button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button></div>`);
+    $('#skript').onclick = () => theorie('k2');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 2 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

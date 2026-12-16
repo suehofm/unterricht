@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 8 · Das Bankgespräch</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.folie { display: grid; gap: 22px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 32em; width: 100%; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 580px; animation: rein .4s ease-out; }
+.sprecher img { width: 56px; flex: none; }
+.sprecher img.rund { border-radius: 50%; width: 52px; height: 52px; object-fit: cover; border: 2px solid var(--petrol); }
+.sprecher .blase { flex: 1; }
+.sprecher .blase.lina { border-color: var(--senf); }
+.sprecher .blase.bank { border-color: #4B5563; }
+.sprecher .name { display: block; font-size: 12px; font-weight: 800; color: var(--leise); margin-bottom: 2px; }
+@media (max-width: 620px) { .sprecher img { width: 44px; } .sprecher img.rund { width: 44px; height: 44px; } .folie .blase { font-size: 15px; } .folie { gap: 16px; } }
+.foto { width: 100%; max-width: 560px; border-radius: 12px; display: block; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 580px; }
+.rueck { width: 100%; max-width: 580px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* Telefon der Beraterin */
+.klingel { display: inline-flex; gap: 8px; align-items: center; background: #1E2A30; color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; animation: rein .4s ease-out; }
+.klingel span { display: inline-block; animation: bimmeln .5s ease-in-out infinite; }
+@keyframes bimmeln { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(14deg); } }
+
+/* Denkblasen */
+.denken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 620px; align-items: end; }
+.denker { display: grid; justify-items: center; gap: 4px; }
+.denker img { width: min(60%, 120px); height: auto; }
+.denker .name { font-size: 13px; color: var(--leise); font-weight: 700; }
+.denkblase { position: relative; background: #fff; border: 2px solid var(--petrol); border-radius: 26px; padding: 10px 14px; font-size: 15px; line-height: 1.4; margin-bottom: 22px; font-style: italic; opacity: 0; animation: denk .6s ease-out forwards; }
+.denkblase.lina { border-color: var(--senf); }
+.denkblase::before, .denkblase::after { content: ""; position: absolute; background: #fff; border: 2px solid; border-color: inherit; border-radius: 50%; left: 50%; }
+.denkblase::before { width: 14px; height: 14px; bottom: -14px; transform: translateX(-10px); }
+.denkblase::after { width: 8px; height: 8px; bottom: -24px; transform: translateX(-2px); }
+.denker:nth-child(2) .denkblase { animation-delay: 1.4s; }
+@keyframes denk { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+/* Aktentisch */
+.tisch { position: relative; width: 100%; max-width: 580px; border-radius: 14px; overflow: hidden; }
+.tisch > img { display: block; width: 100%; height: auto; }
+.akte { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 8px; padding: 0; }
+.akte::after { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 0 0 0 rgba(227,167,47,0); animation: schimmer 4.5s ease-in-out infinite; }
+.akte:nth-of-type(2)::after { animation-delay: 1.5s; } .akte:nth-of-type(3)::after { animation-delay: 3s; }
+@keyframes schimmer { 0%, 70%, 100% { box-shadow: inset 0 0 0 0 rgba(255,255,255,0); } 80% { box-shadow: inset 0 0 0 3px rgba(255,255,255,.55); } }
+.tisch.wippt > img { animation: wippen 6s ease-in-out infinite; transform-origin: 55% 80%; }
+@keyframes wippen { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-.6deg); } 94% { transform: rotate(.5deg); } 97% { transform: rotate(-.2deg); } }
+
+/* Etikett und Aktendeckel */
+.etikett { background: #fff; border: 2px solid var(--linie); border-left: 8px solid var(--petrol); border-radius: 8px; padding: 10px 16px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--petrol); text-align: center; transform: rotate(-2deg); box-shadow: 0 6px 16px rgba(0,0,0,.12); animation: rein .5s ease-out; }
+.etikett small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--leise); font-size: 13px; }
+.deckel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 580px; }
+.deckel div { border-radius: 10px; padding: 12px 8px; text-align: center; color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,.12); animation: rein .5s ease-out both; }
+.deckel div small { display: block; font-weight: 500; opacity: .85; font-size: 12px; }
+.deckel .d1 { background: #5E7C80; } .deckel .d2 { background: #C99A3E; animation-delay: .2s; } .deckel .d3 { background: #2B3A55; animation-delay: .4s; }
+.deckel span { font-size: 26px; display: block; }
+@media (max-width: 480px) { .deckel div { font-size: 12.5px; padding: 10px 4px; } }
+
+/* Vertrauensbarometer */
+.barometer { width: 100%; max-width: 580px; display: grid; gap: 4px; }
+.barometer .kopf-b { display: flex; justify-content: space-between; font-size: 13px; color: var(--leise); font-weight: 700; }
+.barometer .roehre { height: 18px; border-radius: 999px; background: rgba(30,42,48,.08); overflow: hidden; }
+.barometer .roehre span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--senf), var(--gruen)); transition: width .9s cubic-bezier(.3,.7,.3,1); border-radius: 999px; }
+/* Situationskarte */
+.fallkarte { width: 100%; max-width: 580px; background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--farbe, var(--petrol)); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; animation: rein .4s ease-out; }
+.fallkarte .firma { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--farbe, var(--petrol)); }
+.fallkarte p { margin: 0; }
+.regeln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 580px; }
+.regeln .knopf { min-height: 52px; font-size: 15px; }
+.regeln .knopf.gewaehlt { background: var(--petrol); color: #fff; }
+.tabelle { width: 100%; max-width: 580px; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 10px; overflow: hidden; }
+.tabelle th, .tabelle td { padding: 7px 8px; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.tabelle th { background: var(--creme); font-size: 12px; }
+.tabelle td:last-child { white-space: nowrap; color: var(--leise); font-size: 13px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Das Bankgespräch</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 4;
+  const BECKER = (text, html) => `<div class="sprecher"><img class="rund" src="${FIG('becker')}" alt="Frau Becker"><p class="blase bank"><span class="name">Frau Becker, Firmenkundenberaterin</span>${text}</p></div>`;
+  const JANA = (text, fig = 'jana_nachdenklich') => `<div class="sprecher"><img src="${FIG(fig)}" alt="Jana"><p class="blase">${text}</p></div>`;
+  const LINA = (text, fig = 'lina_ueberrascht') => `<div class="sprecher"><img src="${FIG(fig)}" alt="Lina"><p class="blase lina">${text}</p></div>`;
+
+  /* Fälle aus den Schulungsakten: nur die Situation erkennen */
+  const FIRMEN = {
+    rad: { name: 'Speichenwerk – Fahrradmanufaktur', farbe: '#5E7C80' },
+    holz: { name: 'Holzkern – Schreinerei', farbe: '#B8862E' },
+    brot: { name: 'Morgenrot – Bäckerei', farbe: '#2B3A55' }
+  };
+  const REGELN = [
+    { id: 'gs', text: 'Gewinnschwelle', regel: 'Ab welcher Menge sind die Fixkosten gedeckt? x = Kf : db, aufrunden (Station 3).' },
+    { id: 'za', text: 'Zusatzauftrag', regel: 'Freie Kapazität → annehmen, wenn der Preis über kv liegt (Station 4).' },
+    { id: 'st', text: 'Produkt streichen?', regel: 'Nicht streichen, solange db > 0 und die Fixkosten bleiben (Station 5).' },
+    { id: 'ep', text: 'Engpass', regel: 'Pflichtmengen zuerst, dann Rangfolge nach relativem db, Rest abrunden (Station 6).' }
+  ];
+  const FAELLE = [
+    { f: 'rad', t: 'Speichenwerk will ein Lastenrad anbieten. Für die neue Montagelinie fallen 12.000 € Fixkosten im Monat an. Wie viele Räder müssen sie mindestens verkaufen?', r: 'gs' },
+    { f: 'holz', t: 'Ein Hotel möchte 40 Tische zu einem Sonderpreis. Die Werkstatt hat in diesem Monat noch freie Kapazität.', r: 'za' },
+    { f: 'brot', t: 'Der Ofen schafft nur 900 Backbleche pro Woche. Für alle Bestellungen bräuchte Morgenrot 1.100 Bleche.', r: 'ep' },
+    { f: 'holz', t: 'Laut Vollkostenrechnung machen die Gartenbänke Verlust. Ihr Deckungsbeitrag ist aber positiv, eigene Fixkosten haben sie nicht.', r: 'st' },
+    { f: 'rad', t: 'Die Lackieranlage läuft nur 160 Stunden im Monat. Drei Rahmenmodelle bräuchten zusammen 210 Stunden.', r: 'ep' },
+    { f: 'brot', t: 'Eine Firmenkantine will täglich 300 Brötchen – aber unter dem normalen Preis. Der Ofen hat morgens noch Lücken.', r: 'za' }
+  ];
+  let vertrauen = 0;
+
+  const gehe = Folien([f1, f2, f3, f4, fMerke], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  }
+  const weiter = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => gehe(fn); $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; } $('#folie').appendChild(r); r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+
+  /* ---------- 1 Im Besprechungsraum ---------- */
+  function f1() {
+    zeige(1, `<img class="foto" src="../img/s8-bank.jpg" alt="Jana und Lina sitzen der Bankberaterin gegenüber">
+      ${JANA('Heute geht es um die zweite Stickmaschine. Ohne Kredit kein Wachstum …')}`);
+    setTimeout(() => {
+      $('#folie').insertAdjacentHTML('beforeend', BECKER('Guten Morgen, Frau Weber, Frau Kraus. Ihre Unterlagen sehen ordentlich aus. Aber schöne Zahlen kann jeder aufschreiben – ich möchte sehen, ob Sie Ihre Methoden wirklich verstehen.'));
+      K('plopp');
+      setTimeout(() => {
+        $('#folie').insertAdjacentHTML('beforeend', `<div class="klingel"><span>📞</span> Das Telefon der Beraterin klingelt …</div>`);
+        K('klingeln');
+        setTimeout(() => { $('#folie').insertAdjacentHTML('beforeend', BECKER('Oh – entschuldigen Sie mich bitte kurz. Ich bin gleich zurück.')); K('plopp'); weiter(f2); }, 1500);
+      }, 1800);
+    }, 900);
+  }
+
+  /* ---------- 2 Der Aktenstapel ---------- */
+  function f2() {
+    zeige(2, `<div class="tisch wippt" id="tisch"><img src="../img/s8-akten.jpg" alt="Ein Stapel Akten auf dem Schreibtisch der Beraterin">
+        <button class="akte" type="button" style="left:26%;top:26%;width:64%;height:21%" aria-label="Graue Akte"></button>
+        <button class="akte" type="button" style="left:22%;top:47%;width:69%;height:16%" aria-label="Gelbe Akte"></button>
+        <button class="akte" type="button" style="left:20%;top:63%;width:72%;height:28%" aria-label="Blauer Ordner"></button></div>
+      <div class="denken">
+        <div class="denker"><p class="denkblase">Was bei anderen Firmen wohl so läuft …?</p><img src="${FIG('jana_nachdenklich')}" alt=""><span class="name">Jana denkt …</span></div>
+        <div class="denker"><p class="denkblase lina">Nicht! Das sind doch Kundendaten!</p><img src="${FIG('lina_protestierend')}" alt=""><span class="name">Lina denkt …</span></div>
+      </div>`);
+    setTimeout(() => K('plopp'), 300); setTimeout(() => K('plopp'), 1700);
+    let offen = false;
+    const stups = setTimeout(() => { if (!offen && $('#tisch')) { $('#folie').insertAdjacentHTML('beforeend', JANA('Nur mal ganz kurz auf den Deckel schauen …')); K('papier'); } }, 14000);
+    document.querySelectorAll('.akte').forEach((b) => b.onclick = () => {
+      if (offen) return; offen = true; clearTimeout(stups); K('papier');
+      $('#tisch').classList.remove('wippt');
+      $('#folie').innerHTML = `<div class="etikett">Schulungsfälle – anonymisiert<small>Nur für die Ausbildung · keine echten Kundendaten</small></div>
+        <div class="deckel"><div class="d1"><span>🚲</span>Speichenwerk<small>Fahrradmanufaktur</small></div><div class="d2"><span>🪚</span>Holzkern<small>Schreinerei</small></div><div class="d3"><span>🥐</span>Morgenrot<small>Bäckerei</small></div></div>`;
+      setTimeout(() => { $('#folie').insertAdjacentHTML('beforeend', LINA('Ach so – nur Übungsfälle für Azubis. Puh!', 'lina_begeistert')); K('plopp'); }, 900);
+      setTimeout(() => { $('#folie').insertAdjacentHTML('beforeend', BECKER('Ah, Sie haben meine Schulungsfälle gefunden. Und? Wie hätten Sie entschieden?')); K('plopp'); weiter(f3, 'Zu den Fällen'); }, 2600);
+    });
+  }
+
+  /* ---------- 3 Situationen erkennen ---------- */
+  function f3() {
+    zeige(3, `${BECKER('Sie müssen noch nichts rechnen. Sagen Sie mir nur: <b>Um welche Situation geht es?</b> Daran erkenne ich, ob Sie die richtige Methode wählen.')}
+      <div class="barometer"><div class="kopf-b"><span>🏦 Vertrauen der Bank</span><span id="bwert">0 %</span></div><div class="roehre"><span id="broehre"></span></div></div>
+      <div id="fallbox" style="display:contents"></div>`);
+    vertrauen = 0; fall(0);
+  }
+  function setzeBarometer() { const p = Math.round(vertrauen / FAELLE.length * 100); $('#broehre').style.width = p + '%'; $('#bwert').textContent = p + ' %'; }
+  function fall(i) {
+    if (i >= FAELLE.length) { $('#fallbox').innerHTML = ''; rueck('gut', 'Alle sechs Fälle eingeordnet!', 'jana_zufrieden'); setTimeout(() => weiter(f4), 600); return; }
+    const c = FAELLE[i], F = FIRMEN[c.f];
+    let erster = true, ok = false;
+    $('#fallbox').innerHTML = `<div class="fallkarte" style="--farbe:${F.farbe}"><span class="firma">Akte ${i + 1} von ${FAELLE.length} · ${F.name}</span><p>${c.t}</p></div>
+      <div class="regeln">${REGELN.map((r) => `<button class="knopf leise" type="button" data-r="${r.id}">${r.text}</button>`).join('')}</div>`;
+    if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; }
+    if (window.parent !== window) parent.postMessage({ druckreif: 'ort', teil: 'Erkunden', text: `Fall ${i + 1} (${F.name})`, frage: c.t }, '*');
+    document.querySelectorAll('[data-r]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const R = REGELN.find((r) => r.id === b.dataset.r);
+      if (b.dataset.r === c.r) {
+        ok = true; b.classList.add('gewaehlt'); K('richtig');
+        if (erster) { vertrauen++; setzeBarometer(); }
+        rueck('gut', `<b>${R.text}:</b> ${R.regel}`, 'jana_zufrieden');
+        const n = document.createElement('button'); n.className = 'knopf haupt'; n.type = 'button'; n.textContent = i + 1 < FAELLE.length ? 'Nächste Akte' : 'Fertig'; n.onclick = () => { n.remove(); fall(i + 1); };
+        $('.regeln').insertAdjacentElement('afterend', $('#rueck')); $('#rueck').insertAdjacentElement('afterend', n);
+        setTimeout(() => n.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+      } else {
+        erster = false; K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln');
+        const tipp = { gs: 'Geht es um neue Fixkosten und die Frage „ab welcher Menge“?', za: 'Kommt eine einzelne Anfrage zusätzlich herein, und ist Kapazität frei?', st: 'Geht es darum, ein bestehendes Produkt aus dem Sortiment zu nehmen?', ep: 'Reicht eine Maschine oder ein Material nicht für alle Aufträge?' }[c.r];
+        rueck('schlecht', 'Noch nicht. ' + tipp, 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* ---------- 4 Zwischenfazit der Beraterin ---------- */
+  function f4() {
+    const p = Math.round(vertrauen / FAELLE.length * 100);
+    zeige(4, `<div class="barometer"><div class="kopf-b"><span>🏦 Vertrauen der Bank</span><span>${p} %</span></div><div class="roehre"><span style="width:${p}%"></span></div></div>
+      ${BECKER(p >= 80 ? 'Respekt. Sie erkennen die Situationen sicher. Jetzt möchte ich sehen, ob Sie auch richtig <b>rechnen</b>.' : 'Nicht schlecht – aber ein paar Mal haben Sie gezögert. Schauen Sie sich die Regeln noch einmal an. Und dann will ich sehen, ob Sie richtig <b>rechnen</b>.')}
+      ${JANA('Puh. Jetzt wird es ernst. Aber du kennst das alles – Station für Station.', 'jana_zufrieden')}`);
+    weiter(fMerke);
+  }
+
+  /* ---------- Merke ---------- */
+  function fMerke() {
+    zeige(4, `${JANA('Unser Spickzettel für das Gespräch – welche Situation, welche Regel:', 'jana_zufrieden')}
+      <table class="tabelle">
+        <tr><th>Situation</th><th>Regel</th><th>Station</th></tr>
+        <tr><td>Ab welcher Menge Gewinn?</td><td>Gewinnschwelle x = Kf : db, <b>aufrunden</b></td><td>3</td></tr>
+        <tr><td>Zusatzauftrag, Kapazität frei</td><td>annehmen, wenn p &gt; kv (db &gt; 0)</td><td>4</td></tr>
+        <tr><td>Zusatzauftrag, Kapazität voll</td><td>p muss kv + entgangenen DB je Stück decken</td><td>4</td></tr>
+        <tr><td>Produkt streichen?</td><td>nicht, solange db &gt; 0 und die Fixkosten bleiben</td><td>5</td></tr>
+        <tr><td>Kein Engpass</td><td>alles mit db &gt; 0 in voller Menge</td><td>6</td></tr>
+        <tr><td>Engpass</td><td>Pflichtmengen zuerst, dann relativer db, Rest <b>abrunden</b></td><td>6</td></tr>
+      </table>
+      <a class="knopf leise" href="../skript.html#k8" target="_top">Im Skript: 8.1 Entscheidungsregeln</a>`);
+    const z = weiter(fMerke, 'Erkunden abschließen');
+    z.onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'erkunden-fertig', station: 8 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

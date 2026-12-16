@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 5 · Verstehen</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 14px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 64px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 50px; } .folie .blase { font-size: 15px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--leise); }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 40em; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 40em; }
+.eingabe input { font: inherit; font-size: 20px; width: 9em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.knoepfe .knopf { min-height: 44px; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; min-height: 0; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke b { color: var(--tinte); }
+.merke span { font-size: 15px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+
+.leitfrage { background: #FCE38A; color: #4A3B05; padding: 8px 12px; border-radius: 2px; transform: rotate(-1deg); margin: 0; font-size: 15px; }
+.fakten { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 560px; }
+.fakten span { background: #fff; border: 1px solid var(--linie); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.fakten b { font-variant-numeric: tabular-nums; }
+.zitat { margin: 0; font-style: italic; border-left: 3px solid var(--senf); padding: 4px 10px; max-width: 40em; width: 100%; }
+/* Auftragszettel */
+.zettel { width: 100%; max-width: 460px; background: #fff; border: 2px dashed var(--linie); border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; }
+.zettel h3 { margin: 0 0 4px; font-size: 15px; color: var(--leise); font-weight: 700; }
+.zettel div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--linie); font-size: 15px; }
+.zettel div:last-child { border-bottom: 0; }
+.zettel b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gross-zitat { font-size: 17px; }
+/* Regler „alle zum kv“ */
+.regler { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.regler input[type=range] { width: 100%; height: 36px; accent-color: var(--koralle); }
+.ergbalken { position: relative; height: 40px; background: rgba(30,42,48,.06); border-radius: 8px; }
+.ergbalken .null { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--tinte); }
+.ergbalken .wert { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; transition: all .2s; }
+.ergzahl { text-align: center; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
+.ergzahl.plus { color: var(--gruen); } .ergzahl.minus { color: var(--fix); }
+.pug { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 560px; }
+.pug div { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; text-align: center; }
+.pug b { font-size: 22px; }
+.pug .k b { color: var(--petrol); } .pug .l b { color: var(--fix); }
+.pug span { font-size: 13px; color: var(--leise); }
+/* Kapazität Stickmaschine */
+.kap { width: 100%; max-width: 600px; display: grid; gap: 6px; }
+.kapbalken { position: relative; display: flex; height: 54px; border: 2px solid var(--tinte); border-radius: 8px; overflow: visible; background: #fff; }
+.kapbalken > div { display: grid; place-items: center; font-size: 12px; font-weight: 700; text-align: center; line-height: 1.15; transition: flex 1.6s ease, opacity .8s, transform 1.6s, background .8s; overflow: hidden; }
+.kapbalken .hs { background: #9CC9B4; } .kapbalken .cp { background: #CFE3D8; } .kapbalken .frei { background: repeating-linear-gradient(45deg, #fff, #fff 6px, #F2F2EE 6px, #F2F2EE 12px); color: var(--leise); }
+.kapbalken .abi { background: var(--koralle); color: #fff; }
+.kapbalken .raus { background: #9CC9B4; outline: 2px dashed var(--fix); }
+.ueberlauf { position: absolute; left: 100%; top: -2px; bottom: -2px; background: rgba(201,96,79,.2); border: 2px dashed var(--fix); border-left: 0; border-radius: 0 8px 8px 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--fix); transition: width 1.8s ease; overflow: hidden; white-space: nowrap; }
+.kapskala { display: flex; justify-content: space-between; font-size: 12px; color: var(--leise); }
+.rausfall { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; min-height: 10px; }
+.rausfall i { width: 10px; height: 14px; background: #9CC9B4; border-radius: 2px; animation: fall .7s ease-in both; animation-delay: calc(var(--i) * 25ms); }
+@keyframes fall { from { transform: translateY(-40px) rotate(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 620px) { .kapbalken { height: 64px; } .kapbalken > div { font-size: 10px; } .kap { padding-right: 70px; box-sizing: border-box; } }
+/* Sortieren */
+.karten { display: grid; gap: 8px; width: 100%; max-width: 600px; }
+.karte-arg { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: #fff; border: 2px solid var(--linie); border-radius: 10px; padding: 8px 10px; }
+.karte-arg p { margin: 0; font-size: 15px; }
+.karte-arg .zwei { display: flex; gap: 6px; }
+.karte-arg .zwei .knopf { min-height: 38px; padding: 4px 10px; font-size: 14px; }
+.karte-arg.ok-fuer { border-color: var(--gruen); background: #E6F4EC; }
+.karte-arg.ok-gegen { border-color: var(--fix); background: #FBECE8; }
+.karte-arg .marke { font-size: 13px; font-weight: 800; }
+@media (max-width: 520px) { .karte-arg { grid-template-columns: 1fr; } }
+
+
+/* Entscheidungsbaum */
+.baum { width: 100%; max-width: 620px; display: grid; gap: 4px; }
+.knoten { display: grid; grid-template-columns: 1fr auto minmax(110px, .55fr); gap: 8px; align-items: center; }
+.slot { font: inherit; text-align: left; display: flex; gap: 8px; align-items: center; min-height: 52px; padding: 6px 10px; border: 2px dashed var(--petrol); border-radius: 12px; background: rgba(255,255,255,.7); cursor: pointer; color: var(--leise); }
+.slot .nr { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--petrol); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.slot.voll { border-style: solid; background: #fff; color: var(--tinte); font-weight: 700; cursor: default; }
+.knoten .ja { font-weight: 800; color: var(--fix); font-size: 14px; }
+.knoten .aus { background: #FBECE8; border: 1px solid var(--fix); border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 700; color: #7a2e22; }
+.baum .nein { padding-left: 22px; font-size: 13px; font-weight: 700; color: var(--leise); }
+.baum .ende { justify-self: start; background: #E6F4EC; border: 2px solid var(--gruen); border-radius: 10px; padding: 8px 14px; font-weight: 800; color: var(--gruen); }
+.fragekarten { display: grid; gap: 8px; width: 100%; max-width: 620px; }
+.fragekarte { font: inherit; text-align: left; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--linie); background: #FCF3CF; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.06); transform: rotate(-.4deg); }
+.fragekarte:nth-child(2n) { transform: rotate(.5deg); }
+.fragekarte.an { border-color: var(--petrol); box-shadow: 0 0 0 3px rgba(31,95,99,.25); }
+.fragekarte.platziert { display: none; }
+@media (max-width: 520px) { .knoten { grid-template-columns: 1fr; } .knoten .ja { display: none; } .knoten .aus::before { content: "ja → "; } }
+.leitfrage { background: #FCE38A; color: #4A3B05; padding: 8px 12px; border-radius: 2px; transform: rotate(-1deg); margin: 0; font-size: 15px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Streichen oder behalten?</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Folie zurück</button><button class="knopf leise" type="button" id="eins-vor" disabled>Folie vor ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen geprüft (Skript Kap. 5, Testprodukte November):
+     Normalmonat Betriebsergebnis 9.840 €; Vereinsshirt db 4,20 € · 400 Stück · DB 1.680 € → ohne: 8.160 €
+     Linas Kompromiss: nur Pflichtmenge 200 → 9.840 − 200 · 4,20 = 9.000 €
+     kv steigt auf 9,80 €: db = 9,50 − 9,80 = −0,30 € → bei Pflichtmenge 200: −60 €
+     Kinder-Shirts mit 24-Monats-Leasing (300 €, nicht kündbar): streichen → −250 € (DB fehlt, Leasing bleibt) → behalten */
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v) => v.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }) + ' €';
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 7;
+  function zahl(t) {
+    t = String(t).replace(/€|\s/g, '').replace(/[−–]/g, '-');
+    if (!t) return NaN;
+    const minus = t.startsWith('-'); if (minus) t = t.slice(1);
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    const v = Number(t); return minus ? -v : v;
+  }
+  function theorie(id) { if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*'); else window.open('../skript.html#' + id, '_blank'); }
+  const gehe = Folien([f0, fOhne, fKompromiss, fTeurer, fLeasing, fBaum, fMerke], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Weiter') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; $('#folie').appendChild(r); } r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  const zettel = (titel, zeilen) => `<div class="zettel"><h3>${titel}</h3>${zeilen.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript = 'k5', fertig, gut }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Prüfen</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Tipp</button><button class="knopf leise" type="button" data-theo>Theorie</button></div>`;
+    $('#folie').appendChild(box);
+    if (!$('#rueck')) { const r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; $('#folie').appendChild(r); } else $('#folie').appendChild($('#rueck'));
+    const inp = $('#' + id), feld = inp.parentElement; let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('tipp', 'Gib bitte eine Zahl ein.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) { erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig'); rueck('gut', gut, 'jana_zufrieden'); box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove()); fertig && fertig(); return; }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'Das stimmt noch nicht. Schau dir den Tipp an.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('tipp', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+  }
+  function waehlen({ frage, optionen, richtig, gut, falsch, fertig }) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; $('#folie').appendChild($('#rueck')); }
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      if (j === richtig) { ok = true; K('richtig'); b.classList.remove('leise'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Noch nicht. Überleg noch mal.', 'jana_skeptisch'); }
+    });
+  }
+
+  function f0() {
+    zeige(1, `<p class="leitfrage">Leitfrage: Was passiert mit dem Ergebnis, wenn ein Produkt wegfällt?</p>
+      <img class="gross-figur" src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Das Aufräumen hat mich nachdenklich gemacht. Lass uns ein paar Fälle genau durchrechnen – jeder ein bisschen kniffliger.</p>`);
+    weiterKnopf(fOhne);
+  }
+
+  /* 1 Ergebnis ohne Vereinsshirt */
+  function fOhne() {
+    zeige(2, `<p class="aufgabe-titel">Fall 1 · ohne Vereinsshirt</p>
+      ${zettel('Normalmonat', [['Betriebsergebnis', '9.840 €'], ['Vereinsshirt: db', '4,20 €'], ['Vereinsshirt: Menge', '400 Stück'], ['Vollkostenergebnis Vereinsshirt', '−192 €']])}`);
+    rechnen({
+      frage: 'Wie hoch wäre das Betriebsergebnis, wenn DRUCKREIF das Vereinsshirt streicht?', richtig: 8160,
+      fehler: [{ wert: 10032, text: 'Das wäre richtig, wenn mit dem Shirt auch seine 1.872 € Fixkosten verschwänden. Die bleiben aber.' }, { wert: 1680, text: 'Das ist der DB, der wegfällt. Wie hoch ist das Ergebnis danach?' }, { wert: 9840, text: 'Ohne das Shirt fehlt sein Deckungsbeitrag. Das Ergebnis ändert sich also.' }],
+      tipp: 'Es fällt genau der DB des Vereinsshirts weg: 4,20 € · 400. Die Fixkosten bleiben.',
+      gut: '9.840 € − 1.680 € = <b>8.160 €</b>. Das Ergebnis sinkt um genau den DB des Produkts.',
+      fertig: () => weiterKnopf(fKompromiss)
+    });
+  }
+
+  /* 2 Linas Kompromiss */
+  function fKompromiss() {
+    zeige(3, `<p class="aufgabe-titel">Fall 2 · Linas Kompromiss</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Kompromiss: Wir liefern nur noch die <b>Pflichtmenge von 200</b> Vereinsshirts aus dem Rahmenvertrag – statt 400. Dann verlieren wir weniger, oder?</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist das Betriebsergebnis mit nur 200 Vereinsshirts?', richtig: 9000,
+      fehler: [{ wert: 840, text: 'Das ist der Rückgang. Gefragt ist das neue Ergebnis.' }, { wert: 8160, text: 'Das wäre ganz ohne Vereinsshirt. 200 Stück werden ja noch verkauft.' }, { wert: 10680, text: 'Weniger Shirts bringen weniger DB – das Ergebnis sinkt, es steigt nicht.' }],
+      tipp: 'Es fallen 200 Shirts weg, jedes mit 4,20 € db.',
+      gut: '200 · 4,20 € = 840 € weniger → <b>9.000 €</b>. Ein „Kompromiss“, der nur Geld kostet: Jedes Vereinsshirt hat einen positiven db.',
+      fertig: () => waehlen({
+        frage: 'Ist Linas Kompromiss eine gute Idee?',
+        optionen: ['Ja – weniger Verlustbringer, weniger Verlust.', 'Nein – solange der db positiv ist, bringt jedes zusätzliche Shirt Geld.'],
+        richtig: 1, falsch: ['Das Vereinsshirt ist kein Verlustbringer: Sein db ist +4,20 €.'],
+        gut: 'Genau. Die Pflichtmenge ist die <b>Untergrenze</b>, nicht das Ziel.',
+        fertig: () => weiterKnopf(fTeurer)
+      })
+    });
+  }
+
+  /* 3 kv steigt */
+  function fTeurer() {
+    zeige(4, `<p class="aufgabe-titel">Fall 3 · der Rohling wird teurer</p>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Schlechte Nachricht vom Lieferanten: Der Rohling für das Vereinsshirt wird teurer. Die variablen Kosten steigen auf <b>9,80 €</b>. Der Preis im Rahmenvertrag bleibt bei 9,50 €.</p></div>`);
+    rechnen({
+      frage: 'Wie hoch ist der db je Vereinsshirt jetzt?', richtig: -0.3,
+      fehler: [{ wert: 0.3, text: 'Achte aufs Vorzeichen: Der Preis ist kleiner als kv.' }, { wert: 4.2, text: 'Das war der alte db. Rechne mit kv 9,80 €.' }],
+      tipp: 'db = Preis − kv = 9,50 € − 9,80 €. Mit Minus eingeben.',
+      gut: '9,50 € − 9,80 € = <b>−0,30 €</b>. Jetzt kostet jedes Vereinsshirt Geld.',
+      fertig: () => waehlen({
+        frage: 'Was sollte DRUCKREIF jetzt tun?',
+        optionen: ['Sofort alle Vereinsshirts streichen.', 'Nur noch die Pflichtmenge liefern und mit Herrn Klein über einen höheren Preis sprechen.', 'Weiter 400 Stück liefern – Hauptsache, Herr Klein ist zufrieden.'],
+        richtig: 1,
+        falsch: ['Der Rahmenvertrag verlangt mindestens 200 Stück. Die müssen geliefert werden.', null, 'Jedes Shirt kostet jetzt 0,30 €. 400 statt 200 würden das Ergebnis unnötig verschlechtern.'],
+        gut: 'Genau: Die <b>Pflichtmenge</b> muss raus, mehr nicht – und der Preis gehört bei der nächsten Verhandlung über 9,80 €.',
+        fertig: () => rechnen({
+          frage: 'Um wie viel € verschlechtert die Pflichtmenge von 200 Stück das Ergebnis? (ohne Minus)', richtig: 60,
+          fehler: [{ wert: 120, text: 'Das wären 400 Stück. Geliefert werden nur 200.' }, { wert: 0.3, text: 'Das ist der Verlust je Shirt. Wie viele sind es?' }],
+          tipp: '0,30 € · 200',
+          gut: '0,30 € · 200 = <b>60 €</b> im Monat. Das ist der Preis für die Vertragstreue – und ein gutes Argument für die nächste Verhandlung.',
+          fertig: () => weiterKnopf(fLeasing)
+        })
+      })
+    });
+  }
+
+  /* 4 Leasing-Falle */
+  function fLeasing() {
+    zeige(5, `<p class="aufgabe-titel">Fall 4 · die Falle im Kleingedruckten</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Ups. Ich habe noch mal in den Leasingvertrag für den Schneideplotter geschaut: Er läuft <b>24 Monate</b> und ist <b>nicht kündbar</b>.</p></div>
+      ${zettel('Kinder-Shirts', [['db', '5,00 €'], ['Menge', '50 Stück'], ['DB', '250 €'], ['Leasing Plotter', '300 € / Monat, 24 Monate fest']])}`);
+    waehlen({
+      frage: 'Wir streichen die Kinder-Shirts trotzdem. Was passiert mit dem Monatsergebnis?',
+      optionen: ['Es steigt um 50 € – wie vorhin.', 'Es sinkt um 250 € – der DB fehlt, das Leasing bleibt.', 'Es sinkt um 300 €.'],
+      richtig: 1,
+      falsch: ['Die 300 € sparen wir nur, wenn der Plotter wirklich wegfällt. Kann man den Vertrag kündigen?', null, 'Die 300 € Leasing zahlen wir sowieso weiter. Was fehlt zusätzlich?'],
+      gut: 'Richtig. Das Leasing läuft weiter, also fallen keine Fixkosten weg – nur der DB von 250 €. Jetzt heißt es: <b>behalten</b>, solange der Vertrag läuft. Fixkosten zählen nur, wenn man sie wirklich loswird.',
+      fertig: () => weiterKnopf(fBaum)
+    });
+  }
+
+  /* 5 Entscheidungsbaum */
+  const FRAGEN = [
+    { id: 'db', t: 'Ist der db negativ?' },
+    { id: 'fix', t: 'Fallen durch das Streichen Fixkosten weg, die höher sind als der DB?' },
+    { id: 'pflicht', t: 'Gibt es eine Pflichtmenge aus einem Vertrag?' },
+    { id: 'quali', t: 'Sprechen Kunden, Verbund oder Image dagegen?' }
+  ];
+  const AUSGANG = ['streichen (oder Preis erhöhen)', 'streichen', 'mindestens die Pflichtmenge liefern', 'abwägen – oft trotzdem behalten'];
+  function fBaum() {
+    const gemischt = [2, 0, 3, 1];
+    zeige(6, `<p class="aufgabe-titel">Fall 5 · Janas Entscheidungsbaum</p>
+      <div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Ich will einen Entscheidungsbaum an die Wand hängen. Die Ausgänge stehen schon da. Tipp eine Frage an und dann das Feld darunter, in das sie gehört.</p></div>
+      <div class="fragekarten">${gemischt.map((j) => `<button class="fragekarte" type="button" data-f="${j}">${FRAGEN[j].t}</button>`).join('')}</div>
+      <div class="baum">${AUSGANG.map((a, i) => `<div class="knoten"><button class="slot" type="button" data-slot="${i}"><span class="nr">${i + 1}</span><span class="leer">Frage hierher</span></button><span class="ja">ja →</span><span class="aus">${a}</span></div>${i < 3 ? '<div class="nein">nein ↓</div>' : ''}`).join('')}
+        <div class="nein">nein ↓</div><div class="ende">behalten ✓</div></div>
+`);
+    let gewaehlt = null, fertig = 0;
+    document.querySelectorAll('.fragekarte').forEach((k) => k.onclick = () => {
+      if (k.classList.contains('platziert')) return;
+      document.querySelectorAll('.fragekarte').forEach((x) => x.classList.remove('an'));
+      gewaehlt = k; k.classList.add('an'); K('klack');
+    });
+    document.querySelectorAll('.slot').forEach((sl) => sl.onclick = () => {
+      if (!gewaehlt || sl.classList.contains('voll')) { if (!gewaehlt) rueck('tipp', 'Tipp zuerst eine Frage unten an.', 'jana_nachdenklich'); return; }
+      if (gewaehlt.dataset.f === sl.dataset.slot) {
+        sl.classList.add('voll'); sl.querySelector('.leer').textContent = FRAGEN[Number(gewaehlt.dataset.f)].t;
+        gewaehlt.classList.add('platziert'); gewaehlt.classList.remove('an'); gewaehlt = null; K('richtig');
+        if (++fertig === 4) { K('tusch'); rueck('gut', 'Der Baum steht! Erst rechnen (db, Fixkosten), dann Verträge, dann die weichen Gründe – und wenn alles „nein“ ist: <b>behalten</b>.', 'jana_zufrieden'); weiterKnopf(fMerke); }
+        else if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; }
+      } else {
+        K('falsch'); sl.classList.remove('wackeln'); void sl.offsetWidth; sl.classList.add('wackeln');
+        rueck('schlecht', 'Schau auf den Ausgang rechts daneben: Passt die Antwort „ja“ dort zu dieser Frage?', 'jana_skeptisch');
+      }
+    });
+  }
+
+  /* 6 Merke */
+  function fMerke() {
+    zeige(7, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Das kommt in deine Mappe:</p></div>
+      <div class="merke"><h3>Merke: Produkt streichen?</h3>
+        <div><b>Ergebnis ohne Produkt = Ergebnis − DB des Produkts</b><span>solange die Fixkosten bleiben</span></div>
+        <div><b>db negativ → streichen</b><span>oder den Preis über kv anheben</span></div>
+        <div><b>Abbaubare Fixkosten zählen mit</b><span>Nur wenn sie wirklich wegfallen (kündbar) – sonst bleiben sie.</span></div>
+        <div><b>Pflichtmengen sind die Untergrenze</b><span>Sie werden geliefert, egal was die Rechnung sagt.</span></div>
+        <div><b>Vollkostenergebnis ist keine Entscheidungsgrundlage</b><span>Die verteilten Fixkosten verschwinden nicht mit dem Produkt.</span></div>
+      </div>
+      <div class="knoepfe"><button class="knopf" type="button" id="skript">Im Skript nachlesen (Kapitel 5)</button><button class="knopf haupt" type="button" id="fertig">Verstehen abschließen</button></div>`);
+    $('#skript').onclick = () => theorie('k5');
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 5 }, '*'); };
+  }
+
+  gehe(f0);
+}
+</script>
+</body>
+</html>

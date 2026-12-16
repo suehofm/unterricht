@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 8 · Vertiefen</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 16px; }
+.inhalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: center; }
+.breite { width: 100%; max-width: 660px; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; }
+.sprecher img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #4B5563; flex: none; }
+.sprecher .blase { flex: 1; margin: 0; border-color: #4B5563; }
+.wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wahlkarte { border: 1px solid var(--linie); background: #fff; border-radius: 12px; padding: 14px; text-align: left; font: inherit; color: inherit; cursor: pointer; display: grid; gap: 4px; border-top: 6px solid var(--f); }
+.wahlkarte b { font-size: 16px; }
+.wahlkarte small { color: var(--leise); }
+.wahlkarte .stand { font-size: 13px; font-weight: 800; color: var(--gruen); }
+@media (max-width: 520px) { .wahl { grid-template-columns: 1fr; } }
+/* Klausurbogen */
+.bogen { background: #fff; border: 1px solid var(--linie); border-radius: 10px; padding: 16px 18px; display: grid; gap: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+.bogen h3 { margin: 0; font-size: 17px; }
+.bogen .hinweis { font-size: 13px; color: var(--leise); }
+.material { background: #F7F5EF; border-left: 4px solid var(--petrol); padding: 10px 12px; border-radius: 4px; font-size: 15px; display: grid; gap: 8px; }
+.material p { margin: 0; }
+.material table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; width: 100%; }
+.material th, .material td { padding: 4px 6px; border-bottom: 1px solid var(--linie); text-align: right; white-space: nowrap; }
+.material th:first-child, .material td:first-child { text-align: left; }
+.material th { font-size: 12px; color: var(--leise); }
+@media (max-width: 480px) { .material table { font-size: 12.5px; } .material th, .material td { padding: 3px; } }
+.teilaufgabe { display: grid; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--linie); }
+.teilaufgabe .kopf-t { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.teilaufgabe .kopf-t p { margin: 0; font-size: 15.5px; }
+.teilaufgabe .be { flex: none; font-size: 12.5px; font-weight: 800; color: var(--petrol); background: var(--creme); border-radius: 999px; padding: 2px 9px; }
+.teilaufgabe .be.erreicht { background: #E6F4EC; color: var(--gruen); }
+.op { font-weight: 800; }
+.felder { display: grid; gap: 6px; }
+.feld { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.feld label { min-width: 10em; font-size: 14.5px; color: var(--leise); }
+.feld input { font: inherit; font-size: 17px; width: 7.5em; padding: 6px 8px; border: 2px solid var(--linie); border-radius: 8px; text-align: right; background: #fff; }
+.feld input:focus { outline: none; border-color: var(--petrol); }
+.feld .eh { font-weight: 700; font-size: 14px; }
+.feld.richtig input { border-color: var(--gruen); background: #E6F4EC; }
+.feld.folge input { border-color: #E3C95A; background: #FCF3CF; }
+.feld.falsch input { border-color: var(--rot); background: #FCEAE6; }
+.feld .urteil { font-size: 13px; font-weight: 700; }
+.feld.richtig .urteil { color: var(--gruen); } .feld.folge .urteil { color: #8a7417; } .feld.falsch .urteil { color: var(--rot); }
+textarea.antwortfeld { width: 100%; min-height: 110px; font: inherit; font-size: 15px; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 8px; resize: vertical; }
+details.eh-box { background: #F3F8F8; border: 1px solid #CFE3E2; border-radius: 8px; padding: 6px 10px; font-size: 14.5px; }
+details.eh-box summary { cursor: pointer; font-weight: 700; color: var(--petrol); }
+details.eh-box p { margin: 6px 0 2px; }
+.check { display: grid; gap: 5px; }
+.check label { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; background: #fff; border: 1px solid var(--linie); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--gruen); flex: none; margin-top: 2px; }
+.check .bepkt { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--petrol); white-space: nowrap; }
+.ergebnis { position: sticky; bottom: 8px; background: var(--petrol); color: #fff; border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.ergebnis b { font-size: 20px; }
+.ergebnis small { opacity: .85; }
+.knopfzeile { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t" style="margin:0">Abitur-Training: ganze Aufgaben</h2>
+    <div class="inhalt" id="inhalt"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script>
+{
+  /* Zahlen (per Code geprüft):
+     Aufgabe 1 Kessler Pumpenwerk: März 3.000 St. / 237.000 €, April 3.600 St. / 268.200 € → kv 52 €, Kf 81.000 € · p 85 € · Kapazität 4.200, Absatz 3.600
+       Gewinnschwelle 81.000 : 33 = 2.454,5 → 2.455 · BE 37.800 € · Baumarkt 900 St. zu 64 €, Zusatz-kv 2 € → Zusatz-DB 9.000 €, Verdrängung 300 · 33 = 9.900 € → −900 € · PUG 54 + 9.900 : 900 = 65 €
+     Aufgabe 2 Vogt Sportartikel: Kf 24.000 € · Nähstraße 500 h = 30.000 min · Rucksack 79/41 db 38, 40 min, 300 · Sporttasche 59/33 db 26, 25 min, 500 · Turnbeutel 14/8,60 db 5,40, 6 min, 1.500, Vertrag mind. 1.000
+       Bedarf 33.500 min = 558,33 h · rel. db 0,95 / 1,04 / 0,90 · Pflicht 1.000 TB (6.000), 500 Taschen (12.500), Rest 11.500 : 40 = 287,5 → 287 Rucksäcke, Rest 20 : 6 → 3 TB, also 1.003 TB
+       DB 29.322,20 € · BE 5.322,20 € · ohne Turnbeutel: DB 24.400 € → −4.922,20 € */
+  const $ = (s) => document.querySelector(s);
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const de = (v, d = 2) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const de0 = (v) => v.toLocaleString('de-DE', { maximumFractionDigits: 2 });
+  const SPEICHER = 'druckreif-abi8';
+  let stand = {}; try { stand = JSON.parse(localStorage.getItem(SPEICHER) || '{}') || {}; } catch (e) { stand = {}; }
+  const merke = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { /* privat */ } };
+  const NOTEN = [[95, 15], [90, 14], [85, 13], [80, 12], [75, 11], [70, 10], [65, 9], [60, 8], [55, 7], [50, 6], [45, 5], [40, 4], [33, 3], [27, 2], [20, 1], [0, 0]];
+  const notenpunkte = (p) => NOTEN.find(([g]) => p >= g)[1];
+  const ok = (v, ziel, tol = 0.01) => Number.isFinite(v) && Number.isFinite(ziel) && Math.abs(v - ziel) <= tol;
+
+  /* Felder: pruef(eigene) liefert [richtiger Wert, Folgewert aus eigenen Ergebnissen oder null] */
+  const AUFGABEN = [
+    { id: 'a1', titel: 'Kessler Pumpenwerk GmbH', farbe: '#5E7C80', zeit: 'ca. 45 Minuten',
+      material: `<p>Die Kessler Pumpenwerk GmbH stellt eine Gartenpumpe her. Der Verkaufspreis beträgt <b>85 € je Pumpe</b>. Die Kapazität liegt bei <b>4.200 Pumpen</b> im Monat, abgesetzt werden derzeit <b>3.600 Pumpen</b>. Aus der Kostenrechnung liegen folgende Werte vor:</p>
+        <table><tr><th>Monat</th><th>Menge</th><th>Gesamtkosten</th></tr><tr><td>März</td><td>3.000 Stück</td><td>237.000 €</td></tr><tr><td>April</td><td>3.600 Stück</td><td>268.200 €</td></tr></table>
+        <p>Die Kosten verlaufen linear.</p>`,
+      teile: [
+        { op: 'Ermitteln Sie', text: 'die variablen Stückkosten und die fixen Kosten pro Monat.', be: 4,
+          felder: [{ id: 'kv', label: 'variable Stückkosten kv', eh: '€', be: 2, pruef: () => [52, null] }, { id: 'kf', label: 'Fixkosten Kf', eh: '€', be: 2, pruef: (e) => [81000, Number.isFinite(e.kv) ? 237000 - 3000 * e.kv : null] }],
+          loesung: 'kv = (268.200 − 237.000) : (3.600 − 3.000) = 31.200 : 600 = <b>52 €</b><br>Kf = 237.000 − 3.000 · 52 = <b>81.000 €</b>' },
+        { op: 'Berechnen Sie', text: 'die Gewinnschwelle.', be: 3,
+          felder: [{ id: 'gs', label: 'Gewinnschwelle', eh: 'Stück', be: 3, pruef: (e) => [2455, Number.isFinite(e.kv) && Number.isFinite(e.kf) && 85 - e.kv > 0 ? Math.ceil(e.kf / (85 - e.kv) - 1e-9) : null] }],
+          loesung: 'db = 85 − 52 = 33 € · x = 81.000 : 33 = 2.454,5 → <b>2.455 Pumpen</b> (aufrunden: erst ab der 2.455. Pumpe sind die Fixkosten gedeckt).' },
+        { op: 'Berechnen Sie', text: 'das Betriebsergebnis bei der derzeitigen Absatzmenge.', be: 2,
+          felder: [{ id: 'be1', label: 'Betriebsergebnis', eh: '€', be: 2, pruef: (e) => [37800, Number.isFinite(e.kv) && Number.isFinite(e.kf) ? 3600 * (85 - e.kv) - e.kf : null] }],
+          loesung: '3.600 · 33 − 81.000 = 118.800 − 81.000 = <b>37.800 €</b>' },
+        { op: 'Prüfen Sie', text: 'Eine Baumarktkette bestellt einmalig <b>900 Pumpen</b> in einer Sonderausführung zu <b>64 € je Stück</b>. Die Sonderausführung verursacht <b>2 € zusätzliche variable Kosten</b> je Pumpe. Der Auftrag kann nur vollständig angenommen werden. Berechnen Sie, wie sich das Betriebsergebnis bei Annahme verändert.', be: 6,
+          felder: [{ id: 'zdb', label: 'Zusatz-DB des Auftrags', eh: '€', be: 2, pruef: (e) => [9000, Number.isFinite(e.kv) ? 900 * (64 - e.kv - 2) : null] },
+            { id: 'edb', label: 'entgangener DB', eh: '€', be: 2, pruef: (e) => [9900, Number.isFinite(e.kv) ? 300 * (85 - e.kv) : null] },
+            { id: 'diff', label: 'Veränderung Betriebsergebnis', eh: '€', be: 2, pruef: (e) => [-900, Number.isFinite(e.zdb) && Number.isFinite(e.edb) ? e.zdb - e.edb : null] }],
+          loesung: 'Freie Kapazität: 4.200 − 3.600 = 600 Stück → <b>300 Pumpen</b> des Normalgeschäfts werden verdrängt.<br>Zusatz-DB: 900 · (64 − 54) = <b>9.000 €</b> · entgangener DB: 300 · 33 = <b>9.900 €</b><br>Veränderung: 9.000 − 9.900 = <b>−900 €</b> → zu diesem Preis ablehnen.' },
+        { op: 'Berechnen Sie', text: 'den Preis je Pumpe, den Kessler mindestens verlangen müsste, damit sich der Auftrag nicht nachteilig auswirkt.', be: 4,
+          felder: [{ id: 'pug', label: 'Preisuntergrenze', eh: '€', be: 4, pruef: (e) => [65, Number.isFinite(e.kv) ? e.kv + 2 + 300 * (85 - e.kv) / 900 : null] }],
+          loesung: 'kv der Sonderausführung 54 € + entgangener DB je Auftragsstück 9.900 : 900 = 11 € → <b>65 €</b>' },
+        { op: 'Beurteilen Sie', text: 'ob Kessler den Auftrag trotzdem annehmen sollte. Berücksichtigen Sie auch qualitative Gesichtspunkte.', be: 6, text_: true,
+          muster: 'Rechnerisch sinkt das Betriebsergebnis um 900 €, weil durch den Auftrag 300 Pumpen des Normalgeschäfts verdrängt werden; der Preis von 64 € liegt unter der Preisuntergrenze von 65 €. Für eine Annahme spräche, dass die Baumarktkette ein großer Neukunde ist und Folgeaufträge bringen könnte; außerdem ließe sich ggf. nachverhandeln (ab 65 € lohnt der Auftrag) oder die Kapazität kurzfristig erhöhen (Überstunden). Dagegen spricht, dass Stammkunden verärgert sein könnten, wenn sie nicht beliefert werden. Empfehlung: zu 64 € ablehnen bzw. einen Preis von mindestens 65 € verhandeln.',
+          check: [['Ergebnis der Rechnung genannt (−900 € bzw. PUG 65 €)', 2], ['mindestens ein qualitatives Argument dafür und eines dagegen', 2], ['klare, begründete Empfehlung', 2]] }
+      ] },
+    { id: 'a2', titel: 'Vogt Sportartikel KG', farbe: '#2B3A55', zeit: 'ca. 50 Minuten',
+      material: `<p>Die Vogt Sportartikel KG näht Rucksäcke, Sporttaschen und Turnbeutel. Alle Produkte laufen über dieselbe Nähstraße, die im Mai wegen einer Umrüstung nur <b>500 Stunden</b> zur Verfügung steht. Die Fixkosten betragen <b>24.000 €</b> im Monat. Mit einem Schulverband besteht ein Rahmenvertrag über <b>mindestens 1.000 Turnbeutel</b> pro Monat.</p>
+        <table><tr><th>Produkt</th><th>Preis</th><th>kv</th><th>Nähzeit</th><th>Absatz</th></tr>
+          <tr><td>Rucksack</td><td>79,00 €</td><td>41,00 €</td><td>40 min</td><td>300</td></tr>
+          <tr><td>Sporttasche</td><td>59,00 €</td><td>33,00 €</td><td>25 min</td><td>500</td></tr>
+          <tr><td>Turnbeutel</td><td>14,00 €</td><td>8,60 €</td><td>6 min</td><td>1.500</td></tr></table>`,
+      teile: [
+        { op: 'Prüfen Sie', text: 'ob im Mai ein Engpass vorliegt. Geben Sie den Kapazitätsbedarf in Stunden an.', be: 3,
+          felder: [{ id: 'bedarf', label: 'Kapazitätsbedarf', eh: 'h', be: 3, pruef: () => [33500 / 60, null], tol: 0.011 }],
+          loesung: '300 · 40 + 500 · 25 + 1.500 · 6 = 33.500 min = <b>558,33 h</b> &gt; 500 h → Engpass.' },
+        { op: 'Berechnen Sie', text: 'die relativen Deckungsbeiträge (€ je Minute Nähzeit).', be: 3,
+          felder: [{ id: 'r1', label: 'Rucksack', eh: '€/min', be: 1, pruef: () => [0.95, null], tol: 0.0051 }, { id: 'r2', label: 'Sporttasche', eh: '€/min', be: 1, pruef: () => [1.04, null], tol: 0.0051 }, { id: 'r3', label: 'Turnbeutel', eh: '€/min', be: 1, pruef: () => [0.9, null], tol: 0.0051 }],
+          loesung: 'Rucksack 38 : 40 = <b>0,95</b> · Sporttasche 26 : 25 = <b>1,04</b> · Turnbeutel 5,40 : 6 = <b>0,90</b> €/min → Rang: Sporttasche, Rucksack, Turnbeutel.' },
+        { op: 'Ermitteln Sie', text: 'das gewinnmaximale Produktionsprogramm für Mai.', be: 8,
+          felder: [{ id: 'm1', label: 'Rucksäcke', eh: 'Stück', be: 3, pruef: () => [287, null], tol: 0 }, { id: 'm2', label: 'Sporttaschen', eh: 'Stück', be: 2, pruef: () => [500, null], tol: 0 }, { id: 'm3', label: 'Turnbeutel', eh: 'Stück', be: 3, pruef: () => [1003, null], tol: 0 }],
+          loesung: 'Kapazität 30.000 min. Pflichtmenge zuerst: 1.000 Turnbeutel · 6 = 6.000 min → 24.000 min.<br>Rang 1 Sporttasche: 500 · 25 = 12.500 min → 11.500 min.<br>Rang 2 Rucksack: 11.500 : 40 = 287,5 → <b>287</b> (11.480 min) → 20 min.<br>Rang 3 Turnbeutel: 20 : 6 = 3,3 → 3 weitere, insgesamt <b>1.003</b>.' },
+        { op: 'Berechnen Sie', text: 'das Betriebsergebnis im Mai.', be: 3,
+          felder: [{ id: 'be2', label: 'Betriebsergebnis', eh: '€', be: 3, pruef: (e) => [5322.2, [e.m1, e.m2, e.m3].every(Number.isFinite) ? e.m1 * 38 + e.m2 * 26 + e.m3 * 5.4 - 24000 : null] }],
+          loesung: '287 · 38 + 500 · 26 + 1.003 · 5,40 = 10.906 + 13.000 + 5.416,20 = 29.322,20 € DB − 24.000 € = <b>5.322,20 €</b>' },
+        { op: 'Berechnen Sie', text: 'Laut Vollkostenrechnung machen die Turnbeutel Verlust. Die Geschäftsleitung überlegt, den Rahmenvertrag zu kündigen und keine Turnbeutel mehr herzustellen. Wie würde sich das Betriebsergebnis im Mai verändern (gleiche Kapazität, gleiche Absatzgrenzen)?', be: 5,
+          felder: [{ id: 'ohne', label: 'Veränderung Betriebsergebnis', eh: '€', be: 5, pruef: () => [-4922.2, null] }],
+          loesung: 'Ohne Turnbeutel: 500 Sporttaschen (12.500 min) + 300 Rucksäcke (12.000 min) – mehr kann nicht verkauft werden, 5.500 min bleiben ungenutzt.<br>DB = 13.000 + 11.400 = 24.400 € statt 29.322,20 € → <b>−4.922,20 €</b>.' },
+        { op: 'Nehmen Sie Stellung', text: 'zum Vorschlag, die Turnbeutel aus dem Sortiment zu nehmen.', be: 6, text_: true,
+          muster: 'Der Vorschlag ist abzulehnen. Die Turnbeutel haben zwar den niedrigsten relativen db, aber einen positiven db von 5,40 €. Ohne sie sinkt das Betriebsergebnis um 4.922,20 €, weil die frei werdende Nähzeit mangels Absatz nicht für andere Produkte genutzt werden kann und die Fixkosten bleiben. Der Verlust in der Vollkostenrechnung entsteht nur durch die Verteilung der Fixkosten. Qualitativ spricht der Rahmenvertrag für die Turnbeutel: Er sichert eine feste Abnahme und den Kontakt zu Schulen, die auch Rucksäcke oder Taschen kaufen könnten. Ich würde die Turnbeutel behalten und im Engpass nur nach der Pflichtmenge zuletzt einplanen.',
+          check: [['Zahl genannt (−4.922,20 € oder db 5,40 €)', 2], ['erklärt, warum die Vollkostenrechnung täuscht (Fixkosten bleiben)', 2], ['qualitatives Argument und klare eigene Position', 2]] }
+      ] }
+  ];
+
+  const sum = (l) => l.reduce((s, x) => s + x, 0);
+  const gesamtBE = (a) => sum(a.teile.map((t) => t.be));
+  function zahl(t) {
+    t = String(t).replace(/€|min|h|stück|\/|\s/gi, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return Number(t);
+  }
+
+  /* ---------- Auswahl ---------- */
+  function uebersicht() {
+    $('#inhalt').innerHTML = `<div class="breite sprecher"><img src="../img/figuren/becker.webp" alt="Frau Becker"><p class="blase">Zum Schluss zwei Aufgaben ohne Geländer – so, wie sie im Abitur kommen: Material lesen, alle Teilaufgaben bearbeiten, dann abgeben. Erst danach sehen Sie den Erwartungshorizont.</p></div>
+      <div class="breite wahl">${AUFGABEN.map((a) => `<button class="wahlkarte" type="button" data-a="${a.id}" style="--f:${a.farbe}"><b>${a.titel}</b><small>${a.teile.length} Teilaufgaben · ${gesamtBE(a)} BE · ${a.zeit}</small>${stand[a.id] ? `<span class="stand">✓ abgegeben: ${stand[a.id].p} von ${gesamtBE(a)} BE</span>` : ''}</button>`).join('')}</div>
+      ${AUFGABEN.every((a) => stand[a.id]) ? '<button class="knopf haupt" type="button" id="fertig">Vertiefen abschließen</button>' : ''}`;
+    document.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { K('papier'); zeige(AUFGABEN.find((a) => a.id === b.dataset.a)); });
+    if ($('#fertig')) $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'vertiefen-fertig', station: 8 }, '*'); };
+    if (window.parent !== window) parent.postMessage({ druckreif: 'ort', teil: 'Vertiefen', text: 'Aufgabenauswahl' }, '*');
+  }
+
+  /* ---------- Eine ganze Aufgabe ---------- */
+  function zeige(a) {
+    $('#inhalt').innerHTML = `<div class="breite bogen" id="bogen"><h3>Aufgabe: ${a.titel}</h3><span class="hinweis">${gesamtBE(a)} BE · empfohlene Bearbeitungszeit ${a.zeit} · Taschenrechner erlaubt · Rechenwege auf Papier</span>
+        <div class="material">${a.material}</div>
+        ${a.teile.map((t, i) => `<div class="teilaufgabe" data-t="${i}"><div class="kopf-t"><p><b>${String.fromCharCode(97 + i)})</b> <span class="op">${t.op}</span> ${t.text}</p><span class="be" id="be${i}">${t.be} BE</span></div>
+          ${t.text_ ? '<textarea class="antwortfeld" placeholder="Ihre Antwort in ganzen Sätzen"></textarea>' : `<div class="felder">${t.felder.map((f) => `<div class="feld" data-f="${f.id}"><label for="f-${f.id}">${f.label}</label><input id="f-${f.id}" inputmode="decimal" autocomplete="off"><span class="eh">${f.eh}</span><span class="urteil"></span></div>`).join('')}</div>`}
+          <div class="eh-platz"></div></div>`).join('')}
+      </div>
+      <div class="breite knopfzeile"><button class="knopf leise" type="button" id="zurueck">‹ Zur Auswahl</button><button class="knopf haupt" type="button" id="abgeben">Abgeben</button></div>`;
+    $('#zurueck').onclick = uebersicht;
+    $('#abgeben').onclick = () => {
+      const leer = [...document.querySelectorAll('.feld input')].filter((i) => !i.value.trim()).length + [...document.querySelectorAll('textarea.antwortfeld')].filter((t) => t.value.trim().length < 10).length;
+      if (leer && !confirmLeer(leer)) return;
+      auswerten(a);
+    };
+    if (window.parent !== window) parent.postMessage({ druckreif: 'ort', teil: 'Vertiefen', text: a.titel, frage: 'ganze Abituraufgabe' }, '*');
+    window.scrollTo({ top: 0 });
+  }
+  let leerBestaetigt = false;
+  function confirmLeer(n) {
+    if (leerBestaetigt) return true;
+    leerBestaetigt = true;
+    const z = $('#abgeben'); z.textContent = `Trotzdem abgeben (${n} Felder leer)`; z.classList.add('wackeln');
+    return false;
+  }
+
+  function auswerten(a) {
+    leerBestaetigt = false;
+    K('papier');
+    const eigene = {};
+    a.teile.forEach((t) => (t.felder || []).forEach((f) => { eigene[f.id] = zahl($('#f-' + f.id).value); }));
+    let punkteZahl = 0;
+    const textTeile = [];
+    a.teile.forEach((t, i) => {
+      const box = document.querySelector(`.teilaufgabe[data-t="${i}"]`);
+      if (t.text_) {
+        box.querySelector('textarea').readOnly = true;
+        box.querySelector('.eh-platz').innerHTML = `<details class="eh-box" open><summary>Erwartungshorizont</summary><p>${t.muster}</p></details>
+          <div class="check">${t.check.map((c, j) => `<label><input type="checkbox" data-tc="${i}-${j}" data-be="${c[1]}"> ${c[0]}<span class="bepkt">${c[1]} BE</span></label>`).join('')}</div>`;
+        textTeile.push(i);
+        return;
+      }
+      let tp = 0;
+      t.felder.forEach((f) => {
+        const el = box.querySelector(`[data-f="${f.id}"]`), v = eigene[f.id];
+        el.querySelector('input').readOnly = true;
+        const [ziel, folge] = f.pruef(eigene);
+        const tol = f.tol !== undefined ? f.tol : 0.01;
+        if (ok(v, ziel, tol)) { el.classList.add('richtig'); el.querySelector('.urteil').textContent = `✓ ${f.be} BE`; tp += f.be; }
+        else if (folge !== null && ok(v, folge, Math.max(tol, 0.01)) && !ok(folge, ziel, tol)) { el.classList.add('folge'); el.querySelector('.urteil').textContent = `Folgefehler ✓ ${f.be} BE (richtig: ${de0(ziel)})`; tp += f.be; }
+        else { el.classList.add('falsch'); el.querySelector('.urteil').textContent = `✗ richtig: ${de0(ziel)} ${f.eh}`; }
+      });
+      punkteZahl += tp;
+      const be = $('#be' + i); be.textContent = `${tp} / ${t.be} BE`; if (tp === t.be) be.classList.add('erreicht');
+      box.querySelector('.eh-platz').innerHTML = `<details class="eh-box" ${tp < t.be ? 'open' : ''}><summary>Erwartungshorizont</summary><p>${t.loesung}</p></details>`;
+    });
+    $('#abgeben').remove();
+    $('#bogen').insertAdjacentHTML('afterend', `<div class="breite ergebnis" id="erg"></div>`);
+    const aktualisiere = () => {
+      let tp = 0;
+      textTeile.forEach((i) => {
+        const p = sum([...document.querySelectorAll(`[data-tc^="${i}-"]`)].filter((c) => c.checked).map((c) => Number(c.dataset.be)));
+        tp += p; const be = $('#be' + i); be.textContent = `${p} / ${a.teile[i].be} BE`; be.classList.toggle('erreicht', p === a.teile[i].be);
+      });
+      const p = punkteZahl + tp, g = gesamtBE(a), proz = Math.round(p / g * 100);
+      $('#erg').innerHTML = `<span><b>${p} / ${g} BE</b> <small>(${proz} %)</small></span><span>≈ <b>${notenpunkte(proz)}</b> Notenpunkte <small>· Textteile selbst bewertet</small></span>`;
+      stand[a.id] = { p, g }; merke();
+    };
+    document.querySelectorAll('[data-tc]').forEach((c) => c.onchange = () => { K('klack'); aktualisiere(); });
+    aktualisiere();
+    document.querySelector('.knopfzeile').innerHTML = '<button class="knopf haupt" type="button" id="zurueck2">Zur Aufgabenauswahl</button>';
+    $('#zurueck2').onclick = uebersicht;
+    K(punkteZahl > 0 ? 'kasse' : 'falsch');
+    const erster = document.querySelector('.feld.falsch, .feld.folge, textarea.antwortfeld');
+    if (erster) erster.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  uebersicht();
+}
+</script>
+</body>
+</html>

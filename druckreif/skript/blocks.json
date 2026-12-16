@@ -1,0 +1,3358 @@
+{
+ "meta": [
+  "Deckungsbeitragsrechnung",
+  "LK Wirtschaftslehre · Q1.1 · Skript zur Lern-App DRUCKREIF"
+ ],
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "So arbeitest du mit diesem Skript",
+   "id": "hinweise"
+  },
+  {
+   "t": "p",
+   "text": "Das Skript ist das Nachschlagewerk zur Lern-App. In der App arbeitest du als Assistenz bei DRUCKREIF, einer kleinen Textilmanufaktur in Dillenburg. Im Skript liest du nach, wie die Begriffe genau definiert sind und wie man rechnet."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Kapitel = Station.** Kapitel 0 gehört zu Station 0, Kapitel 1 zu Station 1 und so weiter.",
+    "**Ein durchgehendes Beispiel.** Alle Zahlen stammen aus dem Musterunternehmen DRUCKREIF (Monatswerte). Jana kümmert sich um Zahlen und Planung, Lina um Design und Marketing.",
+    "**Kästen.** *Merke* = Kernaussage, die du sicher können musst. *Beispiel* = durchgerechnete Anwendung. *Typischer Fehler* = Falle, in die viele tappen, auch im Abitur.",
+    "**Übungen** stehen am Ende jedes Kapitels, die **Lösungen** im Anhang.",
+    "**Formeln** findest du gesammelt auf einer Seite im Anhang. Im Abitur bekommst du keine Formelsammlung. Du musst die Formeln also selbst können."
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Schreibweise in diesem Skript",
+   "children": [
+    {
+     "t": "table",
+     "head": [
+      "Zeichen",
+      "Bedeutung"
+     ],
+     "rows": [
+      [
+       "x",
+       "Menge (Stück)"
+      ],
+      [
+       "p",
+       "Preis je Stück (Verkaufspreis)"
+      ],
+      [
+       "kv",
+       "variable Kosten je Stück"
+      ],
+      [
+       "Kv",
+       "variable Kosten gesamt (Kv = kv · x)"
+      ],
+      [
+       "Kf",
+       "Fixkosten gesamt (je Monat)"
+      ],
+      [
+       "kf",
+       "fixe Kosten je Stück (kf = Kf : x)"
+      ],
+      [
+       "K(x)",
+       "Gesamtkosten bei der Menge x"
+      ],
+      [
+       "k",
+       "Stückkosten (Selbstkosten je Stück)"
+      ],
+      [
+       "E(x)",
+       "Erlös (Umsatz) bei der Menge x"
+      ],
+      [
+       "G(x)",
+       "Gewinn bei der Menge x"
+      ],
+      [
+       "db",
+       "Deckungsbeitrag je Stück (Stückdeckungsbeitrag)"
+      ],
+      [
+       "DB",
+       "Deckungsbeitrag gesamt"
+      ]
+     ],
+     "align": [
+      "l",
+      "l"
+     ]
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Das Unternehmen DRUCKREIF auf einen Blick",
+   "children": [
+    {
+     "t": "p",
+     "text": "DRUCKREIF bedruckt und bestickt Textilien: Shirts, Hoodies, Caps und Stoffbeutel. Es gibt drei Maschinen: einen DTF-Drucker mit Transferpresse (8.000 min je Monat), eine Stickmaschine (6.000 min) und ein Siebdruck-Karussell (8.000 min)."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Produkt",
+      "Maschine",
+      "min/Stück",
+      "p (€)",
+      "kv (€)",
+      "db (€)",
+      "Absatz",
+      "DB (€)"
+     ],
+     "rows": [
+      [
+       "T-Shirt Print",
+       "DTF",
+       "4",
+       "22,00",
+       "7,00",
+       "15,00",
+       "600",
+       "9.000"
+      ],
+      [
+       "Hoodie Print",
+       "DTF",
+       "8",
+       "45,00",
+       "17,50",
+       "27,50",
+       "300",
+       "8.250"
+      ],
+      [
+       "Hoodie Stick",
+       "Stick",
+       "20",
+       "55,00",
+       "16,50",
+       "38,50",
+       "150",
+       "5.775"
+      ],
+      [
+       "Cap Stick",
+       "Stick",
+       "8",
+       "25,00",
+       "6,30",
+       "18,70",
+       "250",
+       "4.675"
+      ],
+      [
+       "Stoffbeutel",
+       "Sieb",
+       "1,5",
+       "12,00",
+       "2,80",
+       "9,20",
+       "800",
+       "7.360"
+      ],
+      [
+       "Vereinsshirt",
+       "Sieb",
+       "2",
+       "9,50",
+       "5,30",
+       "4,20",
+       "400",
+       "1.680"
+      ],
+      [
+       "**Summe**",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "**36.740**"
+      ]
+     ],
+     "align": [
+      "l",
+      "l",
+      "r",
+      "r",
+      "r",
+      "r",
+      "r",
+      "r"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Fixkosten je Monat: 26.900 €. Betriebsergebnis im Normalmonat: 9.840 €."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "0 Kosten im Betrieb",
+   "id": "k0"
+  },
+  {
+   "t": "station",
+   "text": "Station 0 · Willkommen bei DRUCKREIF"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Montag, 8 Uhr. Jana führt dich durch die Werkstatt: „In vier Wochen will ich bei der Bank einen Kredit für eine zweite Stickmaschine. Dafür muss ich wissen, womit wir eigentlich Geld verdienen. Fangen wir bei den Kosten an.“"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "0.1 Fixe und variable Kosten",
+   "id": "k0-1"
+  },
+  {
+   "t": "p",
+   "text": "Für jede Entscheidung in diesem Skript brauchst du eine Frage: **Ändern sich die Kosten, wenn sich die Menge ändert?**"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Fixe Kosten (Kf)** fallen an, egal ob DRUCKREIF 100 oder 2.000 Teile bedruckt. Beispiele: Miete, Gehälter, Leasingraten, Versicherung, Zinsen. Sie hängen an der Zeit (je Monat), nicht an der Menge.",
+    "**Variable Kosten (Kv)** steigen mit jeder zusätzlichen Einheit. Beispiele: Textilrohling, Folie, Tinte, Garn, Farbe, Verpackung. Für jedes Stück fallen die **variablen Stückkosten kv** an."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Bei DRUCKREIF sind die Löhne fix: Die beiden Teilzeitkräfte bekommen ein festes Monatsgehalt, egal wie viel gedruckt wird. Nur Überstundenzuschläge wären variabel."
+  },
+  {
+   "t": "img",
+   "cap": "Fixe Kosten bleiben gleich, variable Kosten steigen mit der Menge (Beispiel Bauchtasche)",
+   "src": "img/kostenarten"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fixkosten DRUCKREIF je Monat",
+    "€"
+   ],
+   "rows": [
+    [
+     "Miete Werkstatt und Laden",
+     "2.600"
+    ],
+    [
+     "Personal (Gründungsteam, 2 Teilzeitkräfte)",
+     "18.500"
+    ],
+    [
+     "Leasing DTF-Drucker und Presse",
+     "900"
+    ],
+    [
+     "Leasing Stickmaschine",
+     "1.100"
+    ],
+    [
+     "Leasing Siebdruck-Karussell und Belichter",
+     "1.300"
+    ],
+    [
+     "Strom, Versicherung, Software",
+     "900"
+    ],
+    [
+     "Onlineshop und Marketing",
+     "1.100"
+    ],
+    [
+     "Zinsen Gründungskredit",
+     "500"
+    ],
+    [
+     "**Summe Kf**",
+     "**26.900**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Fixe Kosten (Kf) sind unabhängig von der Menge. Variable Kosten (Kv) hängen von der Menge ab: Kv = kv · x."
+    },
+    {
+     "t": "p",
+     "text": "Ob Kosten fix oder variabel sind, entscheidet die Frage: Was passiert, wenn wir ein Stück mehr herstellen?"
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: variable Kosten eines T-Shirts",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein T-Shirt Print verursacht diese variablen Kosten: Rohling 4,50 € + Folie, Tinte und Pulver 2,10 € + Verpackung 0,40 € = **kv = 7,00 €**."
+    },
+    {
+     "t": "p",
+     "text": "Bei 600 T-Shirts im Monat betragen die variablen Kosten Kv = 7,00 € · 600 = **4.200 €**."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "0.2 Mischkosten und sprungfixe Kosten",
+   "id": "k0-2"
+  },
+  {
+   "t": "p",
+   "text": "Nicht jede Kostenart ist eindeutig fix oder variabel."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Mischkosten** haben einen fixen und einen variablen Teil. Beispiel Strom: Der Grundpreis ist fix, der Verbrauch der Maschinen ist variabel. DRUCKREIF rechnet den Strom vereinfacht zu den Fixkosten, weil der Verbrauchsanteil klein ist. Für eine Entscheidung musst du Mischkosten in ihren fixen und ihren variablen Teil zerlegen (siehe 1.4).",
+    "**Hinweis: sprungfixe Kosten.** Manche Kosten bleiben eine Zeit lang gleich und springen dann auf ein höheres Niveau. Wenn die Stickmaschine voll ist, braucht DRUCKREIF eine zweite. Dann kommt eine weitere Leasingrate dazu. Innerhalb der vorhandenen Kapazität behandelst du solche Kosten als fix."
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "„Löhne sind immer variabel.“ Das stimmt nicht. Feste Monatsgehälter sind fixe Kosten. Variabel sind Löhne nur, wenn sie je Stück bezahlt werden (Akkordlohn) oder wenn Zuschläge je Mehrstunde anfallen."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "0.3 Übungen zu Kapitel 0",
+   "id": "k0-3"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 0.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ordne die Kosten von DRUCKREIF zu (fix, variabel oder Mischkosten): a) Garn für die Stickmaschine, b) Leasingrate Siebdruck-Karussell, c) Versandkarton, d) Gehalt von Sophie Lenz, e) Stromrechnung mit Grundpreis und Verbrauch, f) Zinsen für den Gründungskredit."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 0.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Eine Cap Stick braucht einen Rohling für 5,00 €, Garn und Vlies für 1,00 € und Verpackung für 0,30 €. Berechne kv und die variablen Kosten Kv für 250 Caps."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 0.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina sagt: „Wenn wir im Januar nur halb so viel verkaufen, halbieren sich auch unsere Kosten.“ Nimm Stellung."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "1 Kosten und Menge",
+   "id": "k1"
+  },
+  {
+   "t": "station",
+   "text": "Station 1 · Kosten und Menge"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina möchte die Hoodies billiger anbieten und mehr davon verkaufen. Jana fragt: „Was kosten uns 100 Hoodies mehr wirklich?“"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1.1 Die Kostenfunktion K(x)",
+   "id": "k1-1"
+  },
+  {
+   "t": "p",
+   "text": "Die Gesamtkosten setzen sich aus den Fixkosten und den variablen Kosten zusammen. Bei linearem Kostenverlauf gilt:"
+  },
+  {
+   "t": "formel",
+   "text": "K(x) = Kf + kv · x"
+  },
+  {
+   "t": "p",
+   "text": "Als Beispiel dient in den Kapiteln 1 und 3 ein neues Produkt: Lina plant eine **Bauchtasche** aus dem Siebdruck. Für die Bauchtasche fallen zusätzliche Fixkosten von 2.400 € je Monat an (z. B. Siebe, Schablonen, Werbung). Die variablen Kosten je Stück: Rohling 5,00 € + Farbe 0,80 € + Verpackung 0,70 € = 6,50 €."
+  },
+  {
+   "t": "formel",
+   "text": "K(x) = 2.400 + 6,50 · x"
+  },
+  {
+   "t": "img",
+   "cap": "Kostenfunktion der Bauchtasche: Fixkosten als Sockel, darüber die variablen Kosten",
+   "src": "img/kostenfunktion"
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Hinweis zur Mathematik",
+   "children": [
+    {
+     "t": "p",
+     "text": "Im Mathematikunterricht schreibst du eine Gerade als y = m · x + b. Hier ist die Steigung m = kv und der y-Achsenabschnitt b = Kf."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1.2 Stückkosten und Fixkostendegression",
+   "id": "k1-2"
+  },
+  {
+   "t": "p",
+   "text": "Teilt man die Gesamtkosten durch die Menge, erhält man die **Stückkosten k** (Selbstkosten je Stück):"
+  },
+  {
+   "t": "formel",
+   "text": "k = K(x) : x = kf + kv   mit   kf = Kf : x"
+  },
+  {
+   "t": "p",
+   "text": "Die variablen Stückkosten kv bleiben bei jeder Menge gleich. Die fixen Kosten je Stück kf werden aber kleiner, je mehr Stück hergestellt werden, weil sich die Fixkosten auf mehr Stück verteilen. Das heißt **Fixkostendegression**."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Menge x",
+    "K(x) in €",
+    "kf in €",
+    "kv in €",
+    "k in €"
+   ],
+   "rows": [
+    [
+     "100",
+     "3.050,00",
+     "24,00",
+     "6,50",
+     "30,50"
+    ],
+    [
+     "200",
+     "3.700,00",
+     "12,00",
+     "6,50",
+     "18,50"
+    ],
+    [
+     "300",
+     "4.350,00",
+     "8,00",
+     "6,50",
+     "14,50"
+    ],
+    [
+     "400",
+     "5.000,00",
+     "6,00",
+     "6,50",
+     "12,50"
+    ],
+    [
+     "600",
+     "6.300,00",
+     "4,00",
+     "6,50",
+     "10,50"
+    ]
+   ],
+   "align": [
+    "r",
+    "r",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "img",
+   "cap": "Fixkostendegression: Die Stückkosten k nähern sich kv an",
+   "src": "img/fixkostendegression"
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Je größer die Menge, desto kleiner die Stückkosten k, weil sich die Fixkosten auf mehr Stück verteilen (Fixkostendegression). Die variablen Stückkosten kv bleiben gleich."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1.3 Grenzkosten",
+   "id": "k1-3"
+  },
+  {
+   "t": "p",
+   "text": "**Grenzkosten** sind die zusätzlichen Kosten für ein zusätzliches Stück. Bei linearem Kostenverlauf ist das genau kv:"
+  },
+  {
+   "t": "formel",
+   "text": "K(301) − K(300) = 4.356,50 − 4.350,00 = 6,50 € = kv"
+  },
+  {
+   "t": "p",
+   "text": "Damit beantwortest du Janas Frage: 100 Hoodies Print mehr kosten 100 · 17,50 € = **1.750 €** zusätzlich. Die Miete, die Gehälter und das Leasing bleiben gleich."
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "„100 Hoodies mehr kosten 100 · Stückkosten k.“ Falsch, denn in k stecken anteilige Fixkosten, die durch die zusätzlichen Hoodies nicht steigen. Für zusätzliche Mengen zählen nur die Grenzkosten kv."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1.4 Kosten aus zwei Werten trennen",
+   "id": "k1-4"
+  },
+  {
+   "t": "p",
+   "text": "Oft kennst du nur die Gesamtkosten bei zwei verschiedenen Mengen. Daraus kannst du kv und Kf berechnen (**Differenzenquotient**):"
+  },
+  {
+   "t": "formel",
+   "text": "kv = (K₂ − K₁) : (x₂ − x₁)        Kf = K₁ − kv · x₁"
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Siebdrucklinie",
+   "children": [
+    {
+     "t": "p",
+     "text": "Frau Roth, die Steuerberaterin, liefert die Kosten der Siebdrucklinie für zwei Monate, in denen dort nur Stoffbeutel liefen: Bei 800 Beuteln 3.540 €, bei 1.200 Beuteln 4.660 €."
+    },
+    {
+     "t": "ol",
+     "items": [
+      "kv = (4.660 − 3.540) : (1.200 − 800) = 1.120 : 400 = **2,80 €**",
+      "Kf = 3.540 − 2,80 · 800 = 3.540 − 2.240 = **1.300 €** (das ist die Leasingrate)",
+      "Kostenfunktion: K(x) = 1.300 + 2,80 · x"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Probe: K(1.200) = 1.300 + 2,80 · 1.200 = 4.660 € ✓"
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Die Gesamtkosten durch die Menge teilen und das Ergebnis für kv halten (3.540 : 800 = 4,43 €). Das sind die Stückkosten k mit Fixkostenanteil. kv bekommst du nur über die **Differenz** zweier Werte."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "1.5 Übungen zu Kapitel 1",
+   "id": "k1-5"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 1.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Berechne für die Bauchtasche (K(x) = 2.400 + 6,50 · x) bei 250 Stück die Gesamtkosten K(250), die fixen Kosten je Stück kf und die Stückkosten k."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 1.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein Betrieb hat im Monat A bei 500 Stück Gesamtkosten von 6.250 €, im Monat B bei 900 Stück 8.650 €. Ermittle kv, Kf und die Kostenfunktion."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 1.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina will 100 Caps zusätzlich besticken lassen und rechnet: „Das kostet 100 · 18,62 € Selbstkosten je Cap.“ Erkläre den Fehler und berechne die tatsächlichen Mehrkosten (kv Cap Stick = 6,30 €)."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "2 Deckungsbeitrag",
+   "id": "k2"
+  },
+  {
+   "t": "station",
+   "text": "Station 2 · Was bleibt übrig?"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Monatsende. Lina hat „Monatsergebnis 54.600 €“ an die Tafel geschrieben und jubelt. Jana bremst: „Das ist der Umsatz. Und was bleibt uns davon übrig?“"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.1 Stückdeckungsbeitrag db",
+   "id": "k2-1"
+  },
+  {
+   "t": "p",
+   "text": "Jedes verkaufte Stück bringt den Preis p. Davon müssen zuerst die variablen Kosten kv bezahlt werden. Was übrig bleibt, ist der **Stückdeckungsbeitrag db**. Er trägt dazu bei, die Fixkosten zu decken, daher der Name."
+  },
+  {
+   "t": "formel",
+   "text": "db = p − kv"
+  },
+  {
+   "t": "p",
+   "text": "Beispiel T-Shirt Print: db = 22,00 € − 7,00 € = **15,00 €**. Jedes T-Shirt bringt 15,00 € in den „Fixkostentopf“."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Der Deckungsbeitrag ist der Betrag, den ein Produkt zur Deckung der Fixkosten (und danach zum Gewinn) beiträgt. Ist db positiv, lohnt sich jedes zusätzliche Stück, solange die Fixkosten gleich bleiben."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.2 Gesamtdeckungsbeitrag DB",
+   "id": "k2-2"
+  },
+  {
+   "t": "formel",
+   "text": "DB = db · x = E(x) − Kv"
+  },
+  {
+   "t": "p",
+   "text": "T-Shirt Print: DB = 15,00 € · 600 = **9.000 €**. Probe über den Umsatz: 13.200 € − 4.200 € = 9.000 € ✓"
+  },
+  {
+   "t": "h2",
+   "text": "2.3 Mehrproduktunternehmen: das Schema bis zum Betriebsergebnis",
+   "id": "k2-3"
+  },
+  {
+   "t": "p",
+   "text": "Bei mehreren Produkten rechnest du den DB für jedes Produkt einzeln. Die Fixkosten ziehst du erst **ganz am Ende als Block** ab. Du verteilst sie nicht auf die Produkte."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "T-Shirt Print",
+    "Hoodie Print",
+    "Hoodie Stick",
+    "Cap Stick",
+    "Stoffbeutel",
+    "Vereinsshirt",
+    "Summe"
+   ],
+   "rows": [
+    [
+     "Menge x",
+     "600",
+     "300",
+     "150",
+     "250",
+     "800",
+     "400",
+     ""
+    ],
+    [
+     "p (€)",
+     "22,00",
+     "45,00",
+     "55,00",
+     "25,00",
+     "12,00",
+     "9,50",
+     ""
+    ],
+    [
+     "− kv (€)",
+     "7,00",
+     "17,50",
+     "16,50",
+     "6,30",
+     "2,80",
+     "5,30",
+     ""
+    ],
+    [
+     "= db (€)",
+     "15,00",
+     "27,50",
+     "38,50",
+     "18,70",
+     "9,20",
+     "4,20",
+     ""
+    ],
+    [
+     "Umsatz (€)",
+     "13.200",
+     "13.500",
+     "8.250",
+     "6.250",
+     "9.600",
+     "3.800",
+     "54.600"
+    ],
+    [
+     "− Kv (€)",
+     "4.200",
+     "5.250",
+     "2.475",
+     "1.575",
+     "2.240",
+     "2.120",
+     "17.860"
+    ],
+    [
+     "= DB (€)",
+     "9.000",
+     "8.250",
+     "5.775",
+     "4.675",
+     "7.360",
+     "1.680",
+     "**36.740**"
+    ],
+    [
+     "− Kf (€)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "26.900"
+    ],
+    [
+     "= Betriebsergebnis (€)",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "**9.840**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r",
+    "r",
+    "r",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Summe der Deckungsbeiträge − Fixkosten = Betriebsergebnis"
+    },
+    {
+     "t": "p",
+     "text": "Ist die Summe der DB größer als Kf, macht der Betrieb Gewinn. Ist sie kleiner, macht er Verlust."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.4 Umsatz ist nicht Ergebnis",
+   "id": "k2-4"
+  },
+  {
+   "t": "p",
+   "text": "Lina hat den Umsatz von 54.600 € mit dem Ergebnis verwechselt. Von jedem Euro Umsatz gehen bei DRUCKREIF etwa 33 Cent für variable Kosten ab. Es bleiben rund 67 Cent Deckungsbeitrag (36.740 : 54.600 = 67,29 %). Erst wenn diese Deckungsbeiträge die Fixkosten von 26.900 € übersteigen, entsteht Gewinn. Der „Fixkostentopf“ ist voll, wenn der Umsatz rund 39.980 € erreicht hat (26.900 : 0,6729). Alles darüber ist Gewinn: 9.840 €."
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Umsatz, Deckungsbeitrag und Gewinn verwechseln. Umsatz = p · x. DB = Umsatz − variable Kosten. Betriebsergebnis = Summe DB − Fixkosten. Ein hoher Umsatz sagt nichts darüber, ob ein Betrieb Gewinn macht."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "2.5 Übungen zu Kapitel 2",
+   "id": "k2-5"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 2.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Berechne db und DB für die Cap Stick (p = 25,00 €, kv = 6,30 €, 250 Stück). Welchen Anteil hat die Cap an der Summe der Deckungsbeiträge?"
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 2.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina senkt den Preis für den Hoodie Print auf 42,00 €. Die Menge bleibt bei 300 Stück. Berechne den neuen db, den neuen DB und das neue Betriebsergebnis."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 2.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Erkläre Lina in drei Sätzen, warum 54.600 € nicht das Monatsergebnis sind."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "3 Gewinnschwelle (Break-even-Point)",
+   "id": "k3"
+  },
+  {
+   "t": "station",
+   "text": "Station 3 · Ab wann verdienen wir?"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina will eine Bauchtasche aus dem Siebdruck anbieten, denn der Siebdruck steht oft still. Jana hält den Taschenrechner hoch: „Ab wie vielen Stück lohnt sich das?“"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3.1 Die Gewinnschwelle berechnen",
+   "id": "k3-1"
+  },
+  {
+   "t": "p",
+   "text": "Die **Gewinnschwelle (Break-even-Point)** ist die Menge, bei der die Deckungsbeiträge genau die Fixkosten decken. Dort ist der Gewinn null, Erlös und Kosten sind gleich: E(x) = K(x)."
+  },
+  {
+   "t": "formel",
+   "text": "Gewinnschwelle:   x = Kf : db"
+  },
+  {
+   "t": "p",
+   "text": "Die Zahlen der Bauchtasche:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Größe",
+    "Wert"
+   ],
+   "rows": [
+    [
+     "Preis p",
+     "18,00 €"
+    ],
+    [
+     "kv (Rohling 5,00 + Farbe 0,80 + Verpackung 0,70)",
+     "6,50 €"
+    ],
+    [
+     "db = p − kv",
+     "11,50 €"
+    ],
+    [
+     "zusätzliche Fixkosten Kf",
+     "2.400 € je Monat"
+    ],
+    [
+     "Zeit im Siebdruck",
+     "2,5 min je Stück"
+    ],
+    [
+     "erwarteter Absatz",
+     "300 Stück je Monat"
+    ]
+   ],
+   "align": [
+    "l",
+    "r"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Gewinnschwelle der Bauchtasche",
+   "children": [
+    {
+     "t": "ol",
+     "items": [
+      "db = 18,00 € − 6,50 € = 11,50 €",
+      "x = 2.400 : 11,50 = 208,7",
+      "**Aufrunden:** Die Gewinnschwelle liegt bei **209 Stück**."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Probe: Bei 208 Stück ist G = 11,50 · 208 − 2.400 = −8,00 € (noch Verlust). Bei 209 Stück ist G = +3,50 € (erstmals Gewinn)."
+    },
+    {
+     "t": "p",
+     "text": "Der Erlös an der Gewinnschwelle (Break-even-Umsatz) beträgt 209 · 18,00 € = 3.762 €."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Gewinnschwelle x = Kf : db. Das Ergebnis wird immer **aufgerundet**, denn erst mit dem nächsten ganzen Stück sind die Fixkosten vollständig gedeckt."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Abrunden (208 Stück). Bei 208 Stück macht DRUCKREIF noch 8 € Verlust. Bei der Gewinnschwelle wird immer aufgerundet, auch bei 208,1."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Hinweis",
+   "children": [
+    {
+     "t": "p",
+     "text": "In manchen Büchern heißt die Gewinnschwelle auch **Nutzenschwelle**. Gemeint ist dasselbe."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3.2 Die Gewinnfunktion G(x)",
+   "id": "k3-2"
+  },
+  {
+   "t": "formel",
+   "text": "G(x) = E(x) − K(x) = p · x − (Kf + kv · x) = db · x − Kf"
+  },
+  {
+   "t": "p",
+   "text": "Für die Bauchtasche: G(x) = 11,50 · x − 2.400. Bei 300 Stück: G(300) = 11,50 · 300 − 2.400 = 3.450 − 2.400 = **1.050 €**."
+  },
+  {
+   "t": "img",
+   "cap": "Gewinnfunktion: Die Nullstelle ist die Gewinnschwelle",
+   "src": "img/gewinnfunktion"
+  },
+  {
+   "t": "h2",
+   "text": "3.3 Das E(x)-K(x)-Diagramm",
+   "id": "k3-3"
+  },
+  {
+   "t": "p",
+   "text": "Im Diagramm zeichnest du die Erlösgerade E(x) = p · x und die Kostengerade K(x) = Kf + kv · x."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Die Kostengerade beginnt bei Kf (bei x = 0 fallen nur Fixkosten an). Die Erlösgerade beginnt im Ursprung.",
+    "Der **Schnittpunkt** ist die Gewinnschwelle.",
+    "**Links** davon liegt K(x) über E(x): **Verlustzone**. **Rechts** davon liegt E(x) über K(x): **Gewinnzone**.",
+    "Der senkrechte Abstand zwischen den Geraden ist der Gewinn bzw. Verlust bei dieser Menge."
+   ]
+  },
+  {
+   "t": "img",
+   "cap": "E(x)-K(x)-Diagramm der Bauchtasche mit Verlust- und Gewinnzone",
+   "src": "img/ek_diagramm"
+  },
+  {
+   "t": "p",
+   "text": "Kontrollwerte: E(209) = 3.762 €, K(209) = 3.758,50 €; E(300) = 5.400 €, K(300) = 4.350 €."
+  },
+  {
+   "t": "h2",
+   "text": "3.4 Wenn sich p, kv oder Kf ändern",
+   "id": "k3-4"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Änderung",
+    "Wirkung auf db",
+    "neue Gewinnschwelle",
+    "Richtung"
+   ],
+   "rows": [
+    [
+     "p steigt auf 20,00 €",
+     "db = 13,50 €",
+     "2.400 : 13,50 = 177,8 → 178 Stück",
+     "sinkt"
+    ],
+    [
+     "kv steigt auf 7,00 €",
+     "db = 11,00 €",
+     "2.400 : 11,00 = 218,2 → 219 Stück",
+     "steigt"
+    ],
+    [
+     "Kf steigt auf 3.000 €",
+     "db bleibt 11,50 €",
+     "3.000 : 11,50 = 260,9 → 261 Stück",
+     "steigt"
+    ]
+   ],
+   "align": [
+    "l",
+    "l",
+    "r",
+    "l"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Höherer Preis oder niedrigere kv → höherer db → die Gewinnschwelle sinkt."
+    },
+    {
+     "t": "p",
+     "text": "Höhere Fixkosten → die Gewinnschwelle steigt (db bleibt gleich)."
+    },
+    {
+     "t": "p",
+     "text": "Im Diagramm: Ein höherer Preis macht die Erlösgerade steiler. Höhere kv machen die Kostengerade steiler. Höhere Kf verschieben die Kostengerade parallel nach oben."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Bei einer Änderung der Fixkosten auch den db ändern. Fixkosten haben keinen Einfluss auf den db, nur auf die Gewinnschwelle."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "3.5 Gewinnmaximum und Beschäftigungsgrad",
+   "id": "k3-5"
+  },
+  {
+   "t": "p",
+   "text": "Bei linearem Kostenverlauf bringt jedes weitere Stück den gleichen db. Der Gewinn steigt also mit jeder Einheit weiter an. **Das Gewinnmaximum liegt an der Kapazitätsgrenze** (sofern die Menge auch abgesetzt werden kann)."
+  },
+  {
+   "t": "p",
+   "text": "Beispiel: Im Siebdruck sind 8.000 − 2.000 = 6.000 min frei. Theoretisch passen 6.000 : 2,5 = 2.400 Bauchtaschen hinein, der Gewinn läge dann bei G(2.400) = 11,50 · 2.400 − 2.400 = 25.200 €. Tatsächlich begrenzt aber der Absatz (300 Stück) die Menge. Die Kapazitätsgrenze ist nur das theoretische Maximum."
+  },
+  {
+   "t": "p",
+   "text": "Der **Beschäftigungsgrad** zeigt, wie stark eine Maschine ausgelastet ist:"
+  },
+  {
+   "t": "formel",
+   "text": "Beschäftigungsgrad = genutzte Kapazität : verfügbare Kapazität · 100 %"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Maschine",
+    "genutzt (min)",
+    "verfügbar (min)",
+    "Beschäftigungsgrad"
+   ],
+   "rows": [
+    [
+     "DTF-Drucker",
+     "4.800",
+     "8.000",
+     "60 %"
+    ],
+    [
+     "Stickmaschine",
+     "5.000",
+     "6.000",
+     "83,3 %"
+    ],
+    [
+     "Siebdruck",
+     "2.000",
+     "8.000",
+     "25 %"
+    ],
+    [
+     "Siebdruck mit 300 Bauchtaschen",
+     "2.750",
+     "8.000",
+     "34,4 %"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Ein niedriger Beschäftigungsgrad heißt: Die Fixkosten der Maschine sind da, werden aber kaum genutzt. Darum ist ein neues Produkt für den Siebdruck sinnvoll."
+  },
+  {
+   "t": "h2",
+   "text": "3.6 Übungen zu Kapitel 3",
+   "id": "k3-6"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 3.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina möchte die Bauchtasche für 16,00 € anbieten (kv 6,50 €, Kf 2.400 €). Berechne die Gewinnschwelle und den Gewinn bei 300 Stück."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 3.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Jana möchte mit der Bauchtasche (p 18,00 €) mindestens 1.500 € Gewinn im Monat erzielen. Wie viele Stück müssen verkauft werden?"
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 3.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Skizziere das E(x)-K(x)-Diagramm der Bauchtasche. Zeichne ein, wie sich die Kostengerade verschiebt, wenn die Fixkosten auf 3.000 € steigen, und beschrifte die neue Gewinnschwelle."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "4 Zusatzauftrag und Preisuntergrenze",
+   "id": "k4"
+  },
+  {
+   "t": "station",
+   "text": "Station 4 · Die Abi-Pullis"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Die Abi-Sprecherin einer Schule möchte 120 Hoodies Print für 24 € pro Stück. Lina sagt sofort zu. Jana rechnet mit Vollkosten und will absagen. Wer hat recht?"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4.1 Zusatzauftrag: die Prüfschritte",
+   "id": "k4-1"
+  },
+  {
+   "t": "p",
+   "text": "Ein **Zusatzauftrag** ist ein Auftrag, der zum normalen Geschäft hinzukommt, oft zu einem niedrigeren Preis. Die Fixkosten sind durch das normale Geschäft schon gedeckt und ändern sich durch den Auftrag nicht. Deshalb zählt nur der Deckungsbeitrag."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Kapazität prüfen:** Ist genug freie Kapazität da? Nur dann gilt die einfache Regel.",
+    "**db berechnen:** db = Angebotspreis − kv",
+    "**Entscheiden:** db > 0 → annehmen (aus rein quantitativer Sicht). db < 0 → ablehnen.",
+    "**Zusatz-DB und neues Betriebsergebnis** berechnen.",
+    "**Qualitative Aspekte** abwägen (siehe 4.4)."
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Abi-Pullis",
+   "children": [
+    {
+     "t": "ol",
+     "items": [
+      "Kapazität DTF: 8.000 − 4.800 = 3.200 min frei. Bedarf: 120 · 8 min = 960 min. Das passt.",
+      "db = 24,00 € − 17,50 € = **6,50 €**",
+      "db > 0 → annehmen.",
+      "Zusatz-DB = 6,50 € · 120 = **780 €**. Das Betriebsergebnis steigt von 9.840 € auf **10.620 €**."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Bei freier Kapazität lohnt sich ein Zusatzauftrag, wenn der Preis über den variablen Stückkosten liegt (db > 0). Die Fixkosten bleiben außer Betracht, weil sie ohnehin anfallen."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4.2 Preisuntergrenze",
+   "id": "k4-2"
+  },
+  {
+   "t": "p",
+   "text": "Die **Preisuntergrenze (PUG)** ist der niedrigste Preis, den ein Unternehmen gerade noch akzeptieren kann."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "kurzfristige PUG",
+    "langfristige PUG"
+   ],
+   "rows": [
+    [
+     "Höhe",
+     "kv",
+     "k (= kv + kf, Selbstkosten)"
+    ],
+    [
+     "Hoodie Print",
+     "17,50 €",
+     "39,67 €"
+    ],
+    [
+     "Bedeutung",
+     "Darunter verschlechtert jedes Stück das Ergebnis.",
+     "Darunter werden auf Dauer nicht alle Kosten gedeckt."
+    ],
+    [
+     "Wann?",
+     "Zusatzauftrag, freie Kapazität, kurze Zeit",
+     "Dauerhafte Preise für das ganze Sortiment"
+    ]
+   ],
+   "align": [
+    "l",
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Die 39,67 € entstehen so: Jana verteilt die Fixkosten nach dem Umsatz. Die Fixkosten sind 49,3 % des Umsatzes (26.900 : 54.600). Auf den Preis von 45,00 € kommen also 22,17 € Fixkosten, dazu kv 17,50 € = 39,67 €."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Kurzfristige PUG = kv. Langfristige PUG = k (Selbstkosten)."
+    },
+    {
+     "t": "p",
+     "text": "Kurzfristig darf ein Preis unter den Selbstkosten liegen, auf Dauer nicht: Irgendwann müssen alle Produkte zusammen auch die Fixkosten decken."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4.3 Die Vollkosten-Falle",
+   "id": "k4-3"
+  },
+  {
+   "t": "p",
+   "text": "Jana hat zuerst mit Vollkosten gerechnet: Angebot 24,00 € − Selbstkosten 39,67 € = −15,67 € je Stück, bei 120 Stück also scheinbar 1.880,40 € Verlust. Das ist falsch, denn die 22,17 € Fixkostenanteil je Hoodie fallen auch ohne die Abi-Pullis an. Die Fixkosten steigen durch den Auftrag nicht."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "ohne Abi-Pullis",
+    "mit Abi-Pullis"
+   ],
+   "rows": [
+    [
+     "Summe DB",
+     "36.740 €",
+     "37.520 €"
+    ],
+    [
+     "− Kf",
+     "26.900 €",
+     "26.900 €"
+    ],
+    [
+     "= Betriebsergebnis",
+     "9.840 €",
+     "10.620 €"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Den Angebotspreis eines Zusatzauftrags mit den Selbstkosten k vergleichen (Vollkosten-Falle). Bei freier Kapazität ist der richtige Vergleichsmaßstab kv."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4.4 Qualitative Aspekte und Verdrängung",
+   "id": "k4-4"
+  },
+  {
+   "t": "p",
+   "text": "Auch wenn die Rechnung „annehmen“ sagt, solltest du im Abitur immer qualitative Gesichtspunkte abwägen:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Folgeaufträge und Werbung:** Zufriedene Abiturientinnen und Abiturienten empfehlen DRUCKREIF weiter, im nächsten Jahr kommt der nächste Jahrgang.",
+    "**Preisgefüge:** Erfahren Stammkunden vom Sonderpreis, verlangen sie vielleicht auch 24 € statt 45 €.",
+    "**Auslastung und Personal:** Wird es eng, drohen Stress, Überstunden und Fehler.",
+    "**Image:** Billigpreise können zur Marke passen oder ihr schaden."
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Hinweis: Verdrängung bei voller Kapazität",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ist die Kapazität nicht frei, verdrängt der Zusatzauftrag normale Aufträge. Dann gehen deren Deckungsbeiträge verloren. Der Zusatzauftrag muss nun mehr bringen als kv: Er muss auch den entgangenen DB ersetzen."
+    },
+    {
+     "t": "p",
+     "text": "Beispiel: Die Schule will die 120 Hoodies **gestickt**. Bedarf 120 · 20 min = 2.400 min, frei sind nur 6.000 − 5.000 = 1.000 min (Platz für 50 Stück). Für die übrigen 1.400 min müsste DRUCKREIF 70 normale Hoodies Stick verdrängen (relativer db 1,925 €/min, siehe Kapitel 6). Entgangener DB: 70 · 38,50 € = 2.695 €. Preisuntergrenze je Abi-Hoodie: 16,50 € + 2.695 € : 120 = **38,96 €**. Alternative: Überstunden mit Zuschlag, dann steigt kv."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "4.5 Übungen zu Kapitel 4",
+   "id": "k4-5"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 4.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein Kindergarten fragt 200 Stoffbeutel für 5,00 € je Stück an (kv 2,80 €, 1,5 min je Stück im Siebdruck, dort 6.000 min frei). Entscheide rechnerisch und nenne einen qualitativen Gesichtspunkt."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 4.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Herr Klein vom TSV möchte zusätzlich 300 Vereinsshirts für ein Turnier, bietet aber nur 5,00 € je Stück (kv 5,30 €). Entscheide rechnerisch und erläutere, warum Lina trotzdem zusagen möchte."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 4.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Eine Firma möchte 100 Caps Stick mit Logo für 12,00 € je Stück. Die Stickmaschine hat im Normalmonat 1.000 min frei, eine Cap braucht 8 min. Jana wendet ein: „Die Selbstkosten einer Cap liegen bei 18,62 €.“ Beurteile."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "5 Produkt streichen?",
+   "id": "k5"
+  },
+  {
+   "t": "station",
+   "text": "Station 5 · Vereinsshirt streichen?"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Janas Vollkostenrechnung zeigt beim Vereinsshirt einen Verlust. Jana will es streichen. Lina protestiert, und dann ruft Herr Klein vom TSV an."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5.1 Vollkostenergebnis und Deckungsbeitrag",
+   "id": "k5-1"
+  },
+  {
+   "t": "p",
+   "text": "Jana hat die Fixkosten nach dem Umsatz auf die Produkte verteilt (49,27 % des Umsatzes). So entsteht ein **Vollkostenergebnis** je Produkt:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Produkt",
+    "Umsatz (€)",
+    "DB (€)",
+    "Fixkostenanteil (€)",
+    "Vollkostenergebnis (€)"
+   ],
+   "rows": [
+    [
+     "T-Shirt Print",
+     "13.200",
+     "9.000",
+     "6.503,30",
+     "2.496,70"
+    ],
+    [
+     "Hoodie Print",
+     "13.500",
+     "8.250",
+     "6.651,10",
+     "1.598,90"
+    ],
+    [
+     "Hoodie Stick",
+     "8.250",
+     "5.775",
+     "4.064,56",
+     "1.710,44"
+    ],
+    [
+     "Cap Stick",
+     "6.250",
+     "4.675",
+     "3.079,21",
+     "1.595,79"
+    ],
+    [
+     "Stoffbeutel",
+     "9.600",
+     "7.360",
+     "4.729,67",
+     "2.630,33"
+    ],
+    [
+     "Vereinsshirt",
+     "3.800",
+     "1.680",
+     "1.872,16",
+     "**−192,16**"
+    ],
+    [
+     "**Summe**",
+     "54.600",
+     "36.740",
+     "26.900,00",
+     "9.840,00"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Das Vereinsshirt scheint 192,16 € Verlust zu machen. Sein Deckungsbeitrag ist aber **positiv: +1.680 €**."
+  },
+  {
+   "t": "h2",
+   "text": "5.2 Die Fixkosten bleiben",
+   "id": "k5-2"
+  },
+  {
+   "t": "p",
+   "text": "Streicht DRUCKREIF das Vereinsshirt, fallen nur dessen variable Kosten weg. Miete, Personal und Leasing bleiben. Die 1.872,16 €, die Jana dem Vereinsshirt zugerechnet hat, müssen dann die anderen Produkte tragen."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "mit Vereinsshirt",
+    "ohne Vereinsshirt"
+   ],
+   "rows": [
+    [
+     "Summe DB",
+     "36.740 €",
+     "35.060 €"
+    ],
+    [
+     "− Kf",
+     "26.900 €",
+     "26.900 €"
+    ],
+    [
+     "= Betriebsergebnis",
+     "9.840 €",
+     "**8.160 €**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Das Betriebsergebnis sinkt um genau den DB des Vereinsshirts: 1.680 €."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein Produkt mit positivem Deckungsbeitrag trägt zur Deckung der Fixkosten bei. Streicht man es, sinkt das Betriebsergebnis um seinen DB, solange die Fixkosten bleiben und die frei werdende Kapazität nicht anders genutzt wird."
+    },
+    {
+     "t": "p",
+     "text": "Entscheidend ist der DB, nicht das Vollkostenergebnis."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein Produkt streichen, weil es nach Vollkosten einen Verlust zeigt. Der „Verlust“ entsteht nur durch die Verteilung der Fixkosten. Die Fixkosten verschwinden durch das Streichen nicht."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "5.3 Pflichtmengen und qualitative Gründe",
+   "id": "k5-3"
+  },
+  {
+   "t": "p",
+   "text": "Auch die rechnerische Entscheidung musst du ergänzen:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Rahmenvertrag:** DRUCKREIF hat mit dem TSV vereinbart, mindestens 200 Vereinsshirts im Monat zu liefern. Diese **Pflichtmenge** muss geliefert werden, egal wie die Rechnung aussieht.",
+    "**Kundenbindung:** Herr Klein ist ein treuer Kunde. Der Verein bestellt auch Hoodies und Caps für Trainer und Fans (Verbundeffekt).",
+    "**Image und Region:** Ein lokales Textilunternehmen, das „seinen“ Verein ausstattet, gewinnt Sympathie.",
+    "**Auslastung:** Der Siebdruck ist nur zu 25 % ausgelastet. Das Vereinsshirt verdrängt dort nichts.",
+    "**Gegenargument:** Der db ist mit 4,20 € sehr niedrig. Bei der nächsten Vertragsverhandlung sollte DRUCKREIF über den Preis sprechen."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Wann sollte ein Produkt doch gestrichen werden? Wenn der db **negativ** ist (p < kv), wenn durch das Streichen **Fixkosten wegfallen** (z. B. eine Maschine nur für dieses Produkt wird abgegeben) oder wenn die frei werdende **Engpass-Kapazität** für ein besseres Produkt gebraucht wird (Kapitel 6)."
+  },
+  {
+   "t": "h2",
+   "text": "5.4 Übungen zu Kapitel 5",
+   "id": "k5-4"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 5.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina schlägt einen Kompromiss vor: nur noch die Pflichtmenge von 200 Vereinsshirts liefern. Berechne das neue Betriebsergebnis."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 5.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Der Rohling für das Vereinsshirt wird teurer, kv steigt auf 9,80 €. Berechne den neuen db und den DB bei 400 Stück und bei der Pflichtmenge von 200 Stück. Was sollte DRUCKREIF tun?"
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 5.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Nenne drei qualitative Gründe, die gegen das Streichen eines Produkts mit positivem DB sprechen, und einen Grund, der trotz positivem DB dafür sprechen kann."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "6 Engpass und optimales Produktionsprogramm",
+   "id": "k6"
+  },
+  {
+   "t": "station",
+   "text": "Station 6 · Engpass Stickmaschine"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Dezember: Mehmet ist krank, dazu kommen die Feiertage. Die Stickmaschine schafft nur 4.150 Minuten. Die Aufträge stapeln sich. Jana fragt: „Was sticken wir zuerst, Hoodies oder Caps?“"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Dieses Kapitel ist ein Schwerpunkt im Abitur. Arbeite es besonders sorgfältig durch."
+  },
+  {
+   "t": "h2",
+   "text": "6.1 Gibt es überhaupt einen Engpass?",
+   "id": "k6-1"
+  },
+  {
+   "t": "p",
+   "text": "Ein **Engpass** liegt vor, wenn die Kapazität einer Maschine nicht ausreicht, um alle Absatzmengen herzustellen. Prüfe das immer zuerst:"
+  },
+  {
+   "t": "formel",
+   "text": "Kapazitätsbedarf = Summe (Zeit je Stück · Absatzmenge)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Produkt",
+    "Absatz",
+    "Zeit je Stück",
+    "Bedarf"
+   ],
+   "rows": [
+    [
+     "Hoodie Stick",
+     "150",
+     "20 min",
+     "3.000 min"
+    ],
+    [
+     "Cap Stick",
+     "250",
+     "8 min",
+     "2.000 min"
+    ],
+    [
+     "**Summe**",
+     "",
+     "",
+     "**5.000 min**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Verfügbar sind im Dezember nur 4.150 min. 5.000 min > 4.150 min → **Engpass**. Es fehlen 850 min."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Kein Engpass → alle Produkte mit positivem db in der vollen Absatzmenge herstellen. Eine Rangfolge ist dann überflüssig."
+    },
+    {
+     "t": "p",
+     "text": "Engpass → Rangfolge nach dem **relativen** Deckungsbeitrag bilden."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler: Einheiten",
+   "children": [
+    {
+     "t": "p",
+     "text": "Kapazität und Fertigungszeit stehen in Aufgaben oft in verschiedenen Einheiten, z. B. Kapazität in Stunden, Fertigungszeit in Minuten. Rechne alles in **dieselbe Einheit** um, bevor du vergleichst. Mehmet meldet „69 Stunden und 10 Minuten“: Das sind 69 · 60 + 10 = 4.150 min."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.2 Der relative Deckungsbeitrag",
+   "id": "k6-2"
+  },
+  {
+   "t": "p",
+   "text": "Wenn die Maschinenzeit knapp ist, kommt es nicht darauf an, was ein Stück bringt, sondern was eine **Minute Engpasszeit** bringt:"
+  },
+  {
+   "t": "formel",
+   "text": "relativer db = db : Zeit je Stück im Engpass   (in € je Minute)"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Hoodie Stick",
+    "Cap Stick"
+   ],
+   "rows": [
+    [
+     "db",
+     "38,50 €",
+     "18,70 €"
+    ],
+    [
+     "Zeit je Stück",
+     "20 min",
+     "8 min"
+    ],
+    [
+     "relativer db",
+     "1,925 €/min",
+     "2,3375 €/min"
+    ],
+    [
+     "Rang nach relativem db",
+     "2",
+     "**1**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Der Hoodie hat den höheren **absoluten** db, die Cap den höheren **relativen** db. In 20 min Stickzeit entsteht ein Hoodie (38,50 €) oder es entstehen 2,5 Caps (2,5 · 18,70 € = 46,75 €). Die Cap nutzt die knappe Zeit besser."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Bei einem Engpass entscheidet der relative db (db je Engpasseinheit) über die Rangfolge, nicht der absolute db."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "hinweis",
+   "title": "Runden",
+   "children": [
+    {
+     "t": "p",
+     "text": "Rechne den relativen db für die Rangfolge mit genug Nachkommastellen. Hier: 1,925 und 2,3375. Gerundet auf zwei Stellen (1,93 und 2,34) ist die Rangfolge dieselbe, bei knappen Fällen aber nicht immer."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.3 Rangfolge und Mengen: das Schema",
+   "id": "k6-3"
+  },
+  {
+   "t": "p",
+   "text": "Im Abitur wird das optimale Produktionsprogramm in einem festen Schema dargestellt. Die Zeilen stehen in dieser Reihenfolge:"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "p → kv → db",
+    "Zeit je Stück → relativer db → Rang",
+    "Menge → beanspruchte Zeit → Restkapazität",
+    "DB je Produkt → Summe DB → − Kf → Betriebsergebnis"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Verteilt wird nach Rang: Das Produkt mit Rang 1 bekommt seine volle Absatzmenge. Mit der Restkapazität geht es zu Rang 2 und so weiter. Passt die volle Menge nicht mehr hinein, rechnest du Restkapazität : Zeit je Stück und **rundest ab**."
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Stickmaschine im Dezember (4.150 min)",
+   "children": [
+    {
+     "t": "table",
+     "head": [
+      "",
+      "Hoodie Stick",
+      "Cap Stick"
+     ],
+     "rows": [
+      [
+       "p (€)",
+       "55,00",
+       "25,00"
+      ],
+      [
+       "− kv (€)",
+       "16,50",
+       "6,30"
+      ],
+      [
+       "= db (€)",
+       "38,50",
+       "18,70"
+      ],
+      [
+       "Zeit je Stück (min)",
+       "20",
+       "8"
+      ],
+      [
+       "relativer db (€/min)",
+       "1,925",
+       "2,3375"
+      ],
+      [
+       "Rang",
+       "2",
+       "1"
+      ],
+      [
+       "Menge (Stück)",
+       "107",
+       "250"
+      ],
+      [
+       "beanspruchte Zeit (min)",
+       "2.140",
+       "2.000"
+      ],
+      [
+       "Restkapazität (min)",
+       "10",
+       "2.150"
+      ],
+      [
+       "DB (€)",
+       "4.119,50",
+       "4.675,00"
+      ],
+      [
+       "**Summe DB Stickmaschine (€)**",
+       "",
+       "**8.794,50**"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "r"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "So wurde gerechnet (in der Reihenfolge der Ränge):"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Rang 1, Cap: 250 · 8 = 2.000 min. Restkapazität: 4.150 − 2.000 = 2.150 min.",
+      "Rang 2, Hoodie: 2.150 : 20 = 107,5 → **abrunden auf 107** Stück. 107 · 20 = 2.140 min. Restkapazität: 10 min."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "img",
+   "cap": "Kapazitätsbedarf und Belegung der Stickmaschine im Dezember",
+   "src": "img/kapazitaet_stick"
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler: Aufrunden beim Rest",
+   "children": [
+    {
+     "t": "p",
+     "text": "Beim Engpass wird die letzte Menge immer **abgerundet**. 108 Hoodies bräuchten 2.160 min, es sind aber nur 2.150 min frei. Bei der Gewinnschwelle dagegen wird aufgerundet. Merke dir den Unterschied: Gewinnschwelle → auf, Engpass → ab."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.4 Pflichtmengen zuerst",
+   "id": "k6-4"
+  },
+  {
+   "t": "p",
+   "text": "Hat sich ein Betrieb vertraglich zu einer Mindestmenge verpflichtet (Rahmenvertrag, Liefervertrag), wird diese **Pflichtmenge vor der Rangfolge** eingeplant. Erst die verbleibende Kapazität wird nach dem relativen db verteilt."
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Störung im Siebdruck",
+   "children": [
+    {
+     "t": "p",
+     "text": "Der Belichter im Siebdruck ist defekt. Im laufenden Monat stehen nur 1.500 min zur Verfügung. Bedarf: 800 Stoffbeutel · 1,5 min + 400 Vereinsshirts · 2 min = 2.000 min > 1.500 min → Engpass."
+    },
+    {
+     "t": "p",
+     "text": "Relativer db: Stoffbeutel 9,20 : 1,5 = 6,13 €/min (Rang 1), Vereinsshirt 4,20 : 2 = 2,10 €/min (Rang 2)."
+    },
+    {
+     "t": "p",
+     "text": "**Ohne Pflichtmenge** (falsch, weil der Vertrag nicht beachtet wird): 800 Beutel (1.200 min), dann 300 : 2 = 150 Vereinsshirts. DB = 7.360 + 630 = 7.990 €. Aber 150 < 200, der Rahmenvertrag wäre verletzt."
+    },
+    {
+     "t": "p",
+     "text": "**Mit Pflichtmenge** (richtig):"
+    },
+    {
+     "t": "ol",
+     "items": [
+      "Pflicht: 200 Vereinsshirts · 2 min = 400 min. Rest: 1.100 min.",
+      "Rang 1, Stoffbeutel: 1.100 : 1,5 = 733,3 → 733 Stück (1.099,5 min). Rest: 0,5 min.",
+      "Rang 2, Vereinsshirt: über die Pflichtmenge hinaus ist keine Zeit mehr frei."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "DB = 733 · 9,20 + 200 · 4,20 = 6.743,60 + 840,00 = **7.583,60 €**. Der Vertrag „kostet“ in diesem Monat 7.990,00 − 7.583,60 = 406,40 € DB."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Pflichtmengen erst am Ende berücksichtigen oder ganz vergessen. Die Pflichtmenge kommt **zuerst**, auch wenn das Produkt einen niedrigen relativen db hat."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.5 Das Betriebsergebnis",
+   "id": "k6-5"
+  },
+  {
+   "t": "p",
+   "text": "Zum Schluss rechnest du das Betriebsergebnis des ganzen Betriebs. Die Fixkosten bleiben auch bei einem Engpass gleich (26.900 €)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "€"
+   ],
+   "rows": [
+    [
+     "DB der Produkte ohne Engpass (T-Shirt Print, Hoodie Print, Stoffbeutel, Vereinsshirt)",
+     "26.290,00"
+    ],
+    [
+     "+ DB Stickmaschine (optimales Programm)",
+     "8.794,50"
+    ],
+    [
+     "= Summe DB",
+     "35.084,50"
+    ],
+    [
+     "− Kf",
+     "26.900,00"
+    ],
+    [
+     "= Betriebsergebnis",
+     "**8.184,50**"
+    ]
+   ],
+   "align": [
+    "l",
+    "r"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.6 Absoluter oder relativer db? Der Vergleich",
+   "id": "k6-6"
+  },
+  {
+   "t": "p",
+   "text": "Würde Jana nach dem **absoluten** db planen, kämen die Hoodies zuerst:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "nach absolutem db",
+    "nach relativem db"
+   ],
+   "rows": [
+    [
+     "Rang 1",
+     "Hoodie Stick: 150 Stück (3.000 min)",
+     "Cap Stick: 250 Stück (2.000 min)"
+    ],
+    [
+     "Rang 2",
+     "Cap Stick: 1.150 : 8 = 143,75 → 143 Stück",
+     "Hoodie Stick: 2.150 : 20 = 107,5 → 107 Stück"
+    ],
+    [
+     "Summe DB Stickmaschine",
+     "8.449,10 €",
+     "**8.794,50 €**"
+    ],
+    [
+     "Betriebsergebnis",
+     "7.839,10 €",
+     "**8.184,50 €**"
+    ]
+   ],
+   "align": [
+    "l",
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Der relative db bringt 345,40 € mehr. Achtung: Es gibt nicht immer einen Rangwechsel. Hat ein Produkt sowohl den höheren absoluten als auch den höheren relativen db, führen beide Wege zum selben Ergebnis."
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Absoluter db: Was bringt **ein Stück**? Gilt, wenn kein Engpass besteht (z. B. Zusatzauftrag, Produkt streichen)."
+    },
+    {
+     "t": "p",
+     "text": "Relativer db: Was bringt **eine Minute Engpasszeit**? Gilt, wenn ein Engpass besteht."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.7 Gründe gegen das optimale Programm",
+   "id": "k6-7"
+  },
+  {
+   "t": "p",
+   "text": "Das rechnerisch optimale Programm ist nicht automatisch die beste Entscheidung. Im Abitur sollst du es kritisch beurteilen:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Kundenbeziehungen:** 43 Hoodie-Kunden gehen im Dezember leer aus. Verärgerte Kunden kommen vielleicht nicht wieder, gerade im Weihnachtsgeschäft.",
+    "**Verbundeffekte:** Wer einen Hoodie mit Vereinslogo bestellt, kauft oft auch Caps. Fehlt ein Produkt, fehlt auch der Umsatz mit dem anderen.",
+    "**Verträge und Zusagen:** Fest zugesagte Aufträge müssen geliefert werden (Pflichtmengen).",
+    "**Engpass beseitigen statt verwalten:** Ist der Engpass nur vorübergehend, helfen vielleicht Überstunden (Zuschlag erhöht kv) oder eine Aushilfe. Ist er dauerhaft, lohnt sich eine Investition, etwa die zweite Stickmaschine.",
+    "**Unsichere Daten:** Absatzmengen sind Prognosen. Ändern sich Preise oder Zeiten, ändert sich die Rangfolge.",
+    "**Zukunft:** Ein Produkt mit niedrigem relativen db kann für die Zukunft wichtig sein (Kapitel 7)."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "6.8 Übungen zu Kapitel 6",
+   "id": "k6-8"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 6.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Im Januar ist die Stickmaschine wegen einer Reparatur nur 3.000 min verfügbar. Ermittle das optimale Programm für Hoodie Stick und Cap Stick im Schema und berechne das Betriebsergebnis von DRUCKREIF."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 6.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Sophie meldet: „Der DTF-Drucker läuft diesen Monat nur 60 Stunden.“ Prüfe, ob ein Engpass vorliegt (T-Shirt Print 600 Stück à 4 min, Hoodie Print 300 Stück à 8 min), ermittle das optimale Programm und das Betriebsergebnis."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 6.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Der Druckkopf des DTF-Druckers ist defekt, es stehen nur 3.500 min zur Verfügung. Vergleiche die Planung nach dem absoluten db mit der Planung nach dem relativen db. Wie hoch ist der Unterschied im DB?"
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "7 Produktprogramm beurteilen",
+   "id": "k7"
+  },
+  {
+   "t": "station",
+   "text": "Station 7 · Wohin mit dem Sortiment?"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina hat eine Upcycling-Jacke entworfen. Die Caps boomen, die Vereinsshirts stagnieren. Jana fragt: „Welche Produkte haben Zukunft und wo stecken wir unser Geld hinein?“"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Die Deckungsbeitragsrechnung zeigt, womit DRUCKREIF **heute** Geld verdient. Ob ein Produkt auch **morgen** noch trägt, zeigen der Produktlebenszyklus und die Portfolio-Matrix."
+  },
+  {
+   "t": "h2",
+   "text": "7.1 Der Produktlebenszyklus",
+   "id": "k7-1"
+  },
+  {
+   "t": "p",
+   "text": "Ein Produkt durchläuft typischerweise fünf Phasen. Umsatz und Gewinn verändern sich dabei:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Phase",
+    "Umsatz",
+    "Deckungsbeitrag/Gewinn",
+    "typische Strategie",
+    "DRUCKREIF"
+   ],
+   "rows": [
+    [
+     "Einführung",
+     "gering, langsam steigend",
+     "meist Verlust (hohe Kosten für Entwicklung und Werbung)",
+     "bekannt machen, Werbung",
+     "Upcycling-Jacke (geplant)"
+    ],
+    [
+     "Wachstum",
+     "stark steigend",
+     "Gewinnschwelle wird überschritten",
+     "Kapazität ausbauen, Marke stärken",
+     "Cap Stick"
+    ],
+    [
+     "Reife",
+     "hoch, wächst langsamer",
+     "höchster Gewinn",
+     "Position halten, Varianten anbieten",
+     "T-Shirt Print"
+    ],
+    [
+     "Sättigung",
+     "stagniert",
+     "sinkend (Preisdruck)",
+     "Kosten senken, Produkt auffrischen (Relaunch)",
+     "Vereinsshirt"
+    ],
+    [
+     "Rückgang",
+     "sinkt",
+     "gering oder negativ",
+     "auslaufen lassen oder ersetzen",
+     "(derzeit keines)"
+    ]
+   ],
+   "align": [
+    "l",
+    "l",
+    "l",
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "img",
+   "cap": "Produktlebenszyklus mit den Produkten von DRUCKREIF",
+   "src": "img/lebenszyklus"
+  },
+  {
+   "t": "box",
+   "kind": "merke",
+   "title": "Merke",
+   "children": [
+    {
+     "t": "p",
+     "text": "Ein ausgewogenes Sortiment hat Produkte in verschiedenen Phasen: Reife Produkte verdienen das Geld, das neue Produkte in der Einführung brauchen."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "7.2 Die Portfolio-Matrix",
+   "id": "k7-2"
+  },
+  {
+   "t": "p",
+   "text": "Die Portfolio-Matrix (nach der Boston Consulting Group) ordnet Produkte nach zwei Merkmalen: **Marktwachstum** (Zukunftschancen) und **relativer Marktanteil** (Stärke im Vergleich zum größten Konkurrenten)."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Feld",
+    "Marktwachstum",
+    "Marktanteil",
+    "Bedeutung",
+    "Normstrategie"
+   ],
+   "rows": [
+    [
+     "Fragezeichen",
+     "hoch",
+     "niedrig",
+     "unsicher, braucht Geld",
+     "investieren oder aufgeben"
+    ],
+    [
+     "Stern",
+     "hoch",
+     "hoch",
+     "Hoffnungsträger",
+     "investieren, ausbauen"
+    ],
+    [
+     "Cash-Cow",
+     "niedrig",
+     "hoch",
+     "bringt sicheres Geld",
+     "Geld abschöpfen, wenig investieren"
+    ],
+    [
+     "Armer Hund",
+     "niedrig",
+     "niedrig",
+     "kaum Zukunft",
+     "aufgeben oder auslaufen lassen"
+    ]
+   ],
+   "align": [
+    "l",
+    "l",
+    "l",
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "img",
+   "cap": "Portfolio-Matrix von DRUCKREIF (qualitative Einordnung)",
+   "src": "img/portfolio"
+  },
+  {
+   "t": "p",
+   "text": "Die Einordnung bei DRUCKREIF: Die **Upcycling-Jacke** ist ein Fragezeichen: Der Markt für nachhaltige Mode wächst, DRUCKREIF ist dort aber noch nicht vertreten. Die **Cap Stick** ist im Trend und wächst: ein Stern. Das **T-Shirt Print** bringt mit 9.000 € den höchsten DB, der Markt wächst kaum: eine Cash-Cow. Auch das **Vereinsshirt** ist eine Cash-Cow mit festem Absatz durch den Rahmenvertrag, allerdings mit wenig Marge."
+  },
+  {
+   "t": "h2",
+   "text": "7.3 Verbindung zur Deckungsbeitragsrechnung",
+   "id": "k7-3"
+  },
+  {
+   "t": "p",
+   "text": "Erst die Kombination ergibt ein vollständiges Bild:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Cap Stick:** Stern im Portfolio **und** Rang 1 beim Engpass Stickmaschine (höchster relativer db). Weil die Stickmaschine schon im Normalmonat zu 83,3 % ausgelastet ist, spricht viel für die zweite Stickmaschine. Das ist Janas Kreditantrag.",
+    "**T-Shirt Print:** Cash-Cow mit dem höchsten DB. Es finanziert neue Produkte wie die Upcycling-Jacke.",
+    "**Vereinsshirt:** geringer db (4,20 €), niedrigster relativer db im Siebdruck, aber sicherer Absatz und Pflichtmenge. Nicht streichen, aber den Preis nachverhandeln.",
+    "**Upcycling-Jacke:** In der Einführung zählt die Gewinnschwelle (Kapitel 3): Ab welcher Menge deckt die Jacke ihre zusätzlichen Fixkosten?"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "fehler",
+   "title": "Typischer Fehler",
+   "children": [
+    {
+     "t": "p",
+     "text": "Nur mit dem aktuellen DB argumentieren („Das Vereinsshirt bringt am wenigsten, also weg damit“) oder nur mit dem Portfolio („Stern, also ausbauen“). Eine gute Beurteilung verbindet beide Sichtweisen und belegt sie mit Zahlen."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "7.4 Eine Empfehlung schreiben",
+   "id": "k7-4"
+  },
+  {
+   "t": "p",
+   "text": "So baust du eine begründete Empfehlung auf (Operator „beurteilen“ oder „Stellung nehmen“):"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Befund:** Was zeigen die Zahlen? (db, DB, relativer db, Auslastung)",
+    "**Einordnung:** In welcher Phase und in welchem Feld steht das Produkt?",
+    "**Empfehlung:** Was soll DRUCKREIF tun? Eindeutig formulieren.",
+    "**Abwägung:** Welche Risiken und qualitativen Gesichtspunkte sprechen dagegen oder müssen beachtet werden?"
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "beispiel",
+   "title": "Beispiel: Empfehlung zur Cap Stick",
+   "children": [
+    {
+     "t": "p",
+     "text": "Die Cap Stick erzielt einen db von 18,70 € und mit 2,3375 €/min den höchsten relativen db an der Stickmaschine. Die Maschine ist im Normalmonat zu 83,3 % ausgelastet, im Dezember reichte sie nicht aus. Die Cap befindet sich in der Wachstumsphase und ist im Portfolio ein Stern. Ich empfehle, die Kapazität für Caps auszubauen, etwa mit der zweiten Stickmaschine. Zu beachten ist, dass Trends schnell vorbeigehen können und eine weitere Leasingrate die Fixkosten sprungfix erhöht."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "7.5 Übungen zu Kapitel 7",
+   "id": "k7-5"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 7.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Beschreibe die Phasen des Produktlebenszyklus und ordne die Produkte von DRUCKREIF begründet zu."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 7.2",
+   "children": [
+    {
+     "t": "p",
+     "text": "Die Upcycling-Jacke ist ein Fragezeichen. Erläutere, welche Strategien für ein Fragezeichen infrage kommen und welche Zahlen Jana vor der Entscheidung kennen sollte."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 7.3",
+   "children": [
+    {
+     "t": "p",
+     "text": "Lina sagt: „Die Vereinsshirts sind ein armer Hund, die streichen wir.“ Nimm Stellung, verbinde dabei Portfolio und Deckungsbeitragsrechnung."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "8 Abitur-Training",
+   "id": "k8"
+  },
+  {
+   "t": "station",
+   "text": "Station 8 · Das Bankgespräch"
+  },
+  {
+   "t": "box",
+   "kind": "einstieg",
+   "title": "",
+   "children": [
+    {
+     "t": "p",
+     "text": "Heute ist das Bankgespräch. Die Beraterin prüft mit Fällen anderer Firmen, ob DRUCKREIF wirklich rechnen kann. Jana verlässt sich auf dich."
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "8.1 Entscheidungsregeln auf einen Blick",
+   "id": "k8-1"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Situation",
+    "Regel"
+   ],
+   "rows": [
+    [
+     "Ab welcher Menge Gewinn?",
+     "Gewinnschwelle x = Kf : db, **aufrunden**"
+    ],
+    [
+     "Gewinn bei einer Menge",
+     "G(x) = db · x − Kf"
+    ],
+    [
+     "Zusatzauftrag, freie Kapazität",
+     "annehmen, wenn p > kv (db > 0)"
+    ],
+    [
+     "Zusatzauftrag, keine freie Kapazität",
+     "annehmen, wenn p > kv + entgangener DB je Stück"
+    ],
+    [
+     "Kurzfristige Preisuntergrenze",
+     "kv"
+    ],
+    [
+     "Langfristige Preisuntergrenze",
+     "k (Selbstkosten)"
+    ],
+    [
+     "Produkt streichen?",
+     "nicht streichen, solange db > 0 und die Fixkosten bleiben"
+    ],
+    [
+     "Kein Engpass",
+     "alle Produkte mit db > 0 in voller Absatzmenge"
+    ],
+    [
+     "Engpass",
+     "Pflichtmengen zuerst, dann Rangfolge nach **relativem db**, Rest **abrunden**"
+    ],
+    [
+     "Gewinnmaximum (lineare Kosten)",
+     "an der Kapazitätsgrenze bzw. bei der maximalen Absatzmenge"
+    ]
+   ],
+   "align": [
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "8.2 Schritt für Schritt",
+   "id": "k8-2"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Lesen und markieren:** Was ist gegeben (p, kv, Kf, Zeiten, Kapazität, Absatz, Pflichtmengen)? Was ist gefragt?",
+    "**Situation erkennen:** Gewinnschwelle, Zusatzauftrag, Streichen oder Engpass? Nutze die Tabelle in 8.1.",
+    "**Einheiten angleichen:** Stunden in Minuten, Monat oder Jahr?",
+    "**Rechnen im Schema:** db zuerst, dann je nach Situation weiter. Jeden Schritt hinschreiben.",
+    "**Runden prüfen:** Gewinnschwelle auf, Engpassmenge ab.",
+    "**Ergebnis formulieren:** Ein Antwortsatz mit Einheit.",
+    "**Beurteilen:** Bei „beurteilen“ und „Stellung nehmen“ immer qualitative Gesichtspunkte ergänzen und zu einem eindeutigen Urteil kommen."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "8.3 Operatoren",
+   "id": "k8-3"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operator",
+    "Was du tun musst"
+   ],
+   "rows": [
+    [
+     "nennen",
+     "Begriffe oder Gesichtspunkte ohne Erklärung aufzählen"
+    ],
+    [
+     "beschreiben",
+     "Sachverhalte mit eigenen Worten geordnet wiedergeben"
+    ],
+    [
+     "berechnen, ermitteln",
+     "Rechenweg nachvollziehbar darstellen, Ergebnis mit Einheit"
+    ],
+    [
+     "erklären",
+     "Ursache und Wirkung verständlich machen (warum?)"
+    ],
+    [
+     "erläutern",
+     "erklären und mit Beispielen oder Zahlen veranschaulichen"
+    ],
+    [
+     "darstellen",
+     "Zusammenhänge strukturiert aufzeigen, auch als Schema oder Grafik"
+    ],
+    [
+     "vergleichen",
+     "Gemeinsamkeiten und Unterschiede kriteriengeleitet herausarbeiten"
+    ],
+    [
+     "analysieren",
+     "Material oder Zahlen gezielt untersuchen und auswerten"
+    ],
+    [
+     "beurteilen",
+     "Aussage an Kriterien prüfen und zu einem begründeten Urteil kommen"
+    ],
+    [
+     "Stellung nehmen, bewerten",
+     "wie beurteilen, zusätzlich mit eigener, begründeter Wertung"
+    ],
+    [
+     "entwickeln",
+     "einen eigenen Vorschlag oder eine Lösung erarbeiten und begründen"
+    ]
+   ],
+   "align": [
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "8.4 Checkliste: typische Fehler",
+   "id": "k8-4"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Fehler",
+    "Richtig"
+   ],
+   "rows": [
+    [
+     "Gewinnschwelle abgerundet",
+     "immer aufrunden"
+    ],
+    [
+     "Engpassmenge aufgerundet",
+     "immer abrunden"
+    ],
+    [
+     "Umsatz mit Gewinn verwechselt",
+     "Betriebsergebnis = Summe DB − Kf"
+    ],
+    [
+     "Zusatzauftrag mit Selbstkosten k verglichen",
+     "bei freier Kapazität mit kv vergleichen"
+    ],
+    [
+     "Produkt mit negativem Vollkostenergebnis gestrichen",
+     "auf den DB schauen, Fixkosten bleiben"
+    ],
+    [
+     "Rangfolge nach absolutem db trotz Engpass",
+     "relativer db = db : Engpasszeit"
+    ],
+    [
+     "Engpass nicht geprüft",
+     "zuerst Kapazitätsbedarf mit Kapazität vergleichen"
+    ],
+    [
+     "Stunden und Minuten gemischt",
+     "alles in dieselbe Einheit umrechnen"
+    ],
+    [
+     "Pflichtmenge vergessen oder zuletzt eingeplant",
+     "Pflichtmenge vor der Rangfolge"
+    ],
+    [
+     "Fixkosten auf Produkte verteilt",
+     "Kf als Block am Ende abziehen"
+    ],
+    [
+     "Kf bei Änderungen in den db eingerechnet",
+     "db = p − kv, Kf beeinflusst nur die Gewinnschwelle"
+    ],
+    [
+     "nur gerechnet, nicht beurteilt",
+     "qualitative Gesichtspunkte und eindeutiges Urteil"
+    ]
+   ],
+   "align": [
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "8.5 Abiturnahe Übung: Holzwerk Weiland GmbH",
+   "id": "k8-5"
+  },
+  {
+   "t": "box",
+   "kind": "uebung",
+   "title": "Übung 8.1",
+   "children": [
+    {
+     "t": "p",
+     "text": "Die Holzwerk Weiland GmbH stellt drei Produkte auf einer CNC-Fräse her. Die Fräse steht im Monat 250 Stunden zur Verfügung. Die Fixkosten betragen 25.000 € je Monat. Mit einem Möbelhaus besteht ein Liefervertrag über mindestens 100 Tische im Monat."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Produkt",
+      "p (€)",
+      "kv (€)",
+      "Fräszeit (min/Stück)",
+      "Absatz (Stück/Monat)"
+     ],
+     "rows": [
+      [
+       "Regal",
+       "120",
+       "70",
+       "20",
+       "400"
+      ],
+      [
+       "Tisch",
+       "260",
+       "170",
+       "45",
+       "200"
+      ],
+      [
+       "Hocker",
+       "45",
+       "21",
+       "8",
+       "600"
+      ]
+     ],
+     "align": [
+      "l",
+      "r",
+      "r",
+      "r",
+      "r"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "a) Prüfe, ob die Fräse ein Engpass ist."
+    },
+    {
+     "t": "p",
+     "text": "b) Ermittle das optimale Produktionsprogramm im Schema."
+    },
+    {
+     "t": "p",
+     "text": "c) Berechne das Betriebsergebnis."
+    },
+    {
+     "t": "p",
+     "text": "d) Ein Mitarbeiter schlägt vor, nach dem höchsten db zu fertigen (Tische zuerst, ebenfalls unter Beachtung des Liefervertrags). Berechne das Betriebsergebnis und erkläre den Unterschied zu c)."
+    },
+    {
+     "t": "p",
+     "text": "e) Berechne, was der Liefervertrag das Unternehmen in diesem Monat kostet, und beurteile, ob der Vertrag beibehalten werden sollte."
+    }
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Anhang A: Formeln auf einen Blick",
+   "id": "formeln"
+  },
+  {
+   "t": "p",
+   "text": "Im Abitur gibt es keine Formelsammlung. Diese Seite musst du auswendig können."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Thema",
+    "Formel"
+   ],
+   "rows": [
+    [
+     "variable Kosten",
+     "Kv = kv · x"
+    ],
+    [
+     "Kostenfunktion (linear)",
+     "K(x) = Kf + kv · x"
+    ],
+    [
+     "fixe Kosten je Stück",
+     "kf = Kf : x"
+    ],
+    [
+     "Stückkosten (Selbstkosten)",
+     "k = K(x) : x = kf + kv"
+    ],
+    [
+     "Grenzkosten (linear)",
+     "K(x + 1) − K(x) = kv"
+    ],
+    [
+     "kv aus zwei Werten",
+     "kv = (K₂ − K₁) : (x₂ − x₁)"
+    ],
+    [
+     "Kf aus zwei Werten",
+     "Kf = K₁ − kv · x₁"
+    ],
+    [
+     "Erlös",
+     "E(x) = p · x"
+    ],
+    [
+     "Stückdeckungsbeitrag",
+     "db = p − kv"
+    ],
+    [
+     "Deckungsbeitrag gesamt",
+     "DB = db · x = E(x) − Kv"
+    ],
+    [
+     "Betriebsergebnis",
+     "Summe DB − Kf"
+    ],
+    [
+     "Gewinnfunktion",
+     "G(x) = E(x) − K(x) = db · x − Kf"
+    ],
+    [
+     "Gewinnschwelle",
+     "x = Kf : db (aufrunden)"
+    ],
+    [
+     "Menge für ein Gewinnziel",
+     "x = (Kf + Gewinnziel) : db (aufrunden)"
+    ],
+    [
+     "Break-even-Umsatz",
+     "Gewinnschwelle · p"
+    ],
+    [
+     "Beschäftigungsgrad",
+     "genutzte Kapazität : verfügbare Kapazität · 100 %"
+    ],
+    [
+     "Kurzfristige Preisuntergrenze",
+     "kv"
+    ],
+    [
+     "Langfristige Preisuntergrenze",
+     "k = kv + kf"
+    ],
+    [
+     "PUG bei Verdrängung",
+     "kv + entgangener DB : Menge des Zusatzauftrags"
+    ],
+    [
+     "Kapazitätsbedarf",
+     "Summe (Zeit je Stück · Absatzmenge)"
+    ],
+    [
+     "relativer Deckungsbeitrag",
+     "db : Zeit je Stück im Engpass"
+    ],
+    [
+     "Menge im Engpass",
+     "Restkapazität : Zeit je Stück (abrunden)"
+    ]
+   ],
+   "align": [
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Anhang B: Glossar",
+   "id": "glossar"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Begriff",
+    "Erklärung"
+   ],
+   "rows": [
+    [
+     "Beschäftigungsgrad",
+     "Anteil der genutzten an der verfügbaren Kapazität in Prozent"
+    ],
+    [
+     "Betriebsergebnis",
+     "Summe der Deckungsbeiträge minus Fixkosten; Gewinn oder Verlust des Betriebs"
+    ],
+    [
+     "Break-even-Point",
+     "siehe Gewinnschwelle"
+    ],
+    [
+     "Deckungsbeitrag (DB)",
+     "Umsatz minus variable Kosten eines Produkts; Beitrag zur Deckung der Fixkosten"
+    ],
+    [
+     "Stückdeckungsbeitrag (db)",
+     "Preis minus variable Stückkosten: db = p − kv"
+    ],
+    [
+     "relativer Deckungsbeitrag",
+     "db je Einheit des Engpasses (z. B. € je Minute)"
+    ],
+    [
+     "Engpass",
+     "Kapazität, die nicht ausreicht, um alle Absatzmengen herzustellen"
+    ],
+    [
+     "Fixe Kosten (Kf)",
+     "Kosten, die unabhängig von der Menge anfallen"
+    ],
+    [
+     "Fixkostendegression",
+     "Sinken der fixen Kosten je Stück bei steigender Menge"
+    ],
+    [
+     "Gewinnschwelle",
+     "Menge, bei der Erlös und Kosten gleich sind (G = 0); auch Nutzenschwelle"
+    ],
+    [
+     "Grenzkosten",
+     "Kosten eines zusätzlichen Stücks; bei linearem Verlauf gleich kv"
+    ],
+    [
+     "Kapazität",
+     "Leistungsvermögen einer Maschine in einem Zeitraum (hier Minuten je Monat)"
+    ],
+    [
+     "Mischkosten",
+     "Kosten mit fixem und variablem Anteil (z. B. Strom)"
+    ],
+    [
+     "Pflichtmenge",
+     "vertraglich zugesagte Mindestmenge; wird vor der Rangfolge eingeplant"
+    ],
+    [
+     "Portfolio-Matrix",
+     "Einordnung von Produkten nach Marktwachstum und relativem Marktanteil"
+    ],
+    [
+     "Preisuntergrenze (PUG)",
+     "niedrigster akzeptabler Preis; kurzfristig kv, langfristig k"
+    ],
+    [
+     "Produktlebenszyklus",
+     "Phasen eines Produkts von der Einführung bis zum Rückgang"
+    ],
+    [
+     "Selbstkosten (k)",
+     "Gesamtkosten je Stück einschließlich anteiliger Fixkosten"
+    ],
+    [
+     "Sprungfixe Kosten",
+     "Fixkosten, die ab einer bestimmten Menge auf ein höheres Niveau springen"
+    ],
+    [
+     "Variable Kosten (Kv)",
+     "Kosten, die mit der Menge steigen"
+    ],
+    [
+     "Verdrängung",
+     "Ein Zusatzauftrag nimmt Kapazität, die sonst für andere Aufträge genutzt würde"
+    ],
+    [
+     "Vollkostenergebnis",
+     "Ergebnis eines Produkts nach Verteilung der Fixkosten; ungeeignet für kurzfristige Entscheidungen"
+    ],
+    [
+     "Zusatzauftrag",
+     "Auftrag, der zum normalen Geschäft hinzukommt, oft zu einem Sonderpreis"
+    ]
+   ],
+   "align": [
+    "l",
+    "l"
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "Anhang C: Lösungen",
+   "id": "loesungen"
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 0",
+   "id": "l0"
+  },
+  {
+   "t": "p",
+   "text": "**0.1** a) variabel, b) fix, c) variabel, d) fix (festes Monatsgehalt), e) Mischkosten (Grundpreis fix, Verbrauch variabel), f) fix."
+  },
+  {
+   "t": "p",
+   "text": "**0.2** kv = 5,00 + 1,00 + 0,30 = 6,30 €. Kv = 6,30 € · 250 = 1.575 €."
+  },
+  {
+   "t": "p",
+   "text": "**0.3** Die Aussage stimmt nicht. Nur die variablen Kosten halbieren sich (von 17.860 € auf 8.930 €). Die Fixkosten von 26.900 € bleiben. Die Gesamtkosten sinken von 44.760 € nur auf 35.830 € und nicht auf die Hälfte (22.380 €)."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 1",
+   "id": "l1"
+  },
+  {
+   "t": "p",
+   "text": "**1.1** K(250) = 2.400 + 6,50 · 250 = 4.025 €. kf = 2.400 : 250 = 9,60 €. k = 4.025 : 250 = 16,10 € (= 9,60 + 6,50)."
+  },
+  {
+   "t": "p",
+   "text": "**1.2** kv = (8.650 − 6.250) : (900 − 500) = 2.400 : 400 = 6,00 €. Kf = 6.250 − 6,00 · 500 = 3.250 €. K(x) = 3.250 + 6 · x. Probe: K(900) = 3.250 + 5.400 = 8.650 € ✓"
+  },
+  {
+   "t": "p",
+   "text": "**1.3** Lina rechnet mit den Selbstkosten, in denen anteilige Fixkosten stecken. Die Fixkosten steigen durch 100 zusätzliche Caps aber nicht. Die Mehrkosten sind die Grenzkosten: 100 · 6,30 € = 630 € (und nicht 1.862 €)."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 2",
+   "id": "l2"
+  },
+  {
+   "t": "p",
+   "text": "**2.1** db = 25,00 − 6,30 = 18,70 €. DB = 18,70 · 250 = 4.675 €. Anteil an der Summe der DB: 4.675 : 36.740 = 12,72 %."
+  },
+  {
+   "t": "p",
+   "text": "**2.2** db = 42,00 − 17,50 = 24,50 €. DB = 24,50 · 300 = 7.350 €. Summe DB = 36.740 − 8.250 + 7.350 = 35.840 €. Betriebsergebnis = 35.840 − 26.900 = 8.940 € (900 € weniger als vorher)."
+  },
+  {
+   "t": "p",
+   "text": "**2.3** 54.600 € sind der Umsatz, also Preis mal Menge aller Produkte. Davon gehen zuerst die variablen Kosten (17.860 €) ab, es bleibt ein Deckungsbeitrag von 36.740 €. Erst nach Abzug der Fixkosten (26.900 €) bleibt das Betriebsergebnis von 9.840 €."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 3",
+   "id": "l3"
+  },
+  {
+   "t": "p",
+   "text": "**3.1** db = 16,00 − 6,50 = 9,50 €. Gewinnschwelle = 2.400 : 9,50 = 252,6 → 253 Stück. G(300) = 9,50 · 300 − 2.400 = 450 €."
+  },
+  {
+   "t": "p",
+   "text": "**3.2** x = (2.400 + 1.500) : 11,50 = 339,1 → 340 Stück. Probe: G(340) = 1.510 €, G(339) = 1.498,50 € (zu wenig)."
+  },
+  {
+   "t": "p",
+   "text": "**3.3** Die Kostengerade wird parallel nach oben verschoben und beginnt bei 3.000 € statt bei 2.400 €. Die Steigung (kv = 6,50 €) bleibt gleich. Der Schnittpunkt mit der Erlösgeraden wandert nach rechts: neue Gewinnschwelle 3.000 : 11,50 = 260,9 → 261 Stück."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 4",
+   "id": "l4"
+  },
+  {
+   "t": "p",
+   "text": "**4.1** Kapazität: 200 · 1,5 = 300 min, frei sind 6.000 min. db = 5,00 − 2,80 = 2,20 € > 0 → annehmen. Zusatz-DB = 2,20 · 200 = 440 €. Qualitativ z. B.: Werbung bei Eltern (Folgeaufträge) oder Gefahr für das Preisgefüge, wenn Kunden im Onlineshop 12,00 € zahlen."
+  },
+  {
+   "t": "p",
+   "text": "**4.2** Kapazität: 300 · 2 = 600 min, frei. db = 5,00 − 5,30 = −0,30 € < 0 → rechnerisch ablehnen, der Auftrag würde den DB um 90 € senken. Lina möchte zusagen, weil der TSV ein treuer Kunde mit Rahmenvertrag ist, weil das Turnier Werbung für DRUCKREIF bringt und weil der Verein auch andere Produkte kauft. Möglicher Kompromiss: Preis mindestens auf kv (5,30 €) nachverhandeln."
+  },
+  {
+   "t": "p",
+   "text": "**4.3** Kapazität: 100 · 8 = 800 min, frei sind 1.000 min. db = 12,00 − 6,30 = 5,70 € > 0 → annehmen, Zusatz-DB = 570 €. Jana tappt in die Vollkosten-Falle: Die Fixkosten in den 18,62 € fallen ohnehin an. Allerdings darf der Preis von 12,00 € kein Dauerpreis werden (langfristige PUG = k), und Stammkunden im Onlineshop zahlen 25,00 €."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 5",
+   "id": "l5"
+  },
+  {
+   "t": "p",
+   "text": "**5.1** Es fallen 200 Vereinsshirts weg: 200 · 4,20 € = 840 € DB. Betriebsergebnis = 9.840 − 840 = 9.000 €."
+  },
+  {
+   "t": "p",
+   "text": "**5.2** db = 9,50 − 9,80 = −0,30 €. Bei 400 Stück: DB = −120 €, bei 200 Stück: −60 €. Jetzt verschlechtert jedes Vereinsshirt das Ergebnis. DRUCKREIF sollte mit dem TSV einen höheren Preis (mindestens 9,80 €) verhandeln. Gelingt das nicht, nur die Pflichtmenge liefern und den Rahmenvertrag zum nächsten Termin prüfen. Qualitativ ist die Kundenbeziehung zum TSV abzuwägen."
+  },
+  {
+   "t": "p",
+   "text": "**5.3** Gegen das Streichen z. B.: Kundenbindung, Verbundeffekte mit anderen Produkten, Verträge bzw. Pflichtmengen, Image, Auslastung der Maschinen. Dafür trotz positivem DB z. B.: Das Produkt belegt Engpass-Kapazität, die ein Produkt mit höherem relativen db besser nutzen würde, oder durch das Streichen fallen Fixkosten weg."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 6",
+   "id": "l6"
+  },
+  {
+   "t": "p",
+   "text": "**6.1** Bedarf 5.000 min > 3.000 min → Engpass."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Hoodie Stick",
+    "Cap Stick"
+   ],
+   "rows": [
+    [
+     "p (€)",
+     "55,00",
+     "25,00"
+    ],
+    [
+     "− kv (€)",
+     "16,50",
+     "6,30"
+    ],
+    [
+     "= db (€)",
+     "38,50",
+     "18,70"
+    ],
+    [
+     "Zeit je Stück (min)",
+     "20",
+     "8"
+    ],
+    [
+     "relativer db (€/min)",
+     "1,925",
+     "2,3375"
+    ],
+    [
+     "Rang",
+     "2",
+     "1"
+    ],
+    [
+     "Menge (Stück)",
+     "50",
+     "250"
+    ],
+    [
+     "beanspruchte Zeit (min)",
+     "1.000",
+     "2.000"
+    ],
+    [
+     "Restkapazität (min)",
+     "0",
+     "1.000"
+    ],
+    [
+     "DB (€)",
+     "1.925,00",
+     "4.675,00"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Summe DB Stickmaschine 6.600 €. Betriebsergebnis = 26.290 + 6.600 − 26.900 = 5.990 €."
+  },
+  {
+   "t": "p",
+   "text": "**6.2** 60 h = 3.600 min. Bedarf: 600 · 4 + 300 · 8 = 4.800 min > 3.600 min → Engpass. Relativer db: T-Shirt 15,00 : 4 = 3,75 €/min (Rang 1), Hoodie 27,50 : 8 = 3,4375 €/min (Rang 2). T-Shirt: 600 Stück (2.400 min), Rest 1.200 min. Hoodie: 1.200 : 8 = 150 Stück (1.200 min), Rest 0. DB = 9.000 + 4.125 = 13.125 €. DB der übrigen Produkte: 36.740 − 9.000 − 8.250 = 19.490 €. Betriebsergebnis = 19.490 + 13.125 − 26.900 = 5.715 €."
+  },
+  {
+   "t": "p",
+   "text": "**6.3** Nach absolutem db: Hoodie 300 Stück (2.400 min), Rest 1.100 min → 1.100 : 4 = 275 T-Shirts. DB = 8.250 + 4.125 = 12.375 €. Nach relativem db: T-Shirt 600 Stück (2.400 min), Rest 1.100 min → 1.100 : 8 = 137,5 → 137 Hoodies (1.096 min, Rest 4 min). DB = 9.000 + 3.767,50 = 12.767,50 €. Der relative db bringt 392,50 € mehr."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 7",
+   "id": "l7"
+  },
+  {
+   "t": "p",
+   "text": "**7.1** Einführung (geringer Umsatz, meist Verlust): Upcycling-Jacke. Wachstum (Umsatz steigt stark): Cap Stick, weil Caps im Trend sind. Reife (hoher Umsatz, höchster Gewinn): T-Shirt Print mit dem höchsten DB. Sättigung (Umsatz stagniert): Vereinsshirt mit festem, nicht wachsendem Absatz. Rückgang: derzeit kein Produkt."
+  },
+  {
+   "t": "p",
+   "text": "**7.2** Für ein Fragezeichen gibt es zwei Strategien: gezielt investieren (Werbung, Ausbau), damit es zum Stern wird, oder aufgeben, wenn die Chancen gering sind. Vor der Entscheidung sollte Jana den Preis, kv und db der Jacke, die zusätzlichen Fixkosten, die Gewinnschwelle, die Maschinenzeit und die erwartete Absatzmenge kennen."
+  },
+  {
+   "t": "p",
+   "text": "**7.3** Das Vereinsshirt ist kein armer Hund, sondern eher eine Cash-Cow: Der Absatz ist durch den Rahmenvertrag sicher, und es hat einen positiven DB von 1.680 €. Streicht DRUCKREIF es, sinkt das Betriebsergebnis auf 8.160 €. Dazu kommen Pflichtmenge und Kundenbeziehung. Richtig ist, dass der db mit 4,20 € gering ist. Empfehlung: behalten und den Preis nachverhandeln."
+  },
+  {
+   "t": "h2",
+   "text": "Lösungen zu Kapitel 8",
+   "id": "l8"
+  },
+  {
+   "t": "p",
+   "text": "**8.1 a)** Kapazität: 250 h · 60 = 15.000 min. Bedarf: 400 · 20 + 200 · 45 + 600 · 8 = 8.000 + 9.000 + 4.800 = 21.800 min (363,33 h). 21.800 min > 15.000 min → Engpass."
+  },
+  {
+   "t": "p",
+   "text": "**b)** Pflichtmenge zuerst: 100 Tische · 45 = 4.500 min, Rest 10.500 min."
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Regal",
+    "Tisch",
+    "Hocker"
+   ],
+   "rows": [
+    [
+     "p (€)",
+     "120,00",
+     "260,00",
+     "45,00"
+    ],
+    [
+     "− kv (€)",
+     "70,00",
+     "170,00",
+     "21,00"
+    ],
+    [
+     "= db (€)",
+     "50,00",
+     "90,00",
+     "24,00"
+    ],
+    [
+     "Zeit je Stück (min)",
+     "20",
+     "45",
+     "8"
+    ],
+    [
+     "relativer db (€/min)",
+     "2,50",
+     "2,00",
+     "3,00"
+    ],
+    [
+     "Rang",
+     "2",
+     "3",
+     "1"
+    ],
+    [
+     "Menge (Stück)",
+     "285",
+     "100 (Pflicht)",
+     "600"
+    ],
+    [
+     "beanspruchte Zeit (min)",
+     "5.700",
+     "4.500",
+     "4.800"
+    ],
+    [
+     "Restkapazität (min)",
+     "0",
+     "10.500",
+     "5.700"
+    ],
+    [
+     "DB (€)",
+     "14.250",
+     "9.000",
+     "14.400"
+    ]
+   ],
+   "align": [
+    "l",
+    "r",
+    "r",
+    "r"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Rechenweg: nach der Pflichtmenge Rang 1 Hocker: 600 · 8 = 4.800 min, Rest 5.700 min. Rang 2 Regal: 5.700 : 20 = 285 Stück, Rest 0. Rang 3 Tisch: keine weitere Zeit frei."
+  },
+  {
+   "t": "p",
+   "text": "**c)** Summe DB = 14.250 + 9.000 + 14.400 = 37.650 €. Betriebsergebnis = 37.650 − 25.000 = 12.650 €."
+  },
+  {
+   "t": "p",
+   "text": "**d)** Nach absolutem db: Tische 200 Stück (9.000 min), Rest 6.000 min. Regale: 6.000 : 20 = 300 Stück, Rest 0. Hocker: 0. Summe DB = 18.000 + 15.000 = 33.000 €, Betriebsergebnis 8.000 €. Das sind 4.650 € weniger. Der Tisch hat zwar den höchsten db je Stück, braucht aber so viel Fräszeit, dass er je Minute am wenigsten bringt (2,00 €/min). Bei einem Engpass zählt der relative db."
+  },
+  {
+   "t": "p",
+   "text": "**e)** Ohne Liefervertrag: Hocker 600 (4.800 min), Regal 400 (8.000 min), Rest 2.200 min → 2.200 : 45 = 48,9 → 48 Tische (2.160 min, Rest 40 min). Summe DB = 14.400 + 20.000 + 4.320 = 38.720 €, Betriebsergebnis 13.720 €. Der Vertrag kostet in diesem Monat 13.720 − 12.650 = 1.070 €. Beurteilung: Der Vertrag sichert einen festen Abnehmer, Planbarkeit und eine langfristige Kundenbeziehung, das kann die 1.070 € rechtfertigen. Ist der Engpass dauerhaft, sollte das Unternehmen den Preis für die Tische nachverhandeln oder die Kapazität der Fräse erhöhen."
+  }
+ ]
+}
