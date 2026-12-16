@@ -757,7 +757,7 @@
       return;
     }
     const n = mappe().length;
-    const BL = [{ id: 'kann', titel: 'Kann-Liste', f: 'f-fertig' }, { id: 'bericht', titel: 'Zwischenbericht', f: 'f-senf' }, { id: 'lehrkraft', titel: 'Lehrkraft', f: 'f-zu' }];
+    const BL = [{ id: 'kann', titel: 'Kann-Liste', f: 'f-fertig' }, { id: 'bericht', titel: 'Zwischenbericht', f: 'f-senf' }, { id: 'lehrkraft', titel: 'Modus', f: 'f-zu' }];
     if (!BL.some((x) => x.id === sonstNr)) sonstNr = 'kann';
     let vorne = '';
     if (sonstNr === 'kann') {
@@ -774,9 +774,10 @@
         <div class="reihe"><button class="knopf haupt" type="button" id="export">Als Bild speichern</button><a class="knopf" id="zb-mail" href="#">✉ Per Mail an ${esc(KL.lehrer || LEHRER_STANDARD)}</a></div>
         <p class="ueber">Tipp: Das Bild kannst du in IServ hochladen. Die Mail enthält deinen Stand als Text.</p><div id="bild"></div>`;
     } else {
-      vorne = `<p class="blatt-kopf"><span>Blatt C</span><span>Lehrkraft</span></p><h3>Codes &amp; Lehrkraft</h3>
+      vorne = `<p class="blatt-kopf"><span>Blatt C</span><span>Modus</span></p><h3>Modus wählen</h3>
+        <ul class="modi"><li><b>Abiturvorbereitung:</b> alle Stationen direkt anwählbar. Den Code bekommst du von deiner Lehrkraft.</li><li><b>Lehrkraft:</b> alles offen, Klassenlink und Pflichtstationen einstellen.</li></ul>
         ${P.abi ? '<p class="ueber"><b>Abitur-Modus aktiv:</b> Alle Stationen sind direkt ansteuerbar. Innerhalb einer Station gilt die normale Reihenfolge – du kannst aber jederzeit direkt zum Kompetenzcheck.</p>' : ''}
-        <label class="feld-name">Code (Lehrkraft · Abiturvorbereitung) <input id="code" autocomplete="off"></label>
+        <label class="feld-name">Code <input id="code" autocomplete="off"></label>
         <button class="knopf" type="button" id="alle">${P.lehrkraft || P.abi ? 'Sperre wieder einschalten' : 'Code einlösen'}</button><p id="code-info" class="ueber"></p>
         ${P.lehrkraft && !checkOk(8) ? `<p class="lk-finale"><a class="knopf" href="#/finale">🎉 Vorschau: Abschluss ansehen</a></p>` : ''}
         ${checkOk(8) ? `<div class="kreditzusage-mappe"><img src="img/bund/kreditzusage.png" alt="Kreditzusage"><div><b>Kreditzusage erteilt</b><br><a href="#/finale">🎉 Finale noch einmal ansehen</a></div></div>` : ''}

@@ -596,3 +596,4 @@ body.hg-start::before { background: linear-gradient(rgba(246,241,232,.78), rgba(
 .zb-tab th, .zb-tab td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #E5DED2; }
 .zb-tab td:last-child { white-space: nowrap; }
 @media (max-width: 520px) { .faehnchen-leiste.breit .faehnchen { min-width: 0; width: 34px; height: 92px; padding: 6px 0; justify-content: center; } .faehnchen-leiste.breit .faehnchen span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; } }
+.modi { margin: 0 0 10px; padding-left: 18px; font-size: 14px; } .modi li { margin: 3px 0; }
