@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRUCKREIF · Raum ansehen</title>
+<link rel="stylesheet" href="vendor/pannellum.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+html, body { margin: 0; height: 100%; background: #1E2A30; }
+#pano { position: absolute; inset: 0; }
+.hinweis { position: absolute; left: 50%; bottom: 18px; white-space: nowrap; transform: translateX(-50%); z-index: 3; background: rgba(30,42,48,.75); color: #fff; padding: 8px 16px; border-radius: 999px; font: 600 15px system-ui, sans-serif; pointer-events: none; transition: opacity .6s; }
+.hinweis.weg { opacity: 0; }
+.stufe0 #pano { filter: blur(9px) grayscale(1) brightness(.7); }
+.stufe1 #pano { filter: blur(6px) grayscale(.8) brightness(.8); }
+.stufe2 #pano { filter: blur(3px) grayscale(.45) brightness(.9); }
+.stufe3 #pano { filter: blur(1.2px) grayscale(.15); }
+#pano { transition: filter 2.2s ease; }
+.dunkel #pano { filter: brightness(.12) grayscale(.6) blur(2px); transition: none; }
+.lichtan { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 4; background: #E3A72F; color: #4A3B05; font: 800 22px system-ui, sans-serif; padding: 10px 22px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.35); animation: licht 2.6s ease forwards; pointer-events: none; }
+@keyframes licht { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; } }
+.egg { width: 44px; height: 56px; cursor: pointer; border-radius: 10px; }
+.egg.marke { width: 22px; height: 22px; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.egg.postit { background: #FCE38A; transform: rotate(-8deg); }
+.egg.zettel { background: #fff; width: 18px; height: 24px; transform: rotate(5deg); }
+.egg.tasse { width: 26px; height: 26px; background: url(img/egg-tasse-rosemeyer.webp) center / contain no-repeat; box-shadow: none; }
+.egg.kabel { width: 74px; height: 52px; background: url(img/egg-kabelkorb.webp) center / cover no-repeat; border-radius: 6px; }
+.egg.thum { width: 96px; height: 76px; background: url(img/bund/thum-cap.png) center / contain no-repeat; box-shadow: none; }
+.egg.bank { width: 92px; height: 64px; background: url(img/bund/bank.png) center / contain no-repeat; box-shadow: none; transform: rotate(-10deg); }
+.egg.versand { width: 40px; height: 40px; background-position: center; background-size: contain; background-repeat: no-repeat; box-shadow: none; }
+.egg.versand.s-weihnachten { background-image: url(img/bund/versand-weihnachten.png); }
+.egg.versand.s-ostern { background-image: url(img/bund/versand-ostern.png); }
+.egg.versand.s-sommer { background-image: url(img/bund/versand-sommer.png); }
+.egg.versand.s-halloween { background-image: url(img/bund/versand-halloween.png); }
+.egg.marke.anh { width: 64px; height: 84px; border-radius: 0; background: center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); transform: rotate(-8deg); }
+.egg:hover { box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+.fund { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86%, 360px); background: #fff; border: 3px solid #E3A72F; border-radius: 16px; padding: 16px 18px; font: 16px/1.45 system-ui, sans-serif; color: #1E2A30; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: fund .5s cubic-bezier(.2,.8,.3,1.2); }
+.fund b { display: block; font-size: 20px; margin-bottom: 6px; }
+.fund img { display: block; width: min(70%, 240px); height: auto; margin: -70px auto 8px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); animation: nachvorn 1s cubic-bezier(.2,.8,.3,1.1); }
+@keyframes nachvorn { 0% { transform: scale(.15) rotate(-12deg); opacity: 0; } 60% { transform: scale(1.08) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+.fund { margin-top: 30px; }
+.fund button { margin-top: 10px; font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: #1F5F63; color: #fff; cursor: pointer; }
+@keyframes fund { from { transform: translate(-50%, -40%) scale(.7); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+.raumname { position: absolute; left: 12px; top: 12px; z-index: 3; background: var(--petrol); color: #fff; padding: 6px 14px; border-radius: 999px; font: 700 15px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="raumname" id="name"></div>
+<div id="pano" role="img" aria-label="360° view of the room"></div>
+<div class="hinweis" id="hinweis">Swipe or drag to look around</div>
+<script src="js/klang.js"></script>
+<script src="vendor/pannellum.js"></script>
+<script>
+/* Rundumblick durch einen Raum: raum.html?bild=img/360-buero.jpg&name=Janas Büro
+   Die Bilder sind ca. 240° breit (kein voller Kreis) – deshalb haov/vaov. */
+const q = new URLSearchParams(location.search);
+const bild = (q.get('bild') || 'img/360-buero.jpg').replace(/[^\w\-./]/g, '');
+document.getElementById('name').textContent = q.get('name') || 'DRUCKREIF';
+/* Stufe 0–3: verschwommen und grau, je Stempel schärfer; 4: frei. licht=1: einmaliges „Licht an“ */
+const stufe = Math.max(0, Math.min(4, Number(q.get('stufe') ?? 4)));
+if (q.get('licht') === '1') {
+  document.body.classList.add('dunkel');
+  setTimeout(() => {
+    document.body.classList.remove('dunkel');
+    document.body.insertAdjacentHTML('beforeend', '<div class="lichtan">💡 Licht an!</div>');
+    if (window.Klang && Klang.tusch) Klang.tusch();
+  }, 900);
+} else if (stufe < 4) document.body.classList.add('stufe' + stufe);
+const richtungStart = -2;
+const HAOV = Number(q.get('haov')) || 240, VAOV = Number(q.get('vaov')) || 120;
+/* Easter Eggs: unsichtbare Stellen, antippbar erst im ganz freigespielten Raum */
+/* Jahreszeit für das Versand-Egg: Ostern (März/April), Sommer (Mai–September), Halloween (Oktober bis 10. November), Weihnachten (11. November bis Februar) */
+const SAISON = (() => { const d = new Date(), m = d.getMonth() + 1, t = d.getDate();
+  if (m === 3 || m === 4) return 'ostern'; if (m >= 5 && m <= 9) return 'sommer'; if (m === 10 || (m === 11 && t <= 10)) return 'halloween'; return 'weihnachten'; })();
+const VERSAND = {
+  weihnachten: { text: 'Hier stapeln sich schon die Weihnachtspakete! Ben hat heimlich eins für Jana und Lina gepackt – mit Schleife und Tannenzweig.' },
+  ostern: { text: 'Ein Osterpaket mit Holzhasen – und zwei Ostereier sind auch schon aus dem Karton gerollt. Ben hat hier wohl Ostern gefeiert.' },
+  sommer: { text: 'Eine Postkarte vom Meer an der Pinnwand: „Liebe Grüße aus dem Urlaub – Lina“. Wer hält derweil die Werkstatt am Laufen?' },
+  halloween: { text: 'Ein Kürbis grinst aus dem Regal, Spinnweben inklusive. Ben findet, der Versand braucht auch mal Deko.' }
+};
+const EGGS = {
+  'img/360-lager.jpg': [{ id: 'kabelkorb', yaw: -28, pitch: -13, marke: 'anh', anh: 'img/bund/h-kabelkorb.webp', bild: 'img/egg-kabelkorb.webp', titel: '🎉 Easter Egg gefunden!', text: 'Frau Hofmanns Kabelkorb – irgendwo da drin muss doch das richtige HDMI-Kabel sein …' }],
+  'img/360-produktion.jpg': [{ id: 'tasse-rosemeyer', yaw: 27, pitch: -18, marke: 'anh', anh: 'img/bund/h-tasse-rosemeyer.webp', bild: 'img/egg-tasse-rosemeyer.webp', titel: '🎉 Easter egg found!', text: 'Mr Rosemeyer must have been here on a company visit – and he left his coffee behind.' }],
+  'img/360-siebdruck.jpg': [{ id: 'thum-cap', yaw: 110, pitch: -15, marke: 'anh', anh: 'img/bund/h-thum-cap.webp', bild: 'img/egg-thum-segeln.webp', titel: '🎉 Easter Egg gefunden!', text: 'Herr Thum hat Caps für seinen Segel-Kompaktkurs bedrucken lassen. Leinen los! Ob sich der Auftrag lohnt? Rechne den db aus!' }],
+  'img/360-laden.jpg': [{ id: 'ksdill-hoodie', yaw: -119.1, pitch: 1.9, bild: 'img/ksdill-hoodie.webp', titel: '🎉 Easter Egg gefunden!', text: 'Ein Hoodie der Kaufmännischen Schulen Dillenburg – mitten im DRUCKREIF-Sortiment. Vielleicht der nächste Großauftrag? Rechne nach: lohnt er sich?' }],
+  'img/360-versand.jpg': [{ id: 'versand', wert: SAISON, yaw: 41, pitch: -17, marke: 'anh', anh: 'img/bund/h-versand-' + SAISON + '.webp', bild: 'img/egg-versand-' + SAISON + '.jpg', titel: '🎉 Easter Egg gefunden!', text: VERSAND[SAISON].text + '<br><small>Schau zu einer anderen Jahreszeit wieder vorbei …</small>' }],
+  'img/360-stickecke.jpg': [{ id: 'mehmet-zettel', yaw: 128, pitch: 5, marke: 'zettel', bild: 'img/bund/mehmet-zettel.png', titel: '🎉 Easter egg found!', text: 'Mehmet’s note on the pinboard: <i>“The machine doesn’t like to be rushed.”</i><br>And that’s exactly why the embroidery machine is our bottleneck.' }],
+  'img/360-eingang.jpg': [{ id: 'bank', yaw: 51, pitch: -25, marke: 'anh', anh: 'img/bund/h-bank.webp', bild: 'img/bund/bank.png', titel: '🎉 Easter Egg gefunden!', text: 'Auf dem Tischchen im Eingang liegt ein Schlüsselanhänger der Bank – ein Geschenk von Frau Becker zur Kreditzusage.' }]
+};
+const eggs = stufe >= 4 ? (EGGS[bild] || []) : [];
+function zeigeFund(e) {
+  let f = {}; try { f = JSON.parse(localStorage.getItem('druckreif-eggs') || '{}'); } catch (x) { /* privat */ }
+  const neu = !f[e.id]; f[e.id] = e.wert || true; try { localStorage.setItem('druckreif-eggs', JSON.stringify(f)); } catch (x) { /* privat */ }
+  const alt = document.querySelector('.fund'); if (alt) alt.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="fund" role="dialog">${e.bild ? `<img src="${e.bild}" alt="">` : ''}<b>${e.titel}</b>${e.text}${neu ? '<br><small>🔑 A new keyring charm for Jana’s collection – take a look under “Jana’s collection”!</small>' : '<br><small>(You had already found this one.)</small>'}<br><button type="button">Keep looking around</button></div>`);
+  document.querySelector('.fund button').onclick = () => document.querySelector('.fund').remove();
+  if (window.Klang && Klang.tusch) Klang.tusch();
+}
+const v = pannellum.viewer('pano', {
+  hotSpots: eggs.map((e) => ({ pitch: e.pitch, yaw: e.yaw, cssClass: 'egg' + (e.marke ? ' marke ' + e.marke : '') + (e.wert ? ' s-' + e.wert : ''), createTooltipFunc: (div) => { if (e.anh) div.style.backgroundImage = 'url(' + e.anh + ')'; }, clickHandlerFunc: () => zeigeFund(e) })),
+  type: 'equirectangular', panorama: bild, autoLoad: true,
+  haov: HAOV, vaov: VAOV,
+  /* Scrollbremse: nur so weit drehen/kippen, wie das Bild reicht – kein schwarzer Rand */
+  minYaw: -HAOV / 2, maxYaw: HAOV / 2, minPitch: -VAOV / 2, maxPitch: VAOV / 2,
+  hfov: innerWidth < innerHeight ? 58 : 95, minHfov: 30, maxHfov: innerWidth < innerHeight ? 70 : 110, yaw: 0, pitch: -4,
+  autoRotate: richtungStart, autoRotateInactivityDelay: 4000,
+  showZoomCtrl: false, showFullscreenCtrl: false, compass: false, mouseZoom: true
+});
+/* Automatisches Drehen schwingt am Bildrand zurück, statt dort stehen zu bleiben */
+let richtung = -2, letzterYaw = null;
+setInterval(() => {
+  if (!v.isLoaded || !v.isLoaded() || !v.getConfig().autoRotate) { letzterYaw = null; return; }
+  const y = v.getYaw();
+  if (letzterYaw !== null && Math.abs(y - letzterYaw) < 0.01) { richtung = -richtung; v.startAutoRotate(richtung); }
+  letzterYaw = y;
+}, 400);
+/* Leise Raumgeräusche (über den Ton-Knopf der App abschaltbar), starten nach der ersten Berührung */
+const GERAEUSCHE = {
+  'img/360-buero.jpg': ['papier', 'drucker'], 'img/360-produktion.jpg': ['maschine', 'drucker', 'papier'], 'img/360-siebdruck.jpg': ['klack', 'maschine'],
+  'img/360-laden.jpg': ['glocke', 'papier'], 'img/360-eingang.jpg': ['glocke'], 'img/360-versand.jpg': ['band', 'papier'],
+  'img/360-stickecke.jpg': ['maschine'], 'img/360-design.jpg': ['papier'], 'img/360-lager.jpg': ['papier', 'klack']
+};
+let geraeuschAn = false;
+function geraeusch() {
+  const liste = GERAEUSCHE[bild]; if (!liste || !window.Klang || !Klang.leise) return;
+  if (!document.hidden) Klang.leise(liste[Math.floor(Math.random() * liste.length)]);
+  setTimeout(geraeusch, 5000 + Math.random() * 6000);
+}
+['pointerdown', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, () => { if (!geraeuschAn) { geraeuschAn = true; setTimeout(geraeusch, 1500); } }, { once: true }));
+const weg = () => document.getElementById('hinweis').classList.add('weg');
+['mousedown', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, weg, { once: true }));
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 6 · Understand</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.folie { display: grid; gap: 22px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 32em; width: 100%; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 580px; }
+.sprecher img { width: 56px; flex: none; }
+.sprecher .blase { flex: 1; }
+.sprecher .blase.lina { border-color: var(--senf); }
+@media (max-width: 620px) { .sprecher img { width: 44px; } .folie .blase { font-size: 15px; } .folie { gap: 16px; } }
+.aufgabe-titel { margin: 0; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--petrol); font-weight: 800; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 580px; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 580px; }
+.option.gewaehlt { background: var(--petrol); color: #fff; }
+.rueck { width: 100%; max-width: 580px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.tipp p { border-color: #E3C95A; background: #FCF3CF; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 580px; }
+.eingabe input { font: inherit; font-size: 20px; width: 8em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.foto { width: 100%; max-width: 520px; border-radius: 12px; display: block; }
+.zettel { width: min(100%, 360px); background: #fff; border: 1px solid var(--linie); border-left: 6px solid var(--koralle); border-radius: 8px; padding: 10px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.08); font-size: 14.5px; line-height: 1.5; }
+.zettel b.kopf-z { display: block; color: var(--koralle); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* Abitur-Schema */
+.schema { width: 100%; max-width: 560px; border-collapse: collapse; font-size: 14.5px; background: #fff; border-radius: 10px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.schema th, .schema td { padding: 6px 10px; border-bottom: 1px solid var(--linie); text-align: right; white-space: nowrap; }
+.schema th:first-child, .schema td:first-child { text-align: left; color: var(--leise); white-space: normal; }
+.schema th { background: var(--creme); font-size: 13px; }
+.schema tr.block td { border-top: 2px solid var(--petrol); }
+.schema td.leer::after { content: "?"; color: #c4c8cb; font-weight: 800; }
+.schema td.neu { background: #E6F4EC; font-weight: 800; animation: rein .5s ease-out; }
+.schema td.jetzt { background: #FCF3CF; box-shadow: inset 0 0 0 2px #E3C95A; }
+.schema td.jetzt::after { content: "?"; color: #8a7417; font-weight: 800; }
+.schema tr.summe td { font-weight: 800; color: var(--tinte); }
+@media (max-width: 480px) { .schema { font-size: 13px; } .schema th, .schema td { padding: 5px 6px; } }
+
+/* Magnettafel */
+.tafel { width: 100%; max-width: 600px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.tafel .titel { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.leiste { position: relative; height: 34px; border-radius: 8px; background: #EEF0F1; display: flex; gap: 2px; overflow: hidden; }
+.magnet { height: 100%; width: 0; transition: width 1.6s cubic-bezier(.4,.1,.3,1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; border-radius: 6px; text-overflow: ellipsis; }
+.magnet.vertrag { background: repeating-linear-gradient(135deg, var(--koralle), var(--koralle) 8px, #d4513e 8px, #d4513e 16px); }
+.magnet.beutel { background: var(--petrol); }
+.magnet.c { background: #6FA8A6; }
+.rueck.hinweis p { border-color: #E3C95A; background: #FCF3CF; }
+.magnet.rest { background: transparent; box-shadow: none; }
+.legende { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--leise); }
+.legende i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+.vergleich { width: 100%; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vergleich div { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px; text-align: center; font-size: 13.5px; line-height: 1.4; animation: rein .5s ease-out; }
+.vergleich b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.vergleich .ok { border-color: var(--gruen); background: #E6F4EC; }
+.vergleich .nein { border-style: dashed; color: var(--leise); }
+.vergleich .nein b { text-decoration: line-through; text-decoration-color: var(--fix); }
+
+/* Kapazität Januar */
+.kap { width: 100%; max-width: 560px; display: grid; gap: 6px; font-size: 13px; color: var(--leise); }
+.kap .balken { position: relative; height: 30px; background: rgba(30,42,48,.06); border-radius: 8px; overflow: hidden; }
+.kap .balken span { position: absolute; top: 0; bottom: 0; left: 0; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; }
+.kap .bedarf span { background: var(--petrol); }
+.kap .kapaz span { background: var(--gruen); }
+
+/* Regler nur Caps */
+.regler { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.regler input[type=range] { width: 100%; accent-color: var(--petrol); }
+.regler .werte { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 13px; color: var(--leise); }
+.regler .werte b { display: block; white-space: nowrap; font-size: 20px; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.stopp { justify-self: center; background: var(--fix); color: #fff; font-weight: 800; padding: 8px 14px; border-radius: 10px; font-size: 14px; animation: wackeln .45s; }
+.stopp.versteckt { display: none; }
+
+/* Merke */
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke span { font-size: 15px; color: var(--leise); }
+
+/* Jobs (Stundenlohn) */
+.jobs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 520px; }
+.job { perspective: 800px; border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.job .innen { display: grid; min-height: 170px; transition: transform .8s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+.job.umgedreht .innen { transform: rotateY(180deg); }
+.job .vorne, .job .hinten { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; border: 2px solid var(--linie); background: #fff; padding: 12px; display: grid; gap: 4px; align-content: center; justify-items: center; text-align: center; }
+.job .hinten { transform: rotateY(180deg); background: var(--creme); border-color: var(--petrol); }
+.job .ico { font-size: 34px; }
+.job b { font-size: 16px; }
+.job .gross { font-size: 26px; font-weight: 800; color: var(--petrol); }
+.job.sieger .hinten { border-color: var(--gruen); background: #E6F4EC; }
+.job.sieger .hinten .gross { color: var(--gruen); }
+.skriptlink { display: flex; gap: 10px; align-items: center; width: 100%; max-width: 560px; background: #fff; border: 2px dashed var(--petrol); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; }
+.skriptlink span { flex: 1; }
+.skriptlink .knopf { min-height: 40px; padding: 6px 12px; font-size: 14px; flex: none; }
+
+/* Minutenkasse */
+.kasse-w { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.faecher { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.fach { aspect-ratio: 1; border-radius: 8px; background: rgba(30,42,48,.06); border: 1px dashed #c9cdd0; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff; transition: background .25s, transform .25s; }
+.fach.h { background: var(--petrol); border: 0; transform: scale(1.04); }
+.fach.c { background: #6FA8A6; border: 0; transform: scale(1.04); }
+.fach.c.t { box-shadow: inset 3px 0 0 #fff; }
+.kasse-sum { display: flex; justify-content: space-between; font-size: 14px; color: var(--leise); }
+.kasse-sum b { color: var(--tinte); font-size: 18px; font-variant-numeric: tabular-nums; }
+.formelkarte { width: 100%; max-width: 520px; background: var(--petrol); color: #fff; border-radius: 14px; padding: 14px; text-align: center; display: grid; gap: 4px; animation: rein .5s ease-out; }
+.formelkarte b { font-size: 21px; }
+.formelkarte small { opacity: .85; font-size: 13.5px; }
+@media (max-width: 420px) { .fach { font-size: 8.5px; } }
+
+/* Situationen */
+.lage { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.situ { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; }
+.situ p { margin: 0; font-size: 15px; }
+.situ .wahl { display: flex; gap: 8px; }
+.situ .wahl .knopf { flex: 1; min-height: 40px; font-size: 14px; padding: 6px 8px; }
+.situ.ok { border-color: var(--gruen); background: #E6F4EC; }
+.situ.ok .wahl { display: none; }
+.situ .situ-zahlen { font-size: 14px; color: var(--leise); margin-top: -4px; }
+.situ .situ-zahlen b { color: var(--tinte); }
+.situ .loesung { font-size: 13.5px; color: var(--gruen); font-weight: 700; }
+
+/* Produktkarten Druckkopf */
+.prod { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 520px; }
+.pk { background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: 10px; display: grid; gap: 4px; justify-items: center; text-align: center; font-size: 14px; position: relative; font: inherit; color: inherit; }
+button.pk { cursor: pointer; }
+.pk img { height: 64px; }
+.pk b { font-size: 15px; }
+.pk .rel { margin-top: 4px; font-weight: 800; color: var(--petrol); min-height: 1.4em; }
+.pk .rang { position: absolute; top: -10px; right: -8px; background: var(--koralle); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; animation: rein .4s ease-out; }
+.pk.gewaehlt { border-color: var(--gruen); }
+
+/* Telefon */
+.telefon { width: min(100%, 340px); background: #1E2A30; color: #fff; border-radius: 26px; padding: 16px; display: grid; gap: 10px; justify-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+.telefon .icon { font-size: 40px; }
+.telefon.klingelt .icon { animation: klingeln .6s ease-in-out infinite; }
+@keyframes klingeln { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-18deg); } 40% { transform: rotate(16deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(6deg); } }
+.telefon .wer { font-weight: 800; font-size: 18px; text-align: center; }
+.telefon .wer small { display: block; font-weight: 500; font-size: 13px; opacity: .75; }
+.telefon .abnehmen { background: #3F9A62; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 800; cursor: pointer; }
+.anruf { width: 100%; max-width: 560px; display: flex; gap: 8px; align-items: flex-end; }
+.anruf .sp { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1E2A30; color: #fff; display: grid; place-items: center; font-size: 18px; }
+.anruf p { margin: 0; padding: 8px 12px; border-radius: 14px; background: #fff; border: 2px solid var(--linie); }
+.info { width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 13px; color: var(--leise); }
+.info div { background: #fff; border: 2px solid var(--linie); border-radius: 10px; padding: 8px 4px; }
+.info b { display: block; color: var(--tinte); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Planning for bottlenecks</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Previous slide</button><button class="knopf leise" type="button" id="eins-vor" disabled>Next slide ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen (Musterunternehmen 5.4, Skript 6.2–6.4):
+     Jobs: Kellnern 50 € / 5 h = 10 €/h · Nachhilfe 30 € / 2 h = 15 €/h
+     Minutenkasse 20 min: Hoodie 38,50 € (1,925 €/min) · Caps 2,5 · 18,70 = 46,75 € (2,3375 €/min) · Beutel 9,20 : 1,5 = 6,13 €/min
+     Druckkopf 3.500 min: T-Shirt db 15, 4 min, 600 · Hoodie Print db 27,50, 8 min, 300 · Bedarf 4.800
+       rel. db 3,75 / 3,4375 · 600 T (2.400), Rest 1.100 : 8 = 137,5 → 137 H · DB 12.767,50 € (absolut: 12.375 €)
+     Siebdruck 1.500 min, Pflicht 200 Vereinsshirts (400 min), Rest 1.100 : 1,5 → 733 Beutel · 7.583,60 € vs. 7.990 € ohne Vertrag
+     Januar 6.000 ≥ 5.000 → kein Engpass · nur Caps: Absatz 250 */
+  const $ = (s) => document.querySelector(s);
+  const eur = (v) => '€' + v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 7;
+  const IMG_T = '../img/produkte/tshirt.webp', IMG_HP = '../img/produkte/hoodie-print.webp';
+
+  const gehe = Folien([fJob, fKasse, fWann, fDruck1, fDruck2, fVertrag, fNurCaps, fMerke], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  }
+  const weiter = (fn, text = 'Next') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => gehe(fn); $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueckBox() { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; r.className = 'rueck'; } $('#folie').appendChild(r); return r; }
+  function rueck(art, text, fig) { const r = rueckBox(); r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function theorie(id) { if (window.parent !== window) parent.postMessage({ druckreif: 'theorie', id }, '*'); else window.open('../skript.html#' + id, '_blank'); }
+  const skriptlink = (id, text) => `<div class="skriptlink"><span>📖 ${text}</span><button class="knopf" type="button" data-skript="${id}">Read in the script</button></div>`;
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-skript]'); if (b) { K('papier'); theorie(b.dataset.skript); } });
+  function zahl(t) {
+    t = String(t).replace(/€|min|\s/g, '');
+    if (!t) return NaN;
+    { const k = t.lastIndexOf(','), p = t.lastIndexOf('.');
+      if (k >= 0 && p >= 0) t = k > p ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+      else if (k >= 0) t = /^-?\d{1,3}(,\d{3})+$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.');
+      else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); }
+    return Number(t);
+  }
+  function waehlen(frage, optionen, richtig, gut, falsch, fertig) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      box.querySelectorAll('[data-j]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      if (j === richtig) { ok = true; K('richtig'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(box); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Not yet. Think again.', 'jana_skeptisch'); }
+    });
+    return box;
+  }
+  function rechnen({ frage, einheit = '€', richtig, toleranz = 0.01, fehler = [], tipp, skript = 'k6-2', gut, fertig }) {
+    const id = 'e' + Math.random().toString(36).slice(2, 7);
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p>
+      <div class="eingabe"><input id="${id}" inputmode="decimal" autocomplete="off" aria-label="Your answer"><span class="einheit">${einheit}</span><button class="knopf" type="button" data-pruef>Check</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Hint</button><button class="knopf leise" type="button" data-theo>Theory</button></div>`;
+    $('#folie').appendChild(box);
+    const r = rueckBox(); r.className = 'rueck'; r.innerHTML = '';
+    const inp = $('#' + id), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahl(inp.value);
+      if (Number.isNaN(v)) { rueck('hinweis', 'Please enter a number.', 'jana_nachdenklich'); return; }
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden');
+        box.querySelectorAll('[data-pruef], .knoepfe').forEach((b) => b.remove());
+        fertig && fertig(box); return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const f = fehler.find((x) => Math.abs(v - x.wert) <= Math.max(0.01, Math.abs(x.wert) * 0.001));
+      rueck('schlecht', f ? f.text : 'That’s not right yet. Have a look at the hint.', 'jana_skeptisch');
+    };
+    box.querySelector('[data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    box.querySelector('[data-tipp]').onclick = () => { K('papier'); rueck('hinweis', tipp, 'jana_nachdenklich'); };
+    box.querySelector('[data-theo]').onclick = () => theorie(skript);
+    inp.focus({ preventScroll: true });
+    return box;
+  }
+  /* nacheinander: gelöste Frage verschwindet nach kurzer Zeit, die nächste kommt */
+  function kette(schritte, ende) {
+    let i = 0;
+    const naechster = (alt) => {
+      if (alt) alt.remove();
+      if (i >= schritte.length) return ende && ende();
+      const s = schritte[i++];
+      const f = s.fertig;
+      const fertig = (box) => { f && f(); setTimeout(() => naechster(box), 1500); };
+      s.vorher && s.vorher();
+      if (s.art === 'wahl') waehlen(s.frage, s.optionen, s.richtig, s.gut, s.falsch, fertig);
+      else rechnen({ ...s, fertig });
+    };
+    naechster();
+  }
+  const magnet = (leiste, kap, k, min, txt) => { const m = document.createElement('span'); m.className = 'magnet ' + k; m.textContent = txt; leiste.appendChild(m); requestAnimationFrame(() => requestAnimationFrame(() => { m.style.width = (min / kap * 100) + '%'; K('klack'); })); };
+
+  /* ---------- 1 Was heißt relativ? ---------- */
+  function fJob() {
+    zeige(1, `<p class="aufgabe-titel">What does “relative” mean?</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase lina">I’ve got some time left on Saturday and a choice of two side jobs. Which one should I take?</p></div>
+      <div class="jobs">
+        <button class="job" type="button" data-job="k"><span class="innen"><span class="vorne"><span class="ico">🍽️</span><b>Waitressing</b><span>5 hours</span><span class="gross">€50</span></span><span class="hinten"><span>€50 : 5 hrs</span><span class="gross">€10</span><span>per hour</span></span></span></button>
+        <button class="job" type="button" data-job="n"><span class="innen"><span class="vorne"><span class="ico">📚</span><b>Tutoring</b><span>2 hours</span><span class="gross">€30</span></span><span class="hinten"><span>€30 : 2 hrs</span><span class="gross">€15</span><span>per hour</span></span></span></button>
+      </div>
+      <p class="frage" id="jf">Tap the job that pays better for your time.</p>`);
+    let fertig = false;
+    document.querySelectorAll('[data-job]').forEach((b) => b.onclick = () => {
+      if (fertig) return; fertig = true;
+      const nachhilfe = b.dataset.job === 'n';
+      document.querySelectorAll('[data-job]').forEach((x, k) => setTimeout(() => { x.classList.add('umgedreht'); K('papier'); }, k * 500));
+      setTimeout(() => {
+        $('[data-job="n"]').classList.add('sieger'); $('#jf').remove();
+        K(nachhilfe ? 'richtig' : 'falsch');
+        rueck(nachhilfe ? 'gut' : 'hinweis', nachhilfe ? 'Correct! Tutoring brings in less in total, but more <b>per hour</b>: €15 instead of €10.' : 'Waitressing brings in more money in total – but it takes 5 hours. <b>Per hour</b>, tutoring pays better: €15 instead of €10.', nachhilfe ? 'jana_zufrieden' : 'jana_nachdenklich');
+        $('#folie').insertAdjacentHTML('beforeend', `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">That’s exactly how we calculate when <b>machine time is short</b>: not “What does one unit earn?” but “What does one minute earn?”. That is the <b>relative contribution margin</b> (relativer Deckungsbeitrag). “Relative” means: in relation to the scarce time.</p></div>`
+          + skriptlink('k6-2', 'Script 6.2: The relative contribution margin'));
+        weiter(fKasse);
+      }, 1400);
+    });
+  }
+
+  /* ---------- 2 Minutenkasse ---------- */
+  function fKasse() {
+    zeige(2, `<p class="aufgabe-titel">The minute till</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Each box is <b>one minute</b> on the embroidery machine. What is in each minute?</p></div>
+      <div class="kasse-w"><div class="faecher" id="fa">${'<span class="fach"></span>'.repeat(20)}</div>
+        <div class="kasse-sum"><span id="kl">20 minutes</span><span>in the till: <b id="ks">€0.00</b></span></div></div>
+      <div class="knoepfe"><button class="knopf" type="button" id="kh">🧥 Embroider a hoodie</button><button class="knopf" type="button" id="kc">🧢 Embroider caps</button></div>`);
+    const fa = [...document.querySelectorAll('#fa .fach')];
+    const gemacht = { h: false, c: false };
+    const fuelle = (art) => {
+      fa.forEach((f) => { f.className = 'fach'; f.textContent = ''; });
+      const je = art === 'h' ? 1.925 : 2.3375;
+      fa.forEach((f, i) => setTimeout(() => {
+        f.classList.add(art); if (art === 'c' && i % 8 === 0) f.classList.add('t');
+        f.textContent = je.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        $('#ks').textContent = eur((i + 1) * je); if (i % 4 === 3) K('kasse');
+      }, i * 90));
+      setTimeout(() => {
+        $('#kl').textContent = art === 'h' ? '1 hoodie = 20 minutes' : '2½ caps = 20 minutes (8 min each)';
+        gemacht[art] = true;
+        if (gemacht.h && gemacht.c && !$('.formelkarte')) {
+          $('#folie').insertAdjacentHTML('beforeend', `<div class="formelkarte"><small>relative contribution margin</small><b>db : minutes per unit</b><small>Hoodie €38.50 : 20 = €1.93/min · Cap €18.70 : 8 = €2.34/min</small></div>`
+            + skriptlink('k6-2', 'Script 6.2: Formula, example and rounding'));
+          K('tusch');
+          rechnen({ frage: 'Your turn: a tote bag brings €9.20 db and needs 1.5 min in screen printing. Relative db?', einheit: '€/min', richtig: 9.2 / 1.5, toleranz: 0.006,
+            tipp: 'db : minutes = 9.20 : 1.5', fehler: [{ wert: 13.8, text: 'You multiplied. Divide the db by the minutes.' }, { wert: 0.16, text: 'Divided the wrong way round: db : minutes, not minutes : db.' }],
+            gut: '9.20 : 1.5 = <b>€6.13/min</b>. Every minute of screen printing brings €6.13 towards the fixed costs.', fertig: () => weiter(fWann) });
+        }
+      }, 20 * 90 + 300);
+    };
+    $('#kh').onclick = () => fuelle('h');
+    $('#kc').onclick = () => fuelle('c');
+  }
+
+  /* ---------- 3 Absolut oder relativ? ---------- */
+  function fWann() {
+    const S = [
+      { t: 'Mia wants 120 printed hoodies, 8 min each.', b: 960, k: 3200, k_text: 'free on the transfer printer', r: 'a', l: 'There is enough time → db per unit (station 4).' },
+      { t: 'December: hoodies and caps on the embroidery machine.', b: 5000, k: 4150, k_text: 'capacity embroidery machine', r: 'r', l: 'Time is short → db per minute.' },
+      { t: 'Should the club shirt be dropped from the range? All screen-printing orders together:', b: 2000, k: 8000, k_text: 'capacity screen printing', r: 'a', l: 'No bottleneck → db per unit (station 5).' },
+      { t: 'The print head is playing up. All orders on the transfer printer together:', b: 4800, k: 3500, k_text: 'capacity transfer printer', r: 'r', l: 'Bottleneck → db per minute.' }
+    ];
+    zeige(3, `<p class="aufgabe-titel">Which db when?</p>
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">The normal db per unit is called the <b>absolute db</b>. Which one counts when?</p></div>
+      <div class="lage">${S.map((s, i) => `<div class="situ" data-i="${i}"><p>${s.t}</p><p class="situ-zahlen">Required <b>${s.b.toLocaleString('en-GB')} min</b> · ${s.k_text} <b>${s.k.toLocaleString('en-GB')} min</b></p><div class="wahl"><button class="knopf leise" type="button" data-a="a">absolute db</button><button class="knopf leise" type="button" data-a="r">relative db</button></div></div>`).join('')}</div>`);
+    let ok = 0;
+    document.querySelectorAll('.situ').forEach((el) => el.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => {
+      const s = S[el.dataset.i];
+      if (b.dataset.a === s.r) {
+        el.classList.add('ok'); el.insertAdjacentHTML('beforeend', `<span class="loesung">✓ ${s.l}</span>`); K('richtig'); ok++;
+        if (ok === S.length) { rueck('gut', 'The question is always: <b>Is time short?</b> No → absolute db. Yes → relative db.', 'jana_zufrieden'); weiter(fDruck1); }
+      } else { K('falsch'); el.classList.remove('wackeln'); void el.offsetWidth; el.classList.add('wackeln'); rueck('schlecht', 'Ask yourself: is there enough machine time for everything, or is it short?', 'jana_skeptisch'); }
+    }));
+  }
+
+  /* ---------- 4 Druckkopf: Engpass und relativer db ---------- */
+  function fDruck1() {
+    zeige(4, `<p class="aufgabe-titel">The print head is playing up</p>
+      <img class="foto" src="../img/s6-druckkopf.jpg" alt="Sophie looking puzzled at a smudged print" style="max-width:380px">
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Sophie reports: the transfer printer can only manage <b>3,500 min</b> this month. These are on order:</p></div>
+      <div class="prod">
+        <div class="pk" id="pT"><img src="${IMG_T}" alt=""><b>600 printed T-shirts</b><span>db €15.00 · 4 min</span><span class="rel" id="relT"></span></div>
+        <div class="pk" id="pH"><img src="${IMG_HP}" alt=""><b>300 printed hoodies</b><span>db €27.50 · 8 min</span><span class="rel" id="relH"></span></div>
+      </div>`);
+    kette([
+      { frage: 'How many minutes would we need for all orders?', einheit: 'min', richtig: 4800, toleranz: 0, skript: 'k6-1', tipp: '600 · 4 min + 300 · 8 min',
+        fehler: [{ wert: 2400, text: 'That is only one product. Both need 2,400 min each.' }, { wert: 12, text: 'Those are only the minutes per unit. Calculate quantity · minutes.' }],
+        gut: '4,800 min &gt; 3,500 min: <b>bottleneck</b>. So the relative db counts.' },
+      { frage: 'Relative db of the T-shirt?', einheit: '€/min', richtig: 3.75, tipp: '15.00 : 4', fehler: [{ wert: 60, text: 'You multiplied. db <b>divided</b> by the minutes.' }],
+        gut: '15 : 4 = <b>€3.75/min</b>. I’ll quickly do the hoodie too: 27.50 : 8 = €3.44/min.',
+        fertig: () => { $('#relT').textContent = '€3.75/min'; $('#relH').textContent = '€3.44/min'; K('plopp'); } }
+    ], () => {
+      $('#folie').insertAdjacentHTML('beforeend', `<div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase lina">Hang on – the hoodie has the higher db, but the T-shirt has the higher relative db? The ranking has changed again!</p></div>`);
+      weiter(fDruck2);
+    });
+  }
+
+  /* ---------- 5 Druckkopf: Plan an der Tafel ---------- */
+  function fDruck2() {
+    zeige(5, `<p class="aufgabe-titel">Plan for the transfer printer</p>
+      <div class="prod">
+        <button class="pk" type="button" data-p="T"><img src="${IMG_T}" alt=""><b>Printed T-shirt</b><span>€3.75/min · sales 600</span></button>
+        <button class="pk" type="button" data-p="H"><img src="${IMG_HP}" alt=""><b>Printed hoodie</b><span>€3.44/min · sales 300</span></button>
+      </div>
+      <div class="tafel"><div class="titel"><span>Magnetic board: transfer printer</span><span id="tdb"></span></div><div class="leiste" id="leiste"></div>
+        <div class="legende"><span><i style="background:var(--petrol)"></i>T-shirts</span><span><i style="background:#6FA8A6"></i>Hoodies</span><span>whole bar = 3,500 min</span></div></div>
+      <p class="frage" id="pf">Which product goes on the board first? Tap it.</p>`);
+    const L = $('#leiste');
+    let start = false;
+    document.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => {
+      if (start) return;
+      if (b.dataset.p === 'H') { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', 'The hoodie has the higher db per unit – but time is short. Which product earns more per minute?', 'jana_skeptisch'); return; }
+      start = true; K('richtig'); $('#pf').remove();
+      b.classList.add('gewaehlt'); b.insertAdjacentHTML('beforeend', '<span class="rang">1</span>');
+      setTimeout(() => $('[data-p="H"]').insertAdjacentHTML('beforeend', '<span class="rang">2</span>'), 500);
+      magnet(L, 3500, 'beutel', 2400, '600 T-shirts');
+      rueck('gut', 'Rank 1 gets its full sales quantity: 600 · 4 = 2,400 min. Left over: <b>1,100 min</b>.', 'jana_zufrieden');
+      setTimeout(() => kette([
+        { frage: 'How many hoodies fit into the remaining 1,100 min?', einheit: 'units', richtig: 137, toleranz: 0, skript: 'k6-3', tipp: '1,100 : 8 – and then round. But which way?',
+          fehler: [{ wert: 138, text: 'Rounded up! 138 hoodies would need 1,104 min. With a bottleneck you <b>round down</b>.' }, { wert: 137.5, text: 'Nobody sells half a hoodie – whole units, rounded down.' }, { wert: 300, text: 'We’d like to sell that many, but there isn’t enough time.' }],
+          gut: '1,100 : 8 = 137.5 → <b>137 hoodies</b>.', fertig: () => magnet(L, 3500, 'c', 1096, '137 hoodies') },
+        { frage: 'Total DB on the transfer printer?', richtig: 12767.5, skript: 'k6-5', tipp: '600 · €15.00 + 137 · €27.50',
+          fehler: [{ wert: 12375, text: 'That would be the “hoodies first” plan. Take 600 T-shirts and 137 hoodies.' }, { wert: 16500, text: 'Those are the full sales quantities – there isn’t enough time for that.' }],
+          gut: '€9,000 + €3,767.50 = <b>€12,767.50</b> – €392.50 more than with “hoodies first”.', fertig: () => { $('#tdb').innerHTML = 'DB <b>€12,767.50</b>'; } }
+      ], () => {
+        $('#folie').insertAdjacentHTML('beforeend', `<details class="skriptlink" style="display:block"><summary style="cursor:pointer;font-weight:700">📋 This is what it looks like in the exam (expand)</summary>
+          <table class="schema" style="margin-top:8px">
+            <tr><th></th><th>T-Shirt</th><th>Hoodie</th></tr>
+            <tr><td>db</td><td>€15.00</td><td>€27.50</td></tr>
+            <tr><td>time per unit</td><td>4 min</td><td>8 min</td></tr>
+            <tr><td>relative db</td><td>€3.75</td><td>€3.44</td></tr>
+            <tr><td>rank</td><td>1</td><td>2</td></tr>
+            <tr class="block"><td>quantity</td><td>600</td><td>137</td></tr>
+            <tr><td>time used</td><td>2,400 min</td><td>1,096 min</td></tr>
+            <tr><td>remaining capacity</td><td>1,100 min</td><td>4 min</td></tr>
+            <tr class="block"><td>DB</td><td>€9,000.00</td><td>€3,767.50</td></tr>
+            <tr class="summe"><td>total DB</td><td colspan="2">€12,767.50</td></tr>
+          </table></details>` + skriptlink('k6-3', 'Script 6.3: The scheme step by step'));
+        weiter(fVertrag);
+      }), 1800);
+    });
+  }
+
+  /* ---------- 6 Pflichtmenge: Herr Klein ruft an ---------- */
+  function fVertrag() {
+    zeige(6, `<p class="aufgabe-titel">A phone call in screen printing</p>
+      <div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">That’s all we need: the exposure unit in screen printing is broken, only <b>1,500 min</b>. The tote bags are clearly rank 1 …</p></div>
+      <div class="info"><div>Tote bag<b>€6.13/min</b>1.5 min · sales 800</div><div>Club shirt<b>€2.10/min</b>2 min · sales 400</div><div>Screen printing<b>1,500 min</b>instead of 2,000</div></div>
+      <div class="telefon klingelt" id="tel"><div class="icon" aria-hidden="true">📞</div><div class="wer">Mr Klein<small>TSV sports club · chairman</small></div><button class="abnehmen" type="button" id="ab">Answer</button></div>`);
+    K('klingeln'); const ring = setInterval(() => { if (!document.querySelector('#tel.klingelt')) return clearInterval(ring); K('klingeln'); }, 2000);
+    $('#ab').onclick = () => {
+      clearInterval(ring); $('#tel').remove();
+      $('#folie').insertAdjacentHTML('beforeend', `<div class="anruf"><span class="sp">👤</span><p>Klein here! I heard there’s a problem in screen printing. You haven’t forgotten our <b>200 shirts from the framework contract</b>, have you?</p></div>
+        <div class="tafel"><div class="titel"><span>Magnetic board: screen printing</span><span id="tdb"></span></div><div class="leiste" id="leiste"></div>
+          <div class="legende"><span><i style="background:var(--koralle)"></i>TSV contract</span><span><i style="background:var(--petrol)"></i>Tote bags</span><span>whole bar = 1,500 min</span></div></div>`);
+      K('plopp');
+      const L = $('#leiste');
+      kette([
+        { art: 'wahl', frage: 'What goes on the board first?', optionen: ['The tote bags – they are rank 1.', 'The 200 club shirts from the contract.', 'All 400 club shirts – Mr Klein is our best customer.'], richtig: 1,
+          falsch: { 0: 'Then there might not be enough time for the 200 shirts at the end – and the contract is broken.', 2: 'The contract requires 200 units. Everything above that follows the ranking.' },
+          gut: '<b>Minimum quantities (Pflichtmengen) come first</b>, whatever their rank. 200 · 2 min = 400 min, leaving 1,100 min.', fertig: () => magnet(L, 1500, 'vertrag', 400, '🔒 TSV') },
+        { frage: 'How many tote bags fit into the 1,100 min?', einheit: 'units', richtig: 733, toleranz: 0, skript: 'k6-4', tipp: '1,100 : 1.5 – round down.',
+          fehler: [{ wert: 734, text: 'Rounded up: 734 bags would need 1,101 min.' }, { wert: 800, text: '800 bags would need 1,200 min – only 1,100 are free.' }, { wert: 1000, text: 'You calculated with 1,500 min. The 400 min for the contract are already taken.' }],
+          gut: '1,100 : 1.5 = 733.3 → <b>733 bags</b>.', fertig: () => { magnet(L, 1500, 'beutel', 1099.5, '733 bags'); setTimeout(() => { $('#tdb').innerHTML = 'DB <b>€7,583.60</b>'; }, 1600); } }
+      ], () => {
+        $('#folie').insertAdjacentHTML('beforeend', `<div class="vergleich"><div class="nein">without contract<br>800 bags + 150 shirts<b>€7,990.00</b>contract broken!</div><div class="ok">with contract<br>733 bags + 200 shirts<b>€7,583.60</b>contract fulfilled</div></div>
+          <div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">The contract costs us €406.40 this month. But otherwise Mr Klein brings us €1,680 every month – you keep your contracts.</p></div>`
+          + skriptlink('k6-4', 'Script 6.4: Minimum quantities first'));
+        K('papier'); weiter(fNurCaps);
+      });
+    };
+  }
+
+  /* ---------- 7 Kein Engpass? Nur Caps? ---------- */
+  function fNurCaps() {
+    zeige(7, `<p class="aufgabe-titel">Two traps to finish</p>
+      <div class="sprecher"><img src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase lina">Caps earn the most per minute. So let’s embroider <b>only caps</b> in December! 4,150 : 8 = 518 caps!</p></div>
+      <div class="regler"><label for="caps"><b>Caps in December:</b> <span id="anz">0</span></label>
+        <input type="range" id="caps" min="0" max="518" step="1" value="0">
+        <div class="werte"><div>Minutes<b id="rm">0</b></div><div>free<b id="rf">4,150</b></div><div>DB caps<b id="rd">€0.00</b></div></div>
+        <div class="stopp versteckt" id="stopp">✋ Stop! Nobody orders more than 250 caps.</div></div>
+      <p class="frage" id="schieb" style="font-weight:400">Move the slider to the right.</p>`);
+    let gesehen = false;
+    const r = $('#caps');
+    r.oninput = () => {
+      let v = Number(r.value);
+      if (v > 250) { v = 250; r.value = 250; $('#stopp').classList.remove('versteckt'); if (!gesehen) { gesehen = true; K('hupe'); frage(); } }
+      $('#anz').textContent = v; $('#rm').textContent = (v * 8).toLocaleString('en-GB'); $('#rf').textContent = (4150 - v * 8).toLocaleString('en-GB'); $('#rd').textContent = eur(v * 18.7);
+    };
+    const frage = () => {
+      $('#schieb').remove();
+      kette([
+        { art: 'wahl', frage: 'What has Lina forgotten?', optionen: ['The fixed costs of the embroidery machine.', 'The sales limit: we only sell as many caps as have been ordered.', 'That caps are cheaper than hoodies.'], richtig: 1,
+          falsch: { 0: 'The fixed costs stay the same whatever we embroider. Look at the stop sign.', 2: 'It’s not about the price. Look at the stop sign.' },
+          gut: 'Exactly: rank 1 only <b>up to the sales limit</b>. The rest goes to rank 2.' },
+        { art: 'wahl', frage: 'Last trap: in January Mehmet is back and the machine has 6,000 min. Again 150 hoodies (3,000 min) and 250 caps (2,000 min) are on order. What do we do?', optionen: ['Caps first again by relative db.', 'Produce everything – there is no bottleneck.', 'Only caps, they earn the most per minute.'], richtig: 1,
+          falsch: { 0: 'Check first: is there enough time? 5,000 min required, 6,000 min available.', 2: 'Then we’d throw away 150 hoodies with a positive db – even though there is time.' },
+          gut: '5,000 &lt; 6,000 min: <b>no bottleneck</b>, no ranking needed. So step 1 is always: is there a bottleneck at all?' }
+      ], () => weiter(fMerke));
+    };
+  }
+
+  /* ---------- Merke ---------- */
+  function fMerke() {
+    zeige(7, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">My route plan for every bottleneck – this is exactly what the exam asks for:</p></div>
+      <div class="merke"><h3>Key points: optimal production programme with a bottleneck</h3>
+        <div><b>1. Check for a bottleneck</b><span>Compare the time required (quantity · time) with the capacity, using the same units. No bottleneck → produce everything with a positive db.</span></div>
+        <div><b>2. Minimum quantities first</b><span>Schedule contracts and deduct their time.</span></div>
+        <div><b>3. Relative db and rank</b><span>relative db = db : bottleneck time per unit. Rank 1 = highest relative db.</span></div>
+        <div><b>4. Allocate</b><span>By rank up to the sales limit. Remaining time : time per unit, always <b>round down</b>.</span></div>
+        <div><b>5. Result</b><span>Total DB − fixed costs = operating result. The fixed costs stay the same.</span></div>
+      </div>
+      ${skriptlink('k6', 'Script chapter 6: Bottleneck and optimal programme')}
+      <button class="knopf haupt" type="button" id="fertig">Finish Understand</button>`);
+    $('#fertig').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'verstehen-fertig', station: 6 }, '*'); };
+  }
+
+  gehe(fJob);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script – Contribution margin accounting</title>
+<style>
+:root{--papier:#F6F1E8;--creme:#FBF7EF;--karte:#fff;--tinte:#1E2A30;--leise:#5B6670;--petrol:#1F5F63;--koralle:#E8604C;--linie:rgba(30,42,48,.14);--radius:14px;--schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:17px/1.6 var(--schrift);-webkit-text-size-adjust:100%}
+a{color:var(--petrol)}
+.kopf{position:sticky;top:0;z-index:10;background:var(--petrol);color:#fff}
+.kopf .in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px}
+.kopf .in a{color:#fff;text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.kopf .ti{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kopf button{font:inherit;font-weight:700;background:#fff;color:var(--petrol);border:0;border-radius:999px;min-height:40px;padding:4px 16px;cursor:pointer}
+nav#inhalt{display:none;max-width:820px;margin:0 auto;max-height:72vh;overflow:auto;background:var(--karte);border:1px solid var(--linie);border-top:0;border-radius:0 0 var(--radius) var(--radius);padding:8px 16px 14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+nav#inhalt.offen{display:block}
+nav ul{list-style:none;margin:0;padding:0}
+nav>ul>li{border-bottom:1px solid var(--linie);padding:6px 0}
+nav>ul>li>a{font-weight:700}
+nav ul ul{padding-left:14px;font-size:15px}
+nav ul ul li{padding:3px 0}
+nav a{color:var(--tinte);text-decoration:none;display:block;min-height:28px}
+main{max-width:820px;margin:0 auto;padding:14px 12px 70px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:18px}
+.titel h1{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:4px 0 6px;color:var(--petrol)}
+.titel .klein{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+h2,h3,h4{line-height:1.2;scroll-margin-top:70px}
+h2{font-size:clamp(23px,5vw,28px);margin:4px 0 10px;color:var(--petrol)}
+h3{font-size:20px;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--linie)}
+h4{font-size:17px;margin:18px 0 6px}
+.station{display:inline-block;background:var(--petrol);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
+p{margin:8px 0} ul,ol{margin:8px 0;padding-left:24px} li{margin:4px 0}
+.box{border-radius:10px;padding:10px 14px;margin:14px 0;border:1px solid var(--linie)}
+.box .bt{font-weight:800;margin-bottom:4px}
+.box.merke{background:var(--creme);border:2px solid var(--petrol);border-left-width:7px}.merke .bt{color:var(--petrol)}
+.box.fehler{background:#fff;border:2px solid var(--koralle);border-left-width:7px}.fehler .bt{color:#B8402E}
+.box.fehler .bt::before{content:"! ";}
+.box.einstieg{background:var(--papier);border:0;border-left:4px solid var(--leise);font-style:italic}.einstieg .bt{font-style:normal;color:var(--leise);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.box.beispiel{background:#fff;border:1px solid var(--petrol)}.beispiel .bt{color:var(--petrol)}
+.box.hinweis{background:#F3F5F5}
+.box.uebung{background:#fff;border:2px dashed var(--linie)}
+.formel{font-weight:700;font-size:19px;text-align:center;background:var(--creme);border-radius:10px;padding:10px;margin:12px 0;font-variant-numeric:tabular-nums}
+.tab{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{border-collapse:collapse;min-width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+table.breit{font-size:14px}
+th,td{border-bottom:1px solid var(--linie);padding:6px 8px;vertical-align:top}
+th{background:var(--petrol);color:#fff;text-align:left;font-weight:700}
+td.r,th.r{text-align:right}td.r{white-space:nowrap}
+tbody tr:nth-child(even){background:#FAF8F3}
+figure{margin:14px 0}figure img{width:100%;height:auto;display:block;background:#fff}
+figcaption{font-size:14px;color:var(--leise);margin-top:4px}
+#hoch{position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--koralle);color:#fff;display:none;align-items:center;justify-content:center;text-decoration:none;font-size:22px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#hoch.zeig{display:flex}
+:target{animation:mark 1.6s ease-out}
+@keyframes mark{from{background:#FBDDD7}to{background:transparent}}
+@media (max-width:560px){body{font-size:16px}main{padding:10px 6px 70px}.card{padding:14px 12px}.box{padding:8px 10px}.formel{font-size:17px}table{font-size:14px}table.breit{font-size:13px}th,td{padding:5px 5px}}
+@media print{.kopf,#hoch{display:none}body{background:#fff}.card{border:0}}
+<script>if(location.search.indexOf("eingebettet")>-1){document.documentElement.classList.add("eingebettet")}</script><style>.eingebettet a[aria-label="Back to the app"]{display:none} .de{color:var(--leise);font-style:italic;font-weight:400}</style>
+</head>
+<body>
+<header class="kopf"><div class="in">
+  <a href="index.html" aria-label="Back to the app">← App</a>
+  <span class="ti">Script: Contribution margin accounting</span>
+  <button id="tocbtn" aria-expanded="false" aria-controls="inhalt">Contents</button>
+</div>
+<nav id="inhalt" aria-label="Table of contents"><ul><li><a href="#hinweise">How to use this script</a></li><li><a href="#k2">2 Contribution margin</a><ul><li><a href="#k2-1">2.1 Contribution margin per unit (db)</a></li><li><a href="#k2-2">2.2 Total contribution margin (DB)</a></li><li><a href="#k2-3">2.3 Several products: the scheme up to the operating result</a></li><li><a href="#k2-4">2.4 Revenue is not the result</a></li><li><a href="#k2-5">2.5 Exercises for chapter 2</a></li></ul></li><li><a href="#k6">6 Bottleneck and optimal production programme</a><ul><li><a href="#k6-1">6.1 Is there a bottleneck at all?</a></li><li><a href="#k6-2">6.2 The relative contribution margin</a></li><li><a href="#k6-3">6.3 Ranking and quantities: the scheme</a></li><li><a href="#k6-4">6.4 Minimum quantities first</a></li><li><a href="#k6-5">6.5 The operating result</a></li><li><a href="#k6-6">6.6 Absolute or relative db? The comparison</a></li><li><a href="#k6-7">6.7 Reasons against the optimal programme</a></li><li><a href="#k6-8">6.8 Exercises for chapter 6</a></li></ul></li><li><a href="#formeln">Appendix A: Formulas at a glance</a></li><li><a href="#glossar">Appendix B: Glossary English – German</a></li><li><a href="#loesungen">Appendix C: Solutions</a><ul><li><a href="#l2">Solutions for chapter 2</a></li><li><a href="#l6">Solutions for chapter 6</a></li></ul></li></ul></nav>
+</header>
+<main>
+<section class="titel card">
+  <div class="klein">Business studies · Q1.1 · Script for the learning app DRUCKREIF (bilingual edition)</div>
+  <h1>Contribution margin accounting</h1>
+  <p class="de">Deckungsbeitragsrechnung</p>
+  <p>Contribution margin, operating result, bottleneck and optimal production programme</p>
+</section>
+<section class="kap card"><h2 id="hinweise">How to use this script</h2><p>This script is the reference book for the learning app. In the app you work as an assistant at DRUCKREIF, a small textile printing workshop in Dillenburg. In the script you can look up exactly how the terms are defined and how to calculate.</p>
+<ul><li><strong>Chapter = station.</strong> This bilingual edition contains chapter 2 (station 2) and chapter 6 (station 6). The chapter numbers are the same as in the German edition.</li><li><strong>German terms.</strong> Important terms are given in German in brackets the first time they appear, e.g. contribution margin <span class="de">(Deckungsbeitrag)</span>. You will find all of them in the glossary.</li><li><strong>One example throughout.</strong> All figures come from the model company DRUCKREIF (monthly figures). <span class="figur" data-figur="jana">Jana</span> looks after numbers and planning, <span class="figur" data-figur="lina">Lina</span> after design and marketing.</li><li><strong>Boxes.</strong> <em>Key point</em> = core statement you must know. <em>Example</em> = worked application. <em>Typical mistake</em> = a trap many people fall into, in the exam too.</li><li><strong>Exercises</strong> are at the end of each chapter, the <strong>solutions</strong> in the appendix.</li><li><strong>Numbers</strong> are written in English style: 54,600 and 18.70.</li></ul>
+<div class="box hinweis"><div class="bt">Symbols in this script</div><div class="tab"><table><thead><tr><th class="l">Symbol</th><th class="l">Meaning</th></tr></thead><tbody><tr><td class="l">x</td><td class="l">quantity (units)</td></tr><tr><td class="l">p</td><td class="l">price per unit (selling price)</td></tr><tr><td class="l">kv</td><td class="l">variable costs per unit</td></tr><tr><td class="l">Kv</td><td class="l">total variable costs (Kv = kv · x)</td></tr><tr><td class="l">Kf</td><td class="l">total fixed costs (per month)</td></tr><tr><td class="l">E(x)</td><td class="l">revenue at quantity x <span class="de">(Erlös, Umsatz)</span></td></tr><tr><td class="l">db</td><td class="l">contribution margin per unit <span class="de">(Stückdeckungsbeitrag)</span></td></tr><tr><td class="l">DB</td><td class="l">total contribution margin <span class="de">(Deckungsbeitrag gesamt)</span></td></tr></tbody></table></div><p>The symbols come from German, so they are the same as in the German exam.</p></div>
+<div class="box hinweis"><div class="bt">DRUCKREIF at a glance</div><p>DRUCKREIF prints and embroiders textiles: shirts, hoodies, caps and tote bags. There are three machines: a DTF printer with transfer press (8,000 min per month), an embroidery machine (6,000 min) and a screen-printing carousel (8,000 min).</p>
+<div class="tab"><table class="breit"><thead><tr><th class="l">Product</th><th class="l">Machine</th><th class="r">min/unit</th><th class="r">p (€)</th><th class="r">kv (€)</th><th class="r">db (€)</th><th class="r">Sales</th><th class="r">DB (€)</th></tr></thead><tbody><tr><td class="l">Printed T-shirt</td><td class="l">DTF</td><td class="r">4</td><td class="r">22.00</td><td class="r">7.00</td><td class="r">15.00</td><td class="r">600</td><td class="r">9,000</td></tr><tr><td class="l">Printed hoodie</td><td class="l">DTF</td><td class="r">8</td><td class="r">45.00</td><td class="r">17.50</td><td class="r">27.50</td><td class="r">300</td><td class="r">8,250</td></tr><tr><td class="l">Embroidered hoodie</td><td class="l">Embroidery</td><td class="r">20</td><td class="r">55.00</td><td class="r">16.50</td><td class="r">38.50</td><td class="r">150</td><td class="r">5,775</td></tr><tr><td class="l">Embroidered cap</td><td class="l">Embroidery</td><td class="r">8</td><td class="r">25.00</td><td class="r">6.30</td><td class="r">18.70</td><td class="r">250</td><td class="r">4,675</td></tr><tr><td class="l">Tote bag</td><td class="l">Screen</td><td class="r">1.5</td><td class="r">12.00</td><td class="r">2.80</td><td class="r">9.20</td><td class="r">800</td><td class="r">7,360</td></tr><tr><td class="l">Club shirt</td><td class="l">Screen</td><td class="r">2</td><td class="r">9.50</td><td class="r">5.30</td><td class="r">4.20</td><td class="r">400</td><td class="r">1,680</td></tr><tr><td class="l"><strong>Total</strong></td><td class="l"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"><strong>36,740</strong></td></tr></tbody></table></div>
+<p>Fixed costs per month: €26,900. Operating result in a normal month: €9,840.</p></div></section>
+<section class="kap card"><div class="station">Station 2 · What’s left over?</div><h2 id="k2">2 Contribution margin <span class="de">(Deckungsbeitrag)</span></h2><div class="box einstieg"><div class="bt">At DRUCKREIF</div><p>End of the month. <span class="figur" data-figur="lina">Lina</span> has written “Monthly result €54,600” on the board and is cheering. <span class="figur" data-figur="jana">Jana</span> stops her: “That’s our revenue. And what is left for us?”</p></div>
+<h3 id="k2-1">2.1 Contribution margin per unit (db)</h3>
+<p>Every unit sold brings in the price p. First the variable costs <span class="de">(variable Kosten)</span> kv have to be paid out of it. What is left is the <strong>contribution margin per unit db</strong> <span class="de">(Stückdeckungsbeitrag)</span>. It contributes to covering the fixed costs <span class="de">(Fixkosten)</span> – hence the name.</p>
+<div class="formel">db = p − kv</div>
+<p>Example printed T-shirt: db = €22.00 − €7.00 = <strong>€15.00</strong>. Every T-shirt puts €15.00 into the “fixed-cost pot”.</p>
+<div class="box merke"><div class="bt">Key point</div><p>The contribution margin is the amount a product contributes to covering the fixed costs (and after that to profit). If db is positive, every extra unit is worth making, as long as the fixed costs stay the same.</p></div>
+<h3 id="k2-2">2.2 Total contribution margin (DB)</h3>
+<div class="formel">DB = db · x = E(x) − Kv</div>
+<p>Printed T-shirt: DB = €15.00 · 600 = <strong>€9,000</strong>. Check via revenue: €13,200 − €4,200 = €9,000 ✓</p>
+<h3 id="k2-3">2.3 Several products: the scheme up to the operating result</h3>
+<p>With several products you calculate the DB for each product separately. You deduct the fixed costs only <strong>at the very end, as one block</strong>. You do not spread them over the products.</p>
+<div class="tab"><table class="breit"><thead><tr><th class="l"></th><th class="r">Printed T-shirt</th><th class="r">Printed hoodie</th><th class="r">Embr. hoodie</th><th class="r">Embr. cap</th><th class="r">Tote bag</th><th class="r">Club shirt</th><th class="r">Total</th></tr></thead><tbody><tr><td class="l">quantity x</td><td class="r">600</td><td class="r">300</td><td class="r">150</td><td class="r">250</td><td class="r">800</td><td class="r">400</td><td class="r"></td></tr><tr><td class="l">p (€)</td><td class="r">22.00</td><td class="r">45.00</td><td class="r">55.00</td><td class="r">25.00</td><td class="r">12.00</td><td class="r">9.50</td><td class="r"></td></tr><tr><td class="l">− kv (€)</td><td class="r">7.00</td><td class="r">17.50</td><td class="r">16.50</td><td class="r">6.30</td><td class="r">2.80</td><td class="r">5.30</td><td class="r"></td></tr><tr><td class="l">= db (€)</td><td class="r">15.00</td><td class="r">27.50</td><td class="r">38.50</td><td class="r">18.70</td><td class="r">9.20</td><td class="r">4.20</td><td class="r"></td></tr><tr><td class="l">revenue (€)</td><td class="r">13,200</td><td class="r">13,500</td><td class="r">8,250</td><td class="r">6,250</td><td class="r">9,600</td><td class="r">3,800</td><td class="r">54,600</td></tr><tr><td class="l">− Kv (€)</td><td class="r">4,200</td><td class="r">5,250</td><td class="r">2,475</td><td class="r">1,575</td><td class="r">2,240</td><td class="r">2,120</td><td class="r">17,860</td></tr><tr><td class="l">= DB (€)</td><td class="r">9,000</td><td class="r">8,250</td><td class="r">5,775</td><td class="r">4,675</td><td class="r">7,360</td><td class="r">1,680</td><td class="r"><strong>36,740</strong></td></tr><tr><td class="l">− Kf (€)</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">26,900</td></tr><tr><td class="l">= operating result (€)</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"><strong>9,840</strong></td></tr></tbody></table></div>
+<div class="box merke"><div class="bt">Key point</div><p>Sum of the contribution margins − fixed costs = operating result <span class="de">(Betriebsergebnis)</span></p>
+<p>If the sum of the DBs is greater than Kf, the business makes a profit <span class="de">(Gewinn)</span>. If it is smaller, it makes a loss <span class="de">(Verlust)</span>.</p></div>
+<h3 id="k2-4">2.4 Revenue is not the result</h3>
+<p><span class="figur" data-figur="lina">Lina</span> mixed up the revenue <span class="de">(Umsatz)</span> of €54,600 with the result. At DRUCKREIF, about 33 cents of every euro of revenue go on variable costs. Around 67 cents are left as contribution margin (36,740 : 54,600 = 67.29 %). Only when these contribution margins exceed the fixed costs of €26,900 is there a profit. The “fixed-cost pot” is full once revenue reaches about €39,980 (26,900 : 0.6729). Everything above that is profit: €9,840.</p>
+<div class="box fehler"><div class="bt">Typical mistake</div><p>Mixing up revenue, contribution margin and profit. Revenue = p · x. DB = revenue − variable costs. Operating result = sum of DBs − fixed costs. High revenue says nothing about whether a business makes a profit.</p></div>
+<h3 id="k2-5">2.5 Exercises for chapter 2</h3>
+<div class="box uebung"><div class="bt">Exercise 2.1</div><p>Calculate db and DB for the embroidered cap (p = €25.00, kv = €6.30, 250 units). What share does the cap have in the sum of the contribution margins?</p></div>
+<div class="box uebung"><div class="bt">Exercise 2.2</div><p><span class="figur" data-figur="lina">Lina</span> lowers the price of the printed hoodie to €42.00. The quantity stays at 300 units. Calculate the new db, the new DB and the new operating result.</p></div>
+<div class="box uebung"><div class="bt">Exercise 2.3</div><p>Explain to <span class="figur" data-figur="lina">Lina</span> in three sentences why €54,600 is not the monthly result.</p></div></section>
+<section class="kap card"><div class="station">Station 6 · Bottleneck: embroidery machine</div><h2 id="k6">6 Bottleneck and optimal production programme <span class="de">(Engpass und optimales Produktionsprogramm)</span></h2><div class="box einstieg"><div class="bt">At DRUCKREIF</div><p>December: Mehmet is ill, and there are the holidays as well. The embroidery machine only has 4,150 minutes. The orders are piling up. <span class="figur" data-figur="jana">Jana</span> asks: “What do we embroider first, hoodies or caps?”</p></div>
+<p>This chapter is a key topic in the exam. Work through it particularly carefully.</p>
+<h3 id="k6-1">6.1 Is there a bottleneck at all?</h3>
+<p>There is a <strong>bottleneck</strong> <span class="de">(Engpass)</span> when the capacity <span class="de">(Kapazität)</span> of a machine is not enough to produce all the sales quantities <span class="de">(Absatzmengen)</span>. Always check this first:</p>
+<div class="formel">capacity required = sum (time per unit · sales quantity)</div>
+<div class="tab"><table><thead><tr><th class="l">Product</th><th class="r">Sales</th><th class="r">Time per unit</th><th class="r">Required</th></tr></thead><tbody><tr><td class="l">Embroidered hoodie</td><td class="r">150</td><td class="r">20 min</td><td class="r">3,000 min</td></tr><tr><td class="l">Embroidered cap</td><td class="r">250</td><td class="r">8 min</td><td class="r">2,000 min</td></tr><tr><td class="l"><strong>Total</strong></td><td class="r"></td><td class="r"></td><td class="r"><strong>5,000 min</strong></td></tr></tbody></table></div>
+<p>Only 4,150 min are available in December. 5,000 min &gt; 4,150 min → <strong>bottleneck</strong>. 850 min are missing.</p>
+<div class="box merke"><div class="bt">Key point</div><p>No bottleneck → produce all products with a positive db in their full sales quantity. A ranking is then unnecessary.</p>
+<p>Bottleneck → rank the products by their <strong>relative</strong> contribution margin.</p></div>
+<div class="box fehler"><div class="bt">Typical mistake: units</div><p>In exam tasks, capacity and production time are often given in different units, e.g. capacity in hours and production time in minutes. Convert everything into <strong>the same unit</strong> before you compare. Mehmet reports “69 hours and 10 minutes”: that is 69 · 60 + 10 = 4,150 min.</p></div>
+<h3 id="k6-2">6.2 The relative contribution margin</h3>
+<p>When machine time is short, what matters is not what one unit earns but what one <strong>minute of bottleneck time</strong> earns:</p>
+<div class="formel">relative db = db : time per unit on the bottleneck   (in € per minute)</div>
+<p class="de">German: relativer Deckungsbeitrag</p>
+<div class="tab"><table><thead><tr><th class="l"></th><th class="r">Embroidered hoodie</th><th class="r">Embroidered cap</th></tr></thead><tbody><tr><td class="l">db</td><td class="r">€38.50</td><td class="r">€18.70</td></tr><tr><td class="l">time per unit</td><td class="r">20 min</td><td class="r">8 min</td></tr><tr><td class="l">relative db</td><td class="r">€1.925/min</td><td class="r">€2.3375/min</td></tr><tr><td class="l">rank by relative db</td><td class="r">2</td><td class="r"><strong>1</strong></td></tr></tbody></table></div>
+<p>The hoodie has the higher <strong>absolute</strong> db, the cap the higher <strong>relative</strong> db. In 20 min of embroidery time you can make one hoodie (€38.50) or 2.5 caps (2.5 · €18.70 = €46.75). The cap makes better use of the scarce time.</p>
+<div class="box merke"><div class="bt">Key point</div><p>With a bottleneck, the relative db (db per unit of the bottleneck) decides the ranking <span class="de">(Rangfolge)</span>, not the absolute db.</p></div>
+<div class="box hinweis"><div class="bt">Rounding</div><p>Calculate the relative db for the ranking with enough decimal places. Here: 1.925 and 2.3375. Rounded to two places (1.93 and 2.34) the ranking is the same, but in close cases that is not always so.</p></div>
+<h3 id="k6-3">6.3 Ranking and quantities: the scheme</h3>
+<p>In the exam the optimal production programme is presented in a fixed scheme. The rows come in this order:</p>
+<ol><li>p → kv → db</li><li>time per unit → relative db → rank</li><li>quantity → time used → remaining capacity</li><li>DB per product → total DB → − Kf → operating result</li></ol>
+<p>Capacity is allocated by rank: the product ranked 1 gets its full sales quantity. The remaining capacity <span class="de">(Restkapazität)</span> goes to rank 2, and so on. If the full quantity no longer fits, you calculate remaining capacity : time per unit and <strong>round down</strong> <span class="de">(abrunden)</span>.</p>
+<div class="box beispiel"><div class="bt">Example: embroidery machine in December (4,150 min)</div><div class="tab"><table><thead><tr><th class="l"></th><th class="r">Embroidered hoodie</th><th class="r">Embroidered cap</th></tr></thead><tbody><tr><td class="l">p (€)</td><td class="r">55.00</td><td class="r">25.00</td></tr><tr><td class="l">− kv (€)</td><td class="r">16.50</td><td class="r">6.30</td></tr><tr><td class="l">= db (€)</td><td class="r">38.50</td><td class="r">18.70</td></tr><tr><td class="l">time per unit (min)</td><td class="r">20</td><td class="r">8</td></tr><tr><td class="l">relative db (€/min)</td><td class="r">1.925</td><td class="r">2.3375</td></tr><tr><td class="l">rank</td><td class="r">2</td><td class="r">1</td></tr><tr><td class="l">quantity (units)</td><td class="r">107</td><td class="r">250</td></tr><tr><td class="l">time used (min)</td><td class="r">2,140</td><td class="r">2,000</td></tr><tr><td class="l">remaining capacity (min)</td><td class="r">10</td><td class="r">2,150</td></tr><tr><td class="l">DB (€)</td><td class="r">4,119.50</td><td class="r">4,675.00</td></tr><tr><td class="l"><strong>total DB embroidery machine (€)</strong></td><td class="r"></td><td class="r"><strong>8,794.50</strong></td></tr></tbody></table></div>
+<p>How it was calculated (in order of rank):</p>
+<ol><li>Rank 1, cap: 250 · 8 = 2,000 min. Remaining capacity: 4,150 − 2,000 = 2,150 min.</li><li>Rank 2, hoodie: 2,150 : 20 = 107.5 → <strong>round down to 107</strong> units. 107 · 20 = 2,140 min. Remaining capacity: 10 min.</li></ol></div>
+<div class="box fehler"><div class="bt">Typical mistake: rounding up the remainder</div><p>With a bottleneck, the last quantity is always <strong>rounded down</strong>. 108 hoodies would need 2,160 min, but only 2,150 min are free. With the break-even point, on the other hand, you round up. Remember the difference: break-even → up, bottleneck → down.</p></div>
+<h3 id="k6-4">6.4 Minimum quantities first</h3>
+<p>If a business has committed itself by contract to a minimum quantity <span class="de">(Pflichtmenge)</span> – a framework contract <span class="de">(Rahmenvertrag)</span> or supply contract – this <strong>minimum quantity is scheduled before the ranking</strong>. Only the remaining capacity is allocated by relative db.</p>
+<div class="box beispiel"><div class="bt">Example: breakdown in screen printing</div><p>The exposure unit in screen printing is broken. Only 1,500 min are available this month. Required: 800 tote bags · 1.5 min + 400 club shirts · 2 min = 2,000 min &gt; 1,500 min → bottleneck.</p>
+<p>Relative db: tote bag 9.20 : 1.5 = €6.13/min (rank 1), club shirt 4.20 : 2 = €2.10/min (rank 2).</p>
+<p><strong>Without the minimum quantity</strong> (wrong, because the contract is ignored): 800 bags (1,200 min), then 300 : 2 = 150 club shirts. DB = 7,360 + 630 = €7,990. But 150 &lt; 200, so the framework contract would be broken.</p>
+<p><strong>With the minimum quantity</strong> (correct):</p>
+<ol><li>Minimum: 200 club shirts · 2 min = 400 min. Remaining: 1,100 min.</li><li>Rank 1, tote bags: 1,100 : 1.5 = 733.3 → 733 units (1,099.5 min). Remaining: 0.5 min.</li><li>Rank 2, club shirt: there is no time left beyond the minimum quantity.</li></ol>
+<p>DB = 733 · 9.20 + 200 · 4.20 = 6,743.60 + 840.00 = <strong>€7,583.60</strong>. This month the contract “costs” 7,990.00 − 7,583.60 = €406.40 DB.</p></div>
+<div class="box fehler"><div class="bt">Typical mistake</div><p>Considering minimum quantities only at the end or forgetting them completely. The minimum quantity comes <strong>first</strong>, even if the product has a low relative db.</p></div>
+<h3 id="k6-5">6.5 The operating result</h3>
+<p>Finally you calculate the operating result of the whole business. The fixed costs stay the same even with a bottleneck (€26,900).</p>
+<div class="tab"><table><thead><tr><th class="l"></th><th class="r">€</th></tr></thead><tbody><tr><td class="l">DB of the products without a bottleneck (printed T-shirt, printed hoodie, tote bag, club shirt)</td><td class="r">26,290.00</td></tr><tr><td class="l">+ DB embroidery machine (optimal programme)</td><td class="r">8,794.50</td></tr><tr><td class="l">= total DB</td><td class="r">35,084.50</td></tr><tr><td class="l">− Kf</td><td class="r">26,900.00</td></tr><tr><td class="l">= operating result</td><td class="r"><strong>8,184.50</strong></td></tr></tbody></table></div>
+<h3 id="k6-6">6.6 Absolute or relative db? The comparison</h3>
+<p>If <span class="figur" data-figur="jana">Jana</span> planned by the <strong>absolute</strong> db, the hoodies would come first:</p>
+<div class="tab"><table><thead><tr><th class="l"></th><th class="l">by absolute db</th><th class="l">by relative db</th></tr></thead><tbody><tr><td class="l">Rank 1</td><td class="l">Embroidered hoodie: 150 units (3,000 min)</td><td class="l">Embroidered cap: 250 units (2,000 min)</td></tr><tr><td class="l">Rank 2</td><td class="l">Embroidered cap: 1,150 : 8 = 143.75 → 143 units</td><td class="l">Embroidered hoodie: 2,150 : 20 = 107.5 → 107 units</td></tr><tr><td class="l">Total DB embroidery machine</td><td class="l">€8,449.10</td><td class="l"><strong>€8,794.50</strong></td></tr><tr><td class="l">Operating result</td><td class="l">€7,839.10</td><td class="l"><strong>€8,184.50</strong></td></tr></tbody></table></div>
+<p>The relative db brings €345.40 more. Careful: the ranking does not always change. If one product has both the higher absolute and the higher relative db, both ways lead to the same result.</p>
+<div class="box merke"><div class="bt">Key point</div><p>Absolute db: what does <strong>one unit</strong> earn? Applies when there is no bottleneck (e.g. special order, dropping a product).</p>
+<p>Relative db: what does <strong>one minute of bottleneck time</strong> earn? Applies when there is a bottleneck.</p></div>
+<h3 id="k6-7">6.7 Reasons against the optimal programme</h3>
+<p>The mathematically optimal programme is not automatically the best decision. In the exam you should evaluate it critically:</p>
+<ul><li><strong>Customer relationships:</strong> 43 hoodie customers go away empty-handed in December. Annoyed customers may not come back – especially in the Christmas business.</li><li><strong>Links between products:</strong> anyone who orders a hoodie with a club logo often buys caps as well. If one product is missing, the sales of the other are missing too.</li><li><strong>Contracts and promises:</strong> orders that have been firmly accepted must be delivered (minimum quantities).</li><li><strong>Remove the bottleneck instead of managing it:</strong> if the bottleneck is only temporary, overtime (the overtime premium raises kv) or a temporary worker may help. If it is permanent, an investment is worthwhile, e.g. the second embroidery machine.</li><li><strong>Uncertain data:</strong> sales quantities are forecasts. If prices or times change, the ranking changes.</li><li><strong>The future:</strong> a product with a low relative db can be important for the future.</li></ul>
+<h3 id="k6-8">6.8 Exercises for chapter 6</h3>
+<div class="box uebung"><div class="bt">Exercise 6.1</div><p>In January the embroidery machine is only available for 3,000 min because of a repair. Work out the optimal programme for the embroidered hoodie and the embroidered cap using the scheme, and calculate DRUCKREIF’s operating result.</p></div>
+<div class="box uebung"><div class="bt">Exercise 6.2</div><p>Sophie reports: “The DTF printer is only running for 60 hours this month.” Check whether there is a bottleneck (printed T-shirt 600 units at 4 min, printed hoodie 300 units at 8 min), and work out the optimal programme and the operating result.</p></div>
+<div class="box uebung"><div class="bt">Exercise 6.3</div><p>The print head of the DTF printer is broken and only 3,500 min are available. Compare planning by absolute db with planning by relative db. How big is the difference in DB?</p></div></section>
+<section class="kap card"><h2 id="formeln">Appendix A: Formulas at a glance</h2><p>There is no formula sheet in the exam. You need to know this page by heart.</p>
+<div class="tab"><table><thead><tr><th class="l">Topic</th><th class="l">Formula</th></tr></thead><tbody><tr><td class="l">variable costs</td><td class="l">Kv = kv · x</td></tr><tr><td class="l">revenue</td><td class="l">E(x) = p · x</td></tr><tr><td class="l">contribution margin per unit</td><td class="l">db = p − kv</td></tr><tr><td class="l">total contribution margin</td><td class="l">DB = db · x = E(x) − Kv</td></tr><tr><td class="l">operating result</td><td class="l">sum of DBs − Kf</td></tr><tr><td class="l">capacity required</td><td class="l">sum (time per unit · sales quantity)</td></tr><tr><td class="l">relative contribution margin</td><td class="l">db : time per unit on the bottleneck</td></tr><tr><td class="l">quantity with a bottleneck</td><td class="l">remaining capacity : time per unit (round down)</td></tr></tbody></table></div></section>
+<section class="kap card"><h2 id="glossar">Appendix B: Glossary English – German</h2><div class="tab"><table><thead><tr><th class="l">English</th><th class="l">German</th><th class="l">Explanation</th></tr></thead><tbody>
+<tr><td class="l">bottleneck</td><td class="l">Engpass</td><td class="l">capacity that is not enough to produce all sales quantities</td></tr>
+<tr><td class="l">capacity</td><td class="l">Kapazität</td><td class="l">output a machine can manage in a period (here minutes per month)</td></tr>
+<tr><td class="l">contribution margin per unit (db)</td><td class="l">Stückdeckungsbeitrag</td><td class="l">price minus variable costs per unit: db = p − kv</td></tr>
+<tr><td class="l">fixed costs (Kf)</td><td class="l">Fixkosten, fixe Kosten</td><td class="l">costs that arise regardless of the quantity</td></tr>
+<tr><td class="l">framework contract</td><td class="l">Rahmenvertrag</td><td class="l">long-term contract with fixed minimum quantities</td></tr>
+<tr><td class="l">loss</td><td class="l">Verlust</td><td class="l">negative operating result</td></tr>
+<tr><td class="l">minimum quantity</td><td class="l">Pflichtmenge</td><td class="l">minimum quantity promised by contract; scheduled before the ranking</td></tr>
+<tr><td class="l">operating result</td><td class="l">Betriebsergebnis</td><td class="l">sum of the contribution margins minus fixed costs; profit or loss of the business</td></tr>
+<tr><td class="l">optimal production programme</td><td class="l">optimales Produktionsprogramm</td><td class="l">the quantities that give the highest total DB with a bottleneck</td></tr>
+<tr><td class="l">profit</td><td class="l">Gewinn</td><td class="l">positive operating result</td></tr>
+<tr><td class="l">rank, ranking</td><td class="l">Rang, Rangfolge</td><td class="l">order in which products are scheduled</td></tr>
+<tr><td class="l">relative contribution margin</td><td class="l">relativer Deckungsbeitrag</td><td class="l">db per unit of the bottleneck (e.g. € per minute)</td></tr>
+<tr><td class="l">remaining capacity</td><td class="l">Restkapazität</td><td class="l">capacity still free after the products already scheduled</td></tr>
+<tr><td class="l">revenue</td><td class="l">Umsatz, Erlös</td><td class="l">price times quantity</td></tr>
+<tr><td class="l">round down / round up</td><td class="l">abrunden / aufrunden</td><td class="l">bottleneck: round down; break-even point: round up</td></tr>
+<tr><td class="l">sales quantity, sales limit</td><td class="l">Absatzmenge, Absatzgrenze</td><td class="l">how many units customers will buy</td></tr>
+<tr><td class="l">total contribution margin (DB)</td><td class="l">Deckungsbeitrag (gesamt)</td><td class="l">revenue minus variable costs of a product; contribution to covering the fixed costs</td></tr>
+<tr><td class="l">variable costs (kv, Kv)</td><td class="l">variable Kosten</td><td class="l">costs that rise with the quantity</td></tr>
+</tbody></table></div></section>
+<section class="kap card"><h2 id="loesungen">Appendix C: Solutions</h2>
+<h3 id="l2">Solutions for chapter 2</h3>
+<p><strong>2.1</strong> db = 25.00 − 6.30 = €18.70. DB = 18.70 · 250 = €4,675. Share of the sum of DBs: 4,675 : 36,740 = 12.72 %.</p>
+<p><strong>2.2</strong> db = 42.00 − 17.50 = €24.50. DB = 24.50 · 300 = €7,350. Sum of DBs = 36,740 − 8,250 + 7,350 = €35,840. Operating result = 35,840 − 26,900 = €8,940 (€900 less than before).</p>
+<p><strong>2.3</strong> €54,600 is the revenue, i.e. price times quantity of all products. First the variable costs (€17,860) are deducted, leaving a contribution margin of €36,740. Only after deducting the fixed costs (€26,900) do we get the operating result of €9,840.</p>
+<h3 id="l6">Solutions for chapter 6</h3>
+<p><strong>6.1</strong> Required 5,000 min &gt; 3,000 min → bottleneck.</p>
+<div class="tab"><table><thead><tr><th class="l"></th><th class="r">Embroidered hoodie</th><th class="r">Embroidered cap</th></tr></thead><tbody><tr><td class="l">p (€)</td><td class="r">55.00</td><td class="r">25.00</td></tr><tr><td class="l">− kv (€)</td><td class="r">16.50</td><td class="r">6.30</td></tr><tr><td class="l">= db (€)</td><td class="r">38.50</td><td class="r">18.70</td></tr><tr><td class="l">time per unit (min)</td><td class="r">20</td><td class="r">8</td></tr><tr><td class="l">relative db (€/min)</td><td class="r">1.925</td><td class="r">2.3375</td></tr><tr><td class="l">rank</td><td class="r">2</td><td class="r">1</td></tr><tr><td class="l">quantity (units)</td><td class="r">50</td><td class="r">250</td></tr><tr><td class="l">time used (min)</td><td class="r">1,000</td><td class="r">2,000</td></tr><tr><td class="l">remaining capacity (min)</td><td class="r">0</td><td class="r">1,000</td></tr><tr><td class="l">DB (€)</td><td class="r">1,925.00</td><td class="r">4,675.00</td></tr></tbody></table></div>
+<p>Total DB embroidery machine €6,600. Operating result = 26,290 + 6,600 − 26,900 = €5,990.</p>
+<p><strong>6.2</strong> 60 h = 3,600 min. Required: 600 · 4 + 300 · 8 = 4,800 min &gt; 3,600 min → bottleneck. Relative db: T-shirt 15.00 : 4 = €3.75/min (rank 1), hoodie 27.50 : 8 = €3.4375/min (rank 2). T-shirt: 600 units (2,400 min), remaining 1,200 min. Hoodie: 1,200 : 8 = 150 units (1,200 min), remaining 0. DB = 9,000 + 4,125 = €13,125. DB of the other products: 36,740 − 9,000 − 8,250 = €19,490. Operating result = 19,490 + 13,125 − 26,900 = €5,715.</p>
+<p><strong>6.3</strong> By absolute db: hoodie 300 units (2,400 min), remaining 1,100 min → 1,100 : 4 = 275 T-shirts. DB = 8,250 + 4,125 = €12,375. By relative db: T-shirt 600 units (2,400 min), remaining 1,100 min → 1,100 : 8 = 137.5 → 137 hoodies (1,096 min, remaining 4 min). DB = 9,000 + 3,767.50 = €12,767.50. The relative db brings €392.50 more.</p></section>
+
+</main>
+<a id="hoch" href="#" aria-label="Back to top">↑</a>
+<script>
+const nav=document.getElementById('inhalt'),btn=document.getElementById('tocbtn');
+btn.addEventListener('click',()=>{const o=nav.classList.toggle('offen');btn.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('offen');btn.setAttribute('aria-expanded',false)}});
+const hoch=document.getElementById('hoch');
+addEventListener('scroll',()=>hoch.classList.toggle('zeig',scrollY>600),{passive:true});
+try{const f=JSON.parse(localStorage.getItem('druckreif-figuren')||'null');
+if(f)document.querySelectorAll('.figur').forEach(s=>{const n=f[s.dataset.figur];if(n)s.textContent=n});}catch(e){}
+</script>
+</body>
+</html>

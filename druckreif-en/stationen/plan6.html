@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 6 · Practise</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 16px; }
+.kopfzeile { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+.zaehler { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--leise); }
+.zaehler i { width: 14px; height: 14px; border-radius: 50%; background: rgba(30,42,48,.1); display: inline-block; }
+.zaehler i.da { background: var(--gruen); }
+.fall { display: grid; gap: 18px; justify-items: center; animation: rein .4s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.einstieg { width: 100%; max-width: 600px; display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.einstieg img { width: 120px; height: 90px; object-fit: cover; border-radius: 10px; }
+.einstieg .blase { margin: 0; }
+.einstieg > div { min-width: 0; }
+.einstieg .art { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--creme); color: var(--petrol); margin-bottom: 4px; }
+@media (max-width: 480px) { .einstieg { grid-template-columns: 70px 1fr; } .einstieg img { width: 70px; height: 70px; } }
+
+.karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 100%; max-width: 600px; }
+.pk { position: relative; background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: 10px 8px; display: grid; gap: 3px; justify-items: center; text-align: center; font: inherit; color: inherit; font-size: 14px; transition: border-color .3s, transform .2s; }
+.pk img { height: 56px; width: auto; }
+.pk b { font-size: 15px; }
+.pk .zeile { color: var(--leise); }
+.pk .daten { display: contents; }
+.pk .zeile strong { color: var(--tinte); }
+.pk .rel { min-height: 1.5em; font-weight: 800; color: var(--petrol); }
+.pk .rel.neu { animation: rein .4s ease-out; }
+.pk .vertrag { font-size: 12px; font-weight: 800; color: #fff; background: var(--koralle); border-radius: 999px; padding: 1px 8px; }
+.pk .rang { position: absolute; top: -10px; right: -8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--koralle); color: #fff; font-weight: 800; animation: knall .4s cubic-bezier(.2,.8,.3,1.4); }
+@keyframes knall { from { transform: scale(0); } to { transform: none; } }
+.pk.tippbar { cursor: pointer; border-color: var(--petrol); }
+.pk.tippbar:hover { transform: translateY(-2px); }
+.pk.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.pk .fb { position: absolute; left: 8px; top: 8px; width: 12px; height: 12px; border-radius: 3px; }
+/* Bedarf vs. Vorrat */
+.kap { width: 100%; max-width: 600px; display: grid; gap: 4px; font-size: 13px; color: var(--leise); animation: rein .5s ease-out; }
+.kap .balken { position: relative; height: 26px; background: rgba(30,42,48,.06); border-radius: 8px; overflow: hidden; }
+.kap .balken span { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; padding-left: 8px; color: #fff; font-weight: 800; font-size: 12px; white-space: nowrap; transition: width 1.2s ease-out; width: 0; }
+.kap .bedarf span { background: var(--petrol); }
+.kap .vorrat span { background: var(--gruen); }
+.kap .vorrat.knapp span { background: var(--fix); }
+/* Magnettafel */
+.tafel { width: 100%; max-width: 600px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; animation: rein .4s ease-out; }
+.tafel .titel { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tafel .titel b { color: var(--gruen); font-variant-numeric: tabular-nums; }
+.leiste { position: relative; height: 30px; border-radius: 8px; background: #EEF0F1; display: flex; gap: 2px; overflow: hidden; }
+.magnet { height: 100%; width: 0; transition: width 1.4s cubic-bezier(.4,.1,.3,1); border-radius: 6px; }
+.magnet.vertrag { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.22) 4px, transparent 4px, transparent 9px) !important; }
+.legende-t { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--leise); }
+.legende-t i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.legende-t b { color: var(--tinte); }
+.versteckt { display: none !important; }
+.kurz { font-size: 14px; color: var(--leise); background: #fff; border: 1px solid var(--linie); border-radius: 999px; padding: 4px 14px; animation: rein .4s ease-out; }
+.kurz b { color: var(--fix); }
+.kurz.ok b { color: var(--gruen); }
+.tafel .unten { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--leise); flex-wrap: wrap; gap: 6px; }
+.tafel .unten b { color: var(--tinte); }
+/* Fragen */
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 600px; }
+.hinweis-text { margin: -8px 0 0; width: 100%; max-width: 600px; font-size: 14px; color: var(--leise); }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 600px; }
+.option.gewaehlt { background: var(--petrol); color: #fff; }
+.eingabe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; max-width: 600px; }
+.eingabe input { font: inherit; font-size: 20px; width: 8em; padding: 8px 10px; border: 2px solid var(--linie); border-radius: 10px; background: #fff; text-align: right; }
+.eingabe input:focus { outline: none; border-color: var(--petrol); }
+.eingabe .einheit { font-weight: 700; }
+.eingabe.ok input { border-color: var(--gruen); background: #E6F4EC; }
+.eingabe.wackeln { animation: wackeln .45s; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.rueck { width: 100%; max-width: 600px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck.hinweis p { border-color: #E3C95A; background: #FCF3CF; }
+.ende { width: 100%; max-width: 600px; display: grid; gap: 10px; justify-items: center; text-align: center; }
+.ende .kasse { font-size: 28px; font-weight: 800; color: var(--gruen); animation: knall .5s cubic-bezier(.2,.8,.3,1.4); }
+.lk-leiste { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; max-width: 620px; width: 100%; justify-self: center; padding: 6px 10px; background: #EAF2F2; border: 1px dashed var(--petrol); border-radius: 10px; font-size: 13px; }
+.lk-leiste span { font-weight: 800; color: var(--petrol); }
+.lk-leiste .knopf { min-height: 34px; padding: 3px 12px; font-size: 14px; }
+@media (max-width: 520px) {
+  .karten { grid-template-columns: 1fr; }
+  .pk { grid-template-columns: 54px 1fr auto; grid-template-areas: "bild name rel" "bild daten rel" "bild vertrag rel"; justify-items: start; text-align: left; column-gap: 10px; row-gap: 0; padding: 8px 10px 8px 14px; }
+  .pk img { grid-area: bild; height: 50px; align-self: center; }
+  .pk b { grid-area: name; }
+  .pk .daten { grid-area: daten; display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; }
+  .pk .vertrag { grid-area: vertrag; justify-self: start; margin-top: 2px; }
+  .pk .rel { grid-area: rel; align-self: center; font-size: 14px; }
+  .pk .fb { left: 4px; top: 50%; margin-top: -6px; width: 6px; height: 24px; }
+}
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <div class="kopfzeile"><h2 id="t" style="margin:0">Production plan with bottlenecks</h2><div class="zaehler" id="zaehler"></div></div>
+    <div id="lk"></div>
+    <div class="fall" id="fall" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/maschinenplan-gen.js"></script>
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const K = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const zahl = (v) => v.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+  const zwei = (v) => v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const eur = (v) => '€' + v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const ZIEL = 4;
+  const FARBEN = ['var(--petrol)', '#6FA8A6', '#B99E78'];
+  const SYMBOL = { zeit: '⏱', stick: '🧵', dtf: '🎞️', sieb: '🎨' };
+  let LEHRKRAFT = false;
+  try { LEHRKRAFT = !!(JSON.parse(localStorage.getItem('druckreif-v1') || '{}').lehrkraft); } catch (e) { /* privat */ }
+  let geschafft = 0, nr = 0, plan = [], f = null, gezeigt = false, plantafel = [];
+
+  function zahlEin(t) {
+    t = String(t).replace(/€|min|ml|m|\s/g, '');
+    if (!t) return NaN;
+    { const k = t.lastIndexOf(','), p = t.lastIndexOf('.');
+      if (k >= 0 && p >= 0) t = k > p ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+      else if (k >= 0) t = /^-?\d{1,3}(,\d{3})+$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.');
+      else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); }
+    return Number(t);
+  }
+  function zaehler() {
+    $('#zaehler').innerHTML = 'Done: ' + Array.from({ length: Math.max(ZIEL, geschafft) }, (_, i) => `<i class="${i < geschafft ? 'da' : ''}"></i>`).join('');
+  }
+  /* Fallarten in Viererblöcken gemischt: zweimal Rangwechsel (einmal Zeit, einmal Material), einmal Pflichtmenge, einmal kein Engpass */
+  function naechsteArt() {
+    if (!plan.length) plan = [['wechsel', 'zeit'], ['wechsel', 'material'], ['pflicht', Math.random() < 0.5 ? 'zeit' : 'material'], ['kein', Math.random() < 0.5 ? 'zeit' : 'material']].sort(() => Math.random() - 0.5);
+    return plan.shift();
+  }
+  const sym = () => f.engpass === 'zeit' ? SYMBOL.zeit : SYMBOL[f.maschine];
+  const einheit = () => f.R.einheit;
+  const relEinheit = () => `€/${f.R.je}`;
+
+  /* ---------- Rückmeldung und Fragen ---------- */
+  function rueck(art, text, fig) { const r = $('#rueck'); r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function leeren() { $('#frage').innerHTML = ''; }
+  function rechnen({ frage, hinweis, einheit: eh, richtig, toleranz = 0.01, fehler = [], tipp, gut, weiter }) {
+    $('#frage').innerHTML = `<p class="frage">${frage}</p>${hinweis ? `<p class="hinweis-text">${hinweis}</p>` : ''}
+      <div class="eingabe"><input inputmode="decimal" autocomplete="off" aria-label="Your answer"><span class="einheit">${eh}</span><button class="knopf" type="button" data-pruef>Check</button></div>
+      <div class="knoepfe"><button class="knopf leise" type="button" data-tipp>Hint</button><button class="knopf leise" type="button" data-theo>Theory</button></div>`;
+    $('#rueck').className = 'rueck'; $('#rueck').innerHTML = '';
+    const inp = $('#frage input'), feld = inp.parentElement;
+    let erledigt = false;
+    const pruefe = () => {
+      if (erledigt) return;
+      const v = zahlEin(inp.value);
+      if (Number.isNaN(v)) return rueck('hinweis', 'Please enter a number.', 'jana_nachdenklich');
+      if (Math.abs(v - richtig) <= toleranz) {
+        erledigt = true; feld.classList.add('ok'); inp.readOnly = true; K('richtig');
+        rueck('gut', gut, 'jana_zufrieden'); $('#frage .knoepfe').remove(); $('#frage [data-pruef]').remove();
+        setTimeout(weiter, 1300); return;
+      }
+      K('falsch'); feld.classList.remove('wackeln'); void feld.offsetWidth; feld.classList.add('wackeln');
+      const x = fehler.find((e) => Math.abs(v - e.wert) <= Math.max(0.006, Math.abs(e.wert) * 0.0005));
+      rueck('schlecht', x ? x.text : 'That’s not right yet. Have a look at the hint.', 'jana_skeptisch');
+    };
+    $('#frage [data-pruef]').onclick = pruefe;
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pruefe(); } });
+    $('#frage [data-tipp]').onclick = () => { K('papier'); rueck('hinweis', tipp, 'jana_nachdenklich'); };
+    $('#frage [data-theo]').onclick = () => parent.postMessage({ druckreif: 'theorie', id: 'k6' }, '*');
+    inp.focus({ preventScroll: true });
+    melde(frage);
+  }
+  function waehlen(frage, optionen, richtig, gut, falsch, weiter) {
+    $('#frage').innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#rueck').className = 'rueck'; $('#rueck').innerHTML = '';
+    let ok = false;
+    document.querySelectorAll('#frage [data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      document.querySelectorAll('#frage [data-j]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      if (j === richtig) { ok = true; K('richtig'); rueck('gut', gut, 'jana_zufrieden'); setTimeout(weiter, 1300); }
+      else { K('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Not yet.', 'jana_skeptisch'); }
+    });
+    melde(frage);
+  }
+  function melde(frage) {
+    if (window.parent === window) return;
+    const was = { wechsel: 'bottleneck', pflicht: 'bottleneck with minimum quantity', kein: 'bottleneck?' }[f.art];
+    parent.postMessage({ druckreif: 'ort', teil: 'Practise', text: `Case ${nr} (${f.M.name}, ${f.engpass === 'zeit' ? 'time' : f.R.name} · ${was})`, frage: frage.replace(/<[^>]+>/g, '') }, '*');
+  }
+
+  /* ---------- Fall aufbauen ---------- */
+  function neuerFall() {
+    const [art, engpass] = naechsteArt();
+    f = MaschinenplanGen.neuerFall(art, engpass); nr++; gezeigt = false; plantafel = [];
+    const wer = f.R.person === 'Mehmet' ? 'Mehmet' : 'Sophie';
+    const satz = f.engpass === 'zeit' ? `This month we only have <b>${zahl(f.kap)} min</b> ${f.maschine === 'sieb' ? 'in screen printing' : f.maschine === 'stick' ? 'on the embroidery machine' : 'on the transfer printer'}.`
+      : `That leaves us with only <b>${zahl(f.kap)} ${einheit()}</b> this month.`;
+    $('#fall').innerHTML = `
+      <div class="einstieg"><img src="${f.M.bild}" alt=""><div><span class="art">Case ${nr} · ${f.engpass === 'zeit' ? 'machine time' : 'material'}</span><p class="blase"><b>${wer}:</b> “${f.grund} ${satz}”</p></div></div>
+      <div class="karten">${f.p.map((p, i) => `<div class="pk" data-i="${i}"><span class="fb" style="background:${FARBEN[i]}"></span><img src="${p.bild}" alt=""><b>${p.name}</b>
+        <span class="daten"><span class="zeile">db <strong>${eur(p.db)}</strong></span><span class="zeile">${sym()} <strong>${zahl(p.v)} ${einheit()}</strong> per unit</span><span class="zeile">sales <strong>${p.absatz}</strong></span></span>
+        ${p.pflicht ? `<span class="vertrag">🔒 contract: min. ${p.pflicht}</span>` : ''}<span class="rel" id="rel${i}"></span></div>`).join('')}</div>
+      <div id="kapbox" style="width:100%;display:grid;justify-items:center"></div>
+      <div class="tafel versteckt" id="tafel"><div class="titel"><span>${f.engpass === 'zeit' ? 'Magnetic board: ' + f.M.name : 'Stock of ' + f.R.name}</span><span id="tdb"></span></div>
+        <div class="leiste" id="leiste"></div><div class="legende-t" id="leg"></div><div class="unten"><span>whole bar = ${zahl(f.kap)} ${einheit()}</span><span>free: <b id="frei">${zahl(f.kap)}</b></span></div></div>
+      <div id="frage" style="display:contents"></div><div id="rueck" class="rueck"></div><div id="ende" class="ende"></div>`;
+    lkLeiste();
+    K('papier');
+    schrittBedarf();
+  }
+  function lkLeiste() {
+    $('#lk').innerHTML = LEHRKRAFT ? `<div class="lk-leiste"><span>Teacher</span><button class="knopf leise" type="button" id="lk-loes">Show solution</button><button class="knopf leise" type="button" id="lk-neu">Next case</button></div>` : '';
+    if (!LEHRKRAFT) return;
+    $('#lk-loes').onclick = loesungZeigen;
+    $('#lk-neu').onclick = () => neuerFall();
+  }
+  const magnet = (i, menge, vertrag) => {
+    const p = f.p[i], m = document.createElement('span');
+    m.className = 'magnet' + (vertrag ? ' vertrag' : ''); m.style.background = FARBEN[i];
+    $('#tafel').classList.remove('versteckt');
+    plantafel[i] = (plantafel[i] || 0) + menge;
+    $('#leg').innerHTML = f.p.map((q, j) => plantafel[j] ? `<span><i style="background:${FARBEN[j]}"></i><b>${plantafel[j]}</b> ${q.name}${q.pflicht ? ' 🔒' : ''}</span>` : '').join('');
+    m.title = `${menge} ${p.name}: ${zahl(menge * p.v)} ${einheit()}`;
+    $('#leiste').appendChild(m);
+    requestAnimationFrame(() => requestAnimationFrame(() => { m.style.width = (menge * p.v / f.kap * 100) + '%'; K('klack'); }));
+  };
+  const setzeFrei = (v) => { $('#frei').textContent = zahl(Math.round(v * 100) / 100); };
+
+  /* ---------- 1 Engpass prüfen ---------- */
+  function schrittBedarf() {
+    const einzel = f.p.map((p) => Math.round(p.absatz * p.v * 100) / 100);
+    rechnen({ frage: `How much ${f.engpass === 'zeit' ? 'time' : f.R.name} would we need for all orders?`, einheit: einheit(), richtig: f.bedarf,
+      tipp: 'For each product: sales · usage per unit. Then add everything up.',
+      fehler: [{ wert: f.p.reduce((s, p) => s + p.v, 0), text: 'That is only the usage per unit. Multiply by the sales quantity.' }, ...einzel.map((w) => ({ wert: w, text: 'That is only one product. Add up all products.' }))],
+      gut: `${f.p.map((p) => `${p.absatz} · ${zahl(p.v)}`).join(' + ')} = <b>${zahl(f.bedarf)} ${einheit()}</b>.`,
+      weiter: () => {
+        const knapp = f.bedarf > f.kap, max = Math.max(f.bedarf, f.kap);
+        $('#kapbox').innerHTML = `<div class="kap"><span>required</span><div class="balken bedarf"><span data-w="${f.bedarf / max * 100}">${zahl(f.bedarf)} ${einheit()}</span></div>
+          <span>available</span><div class="balken vorrat ${knapp ? 'knapp' : ''}"><span data-w="${f.kap / max * 100}">${zahl(f.kap)} ${einheit()}</span></div></div>`;
+        requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#kapbox [data-w]').forEach((s) => { s.style.width = s.dataset.w + '%'; })));
+        waehlen('Is there a bottleneck?', ['Yes – we need more than we have.', 'No – everything fits in.'], knapp ? 0 : 1,
+          knapp ? `Yes: ${zahl(Math.round((f.bedarf - f.kap) * 100) / 100)} ${einheit()} are missing. Now we need the relative db.` : 'Correct: <b>no bottleneck</b>. Then we don’t need a ranking – everything with a positive db is produced in full.',
+          knapp ? { 1: 'Compare the two bars: the requirement is longer.' } : { 0: 'Compare the two bars: there is more available than needed.' },
+          () => { $('#kapbox').innerHTML = `<span class="kurz ${knapp ? '' : 'ok'}">Required ${zahl(f.bedarf)} ${knapp ? '&gt;' : '≤'} ${zahl(f.kap)} ${einheit()} → <b>${knapp ? 'bottleneck' : 'no bottleneck'}</b></span>`; (knapp ? schrittRel : schrittKeinEngpass)(); });
+      } });
+  }
+  function schrittKeinEngpass() {
+    f.p.forEach((p, i) => magnet(i, p.absatz));
+    setzeFrei(f.kap - f.bedarf);
+    rechnen({ frage: 'What is the total contribution margin?', einheit: '€', richtig: f.loesung.dbCent / 100, tipp: 'All products in their full sales quantity: sales · db, then add up.',
+      gut: `${f.p.map((p) => `${p.absatz} · ${eur(p.db)}`).join(' + ')} = <b>${eur(f.loesung.dbCent / 100)}</b>`, weiter: () => fertig() });
+  }
+
+  /* ---------- 2 Relativer db ---------- */
+  function schrittRel(k = 0) {
+    if (k >= f.p.length) return schrittRang();
+    const p = f.p[k];
+    rechnen({ frage: `Relative db of <b>${p.name}</b>?`, hinweis: k ? '' : 'Two decimal places are enough.', einheit: relEinheit(), richtig: p.rel, toleranz: 0.0101,
+      tipp: `relative db = db : usage per unit = ${eur(p.db)} : ${zahl(p.v)}`,
+      fehler: [{ wert: p.db * p.v, text: 'You multiplied. The relative db is the db <b>divided</b> by the usage per unit.' }, { wert: p.v / p.db, text: 'Divided the wrong way round: db : usage, not usage : db.' }, { wert: p.db, text: 'That is the absolute db per unit. Now divide it by the usage.' }],
+      gut: `${eur(p.db)} : ${zahl(p.v)} = <b>${zwei(p.rel)} ${relEinheit()}</b>`,
+      weiter: () => { const r = $('#rel' + k); r.textContent = `${zwei(p.rel)} ${relEinheit()}`; r.classList.add('neu'); K('plopp'); schrittRel(k + 1); } });
+  }
+
+  /* ---------- 3 Rangfolge antippen ---------- */
+  function schrittRang() {
+    const reihe = f.loesung.reihe, nachDb = f.p.map((p, i) => i).sort((a, b) => f.p[b].db - f.p[a].db);
+    let pos = 0;
+    $('#frage').innerHTML = `<p class="frage">Tap the cards in order of rank – rank 1 first.</p>`;
+    $('#rueck').className = 'rueck'; $('#rueck').innerHTML = '';
+    melde('Tap the ranking');
+    const karten = document.querySelectorAll('.pk');
+    karten.forEach((c) => {
+      c.classList.add('tippbar');
+      c.onclick = () => {
+        const i = Number(c.dataset.i);
+        if (c.querySelector('.rang')) return;
+        if (i === reihe[pos]) {
+          c.insertAdjacentHTML('beforeend', `<span class="rang">${pos + 1}</span>`); K('klack'); pos++;
+          if (pos === reihe.length - 1) { const l = document.querySelector(`.pk[data-i="${reihe[pos]}"]`); l.insertAdjacentHTML('beforeend', `<span class="rang">${pos + 1}</span>`); pos++; }
+          if (pos >= reihe.length) {
+            karten.forEach((x) => { x.classList.remove('tippbar'); x.onclick = null; });
+            const wechsel = reihe[0] !== nachDb[0];
+            rueck('gut', `Ranking by relative db.${wechsel ? ' <b>Change of rank:</b> by absolute db, ' + f.p[nachDb[0]].name + ' would be first.' : ''}`, 'jana_zufrieden');
+            K('richtig');
+            setTimeout(f.p.some((p) => p.pflicht) ? schrittPflicht : () => schrittMenge(0), 1500);
+          }
+        } else {
+          K('falsch'); c.classList.remove('wackeln'); void c.offsetWidth; c.classList.add('wackeln');
+          rueck('schlecht', i === nachDb[pos] ? 'You are sorting by db per unit. With a bottleneck, the <b>relative</b> db counts.' : 'Not yet. Which of the remaining cards has the highest relative db?', 'jana_skeptisch');
+        }
+      };
+    });
+  }
+
+  /* ---------- 4 Pflichtmenge ---------- */
+  function schrittPflicht() {
+    const pi = f.p.findIndex((p) => p.pflicht), p = f.p[pi], r1 = f.p[f.loesung.reihe[0]];
+    waehlen('What goes on the board first?', [`${r1.name} – rank 1`, `The minimum quantity: ${p.pflicht} ${p.name}`], 1,
+      `<b>Minimum quantities first</b>, even if ${p.name} has a low rank.`, { 0: 'Then there might not be enough left for the contract at the end. Contracts first!' },
+      () => {
+        magnet(pi, p.pflicht, true); const rest = f.loesung.restNachPflicht;
+        setTimeout(() => rechnen({ frage: `How much ${f.engpass === 'zeit' ? 'time' : f.R.name} is left after the minimum quantity?`, einheit: einheit(), richtig: rest,
+          tipp: `${zahl(f.kap)} − ${p.pflicht} · ${zahl(p.v)}`, fehler: [{ wert: p.pflicht * p.v, text: 'That is the usage of the minimum quantity. We want what is left.' }],
+          gut: `${zahl(f.kap)} − ${zahl(p.pflicht * p.v)} = <b>${zahl(rest)} ${einheit()}</b>`, weiter: () => { setzeFrei(rest); schrittMenge(0); } }), 900);
+      });
+  }
+
+  /* ---------- 5 Mengen nach Rang ---------- */
+  function schrittMenge(k) {
+    const S = f.loesung.schritte;
+    if (k >= S.length) return schrittDb();
+    const s = S[k], p = f.p[s.i], pf = p.pflicht || 0, ziel = pf + s.extra;
+    const fehler = [];
+    const auf = pf + Math.ceil(s.roh - 1e-9);
+    if (!s.begrenzt && auf !== ziel) fehler.push({ wert: auf, text: `Rounded up! There isn’t enough left for that. With a bottleneck you <b>round down</b>.` });
+    if (!s.begrenzt && Math.abs(s.roh - Math.round(s.roh)) > 0.001) fehler.push({ wert: pf + Math.round(s.roh * 100) / 100, text: 'Whole units only – round down.' });
+    if (s.begrenzt && Math.floor(s.roh) > p.absatz - pf) fehler.push({ wert: pf + Math.floor(s.roh), text: `That many would fit, but we can only sell <b>${p.absatz}</b> (sales limit).` });
+    if (!s.begrenzt) fehler.push({ wert: p.absatz, text: 'The full sales quantity no longer fits. Calculate with what is still free.' });
+    if (pf && s.extra !== 0) fehler.push({ wert: s.extra, text: `Include the minimum quantity (${pf}) – we want the total quantity.` });
+    const extraText = pf ? ' (in total, including the minimum quantity)' : '';
+    for (let j = fehler.length - 1; j >= 0; j--) if (fehler[j].wert === ziel) fehler.splice(j, 1);
+    rechnen({ frage: `Rank ${k + 1}: How many <b>${p.name}</b> do you schedule${extraText}?`, hinweis: `Still free: ${zahl(s.restVor)} ${einheit()} · sales ${p.absatz}${pf ? ` · ${pf} already scheduled` : ''}`,
+      einheit: 'units', richtig: ziel, toleranz: 0, fehler,
+      tipp: s.begrenzt ? `Does the whole sales quantity (${p.absatz - pf} · ${zahl(p.v)} = ${zahl((p.absatz - pf) * p.v)}) fit into the remaining ${zahl(s.restVor)}?` : `${zahl(s.restVor)} : ${zahl(p.v)} = ${zahl(Math.round(s.roh * 100) / 100)} – and then?`,
+      gut: s.begrenzt ? `The full sales quantity fits: <b>${ziel} ${p.name}</b>.` : (s.extra ? `${zahl(s.restVor)} : ${zahl(p.v)} = ${zahl(Math.round(s.roh * 100) / 100)} → round down: <b>${ziel} ${p.name}</b>.` : `Nothing is free any more: <b>${ziel}</b>.`),
+      weiter: () => { if (s.extra) magnet(s.i, s.extra); setzeFrei(s.restVor - s.extra * p.v); schrittMenge(k + 1); } });
+  }
+
+  /* ---------- 6 Summe DB ---------- */
+  function schrittDb() {
+    const m = f.loesung.menge;
+    rechnen({ frage: 'What is the total contribution margin?', einheit: '€', richtig: f.loesung.dbCent / 100,
+      tipp: f.p.map((p, i) => `${m[i]} · ${eur(p.db)}`).join(' + '),
+      fehler: f.loesungDb ? [{ wert: f.loesungDb.dbCent / 100, text: 'That would be the plan by absolute db. Take the quantities from your board.' }, { wert: f.p.reduce((s, p) => s + p.absatz * p.db, 0), text: 'Those are the full sales quantities – there isn’t enough for that.' }] : [],
+      gut: `${f.p.map((p, i) => `${m[i]} · ${eur(p.db)}`).join(' + ')} = <b>${eur(f.loesung.dbCent / 100)}</b>`, weiter: () => fertig() });
+  }
+
+  /* ---------- Fall geschafft ---------- */
+  function fertig() {
+    leeren();
+    if (!gezeigt) geschafft++;
+    zaehler(); K('kasse');
+    $('#tdb').innerHTML = `DB <b>${eur(f.loesung.dbCent / 100)}</b>`;
+    const plus = f.loesungDb && f.loesungDb.dbCent < f.loesung.dbCent ? `<p style="margin:0">With “highest db first” it would only have been ${eur(f.loesungDb.dbCent / 100)} – the relative db brings <b>${eur((f.loesung.dbCent - f.loesungDb.dbCent) / 100)}</b> more.</p>` : '';
+    $('#ende').innerHTML = `<div class="kasse">${eur(f.loesung.dbCent / 100)}</div>${gezeigt ? '<p style="margin:0;color:var(--leise)">(solution shown – doesn’t count)</p>' : ''}${plus}
+      <div class="knoepfe"><button class="knopf ${geschafft >= ZIEL ? 'leise' : 'haupt'}" type="button" id="neu">Next case</button>${geschafft >= ZIEL ? '<button class="knopf haupt" type="button" id="abschl">Finish Practise</button>' : ''}</div>
+      ${geschafft === ZIEL && !gezeigt ? '<p style="margin:0">Stamp earned! You can finish or keep practising.</p>' : ''}`;
+    $('#neu').onclick = () => { neuerFall(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    if ($('#abschl')) $('#abschl').onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'ueben-fertig', station: 6 }, '*'); };
+    if (LEHRKRAFT) $('#lk-loes') && $('#lk-loes').remove();
+  }
+  function loesungZeigen() {
+    if ($('#ende').innerHTML) return;
+    gezeigt = true;
+    $('#leiste').innerHTML = ''; $('#kapbox').innerHTML = ''; plantafel = [];
+    if (f.art === 'kein') f.p.forEach((p, i) => magnet(i, p.absatz));
+    else {
+      f.p.forEach((p, i) => { $('#rel' + i).textContent = `${zwei(p.rel)} ${relEinheit()}`; const c = document.querySelector(`.pk[data-i="${i}"]`); if (!c.querySelector('.rang')) c.insertAdjacentHTML('beforeend', `<span class="rang">${f.loesung.reihe.indexOf(i) + 1}</span>`); c.onclick = null; c.classList.remove('tippbar'); });
+      f.p.forEach((p, i) => { if (p.pflicht) magnet(i, p.pflicht, true); });
+      f.loesung.schritte.forEach((s) => { if (s.extra) magnet(s.i, s.extra); });
+    }
+    setzeFrei(f.art === 'kein' ? f.kap - f.bedarf : f.loesung.rest);
+    rueck('hinweis', f.art === 'kein' ? `No bottleneck (required ${zahl(f.bedarf)} ≤ ${zahl(f.kap)} ${einheit()}): produce everything.` :
+      `Required ${zahl(f.bedarf)} &gt; ${zahl(f.kap)} ${einheit()} → bottleneck. ${f.p.some((p) => p.pflicht) ? 'Minimum quantity first, then ' : ''}by relative db: ${f.loesung.reihe.map((i) => `${f.p[i].name} ${f.loesung.menge[i]}`).join(', ')}.`, 'jana_nachdenklich');
+    fertig();
+  }
+
+  window.__fall = () => f;   /* für automatische Tests */
+  zaehler();
+  neuerFall();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 2 · What’s left over?</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.versteckt { display: none !important; }
+.wand { display: grid; gap: 12px; }
+.schritte { display: flex; gap: 6px; justify-content: center; }
+.schritte span { width: 30px; height: 8px; border-radius: 4px; background: var(--linie); }
+.schritte span.an { background: var(--petrol); }
+#eins-zurueck { justify-self: start; min-height: 40px; padding: 6px 14px; }
+.folie { display: grid; gap: 14px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 34em; width: 100%; }
+.gross-figur { width: min(50%, 210px); height: auto; }
+.tafel { width: 100%; max-width: 460px; background: #fff; border: 6px solid #c9ced3; border-radius: 6px; padding: 18px; text-align: center; font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", cursive; color: #2a3a8a; font-size: 26px; transform: rotate(-1deg); }
+.tafel small { display: block; font-size: 15px; color: var(--leise); font-family: var(--schrift); }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 40em; }
+.sprecher img { width: 60px; flex: none; }
+.sprecher .blase { flex: 1; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 40em; }
+.rueck { width: 100%; max-width: 40em; display: flex; gap: 10px; align-items: flex-end; }
+.rueck img { width: 48px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.rueck:empty { display: none; }
+@media (max-width: 620px) { .sprecher img { width: 48px; } .folie .blase { font-size: 15px; } }
+
+/* ---------- Mindmap ---------- */
+.mindmap { width: 100%; display: grid; grid-template-columns: 1fr minmax(260px, 1.6fr) 1fr; grid-template-areas: "l m r"; gap: 12px; align-items: center; }
+.spalte-l { grid-area: l; } .spalte-r { grid-area: r; } .mitte { grid-area: m; }
+.spalte-l, .spalte-r { display: grid; gap: 10px; }
+@media (max-width: 700px) {
+  .mindmap { grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "m m m" "l l l" "r r r"; gap: 8px; }
+  .spalte-l, .spalte-r { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+.produkt { position: relative; display: grid; justify-items: center; gap: 0; padding: 6px 4px 8px; background: #fff; border: 2px solid var(--linie); border-radius: 12px; cursor: pointer; font: inherit; color: var(--tinte); transition: transform .15s, border-color .2s; }
+.produkt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--koralle); }
+.produkt img { width: 60px; height: 46px; object-fit: contain; }
+.produkt b { font-size: 14px; line-height: 1.15; }
+.produkt span { line-height: 1.25; }
+.produkt:focus-visible { outline: 3px solid var(--koralle); }
+.produkt:focus:not(:focus-visible) { outline: none; }
+.produkt span { font-size: 12px; color: var(--leise); }
+.produkt .ergebnis { font-size: 12px; font-weight: 800; color: var(--petrol); }
+.produkt:disabled { cursor: default; opacity: .75; border-color: var(--gruen); background: #F1F8F3; }
+.produkt.laeuft { border-color: var(--koralle); animation: wipp .5s infinite alternate; }
+@keyframes wipp { to { transform: translateY(-3px); } }
+@media (max-width: 700px) { .produkt img { width: 46px; height: 34px; } .produkt b { font-size: 12px; } .produkt span { font-size: 11px; } }
+
+.mitte { display: grid; gap: 6px; justify-items: center; }
+.anzeige { display: flex; gap: 8px; width: 100%; justify-content: space-between; font-size: 14px; }
+.anzeige div { background: #fff; border: 1px solid var(--linie); border-radius: 8px; padding: 4px 10px; text-align: center; flex: 1; }
+.anzeige b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.anzeige .offen b { color: var(--fix); }
+.anzeige .gewinn b { color: var(--gruen); }
+.mauer { display: grid; grid-template-columns: repeat(23, 1fr); gap: 2px; width: 100%; max-width: 380px; padding: 4px; background: rgba(200,64,47,.08); border-radius: 6px; direction: ltr; }
+.stein { aspect-ratio: 2 / 1; border-radius: 2px; background: var(--c, var(--petrol)); transition: transform .25s ease-in, opacity .25s ease-in; }
+.stein.halb { opacity: .45; }
+.stein.weg { transform: translateY(14px) scale(.4) rotate(25deg); opacity: 0; }
+.stein.gewinn { background: var(--gruen); transform: none; opacity: 1; }
+.mauer.einfarbig .stein:not(.gewinn) { background: var(--fix); }
+.legende-auf { max-width: 380px; width: 100%; font-size: 12px; color: var(--leise); }
+.legende-auf summary { display: flex; gap: 12px; justify-content: center; align-items: center; cursor: pointer; list-style: none; font-weight: 700; color: var(--tinte); font-size: 13px; }
+.legende-auf summary::-webkit-details-marker { display: none; }
+.legende-auf summary i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.legende-auf .pfeil { color: var(--petrol); transition: transform .2s; }
+.legende-auf[open] .pfeil { transform: rotate(180deg); }
+.legende-auf .legende { margin: 6px auto 0; }
+.legende { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 11px; color: var(--leise); max-width: 380px; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
+.zerlegung { min-height: 22px; font-size: 14px; text-align: center; }
+.zerlegung .u { font-weight: 800; }
+.zerlegung .v { color: #7a6440; font-weight: 700; }
+.zerlegung .d { color: var(--petrol); font-weight: 800; }
+.flug { position: fixed; z-index: 40; padding: 3px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: none; box-shadow: 0 3px 8px rgba(0,0,0,.2); transition: transform .8s cubic-bezier(.3,.7,.4,1), opacity .3s .6s; }
+.flug.db { background: var(--petrol); color: #fff; }
+.flug.kv { background: #F4E9D8; border: 2px solid var(--holz); color: #5a4a2e; }
+
+/* ---------- Auflösung ---------- */
+.treppe { width: 100%; max-width: 440px; display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.treppe span { white-space: nowrap; }
+.treppe div { gap: 10px; display: flex; justify-content: space-between; padding: 7px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--linie); animation: rein .4s ease-out both; }
+.treppe .minus { color: var(--leise); }
+.treppe .zwischen { background: var(--petrol); color: #fff; font-weight: 800; }
+.treppe .ende { background: var(--gruen); color: #fff; font-weight: 800; font-size: 18px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">What’s left over?</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Previous slide</button><button class="knopf leise" type="button" id="eins-vor" disabled>Next slide ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script src="../js/data.js"></script>
+<script>
+{
+  const $ = (s, w = document) => w.querySelector(s);
+  const eur = (v, d = 0) => '€' + v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: 2 });
+  const K = (n) => window.Klang && Klang[n] && Klang[n]();
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const ANZ = 6;
+  const PRODUKTE = DB.firma.produkte.map((p) => ({ ...p, bild: '../' + p.bild, U: p.p * p.x, KV: p.kv * p.x, DB: (p.p - p.kv) * p.x, db: p.p - p.kv }));
+  const KF = DB.firma.fixkosten.reduce((s, f) => s + f[1], 0);           // 26.900
+  const SUMME = (k) => PRODUKTE.reduce((s, p) => s + p[k], 0);            // U 54.600, KV 17.860, DB 36.740
+
+  /* ---------- Folien mit „Eine Folie zurück“ ---------- */
+  const gehe = Folien([f1, f2, f3, f4, f5, f6], () => K('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const weiterKnopf = (fn, text = 'Next') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => { K('papier'); gehe(fn); }; $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) { const r = $('#rueck'); if (r) { r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; } }
+
+  /* ---------- Folie 1 und 2: Lina jubelt, Jana bremst ---------- */
+  function f1() {
+    zeige(1, `<div class="tafel">Monthly result €54,600!!! 🎉<small>Lina’s note on the monthly board</small></div>
+      <img class="gross-figur" src="${FIG('lina_begeistert')}" alt="Lina"><p class="blase">Record month! €54,600 – we can easily afford the second embroidery machine with that!</p>`);
+    weiterKnopf(f2);
+  }
+  function f2() {
+    zeige(1, `<img class="gross-figur" src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">Hold on. €54,600 is our revenue. From that we first pay for blank garments, ink and thread. And every month there are €26,900 of fixed costs on top: wages, rent, leasing … What is really left for us?</p>`);
+    weiterKnopf(f3);
+  }
+
+  /* ---------- Folie 3: schätzen ---------- */
+  let tipp = null;
+  const TIPPS = [
+    { w: 54600, t: '€54,600 – Lina is right.' },
+    { w: 27700, t: '€27,700 – revenue minus fixed costs.' },
+    { w: 9840, t: 'About €10,000.' },
+    { w: 36740, t: 'About €37,000 – revenue minus materials.' }
+  ];
+  function f3() {
+    zeige(2, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Make a guess before we calculate: what is left for DRUCKREIF this month?</p></div>
+      <div class="optionen">${TIPPS.map((o, j) => `<button class="option knopf leise" type="button" data-j="${j}">${o.t}</button>`).join('')}</div>`);
+    document.querySelectorAll('.optionen button').forEach((b) => b.onclick = () => { const neu = tipp !== null && tipp !== Number(b.dataset.j); tipp = Number(b.dataset.j); K('papier'); gehe(f4, neu); });
+  }
+
+  /* ---------- Folie 4: Mindmap mit Fixkosten-Mauer ---------- */
+  const FARBEN = ['#C9604F', '#D47665', '#BC5444', '#DD8D7C', '#AA4A3D', '#933F33'];
+  let zustand;
+  function neuerZustand() { return { abgetragen: 0, verkauft: new Set(), laeuft: false }; }
+  /* Reihenfolge: Personal unten, dann Miete, Leasing, Strom …, Zinsen ganz oben → Steine werden von oben abgetragen */
+  function f4() {
+    zustand = neuerZustand();
+    const posten = [['Staff', 18500, FARBEN[0]], ['Rent', 2600, FARBEN[1]], ['Leasing', 3300, FARBEN[2]], ['Electricity, insurance, software', 900, FARBEN[3]], ['Shop, marketing', 1100, FARBEN[4]], ['Interest', 500, FARBEN[5]]];
+    let steine = ''; let i = 0;
+    posten.forEach(([n, b, c]) => { for (let k = 0; k < b / 100; k++) steine += `<span class="stein" data-i="${i++}" style="--c:${c}" title="${n}"></span>`; });
+    const karte = (p) => `<button class="produkt" type="button" data-id="${p.id}"><img src="${p.bild}" alt=""><b>${p.name}</b><span>Price ${eur(p.p, 2)}<br>${p.x} units<br>cm ${eur(p.db, 2)}</span><span class="ergebnis"></span></button>`;
+    zeige(3, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">The wall is our fixed costs, one brick = €100. Tap the products and sell their monthly sales volume.</p></div>
+      <div class="mindmap">
+        <div class="spalte-l">${PRODUKTE.slice(0, 3).map(karte).join('')}</div>
+        <div class="mitte">
+          <div class="anzeige"><div class="offen">Fixed costs still open<b id="offen">${eur(KF)}</b></div><div class="gewinn">Profit<b id="gewinn">€0</b></div></div>
+          <div class="mauer einfarbig" id="mauer" aria-label="Fixed-cost wall made of 269 bricks">${steine}</div>
+          <details class="legende-auf" id="leg"><summary><span><i style="background:var(--fix)"></i>Fixed costs €26,900</span><span><i style="background:var(--gruen)"></i>Profit</span><span class="pfeil" aria-hidden="true">▾</span></summary>
+            <div class="legende">${posten.map(([n, b, c]) => `<span><i style="background:${c}"></i>${n} €${b.toLocaleString('en-GB')}</span>`).join('')}</div></details>
+          <div class="zerlegung" id="zerlegung" aria-live="polite">Nothing sold yet.</div>
+        </div>
+        <div class="spalte-r">${PRODUKTE.slice(3).map(karte).join('')}</div>
+      </div>
+      <div class="rueck" id="rueck"></div>`);
+    $('#leg').addEventListener('toggle', () => { $('#mauer').classList.toggle('einfarbig', !$('#leg').open); K('klack'); });
+    // Mauer von unten aufbauen: Stein 0 unten links → Reihen umdrehen
+    const mauer = $('#mauer'); const alle = [...mauer.children];
+    const reihen = []; for (let r = 0; r < alle.length; r += 23) reihen.push(alle.slice(r, r + 23));
+    mauer.innerHTML = ''; reihen.reverse().forEach((r) => r.forEach((s) => mauer.appendChild(s)));
+    document.querySelectorAll('.produkt').forEach((b) => b.onclick = () => verkaufe(b));
+  }
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  function fliege(text, art, von, nach) {
+    const d = document.createElement('div'); d.className = 'flug ' + art; d.textContent = text; document.body.appendChild(d);
+    const vr = von.getBoundingClientRect(), nr = nach.getBoundingClientRect();
+    d.style.left = (vr.left + vr.width / 2 - d.offsetWidth / 2) + 'px'; d.style.top = (vr.top + vr.height / 2 - 12) + 'px';
+    requestAnimationFrame(() => { d.style.transform = `translate(${nr.left + nr.width / 2 - vr.left - vr.width / 2}px, ${nr.top + nr.height / 2 - vr.top - vr.height / 2}px) scale(.8)`; d.style.opacity = '0'; });
+    setTimeout(() => d.remove(), 1000);
+  }
+  async function verkaufe(btn) {
+    if (zustand.laeuft) return;
+    const p = PRODUKTE.find((x) => x.id === btn.dataset.id);
+    zustand.laeuft = true; btn.classList.add('laeuft'); K('kasse');
+    $('#zerlegung').innerHTML = `<span class="u">${p.name}: ${p.x.toLocaleString('en-GB')} · ${eur(p.p, 2)} = revenue ${eur(p.U)}</span>`;
+    await pause(650);
+    $('#zerlegung').innerHTML = `<span class="u">Revenue ${eur(p.U)}</span> − <span class="v">Materials ${eur(p.KV)}</span> = <span class="d">Contribution margin ${eur(p.DB)}</span>`;
+    fliege('− ' + eur(p.KV), 'kv', btn, $('#leg'));
+    fliege('CM ' + eur(p.DB), 'db', btn, $('#mauer')); K('whoosh');
+    await pause(750);
+    // Steine abtragen (je 100 €), angebrochene Steine halb durchsichtig
+    const vorher = zustand.abgetragen, nachher = vorher + p.DB;
+    const steine = [...document.querySelectorAll('#mauer .stein')].sort((a, b) => b.dataset.i - a.dataset.i); // oben zuerst
+    const ganzVorher = Math.floor(vorher / 100), ganzNachher = Math.floor(nachher / 100);
+    const schritt = Math.max(8, Math.min(30, 1400 / Math.max(1, ganzNachher - ganzVorher)));
+    for (let k = ganzVorher; k < ganzNachher; k++) {
+      const s = steine[k];
+      if (s) { s.classList.remove('halb'); s.classList.add('weg'); }
+      else { const g = steine[steine.length - 1 - (k - steine.length)]; if (g) { g.classList.remove('weg', 'halb'); g.classList.add('gewinn'); } }
+      if (k % 4 === 0) K('klack');
+      zustand.abgetragen = Math.min((k + 1) * 100, nachher);
+      anzeigen();
+      if (k + 1 === steine.length) { K('tusch'); rueck('gut', 'The wall is gone – the fixed costs are covered! Every bit of contribution margin from now on is profit.', 'jana_zufrieden'); await pause(500); }
+      await pause(schritt);
+    }
+    zustand.abgetragen = nachher; anzeigen();
+    const rest = nachher % 100; const angebrochen = steine[ganzNachher];
+    if (rest > 0 && angebrochen && ganzNachher < steine.length) angebrochen.classList.add('halb');
+    btn.classList.remove('laeuft'); btn.disabled = true;
+    btn.querySelector('.ergebnis').textContent = `✓ ${(p.DB / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })} bricks`;
+    zustand.verkauft.add(p.id); zustand.laeuft = false;
+    if (zustand.verkauft.size < PRODUKTE.length && zustand.abgetragen < KF) {
+      rueck('', `${p.name}: ${eur(p.DB)} contribution margin. Still open: ${eur(KF - zustand.abgetragen)}.`, 'jana_nachdenklich');
+    }
+    if (zustand.verkauft.size === PRODUKTE.length) {
+      K('richtig');
+      rueck('gut', `Everything sold. Of €54,600 revenue, ${eur(SUMME('DB'))} contribution margin reached the wall. After the fixed costs, ${eur(SUMME('DB') - KF)} is left over.`, 'jana_zufrieden');
+      weiterKnopf(f5);
+    }
+  }
+  function anzeigen() {
+    $('#offen').textContent = eur(Math.max(0, KF - zustand.abgetragen));
+    $('#gewinn').textContent = eur(Math.max(0, zustand.abgetragen - KF));
+  }
+
+  /* ---------- Folie 5: Rechenweg und Tipp ---------- */
+  function f5() {
+    const kommentar = [
+      'You guessed Lina’s €54,600. But that is the revenue – first the materials and then the fixed costs are deducted.',
+      'You guessed revenue minus fixed costs. But you forgot the materials: blanks, ink and thread cost €17,860.',
+      'Good guess! It is exactly €9,840.',
+      'You guessed revenue minus materials. That is the contribution margin – the fixed costs still have to be paid from it.'
+    ][tipp ?? 2];
+    zeige(4, `<div class="sprecher"><img src="${FIG(tipp === 2 ? 'jana_zufrieden' : 'jana_nachdenklich')}" alt="Jana"><p class="blase">${kommentar}</p></div>
+      <div class="treppe">
+        <div><span>Revenue</span><b>${eur(SUMME('U'))}</b></div>
+        <div class="minus" style="animation-delay:.3s"><span>− variable costs (materials)</span><span>${eur(SUMME('KV'))}</span></div>
+        <div class="zwischen" style="animation-delay:.6s"><span>= total contribution margin (DB)</span><span>${eur(SUMME('DB'))}</span></div>
+        <div class="minus" style="animation-delay:.9s"><span>− fixed costs</span><span>${eur(KF)}</span></div>
+        <div class="ende" style="animation-delay:1.2s"><span>= operating result</span><span>${eur(SUMME('DB') - KF)}</span></div>
+      </div>`);
+    setTimeout(() => K('kasse'), 1200);
+    weiterKnopf(f6);
+  }
+
+  /* ---------- Folie 6: Welches Produkt hat am meisten abgetragen? ---------- */
+  function f6() {
+    zeige(5, `<div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase">My embroidered hoodie brings in €38.50 per unit – it must have removed the most bricks!</p></div>
+      <p class="frage" style="margin:0;font-weight:700;max-width:40em;width:100%">Which product removed the most from the wall this month?</p>
+      <div class="optionen" id="opts">${['Embroidered hoodie', 'Printed T-shirt', 'Tote bag'].map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>
+      <div class="rueck" id="rueck"></div>`);
+    let fertig = false;
+    document.querySelectorAll('#opts button').forEach((b) => b.onclick = () => {
+      if (fertig) return;
+      if (b.dataset.j === '1') {
+        fertig = true; K('tusch');
+        rueck('gut', 'The T-shirt: 600 · €15 = €9,000, so 90 bricks. The embroidered hoodie earns the most per unit (cm €38.50), but only 150 are sold: €5,775. Both count – the cm per unit and the quantity.', 'jana_zufrieden');
+        const z = weiterKnopf(f6, 'Finish Explore');
+        z.onclick = () => { K('tusch'); parent.postMessage({ druckreif: 'erkunden-fertig', station: 2 }, '*'); };
+      } else {
+        K('falsch');
+        rueck('schlecht', b.dataset.j === '0' ? 'Per unit the embroidered hoodie earns the most. But how many did we sell? Look at the ticks in the mind map.' : 'The tote bag reaches €7,360 (800 · €9.20). Another product managed even more.', 'jana_skeptisch');
+      }
+    });
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>

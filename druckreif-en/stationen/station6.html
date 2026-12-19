@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 6 · Bottleneck: embroidery machine</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>
+body { background: var(--papier); }
+.wand { display: grid; gap: 14px; }
+.folie { display: grid; gap: 24px; justify-items: center; animation: rein .35s ease-out; }
+@keyframes rein { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.folie .blase { margin: 0; max-width: 32em; width: 100%; }
+.sprecher { display: flex; gap: 10px; align-items: flex-end; width: 100%; max-width: 580px; }
+.sprecher img { width: 56px; flex: none; }
+.sprecher .blase { flex: 1; }
+@media (max-width: 620px) { .sprecher img { width: 44px; } .folie .blase { font-size: 15px; } .folie { gap: 18px; } }
+.leitfrage { background: #FCE38A; color: #4A3B05; padding: 8px 12px; border-radius: 2px; transform: rotate(-1deg); margin: 0; font-size: 15px; }
+.frage { margin: 0; font-weight: 700; width: 100%; max-width: 580px; }
+.optionen { display: grid; gap: 8px; width: 100%; max-width: 580px; }
+.option.gewaehlt { background: var(--petrol); color: #fff; }
+.rueck { width: 100%; max-width: 580px; display: flex; gap: 10px; align-items: flex-end; }
+.rueck:empty { display: none; }
+.rueck img { width: 44px; flex: none; }
+.rueck p { margin: 0; flex: 1; padding: 8px 12px; border-radius: 10px; background: #fff; border: 2px solid var(--linie); }
+.rueck.gut p { border-color: var(--gruen); background: #E6F4EC; }
+.rueck.schlecht p { border-color: var(--rot); background: #FCEAE6; }
+.wackeln { animation: wackeln .45s; }
+@keyframes wackeln { 0%,100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.foto { width: 100%; max-width: 560px; border-radius: 12px; display: block; }
+
+/* Mehmets Zettel */
+.zettel { width: min(100%, 320px); background: #FFF8D6; padding: 14px 16px 16px; transform: rotate(1.5deg); box-shadow: 0 6px 14px rgba(0,0,0,.12); font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 17px; line-height: 1.45; color: #2a2a2a; }
+.zettel b { font-size: 20px; }
+.zettel small { display: block; text-align: right; margin-top: 6px; font-size: 14px; }
+
+/* Denkblasen */
+.denken { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 620px; align-items: end; }
+.denker { display: grid; justify-items: center; gap: 4px; }
+.denker img { width: min(70%, 150px); height: auto; }
+.denker .name { font-size: 13px; color: var(--leise); font-weight: 700; }
+.denkblase { position: relative; background: #fff; border: 2px solid var(--petrol); border-radius: 26px; padding: 10px 14px; font-size: 15px; line-height: 1.4; margin-bottom: 22px; font-style: italic; opacity: 0; animation: denk .6s ease-out forwards; }
+.denkblase.lina { border-color: var(--senf); }
+.denkblase::before, .denkblase::after { content: ""; position: absolute; background: #fff; border: 2px solid; border-color: inherit; border-radius: 50%; left: 50%; }
+.denkblase::before { width: 14px; height: 14px; bottom: -14px; transform: translateX(-10px); }
+.denkblase::after { width: 8px; height: 8px; bottom: -24px; transform: translateX(-2px); }
+.denker:nth-child(2) .denkblase { animation-delay: 1.3s; }
+@keyframes denk { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+/* Auftragskarten */
+.auftraege { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 560px; }
+.auftrag { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; font-size: 14px; line-height: 1.35; }
+.auftrag img { width: 56px; height: 56px; object-fit: contain; }
+.auftrag b { font-size: 15px; }
+.summe { width: 100%; max-width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; font-size: 13px; color: var(--leise); }
+.summe b { display: block; font-size: 22px; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.summe .knapp b { color: var(--fix); }
+@media (max-width: 520px) { .auftraege { grid-template-columns: 1fr; } }
+
+/* Stau vor der Maschine */
+.stau { width: 100%; max-width: 620px; display: grid; gap: 10px; }
+.foerder { display: flex; align-items: center; gap: 10px; }
+.schlange { flex: 1; display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 4px; min-height: 92px; align-content: flex-start; padding: 8px; border-radius: 10px; background: repeating-linear-gradient(90deg, rgba(30,42,48,.05), rgba(30,42,48,.05) 12px, rgba(30,42,48,.09) 12px, rgba(30,42,48,.09) 24px); }
+.chip { width: 34px; height: 34px; border-radius: 8px; background: #fff; border: 2px solid var(--petrol); display: grid; place-items: center; transition: transform .35s, opacity .35s, border-color .3s, background .3s; }
+.chip img { width: 24px; height: 24px; object-fit: contain; }
+.chip { background: var(--petrol); border-color: var(--petrol); }
+.chip img { filter: brightness(0) invert(1); }
+.chip.cap { background: #F4D9A8; border-color: var(--holz); }
+.chip.cap img { filter: none; }
+.chip.weg { transform: translateX(40px) scale(.4); opacity: 0; }
+.chip.angefangen { border-style: dashed; opacity: .6; }
+.chip.liegt { box-shadow: 0 0 0 3px var(--fix); animation: wackeln .45s; }
+.maschine { width: 118px; flex: none; background: #1E2A30; color: #fff; border-radius: 14px; padding: 10px 8px; text-align: center; display: grid; gap: 2px; position: relative; }
+.maschine .ico { font-size: 26px; }
+.maschine .uhr { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.maschine small { font-size: 11px; opacity: .75; }
+.maschine.laeuft .ico { animation: ruetteln .18s linear infinite; }
+.maschine.aus { background: var(--fix); }
+@keyframes ruetteln { 0%,100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+.stau-info { display: flex; justify-content: space-between; font-size: 13px; color: var(--leise); flex-wrap: wrap; gap: 6px; }
+.stau-info b { color: var(--tinte); }
+.stau-info .rot b { color: var(--fix); }
+@media (max-width: 480px) { .chip { width: 28px; height: 28px; } .chip img { width: 20px; height: 20px; } .maschine { width: 92px; } .maschine .uhr { font-size: 18px; } }
+
+/* Wettrennen */
+.rennen { width: 100%; max-width: 600px; display: grid; gap: 12px; }
+.bahn { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.bahn-kopf { display: flex; gap: 8px; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+.kasse { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 800; color: var(--petrol); }
+.spur { position: relative; height: 34px; border-radius: 8px; background: rgba(30,42,48,.06); overflow: hidden; display: flex; }
+.spur .teil { height: 100%; width: 0; display: grid; place-items: center; border-right: 2px solid #fff; overflow: hidden; }
+.spur .teil img { height: 24px; opacity: 0; transition: opacity .2s; }
+.spur .teil.fertig img { opacity: 1; }
+.spur.h .teil { background: var(--petrol); }
+.spur.c .teil { background: #6FA8A6; }
+.spur .teil.halb { background: repeating-linear-gradient(45deg, #6FA8A6, #6FA8A6 5px, #9CC6C4 5px, #9CC6C4 10px); }
+.stoppuhr { text-align: center; font-size: 15px; color: var(--leise); }
+.stoppuhr b { font-size: 26px; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.je-minute { width: 100%; max-width: 600px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.je-minute div { background: var(--creme); border: 2px solid var(--petrol); border-radius: 12px; padding: 10px; text-align: center; font-size: 14px; animation: rein .5s ease-out; }
+.je-minute b { display: block; font-size: 22px; }
+.je-minute .sieger { border-color: var(--gruen); background: #E6F4EC; }
+
+/* Magnettafel */
+.tafel { width: 100%; max-width: 640px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.tafel-zeile { display: grid; gap: 4px; }
+.tafel-zeile .titel { font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.leiste { position: relative; height: 34px; border-radius: 8px; background: #EEF0F1; display: flex; gap: 2px; overflow: hidden; }
+.magnet { height: 100%; width: 0; transition: width 1.6s cubic-bezier(.4,.1,.3,1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; border-radius: 6px; text-overflow: ellipsis; }
+.magnet.h { background: var(--petrol); }
+.magnet.c { background: #6FA8A6; }
+.magnet.rest { background: repeating-linear-gradient(45deg, #fff, #fff 4px, #E1E4E6 4px, #E1E4E6 8px); color: var(--leise); box-shadow: none; }
+.tafel-db { font-size: 14px; color: var(--leise); }
+.tafel-db b { font-size: 18px; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.tafel-db.besser b { color: var(--gruen); }
+.plaene { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.legende { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--leise); }
+.legende i { display: inline-block; width: 16px; height: 10px; border-radius: 2px; margin-right: 4px; }
+
+/* Tabelle, Merke */
+.tabelle { width: 100%; max-width: 580px; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 10px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.tabelle th, .tabelle td { padding: 7px 8px; border-bottom: 1px solid var(--linie); text-align: right; }
+.tabelle th:first-child, .tabelle td:first-child { text-align: left; }
+.tabelle td:not(:first-child) { white-space: nowrap; }
+.tabelle th { background: var(--creme); font-size: 12px; }
+.tabelle .rang { font-weight: 800; }
+.tabelle .gruen { color: var(--gruen); font-weight: 800; }
+@media (max-width: 480px) { .tabelle { font-size: 12.5px; } .tabelle th, .tabelle td { padding: 5px 4px; } }
+.merke { width: 100%; max-width: 560px; background: #fff; border: 2px solid var(--petrol); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.merke h3 { margin: 0; color: var(--petrol); }
+.merke div { display: grid; gap: 2px; }
+.merke span { font-size: 15px; color: var(--leise); }
+.formel { font-weight: 800; font-size: 17px; text-align: center; background: var(--creme); border-radius: 8px; padding: 8px; }
+</style>
+</head>
+<body>
+<main class="seite breit">
+  <section class="karte board wand" aria-labelledby="t">
+    <h2 id="t">Queue at the embroidery machine</h2>
+    <div class="schritte" aria-hidden="true"></div>
+    <div class="folien-nav"><button class="knopf leise" type="button" id="eins-zurueck" disabled>‹ Previous slide</button><button class="knopf leise" type="button" id="eins-vor" disabled>Next slide ›</button></div>
+    <div class="folie" id="folie" aria-live="polite"></div>
+  </section>
+</main>
+<script src="../js/klang.js"></script>
+<script src="../js/folien.js"></script>
+<script>
+{
+  /* Zahlen (Musterunternehmen 5.3): Stickmaschine Dezember 69 h 10 min = 4.150 min
+     Hoodie Stick: db 38,50 €, 20 min, Absatz 150 → 3.000 min · rel. db 1,925 €/min
+     Cap Stick:    db 18,70 €,  8 min, Absatz 250 → 2.000 min · rel. db 2,3375 €/min
+     Bedarf 5.000 min → 850 min fehlen
+     Plan A (Hoodies zuerst): 150 H (3.000) + 1.150 : 8 = 143,75 → 143 C · DB 5.775 + 2.674,10 = 8.449,10 €
+     Plan B (Caps zuerst):    250 C (2.000) + 2.150 : 20 = 107,5 → 107 H · DB 4.675 + 4.119,50 = 8.794,50 €
+     Unterschied 345,40 € · in 20 min: 1 Hoodie 38,50 € vs. 2,5 Caps 46,75 € */
+  const $ = (s) => document.querySelector(s);
+  const eur = (v) => '€' + v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const zahl = (v) => v.toLocaleString('en-GB');
+  const klang = (n, ...a) => window.Klang && Klang[n] && Klang[n](...a);
+  const FIG = (n) => `../img/figuren/${n}.webp`;
+  const IMG_H = '../img/produkte/hoodie.webp', IMG_C = '../img/produkte/kappe-stick.webp';
+  const KAP = 4150, H = { db: 38.5, min: 20, absatz: 150 }, C = { db: 18.7, min: 8, absatz: 250 };
+  const ANZ = 6;
+  let tippPlan = null;
+  const gesehen = { A: false, B: false };
+
+  const gehe = Folien([f1, f2, f3, f4, f5, f6, f7, fMerke], () => klang('papier'));
+  function zeige(nr, html) {
+    $('.schritte').innerHTML = Array.from({ length: ANZ }, (_, i) => `<span class="${i < nr ? 'an' : ''}"></span>`).join('');
+    const f = $('#folie'); f.innerHTML = html; f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  }
+  const weiter = (fn, text = 'Next') => { const b = document.createElement('button'); b.className = 'knopf haupt'; b.type = 'button'; b.textContent = text; b.onclick = () => gehe(fn); $('#folie').appendChild(b); setTimeout(() => b.focus({ preventScroll: true }), 300); return b; };
+  function rueck(art, text, fig) { let r = $('#rueck'); if (!r) { r = document.createElement('div'); r.id = 'rueck'; $('#folie').appendChild(r); } r.className = 'rueck ' + art; r.innerHTML = `<img src="${FIG(fig)}" alt=""><p>${text}</p>`; }
+  function waehlen(frage, optionen, richtig, gut, falsch, fertig) {
+    const box = document.createElement('div'); box.style.display = 'contents';
+    box.innerHTML = `<p class="frage">${frage}</p><div class="optionen">${optionen.map((t, j) => `<button class="option knopf leise" type="button" data-j="${j}">${t}</button>`).join('')}</div>`;
+    $('#folie').appendChild(box);
+    if ($('#rueck')) { $('#rueck').className = 'rueck'; $('#rueck').innerHTML = ''; $('#folie').appendChild($('#rueck')); }
+    let ok = false;
+    box.querySelectorAll('[data-j]').forEach((b) => b.onclick = () => {
+      if (ok) return;
+      const j = Number(b.dataset.j);
+      box.querySelectorAll('[data-j]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      if (j === richtig) { ok = true; klang('richtig'); rueck('gut', gut, 'jana_zufrieden'); fertig && fertig(); }
+      else { klang('falsch'); b.classList.remove('wackeln'); void b.offsetWidth; b.classList.add('wackeln'); rueck('schlecht', (falsch && falsch[j]) || 'Not yet. Think again.', 'jana_skeptisch'); }
+    });
+  }
+
+  /* ---------- 1 Mehmets Zettel ---------- */
+  function f1() {
+    zeige(1, `<p class="leitfrage">Key question: What do we embroider first if there isn’t enough time for everything?</p>
+      <img class="foto" src="../img/s6-chaos.jpg" alt="Jana and Lina in front of piles of orders at the embroidery machine">
+      <div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">December: Mehmet is ill, and there are the holidays as well. He has written down for me how long the embroidery machine can still run this month.</p></div>
+      <img class="foto" src="../img/s6-mehmet-krank.jpg" alt="Mehmet with a cold, scarf and sick note at his desk" style="max-width:420px">
+      <div class="zettel">Jana,<br>embroidery machine in December:<br>only <b>69 hrs 10 mins</b> left<br>That’s all I can do, sorry!<small>– Mehmet</small></div>`);
+    waehlen('How many minutes is that?', ['6,910 min', '4,150 min', '4,200 min'], 1,
+      '69 · 60 = 4,140 min, plus 10 min = <b>4,150 min</b>. We will keep calculating in minutes.',
+      { 0: '69:10 is not a decimal number but 69 hours and 10 minutes. Calculate: 69 · 60 + 10.', 2: 'Almost. 69 · 60 = 4,140 – and then add the 10 minutes, not 60.' },
+      () => weiter(f2));
+  }
+
+  /* ---------- 2 Aufträge + Stau ---------- */
+  function f2() {
+    zeige(2, `<div class="sprecher"><img src="${FIG('jana_skeptisch')}" alt="Jana"><p class="blase">And these are the embroidery orders for December on the table:</p></div>
+      <div class="auftraege">
+        <div class="auftrag"><img src="${IMG_H}" alt=""><div><b>150 embroidered hoodies</b><br>20 min each<br>= 3,000 min</div></div>
+        <div class="auftrag"><img src="${IMG_C}" alt=""><div><b>250 embroidered caps</b><br>8 min each<br>= 2,000 min</div></div>
+      </div>
+      <div class="summe"><div>Required<b>5,000 min</b></div><div class="knapp">Embroidery machine<b>4,150 min</b></div></div>
+      <div class="stau">
+        <div class="foerder"><div class="schlange" id="schlange"></div><div class="maschine" id="ma"><span class="ico">🧵</span><span class="uhr" id="uhr">4,150</span><small>minutes left</small></div></div>
+        <div class="stau-info"><span>1 card = 10 units · <i style="display:inline-block;width:10px;height:10px;background:var(--petrol);border-radius:2px"></i> hoodies · <i style="display:inline-block;width:10px;height:10px;background:#F4D9A8;border:1px solid var(--holz);border-radius:2px"></i> caps</span><span>done: <b id="fertig">0 min</b></span><span class="rot">still waiting: <b id="liegt">5,000 min</b></span></div>
+      </div>
+      <button class="knopf haupt" type="button" id="start">▶ Start the machine</button>`);
+    /* 15 Hoodie-Kärtchen (200 min) und 25 Cap-Kärtchen (80 min), so gemischt wie die Aufträge kamen */
+    const folge = []; for (let i = 0; i < 40; i++) folge.push(i % 8 === 0 || i % 8 === 3 || i % 8 === 6 ? 'h' : 'c');
+    const schlange = $('#schlange');
+    schlange.innerHTML = folge.map((t) => `<span class="chip ${t === 'c' ? 'cap' : ''}" data-t="${t}"><img src="${t === 'h' ? IMG_H : IMG_C}" alt=""></span>`).join('');
+    $('#start').onclick = () => {
+      $('#start').remove(); $('#ma').classList.add('laeuft'); klang('surren');
+      const chips = [...schlange.querySelectorAll('.chip')];
+      let rest = KAP, fertig = 0, i = 0;
+      const tick = () => {
+        const c = chips[i];
+        const m = c && (c.dataset.t === 'h' ? 200 : 80);
+        if (!c || m > rest) {
+          if (c && rest > 0) { fertig += rest; rest = 0; c.classList.add('angefangen'); c.title = 'started, not finished'; }
+          $('#ma').classList.remove('laeuft'); $('#ma').classList.add('aus'); klang('hupe');
+          chips.slice(i).filter((x) => !x.classList.contains('angefangen')).forEach((x, k) => setTimeout(() => x.classList.add('liegt'), k * 40));
+          $('#liegt').textContent = zahl(5000 - fertig) + ' min'; $('#fertig').textContent = zahl(fertig) + ' min'; $('#uhr').textContent = '0';
+          setTimeout(() => {
+            $('#uhr').textContent = zahl(rest);
+            waehlen('The minutes are used up, but there are still orders waiting. What does that mean for December?',
+              ['We have to lower our prices.', 'We can’t complete all the orders. The embroidery machine is a bottleneck.', 'We need more blank garments.'], 1,
+              'Exactly. Required 5,000 min, capacity 4,150 min: <b>850 min are missing</b>. The embroidery machine is a <b>bottleneck</b> (Engpass). We have to decide what we embroider – and what we don’t.',
+              { 0: 'It’s not about the price. The customers want the products – the machine just can’t manage it.', 2: 'We have enough blanks. What’s missing is machine time.' },
+              () => weiter(f3));
+          }, 900);
+          return;
+        }
+        rest -= m; fertig += m; i++;
+        c.classList.add('weg'); klang('klack');
+        $('#uhr').textContent = zahl(rest); $('#fertig').textContent = zahl(fertig) + ' min'; $('#liegt').textContent = zahl(5000 - fertig) + ' min';
+        setTimeout(tick, 170);
+      };
+      setTimeout(tick, 400);
+    };
+  }
+
+  /* ---------- 3 Denkblasen ---------- */
+  function f3() {
+    zeige(3, `<div class="denken">
+        <div class="denker"><p class="denkblase lina">Obviously: hoodies first! A hoodie brings €38.50 db, a cap only €18.70.</p><img src="${FIG('lina_begeistert')}" alt=""><span class="name">Lina thinks …</span></div>
+        <div class="denker"><p class="denkblase">Hmm … but a hoodie also needs 20 minutes on the machine, a cap only 8.</p><img src="${FIG('jana_nachdenklich')}" alt=""><span class="name">Jana thinks …</span></div>
+      </div>`);
+    setTimeout(() => klang('plopp'), 200); setTimeout(() => klang('plopp'), 1500);
+    weiter(f4);
+  }
+
+  /* ---------- 4 Schätzen ---------- */
+  function f4() {
+    zeige(3, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">What do you think: which plan earns us more in December?</p></div>
+      <div class="optionen">
+        <button class="option knopf leise" type="button" data-p="A">Hoodies first, caps with the rest</button>
+        <button class="option knopf leise" type="button" data-p="B">Caps first, hoodies with the rest</button>
+        <button class="option knopf leise" type="button" data-p="=">It doesn’t matter, the machine is full either way</button>
+      </div>`);
+    document.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('[data-p]').forEach((x) => x.classList.remove('gewaehlt')); b.classList.add('gewaehlt');
+      const neu = tippPlan === null; tippPlan = b.dataset.p; klang('klack');
+      if (neu) { rueck('', 'Noted! We’ll check it in a moment. First a little race …', 'jana_zufrieden'); weiter(f5); }
+    });
+  }
+
+  /* ---------- 5 Das 20-Minuten-Wettrennen ---------- */
+  function f5() {
+    zeige(4, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Two embroidery heads, <b>20 minutes</b>. One embroiders hoodies, the other caps. Which one brings more money into the till?</p></div>
+      <div class="rennen">
+        <div class="stoppuhr">⏱ <b id="min">0</b> of 20 min</div>
+        <div class="bahn"><div class="bahn-kopf"><span>Head 1 · Hoodies<br><small>20 min per unit</small></span><span class="kasse" id="kh">€0.00</span></div><div class="spur h" id="sh"></div></div>
+        <div class="bahn"><div class="bahn-kopf"><span>Head 2 · Caps<br><small>8 min per unit</small></span><span class="kasse" id="kc">€0.00</span></div><div class="spur c" id="sc"></div></div>
+      </div>
+      <button class="knopf haupt" type="button" id="los">▶ Go!</button>`);
+    $('#sh').innerHTML = `<span class="teil" style="--b:100%"><img src="${IMG_H}" alt=""></span>`;
+    $('#sc').innerHTML = [0, 1, 2].map((k) => `<span class="teil ${k === 2 ? 'halb' : ''}" style="--b:${k === 2 ? 20 : 40}%"><img src="${IMG_C}" alt=""></span>`).join('');
+    $('#los').onclick = () => {
+      $('#los').remove(); klang('surren');
+      const dauer = 6000, t0 = performance.now();
+      const th = $('#sh .teil'), tc = [...document.querySelectorAll('#sc .teil')];
+      let capsFertig = 0, hFertig = false;
+      const schritt = (t) => {
+        const m = Math.min(20, (t - t0) / dauer * 20);
+        $('#min').textContent = Math.floor(m);
+        th.style.width = (m / 20 * 100) + '%';
+        tc.forEach((x, k) => { const a = k * 8, w = Math.max(0, Math.min(8, m - a)); x.style.width = (w / 20 * 100) + '%'; });
+        const cf = Math.floor(m / 8);
+        if (cf > capsFertig && cf <= 2) { capsFertig = cf; tc[cf - 1].classList.add('fertig'); klang('kasse'); $('#kc').textContent = eur(cf * C.db); }
+        if (m < 20) return requestAnimationFrame(schritt);
+        if (!hFertig) { hFertig = true; th.classList.add('fertig'); klang('kasse'); $('#kh').textContent = eur(H.db); }
+        tc[2].classList.add('fertig'); $('#kc').textContent = eur(2.5 * C.db) + ' *';
+        setTimeout(() => {
+          $('.rennen').insertAdjacentHTML('beforeend', `<p style="margin:0;font-size:13px;color:var(--leise)">* After 20 minutes the third cap is half finished: 2½ caps · €18.70 = €46.75</p>`);
+          waehlen('Which head earned more in the 20 minutes?', ['Head 1 with the hoodie: €38.50', 'Head 2 with the caps: €46.75', 'Both the same'], 1,
+            'Correct! A cap earns less than a hoodie – but in the same time we can make 2½ caps. When time is short, what counts is <b>what one minute earns</b>.',
+            { 0: 'Yes, the hoodie has the higher db per unit. But look at the tills after 20 minutes.', 2: 'Compare the two tills again.' },
+            () => {
+              $('#folie').insertAdjacentHTML('beforeend', `<div class="je-minute"><div>Hoodie<br>€38.50 : 20 min<b>€1.93/min</b></div><div class="sieger">Cap<br>€18.70 : 8 min<b>€2.34/min</b></div></div>
+                <div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">This is called the <b>relative contribution margin</b> (relativer Deckungsbeitrag): db per minute on the bottleneck machine.</p></div>`);
+              klang('papier'); weiter(f6);
+            });
+        }, 700);
+      };
+      requestAnimationFrame(schritt);
+    };
+  }
+
+  /* ---------- 6 Magnettafel ---------- */
+  function f6() {
+    zeige(5, `<div class="sprecher"><img src="${FIG('jana_nachdenklich')}" alt="Jana"><p class="blase">Now the whole of December. Put both plans on the magnetic board – which one leaves more?</p></div>
+      <div class="tafel">
+        <div class="tafel-zeile"><div class="titel"><span>Plan A · Hoodies first</span><span class="tafel-db" id="dbA"></span></div><div class="leiste" id="lA"></div></div>
+        <div class="tafel-zeile"><div class="titel"><span>Plan B · Caps first</span><span class="tafel-db" id="dbB"></span></div><div class="leiste" id="lB"></div></div>
+        <div class="legende"><span><i style="background:var(--petrol)"></i>Hoodies</span><span><i style="background:#6FA8A6"></i>Caps</span><span>whole bar = 4,150 min</span></div>
+      </div>
+      <div class="plaene"><button class="knopf" type="button" id="pA">Put up plan A</button><button class="knopf" type="button" id="pB">Put up plan B</button></div>`);
+    const lege = (leiste, teile) => {
+      leiste.innerHTML = teile.map((t) => `<span class="magnet ${t.k}" title="${t.txt}">${t.txt}</span>`).join('');
+      const ms = [...leiste.children];
+      requestAnimationFrame(() => requestAnimationFrame(() => ms.forEach((m, i) => setTimeout(() => { m.style.width = (teile[i].min / KAP * 100) + '%'; klang('klack'); }, i * 1700))));
+    };
+    const fertig = () => {
+      if (!(gesehen.A && gesehen.B) || $('#vergleich')) return;
+      $('#dbB').classList.add('besser');
+      $('#folie').insertAdjacentHTML('beforeend', `<div class="sprecher" id="vergleich"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">Same machine, same minutes – but with plan B we earn <b>€345.40 more</b>. And that’s even though we embroider fewer hoodies!</p></div>`);
+      klang('tusch'); weiter(f7);
+    };
+    $('#pA').onclick = () => {
+      $('#pA').remove(); if (!$('.plaene button')) $('.plaene').remove();
+      lege($('#lA'), [{ k: 'h', min: 3000, txt: '150 hoodies · 3,000 min' }, { k: 'c', min: 1144, txt: '143 caps' }, { k: 'rest', min: 6, txt: '' }]);
+      setTimeout(() => {
+        $('#dbA').innerHTML = `DB <b>${eur(150 * H.db + 143 * C.db)}</b>`;
+        rueck('', 'Plan A: 150 hoodies need 3,000 min. That leaves 1,150 min for caps, so 1,150 : 8 = 143.75 → <b>143 caps</b> (we can’t sell a half-finished cap).<br>DB: 150 · €38.50 + 143 · €18.70 = <b>€8,449.10</b>', 'jana_nachdenklich');
+        gesehen.A = true; fertig();
+      }, 3600);
+    };
+    $('#pB').onclick = () => {
+      $('#pB').remove(); if (!$('.plaene button')) $('.plaene').remove();
+      lege($('#lB'), [{ k: 'c', min: 2000, txt: '250 caps · 2,000 min' }]);
+      setTimeout(() => {
+        waehlen('That leaves 4,150 − 2,000 = 2,150 min for hoodies. How many hoodies fit in?', ['108 hoodies', '107.5 hoodies', '107 hoodies'], 2,
+          '2,150 : 20 = 107.5. Half a hoodie can’t be sold, and there isn’t enough time for the 108th: <b>round down to 107</b>.',
+          { 0: 'You can’t round up: the 108th hoodie is 10 minutes short.', 1: 'Nobody can buy half a hoodie. Whole units only – as many as definitely fit into the time.' },
+          () => {
+            setTimeout(() => document.querySelectorAll('.folie > div[style*="contents"]').forEach((x) => x.remove()), 900);
+            const m = document.createElement('span'); m.className = 'magnet h'; m.textContent = '107 hoodies'; $('#lB').appendChild(m);
+            const r = document.createElement('span'); r.className = 'magnet rest'; $('#lB').appendChild(r);
+            requestAnimationFrame(() => requestAnimationFrame(() => { m.style.width = (2140 / KAP * 100) + '%'; r.style.width = (10 / KAP * 100) + '%'; klang('klack'); }));
+            setTimeout(() => {
+              $('#dbB').innerHTML = `DB <b>${eur(250 * C.db + 107 * H.db)}</b>`;
+              rueck('gut', 'Plan B: 250 caps (2,000 min) + 107 hoodies (2,140 min).<br>DB: 250 · €18.70 + 107 · €38.50 = <b>€8,794.50</b>', 'jana_zufrieden');
+              gesehen.B = true; fertig();
+            }, 1800);
+          });
+      }, 1900);
+    };
+  }
+
+  /* ---------- 7 Rückblick ---------- */
+  function f7() {
+    const tipp = { A: 'hoodies first', B: 'caps first', '=': 'it doesn’t matter' }[tippPlan] || '–';
+    const lag = tippPlan === 'B';
+    zeige(6, `<div class="sprecher"><img src="${FIG(lag ? 'jana_zufrieden' : 'jana_nachdenklich')}" alt="Jana"><p class="blase">Your guess was: <b>${tipp}</b>. ${lag ? 'Spot on!' : tippPlan === '=' ? 'The machine is full with both plans – but the minutes earn different amounts.' : 'That’s what most people think – like Lina.'} Here is the comparison:</p></div>
+      <table class="tabelle">
+        <tr><th>Product</th><th>db</th><th>Rank</th><th>min</th><th>db per min</th><th>Rank</th></tr>
+        <tr><td>Embroidered hoodie</td><td>€38.50</td><td class="rang">1st</td><td>20</td><td>€1.93</td><td class="rang">2nd</td></tr>
+        <tr><td>Embroidered cap</td><td>€18.70</td><td class="rang">2nd</td><td>8</td><td class="gruen">€2.34</td><td class="rang gruen">1st</td></tr>
+      </table>
+      <div class="sprecher"><img src="${FIG('lina_ueberrascht')}" alt="Lina"><p class="blase" style="border-color:var(--senf)">Oh. By db the hoodie is ahead – but per minute it’s the cap. The ranking is reversed!</p></div>`);
+    klang('plopp');
+    weiter(fMerke);
+  }
+
+  /* ---------- 8 Merke ---------- */
+  function fMerke() {
+    zeige(6, `<div class="sprecher"><img src="${FIG('jana_zufrieden')}" alt="Jana"><p class="blase">This is how we plan when a machine can’t handle everything:</p></div>
+      <div class="merke"><h3>Key points: bottleneck and relative contribution margin</h3>
+        <div><b>1. Is there a bottleneck?</b><span>Compare the machine time required with the capacity. If it is enough, everything with a positive db is produced.</span></div>
+        <div><b>2. Calculate the relative db</b><span class="formel">relative db = db : bottleneck time per unit</span></div>
+        <div><b>3. Rank by relative db</b><span>What counts is not the highest db per unit but the highest db per bottleneck minute.</span></div>
+        <div><b>4. Draw up the plan</b><span>Schedule products in order of rank up to their sales limit. Use the remaining time for the next product and <b>round down</b>.</span></div>
+        <div><b>Watch out</b><span>Minimum quantities from contracts come before the ranking – more on this in the Understand part.</span></div>
+      </div>
+      <a class="knopf leise" href="../skript.html#k6" target="_top">Read more in the script: chapter 6</a>`);
+    const z = weiter(fMerke, 'Finish Explore');
+    z.onclick = () => { klang('tusch'); parent.postMessage({ druckreif: 'erkunden-fertig', station: 6 }, '*'); };
+  }
+
+  gehe(f1);
+}
+</script>
+</body>
+</html>
