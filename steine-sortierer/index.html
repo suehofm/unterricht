@@ -288,10 +288,13 @@ const shoot=async(f,o1)=>{const M=t=>$('shotmsg').textContent=t;if(!parts.length
    const again=seen.some(y=>{const m=.12*Math.max(y[2],y[3]),ix=Math.min(B[0]+B[2],y[0]+y[2]+m)-Math.max(B[0],y[0]-m),iy=Math.min(B[1]+B[3],y[1]+y[3]+m)-Math.max(B[1],y[1]-m);return ix>0&&iy>0&&ix*iy/(B[2]*B[3])>.5});
    if(again){if(++skip>4)break}else{seen.push(B);
    const k=c.width/w.width,m=.1*Math.max(B[2],B[3]),x=Math.max(0,B[0]-m),y=Math.max(0,B[1]-m),q=cut(c,x*k,y*k,Math.min(w.width-x,B[2]+2*m)*k,Math.min(w.height-y,B[3]+2*m)*k,1000);
-   const job=ask(q,sig).then(z=>{const t=cardOf(z,o1),u=cardOf(r,o1),K=t.cand.length?t:u;K.img=crop(c,[B[0]/w.width*1000,B[1]/w.height*1000,B[2]/w.width*1000,B[3]/w.height*1000]);return K});job.catch(()=>{});jobs.push(job)}
+   const job=ask(q,sig).then(z=>{const t=cardOf(z,o1),u=cardOf(r,o1),K=t.cand.length?t:u;K.img=crop(c,[B[0]/w.width*1000,B[1]/w.height*1000,B[2]/w.width*1000,B[3]/w.height*1000]);return{K,B}});job.catch(()=>{});jobs.push(job)}
    const px=[[B[0]-e,B[1]-e],[B[0]+B[2]+e,B[1]-e],[B[0]-e,B[1]+B[3]+e],[B[0]+B[2]+e,B[1]+B[3]+e]].map(([i,j])=>g.getImageData(Math.max(0,Math.min(w.width-1,i)),Math.max(0,Math.min(w.height-1,j)),1,1).data).sort((i,j)=>i[0]+i[1]+i[2]-j[0]-j[1]-j[2])[2];
    g.fillStyle=`rgb(${px[0]},${px[1]},${px[2]})`;g.fillRect(B[0]-e,B[1]-e,B[2]+2*e,B[3]+2*e);M(`${jobs.length} ${jobs.length==1?'Teil':'Teile'} gefunden …`)}
-  const R=await Promise.allSettled(jobs);if(sig.aborted)throw{name:'AbortError'};const nu=R.filter(x=>x.status=='fulfilled').map(x=>x.value).sort((x,y)=>x.sure-y.sure),un=nu.filter(x=>!x.cand.length||x.sure<.6).length;if(jobs.length&&!nu.length)throw R[0].reason;
+  const R=await Promise.allSettled(jobs);if(sig.aborted)throw{name:'AbortError'};const ok=R.filter(x=>x.status=='fulfilled').map(x=>x.value).sort((x,y)=>y.B[2]*y.B[3]-x.B[2]*x.B[3]),one=[];
+  // a print found first and the whole piece later are the same piece: keep the larger view
+  for(const x of ok){const p=x.K.cand[0],m=.08*Math.max(x.B[2],x.B[3]);if(!one.some(y=>{const ix=Math.min(x.B[0]+x.B[2],y.B[0]+y.B[2]+m)-Math.max(x.B[0],y.B[0]-m),iy=Math.min(x.B[1]+x.B[3],y.B[1]+y.B[3]+m)-Math.max(x.B[1],y.B[1]-m);return ix>0&&iy>0&&ix*iy/(x.B[2]*x.B[3])>.45&&(p==null||y.K.cand.includes(p)||x.K.cand.includes(y.K.cand[0]))}))one.push(x)}
+  const nu=one.map(x=>x.K).sort((x,y)=>x.sure-y.sure),un=nu.filter(x=>!x.cand.length||x.sure<.6).length;if(jobs.length&&!nu.length)throw R[0].reason;
   cards=[...nu,...cards].slice(0,60);saveCards();drawCards();M(nu.length?`${nu.length} ${nu.length==1?'Teil':'Teile'} erkannt${un?`, ${un} davon unsicher (stehen oben)`:''}. Zählt kurz nach: Lagen mehr auf dem Foto, fotografiert die fehlenden einzeln.`:'Keine Teile gefunden. Bitte näher herangehen und für einen ruhigen Hintergrund sorgen.')}
  catch(e){M(e?.name=='AbortError'?'Abgebrochen.':e?.code=='viel'?'Gerade zu viele Anfragen. Bitte eine Minute warten.':e?.code=='dienst'?'Brickognize antwortet gerade nicht. Bitte später noch einmal oder das Teil von Hand erfassen.':'Keine Verbindung zu Brickognize. Seid ihr online?')}
  finally{$('stop').hidden=true;$('shot-file').disabled=false}};
